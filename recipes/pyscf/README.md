@@ -4,10 +4,10 @@ tool_version: "2.14.0"
 env: comp-chem
 image: quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d
 env_x86_64: comp-chem-1243f25ebfec
-spawn_version: 0.130.1
-last_verified: 2026-10-17
-last_verified_x86_64: 2026-10-17
-last_verified_amd: 2026-10-18
+spawn_version: 0.178.0
+last_verified: 2026-12-18
+last_verified_x86_64: 2026-12-18
+last_verified_amd: 2026-12-18
 ---
 # PySCF — Hartree-Fock on H₂, cross-checked against Psi4
 
@@ -44,7 +44,7 @@ Deterministic — **nothing is determinism scaffolding**. **Leave the fixture:**
 
 ## Shape, size, cost
 
-One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02. The SCF is ~1 s. Recorded command window **88s** — boot, Docker install, and the ~0.62 GB `comp-chem` image pull are the whole task ([why](../../practices/what-this-does-not-cover.md)). **These timings are not compute cost.**
+One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02. The SCF is ~1 s. Recorded command window **111 s**: Docker install 46 s, the ~0.62 GB `comp-chem` image pull 62 s, the SCF and its checks 3 s. Boot, Docker install and the pull are the whole task ([why](../../practices/what-this-does-not-cover.md)). **These timings are not compute cost.**
 
 **Sizing:** no question at this scale (a minimal-basis SCF is sub-second on any box); real use shifts the constraint to memory with basis size — see *Make it yours*.
 
