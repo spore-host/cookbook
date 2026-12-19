@@ -2,11 +2,11 @@
 tool: muscle
 tool_version: "5.3"
 image: quay.io/aarchbio/muscle@sha256:ecfe0f7405a5e3e1237b93202c35bd984aab96e1a3466ef64a6fd0a3b7d5c2e4
-last_verified_x86_64: 2026-10-13
+last_verified_x86_64: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/muscle@sha256:d8a60b266ec5ff7c3be76e2ed3ffb8d42cb4ecc882d5d6e0af6d5c54a428bcdb
-spawn_version: 0.111.4
-last_verified: 2026-10-02
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # MUSCLE — align 906 human GPCRs, on the bytes mafft aligned
 
@@ -37,7 +37,7 @@ muscle -super5 gpcr906.fa -output aln.fa -threads 8
 
 ## Shape, size, cost
 
-`c8g.2xlarge`: **278 s of muscle inside a ~6 min billed window, ~$0.03.** `-align` on the GPCRs died
+`c8g.2xlarge`: **278 s of muscle inside a 388 s billed window, $0.034** (spawn 0.178.0, staging by its CRT copy, spawn#1256). `-align` on the GPCRs died
 at a 90-minute TTL ([spawn#632](https://github.com/spore-host/spawn/issues/632)). Which box at real
 scale, [measured](../../measurements/muscle-real/README.md) (919 Pfam sequences, 8 threads):
 
@@ -124,13 +124,13 @@ cosign-signed, so the digest is the pin). It reads the x86 mafft run, whose `gpc
 | input sequences / residues | 906 / 311,969 | 906 / 311,969 |
 | aligned residues | 311,969 | 311,969 |
 | ungapped sequences vs mafft | 906 / 906 | 906 / 906 |
-| row length (observation) | 5,636 | 5,565 |
-| columns ≥50% / ≥90% occupied | 316 / 281 | 316 / 282 |
+| row length (observation) | 5,636 | 5,742 |
+| columns ≥50% / ≥90% occupied | 316 / 281 | 316 / 278 |
 
 **Both assertions hold exactly; the alignment itself differs, and is expected to.** The column count
 is the quantity this page already declines to assert because `-super5` moves it run to run on one
-architecture (5,633 then 5,636 on arm64); x86's 5,565 is another draw from the same randomised
-subset selection. The core occupancy agrees to within a column, and the content identity — every
+architecture (5,633 then 5,636 on arm64); x86's 5,742 (5,565 the run before) is another draw from the same randomised
+subset selection. The core occupancy agrees to within three columns, and the content identity — every
 ungapped sequence equal to mafft's — is unchanged.
 
 ### Run + verify

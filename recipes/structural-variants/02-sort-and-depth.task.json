@@ -48,6 +48,10 @@
     {
       "source": "/tmp/smoke-check-depth.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/smoke-check-depth.txt"
+    },
+    {
+      "source": "/tmp/sort.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/sort.log"
     }
   ],
   "lifecycle": {

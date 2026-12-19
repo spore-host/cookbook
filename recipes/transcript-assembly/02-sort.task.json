@@ -28,6 +28,10 @@
     {
       "source": "/tmp/sample.bam.bai",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/sample.bam.bai"
+    },
+    {
+      "source": "/tmp/sort.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/sort.log"
     }
   ],
   "lifecycle": {

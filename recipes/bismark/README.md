@@ -6,15 +6,15 @@ images:
   - quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7
   - quay.io/aarchbio/methyldackel@sha256:c75367a11f9943fe378fcf266859810617e3569f70acd8a55fcb2597a9996586
   - quay.io/aarchbio/bwameth@sha256:00689db68658a8e10393d0dd810a1a6bc63e0660e9a84961814f74356017cbfa
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/bismark@sha256:86d39c42efab92a444949bc3a738e609b4787c1aad4285cfbceb2b54ed431e1b
   - quay.io/biocontainers/bwameth@sha256:dc7921711d58d014d17619e01ca68773d6f6b226dadcf4e5fa9ba2d72d323301
   - quay.io/biocontainers/methyldackel@sha256:60779fbde67cfa644e102008aa54dabe9a9a2cd28daf0fb87a89f0c70e78bf10
   - quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561
-spawn_version: 0.111.1
-last_verified: 2026-09-22
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Methylation — two callers, two aligners, and cytosines we methylated ourselves
 
@@ -49,7 +49,7 @@ MethylDackel extract --mergeContext chrS.fa bwm.bam -o bwm     # same caller, ot
 
 ## Shape, size, cost
 
-Five tasks: Bismark builds the fixture and calls, samtools sorts, MethylDackel re-calls the same alignments, then bwa-meth re-aligns the same reads and MethylDackel calls those too. Each on `c8g.large` (2 vCPU / 4 GiB), TTL 12–15m, cap $0.05. Bismark's prepare → align → extract chain runs in about a minute at this size; the rest are seconds of work inside an image pull. **These timings are not compute cost.**
+Five tasks: Bismark builds the fixture and calls, samtools sorts, MethylDackel re-calls the same alignments, then bwa-meth re-aligns the same reads and MethylDackel calls those too. Each on `c8g.large` (2 vCPU / 4 GiB), TTL 12–15m, cap $0.05. Bismark's prepare → align → extract chain runs in 2 s at this size; the rest are seconds of work inside an image pull. **These timings are not compute cost.**
 
 **Which box — [measured](../../measurements/bismark-real/README.md)** on a whole ENCODE GM12878 RRBS run (31.6M trimmed reads, GRCh38): **Graviton4 is cheapest, $0.42 billed per sample; AMD is fastest** (1.2×) at 11–14% more; Intel is slowest and 35–46% dearer. Every alignment and all 2,349,220 cytosine calls are byte-identical across the three chips, and Bismark's extractor and MethylDackel agree on every one. Use `-p`, not `--multicore` (31–38% slower, 3× the memory). bwa-meth is ~3/4 of the compute. `MethylDackel perRead` does not run on ARM (a `char` getopt bug).
 

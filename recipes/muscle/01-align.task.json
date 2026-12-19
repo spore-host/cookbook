@@ -32,6 +32,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/muscle/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/muscle.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/muscle/r1/muscle.log"
     }
   ],
   "lifecycle": {

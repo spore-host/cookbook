@@ -2,12 +2,12 @@
 tool: sourmash
 tool_version: 4.9.4
 image: quay.io/aarchbio/sourmash@sha256:29733e7ac937dd17d8c7b84130f36b41da1a33f02abab0b2276c92c2683abd10
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/sourmash@sha256:cf32bc7e7039340772184a79333a88d7988a2213a1209716b6e11977fa0d6719
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # sourmash — FracMinHash over 20 bacterial genomes, cross-checked against mash
 
@@ -18,7 +18,7 @@ Sketches 20 complete RefSeq genomes, recovers all ten species, and agrees with m
 ```bash
 make stage RECIPE=mash       # the 20-genome set; sourmash reuses it, nothing re-staged
 spawn task run --spec "$(make -s spec RECIPE=sourmash)" --wait   # mash first: this recipe reads its dist.tsv
-make run   RECIPE=sourmash   # ~3 min billed, 15 s of it sourmash
+make run   RECIPE=sourmash   # 149 s billed, 15 s of it sourmash
 make ls    RECIPE=sourmash   # sim.csv + smoke-check.txt
 
 sourmash sketch dna -p k=21,scaled=1000 GCF_000005845.2.fna.gz -o GCF_000005845.2.sig \
@@ -40,7 +40,7 @@ so the input is the only thing that grows.
 
 ## Shape, size, cost
 
-`c8g.2xlarge`: **15 s of sourmash inside a 166 s billed window, $0.0147.**
+`c8g.2xlarge`: **15 s of sourmash inside a 149 s billed window, $0.0132** (spawn 0.178.0, staging by its CRT copy, spawn#1256).
 
 **No generation table, for the same reason [mash](../mash/README.md) has none** — on this fixture the
 work is seconds and a four-chip ladder would measure boot.

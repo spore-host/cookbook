@@ -42,6 +42,18 @@
     {
       "source": "/tmp/reads.fq",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/reads.fq"
+    },
+    {
+      "source": "/tmp/prep.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/prep.log"
+    },
+    {
+      "source": "/tmp/align.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/align.log"
+    },
+    {
+      "source": "/tmp/ext.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/ext.log"
     }
   ],
   "lifecycle": {

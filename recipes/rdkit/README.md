@@ -4,20 +4,20 @@ tool_version: 2026.03.1
 env: comp-chem
 image: quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d
 env_x86_64: comp-chem-1243f25ebfec
-spawn_version: 0.130.1
-last_verified: 2026-10-17
-last_verified_x86_64: 2026-10-17
-last_verified_amd: 2026-10-18
+spawn_version: 0.178.0
+last_verified: 2026-12-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 ---
 # RDKit — reproduce ChEMBL's published InChIKeys for 100,000 compounds
 
-Regenerates ChEMBL 37's own `standard_inchi_key` and formula from its SMILES, in 35 seconds. For anyone running RDKit over a real compound library.
+Regenerates ChEMBL 37's own `standard_inchi_key` and formula from its SMILES, in 36 seconds. For anyone running RDKit over a real compound library.
 
 ## Run it
 
 ```bash
 make stage RECIPE=rdkit   # once: 100,000 ChEMBL 37 compounds WITH their published keys
-spawn task run --spec "$(make -s spec RECIPE=rdkit)" --wait   # 35 s on c8g.xlarge, self-terminating
+spawn task run --spec "$(make -s spec RECIPE=rdkit)" --wait   # 36 s on c8g.xlarge, self-terminating
 make ls    RECIPE=rdkit   # rdkit_keys.tsv + smoke-check.txt
 
 python3 -c "from rdkit import Chem; from rdkit.Chem import inchi; \
@@ -37,7 +37,7 @@ check possible. **Scale it** by compound count; it is linear and cheap.
 
 ## Shape, size, cost
 
-`c8g.xlarge` (4 vCPU): **35 s, ~$0.01.** Single-threaded Python over 100k molecules, ~6 MB in.
+`c8g.xlarge` (4 vCPU): **36 s inside a 151 s billed window, $0.0067** (spawn 0.178.0, staging by its CRT copy, spawn#1256). Single-threaded Python over 100k molecules, ~6 MB in.
 
 ## Which box — [measured](../../measurements/rdkit-real/README.md) (all 2,897,819 ChEMBL 37 compounds, 8 workers)
 
@@ -67,7 +67,7 @@ across chips; every element-count miss is a ChEMBL record whose SMILES and InChI
 **x86_64** runs the same spec on the env's linux-64 twin (`envs-x86_64/comp-chem-1243f25ebfec`;
 three versions differ from arm64, none of them RDKit's). Nothing here is floating point, so there is
 no fixed-point-versus-path question: `rdkit_keys.tsv` is **byte-identical** across chips (sha256
-`67597e13cc2d4aad…`), in 35 s on both.
+`67597e13cc2d4aad…`), in 36 s and 35 s.
 
 **Three claims of different strength against one source, which is more informative than one rate.**
 An InChIKey is `<14-char skeleton>-<8-char stereo/isotope/proto>-<charge>`, and the first block is

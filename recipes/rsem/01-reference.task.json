@@ -54,6 +54,10 @@
     {
       "source": "/tmp/idx.n2g.idx.fa",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/rsem/r1/idx.n2g.idx.fa"
+    },
+    {
+      "source": "/tmp/prep.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/rsem/r1/prep.log"
     }
   ],
   "lifecycle": {

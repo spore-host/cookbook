@@ -42,6 +42,14 @@
     {
       "source": "/tmp/fixture.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/fixture.txt"
+    },
+    {
+      "source": "/tmp/hisat2build.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/hisat2build.log"
+    },
+    {
+      "source": "/tmp/hisat2.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/hisat2.log"
     }
   ],
   "lifecycle": {

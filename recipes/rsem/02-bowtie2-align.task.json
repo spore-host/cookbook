@@ -36,6 +36,10 @@
     {
       "source": "/tmp/align-stats.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/rsem/r1/align-stats.txt"
+    },
+    {
+      "source": "/tmp/bt.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/rsem/r1/bt.log"
     }
   ],
   "lifecycle": {

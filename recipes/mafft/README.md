@@ -2,11 +2,11 @@
 tool: mafft
 tool_version: 7.525
 image: quay.io/aarchbio/mafft@sha256:f23e4545b6c186ffa31ebbb0a70a051c06ff3e7dcc91853e84f6eced74fa3df9
-last_verified_x86_64: 2026-10-13
+last_verified_x86_64: 2026-12-18
 images_x86_64:
   - quay.io/biocontainers/mafft@sha256:b8ccc402a9156868fefda5caa8693f847b47dcc69aae848557f7115850e60790
-spawn_version: 0.111.4
-last_verified: 2026-10-02
+spawn_version: 0.178.0
+last_verified: 2026-12-18
 ---
 # MAFFT — align 906 human GPCRs in three seconds
 
@@ -17,7 +17,7 @@ Aligns every human member of Pfam's `7tm_1` family, taken straight from hmmer's 
 ```bash
 make stage RECIPE=hmmer   # the proteome; mafft reads hmmer's hits.tbl.gz too
 spawn task run --spec "$(make -s spec RECIPE=mafft)" --wait   # produces the family membership this recipe extracts
-make run   RECIPE=mafft   # 3 s of mafft, ~2 min billed
+make run   RECIPE=mafft   # 3 s of mafft, 89 s billed
 make ls    RECIPE=mafft   # gpcr906.fa + aln.fa + smoke-check.txt
 
 mafft --auto --thread 8 gpcr906.fa > aln.fa
@@ -36,7 +36,7 @@ boot. **Scale it** with a bigger family or an iterative mode, as the measurement
 
 ## Shape, size, cost
 
-`c8g.2xlarge`: **3 s of mafft inside a ~2 min billed window, ~$0.01.** Which box at real scale,
+`c8g.2xlarge`: **3 s of mafft inside an 89 s billed window, $0.008** (spawn 0.178.0, staging by its CRT copy, spawn#1256). Which box at real scale,
 [measured](../../measurements/mafft-real/README.md) (L-INS-i, 919 Pfam sequences, 8 threads):
 
 | chip | instance | `--threadit 0` | threaded refinement | billed $/result |
@@ -133,7 +133,7 @@ cosign-signed, so the digest is the pin). The family comes from the x86 hmmer ru
 | family members / input residues | 906 / 311,969 | 906 / 311,969 |
 | aligned residues / row length | 311,969 / 4340 | 311,969 / 4340 |
 | strategy | FFT-NS-2 | FFT-NS-2 |
-| `gpcr906.fa`, `aln.fa`, `smoke-check.txt` | — | **byte-identical** to arm64 |
+| `gpcr906.fa`, `aln.fa` | — | **byte-identical** to arm64 (and `smoke-check.txt`, but for its `wall_s`) |
 
 The x86 hmmer tblout differs from arm64's in a few last-digit scores, but not in which proteins hit
 7tm_1, so the extracted family is the same bytes — and with `--thread 8` pinned, MAFFT returns the
