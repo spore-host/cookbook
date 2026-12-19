@@ -40,6 +40,14 @@
     {
       "source": "/tmp/al_Log.final.out",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/star/r1/Log.final.out"
+    },
+    {
+      "source": "/tmp/gg.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/star/r1/gg.log"
+    },
+    {
+      "source": "/tmp/al.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/star/r1/al.log"
     }
   ],
   "lifecycle": {

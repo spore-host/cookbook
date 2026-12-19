@@ -2,12 +2,12 @@
 tool: star
 tool_version: "2.7.11b"
 image: quay.io/aarchbio/star@sha256:90331f64bd73eadaefbebc8d4aecfed3ebed1a7e40b761041acbbcf53b3e13ae
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/star@sha256:c43295cdbc28a7be7d88296775a29cc65b30296c996d8242ef90c031c8b9739b
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # STAR — a complete RNA-seq run against the whole human genome
 
@@ -34,10 +34,10 @@ STAR --runThreadN 32 --genomeDir idx --readFilesIn R1.fq.gz R2.fq.gz \
 
 | phase | wall | peak RSS | output |
 |---|---|---|---|
-| `genomeGenerate` | **1047 s** | **71.63 GiB** | 28.6 GiB index |
+| `genomeGenerate` | **1024 s** | **71.63 GiB** | 28.6 GiB index |
 | align 15.8M reads | **49 s** | ~30 GiB | 2.86 GB BAM |
 
-**The index costs 21× the alignment it enables**, forces the box (~72 GiB to build, ~30 to align), and parallelises poorly — 11.4 of 32 cores average. So the question for STAR is not "how many cores" but **"are you rebuilding this index?"** Build once and publish, and every later alignment is a one-minute job on a much smaller machine; rebuild per sample and you pay 1047 s and a 72 GiB box for 49 s of science.
+**The index costs 21× the alignment it enables**, forces the box (~72 GiB to build, ~30 to align), and parallelises poorly — 11.5 of 32 cores average. So the question for STAR is not "how many cores" but **"are you rebuilding this index?"** Build once and publish, and every later alignment is a one-minute job on a much smaller machine; rebuild per sample and you pay 1024 s and a 72 GiB box for 49 s of science.
 
 ## Make it yours
 
@@ -59,7 +59,7 @@ STAR --runThreadN 32 --genomeDir idx --readFilesIn R1.fq.gz R2.fq.gz \
 |---|---|---|
 | input reads | > 5M (a real run) | **15,800,127** |
 | uniquely mapped | ≥ 85% | **92.47%** |
-| BAM | > 500 MB | **2,864,081,358 bytes** |
+| BAM | > 500 MB | **2,864,069,858 bytes** |
 | index | built and non-empty | **28.6 GiB, 15 files** |
 
 `--outSAMtype BAM Unsorted` keeps output order input-driven, so the record count is stable for
@@ -69,16 +69,17 @@ a crash.
 
 ### Why index-vs-align is the whole story
 
-Measured on `r8g.8xlarge`, 32 threads, billed 1191 s (**$0.624**):
+Measured on `r8g.8xlarge`, 32 threads, billed 1153 s (**$0.604**), 2026-12-19 on spawn 0.178.0, whose CRT copy
+([spawn#1256](https://github.com/spore-host/spawn/issues/1256)) staged the inputs in 4 s (October's run billed 1191 s, $0.624):
 
 ```text
-genomeGenerate   1048 s   71.60 GiB peak   11.35 of 32 cores   -> 28.6 GiB index
+genomeGenerate   1024 s   71.63 GiB peak   11.51 of 32 cores   -> 28.6 GiB index
 align            49 s     ~30 GiB          15.8M reads         -> 2.86 GB BAM
 ```
 
-Reproduced across two runs on different instances: index 1047/1048 s, peak 71.63/71.60 GiB,
-11.40/11.35 cores, and `input_reads` and `pct_unique` identical to the digit. The BAM is **not**
-byte-stable — 2,864,076,884 against 2,864,081,358, about 4.5 KB apart — which is BGZF block packing,
+Reproduced across three runs on different instances: index 1047/1048/1024 s, peak 71.63/71.60/71.63 GiB,
+11.40/11.35/11.51 cores, and `input_reads` and `pct_unique` identical to the digit. The BAM is **not**
+byte-stable — 2,864,076,884, 2,864,081,358 and 2,864,069,858, within 11.5 KB — which is BGZF block packing,
 so the size is a sanity bound and the read count is the assertion.
 
 Three consequences worth acting on:
@@ -86,7 +87,7 @@ Three consequences worth acting on:
 - **The build sets the instance, not the aligner.** 71.63 GiB peak means a 128 GiB box at
   minimum; the alignment alone would fit comfortably in 64 GiB. If you are not building, do not
   rent the build's machine.
-- **Cores are half-wasted during the build.** 11.4 of 32 average means `genomeGenerate` has long
+- **Cores are half-wasted during the build.** 11.5 of 32 average means `genomeGenerate` has long
   serial stretches (the GTF parse and the suffix-array sort). Paying for 32 cores buys less than
   the core count suggests — this is the shape [sizing](../../patterns/sizing.md) calls *the cost
   climbs*, arriving from the serial fraction rather than from communication.
@@ -101,7 +102,7 @@ reaches the aligner. **Measured on one `c8g.8xlarge` (32 vCPU, 62 GiB), same ind
 
 | approach | setup | align | outcome |
 |---|---|---|---|
-| rebuild per sample | — | 1047 s + 49 s | needs a 72 GiB box |
+| rebuild per sample | — | 1024 s + 49 s | needs a 72 GiB box |
 | `aws s3 cp` the index | **69 s** to move 30,684,670,076 bytes | died at 19 s | **OOM-killed** |
 | **mount it** (lith over S3) | **0 s**, a 1,080-byte index | **75 s** | 15,800,127 reads, 92.47% unique |
 
@@ -153,7 +154,7 @@ cosign-signed, so the digest is the pin). Same staged genome, annotation and rea
 | `Log.final.out` mapping statistics | — | **identical** to arm64 |
 
 Every count in `Log.final.out` matches; only its timestamps and mapping speed differ. The BAM
-differs in size (2864081358 vs 2864068970 bytes) because `--outSAMtype BAM Unsorted` at 32
+differs in size (2864069858 vs 2864085260 bytes in the 2026-12-19 runs) because `--outSAMtype BAM Unsorted` at 32
 threads writes records in whatever order the threads finish. The same alignment on arm64 already
 spans 2864062815–2864099200 bytes across the runs in
 [the data-path measurement](../../measurements/star-real/README.md). The index directory differs
