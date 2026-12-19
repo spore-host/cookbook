@@ -20021,6 +20021,87 @@
      "kind": "sentinel",
      "observed": "status: OK on the ten CPU boxes; cpu-c8g and cpu-c8g2 status: FAIL reason: no-gmx-on-path (failed rows)",
      "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": ">= 60 nvidia-smi samples, 0 NVML error lines, >= 60 s of mdrun; nvidia-smi -L lists GPU 0 at start and end",
+     "claim": "the GPU persists past 60 s",
+     "id": "b1-gpu-persists",
+     "kind": "sentinel",
+     "observed": "container path: Failed to initialize NVML: Unknown Error at the first call and at the last, 43 s apart, with 0 samples. Fallback: not placed",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "md.log: a 'GPU selected' line, PME and the update 'on the GPU'",
+     "claim": "md.log quotes the offload lines",
+     "id": "b1-offload-quoted",
+     "kind": "offload",
+     "observed": "mdrun refused: GPU detection failed: no CUDA-capable device is detected",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "nvidia-smi driver_version, a version number",
+     "claim": "the driver is captured",
+     "id": "b1-driver-captured",
+     "kind": "sentinel",
+     "observed": "nvidia-smi could not initialise; GROMACS read CUDA driver: 13.50 (the driver's CUDA API level); the in-task check passed falsely on the NVML error line",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "every declared output in the bucket after the task",
+     "claim": "the bucket check passes",
+     "id": "b1-bucket-check",
+     "kind": "sentinel",
+     "observed": "C0: all 29 run objects and both tprs. C1: 14 of 14",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "rc 0; 200,001 steps; no `GPU selected` line",
+     "claim": "completes CPU-only",
+     "id": "b1-c1-completes-cpu-only",
+     "kind": "sentinel",
+     "observed": "rc 0, 200001 steps; GPU detection failed: No valid CUDA driver found, CUDA driver: 0.0",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "conda-meta holds `gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0`",
+     "claim": "same build as C0",
+     "id": "b1-c1-same-build",
+     "kind": "pin",
+     "observed": "gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "`cpu.gro` 21,087",
+     "claim": "atoms conserved",
+     "id": "b1-c1-atoms",
+     "kind": "identity",
+     "observed": "21087",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "280–330 K (a path band)",
+     "claim": "temperature",
+     "id": "b1-c1-temperature",
+     "kind": "band",
+     "observed": "300.019 K",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "fourier-spacing 0.12 → 0.16 moves Epot by more than 1e-5",
+     "claim": "step-0 control",
+     "id": "b1-step0-control",
+     "kind": "band",
+     "observed": "7.869e-05",
+     "outcome": "pass"
     }
    ],
    "dataset": [
@@ -20028,6 +20109,12 @@
      "id": "gmx solvate -cs spc216 -box 6 6 6, OPLS-AA SPC water (7,029 SOL), GROMACS's own spc216",
      "tier": "built",
      "unpinned": "built in-task by gmx solvate + grompp from the image's own spc216.gro and a .mdp the script writes; nothing is staged"
+    },
+    {
+     "id": "the September box rebuilt once by B1 C0 with conda-forge GROMACS 2026.3 (mpi_openmpi_cuda): inputs/gpu-gromacs/spc21087.tpr and spc21087-fs016.tpr",
+     "note": "gmx solvate -cs spc216 -box 6 6 6 + grompp of September's .mdp at nsteps = 200000; the fs016 tpr adds fourier-spacing = 0.16, the step-0 control",
+     "pins": "results/b1-c0-container/tpr.sha256",
+     "tier": "built"
     }
    ],
    "owners": [],
@@ -20937,6 +21024,142 @@
      "threads_per_rank": 8,
      "vendor": "AWS",
      "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b1-c0-l4-container",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "the GPU was never usable in the container (--gpus all, no --privileged): nvidia-smi 'Failed to initialize NVML: Unknown Error' at the first call, about 65 s after container start (after the 60 s offline install), and 43 s later at the end; mdrun 'GPU detection failed: no CUDA-capable device is detected'. No gpu table: nothing ran on a GPU. It did build and stage the tpr",
+     "purpose": "diagnostic",
+     "region": "us-west-2",
+     "results": "results/b1-c0-container",
+     "run_outcome": "failed",
+     "size": {
+      "atoms": 21087,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b1-c0-l4-privileged-a1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "launched 00:56:08Z; InsufficientInstanceCapacity: Insufficient capacity.",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b1-c0-privileged-no-capacity/spawn-errors.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "fallback (i): host command, docker run --privileged --gpus all; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a2",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b1-c0-l4-privileged-a2",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "launched 00:57:14Z; 'We currently do not have sufficient g6.2xlarge capacity in the Availability Zone you requested (us-west-2c) ... by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d.'",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b1-c0-privileged-no-capacity/spawn-errors.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "fallback (i); placement.availability_zone = us-west-2c, where C0 had placed",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a3",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b1-c0-l4-privileged-a3",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "launched 01:04:16Z; InsufficientInstanceCapacity: Insufficient capacity. The last attempt (no retry loop)",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b1-c0-privileged-no-capacity/spawn-errors.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "fallback (i); AZ unpinned, after C1",
+     "vcpus": 8
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 15.82,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline: the C0 lock, run on a GPU-less box",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "effective_usd_hr": 0.872,
+     "generation": 8,
+     "id": "b1-c1-c8a-same-binary",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "note": "same binary CPU-only: 'GPU detection failed: No valid CUDA driver found', CUDA driver 0.0, 200001 steps; runs AVX2_256 on an AVX-512 box (the package ships no AVX_512 binary, nor does the CPU twin's)",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b1-c1/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 16,
+     "throughput": 221.428,
+     "usd_hr": 0.8622,
+     "usd_per_result": 0.0935,
+     "usd_per_unit": 0.09345,
+     "util": {
+      "cpu": 0.989
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around mdrun (-nb cpu -pme cpu -update cpu -resethway)",
+     "wall_s": 158.2,
+     "workers": 16
     }
    ],
    "schema": 2,
@@ -21255,6 +21478,11 @@
      "note": "spawn task run cannot provision a GPU AMI; every GPU row is spawn launch on the DLAMI",
      "ref": "spawn#601",
      "role": "blocker"
+    },
+    {
+     "note": "task run --dry-run omits --gpus all without resources.gpus; reproduced on 0.178.0 for a pinned g6.2xlarge, so every B1 GPU spec sets resources.gpus = 1",
+     "ref": "spawn#1756",
+     "role": "cited"
     }
    ],
    "workload": {
@@ -21262,6 +21490,68 @@
     "size": {
      "atoms": 21087,
      "steps": 25000
+    }
+   }
+  },
+  "gpu-openmm": {
+   "check": [
+    {
+     "across_chips": "n/a",
+     "bound": "lib/plugins/libOpenMMCUDA.so in info/paths.json of openmm-8.6.1-py313h85d92b1_0",
+     "claim": "The package's own file list, read from the staged copy in the bucket, includes `lib/plugins/libOpenMMCUDA.so` (3,266,024 bytes), beside the CPU, OpenCL and HIP plugins.",
+     "id": "b0-cuda-plugin-shipped",
+     "kind": "pin",
+     "observed": "lib/plugins/libOpenMMCUDA.so 3266024",
+     "outcome": "pass"
+    }
+   ],
+   "dataset": [
+    {
+     "id": "12^3 argon fluid built in Python from OpenMM primitives (recipes/openmm-mdanalysis)",
+     "tier": "built",
+     "unpinned": "built in-task from OpenMM primitives; nothing is staged, pinned by the lock rather than a hash (as in the recipe)"
+    }
+   ],
+   "owners": [],
+   "path": "measurements/gpu-openmm/record.toml",
+   "result_unit": "one simulated nanosecond of the recipe's 1,728-atom argon fluid (NVE, Verlet 1 fs, switched LJ, 1.0 nm cut-off)",
+   "results_per_run": 1,
+   "run": [
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b1-c2-l4-privileged",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "launched 01:05:39Z; InsufficientInstanceCapacity: Insufficient capacity. The fourth g6.2xlarge refusal in 10 minutes (gpu-gromacs C0's fallback had three); not retried",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b1-c2-no-capacity/spawn-errors.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "fallback (i): host command, docker run --privileged --gpus all; AZ unpinned",
+     "vcpus": 8
+    }
+   ],
+   "schema": 2,
+   "status": "pass",
+   "throughput_is_result": true,
+   "throughput_unit": "ns/day",
+   "unpinned": [
+    "12^3 argon fluid built in Python from OpenMM primitives (recipes/openmm-mdanalysis)"
+   ],
+   "workload": {
+    "note": "recipes/openmm-mdanalysis's system, built in Python; the throughput window steps it in 5,000-step chunks for >= 60 s",
+    "size": {
+     "atoms": 1728,
+     "steps": 20000
     }
    }
   },
@@ -70595,11 +70885,11 @@
  "recipes": {
   "abundance": {
    "inputs": "stage: abundance, kraken2",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/abundance-real"
@@ -70615,7 +70905,7 @@
      "quay.io/biocontainers/bracken@sha256:b86467a34e157dfa086a40e8e7ca7d6f4af1c559030024efbab76381e448d097"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/kraken2@sha256:fc6dd9becb7fec054ee01575d85e12c7fc509e53001c0ade5ed2e095c3cbe455",
@@ -70912,9 +71202,9 @@
    "inputs": "stage: bcftools, bwa-samtools, gatk4",
    "last_updated": "2026-10-24",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-30",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bcftools-real"
@@ -70928,7 +71218,7 @@
      "quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bcftools@sha256:8171fe74464620a0585cc8998fd9bacbfc04480ac5571229f22f390ecfd5658e",
@@ -71012,9 +71302,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-19",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bismark-real"
@@ -71034,7 +71324,7 @@
      "quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bismark@sha256:1bdd5895c5b9b458f8f4c1a19fd1b177f3ffab951262c37c543f2ce767150302",
@@ -71166,9 +71456,9 @@
    "inputs": "run: bwa-samtools",
    "last_updated": "2026-10-25",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bowtie2-real"
@@ -71182,7 +71472,7 @@
      "quay.io/biocontainers/bowtie2@sha256:d568130f2f569f7ea2e2453e5f22e82d960d644b9a533b74f8ac737da6faf556"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bowtie2@sha256:a6807f0611a1c276235f47d175471ebbaec863aa751a0c3771c324be57d8fc59",
@@ -71634,11 +71924,11 @@
   "climate": {
    "env": "climate",
    "inputs": "stage",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-03",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/climate-real"
@@ -71652,7 +71942,7 @@
      "env_lock": "envs-x86_64/climate-60e8dca4df0d.linux-64.lock"
     }
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/climate@sha256:5b3d840e79eabaa222b8766f08e998dea87313696da6cafd8a9740cde69b9ac7",
@@ -71760,11 +72050,11 @@
   },
   "cromwell-wdl": {
    "inputs": "build-in-task",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/cromwell-wdl-real"
@@ -71778,7 +72068,7 @@
      "quay.io/biocontainers/cromwell@sha256:71738c6e849f45197f746e5aeb9a80d607498ae48d87ebb923ab61faf8f5199b"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/cromwell@sha256:0d86efb43d8df392362fb54c0ef1ea2a6449b776cabe5089dd1b5a0cafce230e",
@@ -71946,11 +72236,11 @@
   },
   "deeptools": {
    "inputs": "stage",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/deeptools-real"
@@ -71966,7 +72256,7 @@
      "quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7",
@@ -72177,7 +72467,7 @@
   },
   "fastp": {
    "inputs": "stage: bwa-mem2, bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-10-28",
    "last_verified": {
     "amd": "2026-10-18",
     "arm64": "2026-10-01",
@@ -73281,11 +73571,11 @@
   },
   "imputation": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/imputation-real"
@@ -73301,7 +73591,7 @@
      "quay.io/biocontainers/beagle@sha256:503733eb23bdb0509e75298cf6524ac65437830bcceb7f7acef22e7ee6ea581d"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/minimac4@sha256:cea08321a8ab3632633b2ba0f2b68c98d7e6fcfb1c9c624f9b790a61a0e4b3c2",
@@ -73673,8 +73963,8 @@
    "inputs": "stage · run: hmmer",
    "last_updated": "2026-10-18",
    "last_verified": {
-    "arm64": "2026-10-02",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-18",
+    "x86_64": "2026-12-18"
    },
    "measurements": [
     "measurements/mafft-real"
@@ -73688,7 +73978,7 @@
      "quay.io/biocontainers/mafft@sha256:b8ccc402a9156868fefda5caa8693f847b47dcc69aae848557f7115850e60790"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/mafft@sha256:f23e4545b6c186ffa31ebbb0a70a051c06ff3e7dcc91853e84f6eced74fa3df9",
@@ -73756,9 +74046,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/mash-real"
@@ -73772,7 +74062,7 @@
      "quay.io/biocontainers/mash@sha256:5ec679a567729361c247addb9725a7b2de4aa3697d2c7220a58b01921fe5e953"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/mash@sha256:abad0c5f4d3365661ffc5533bc6eb5f1bd07d773ea61b1abd1bfc00c1df813fe",
@@ -74325,8 +74615,8 @@
    "inputs": "run: mafft",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "arm64": "2026-10-02",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/muscle-real"
@@ -74340,7 +74630,7 @@
      "quay.io/biocontainers/muscle@sha256:d8a60b266ec5ff7c3be76e2ed3ffb8d42cb4ecc882d5d6e0af6d5c54a428bcdb"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/muscle@sha256:ecfe0f7405a5e3e1237b93202c35bd984aab96e1a3466ef64a6fd0a3b7d5c2e4",
@@ -74604,9 +74894,9 @@
    "inputs": "run: rdkit",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/openbabel-pdbfixer-real"
@@ -74620,7 +74910,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -74978,11 +75268,11 @@
   },
   "phasing": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/phasing-real"
@@ -75000,7 +75290,7 @@
      "quay.io/biocontainers/whatshap@sha256:d63cdf64c29f99016ace7f8a4ace72d7a1dbbec262831e65d1a97d6a57960a30"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bwa@sha256:19f0eceab80740b821be7ada082d4434acf778912aac658dd1b4c6692dd2e9ba",
@@ -75287,11 +75577,11 @@
   "pointcloud": {
    "env": "pointcloud",
    "inputs": "stage",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-03",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/pointcloud-real"
@@ -75305,7 +75595,7 @@
      "env_lock": "envs-x86_64/pointcloud-792583991793.linux-64.lock"
     }
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/pointcloud@sha256:1e53023e25dc060315e5e693be3f942aa733c4e7ca6cab65fa915a34e2862823",
@@ -75593,11 +75883,11 @@
   "pyscf": {
    "env": "comp-chem",
    "inputs": "build-in-task",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-18",
+    "arm64": "2026-12-18",
+    "x86_64": "2026-12-18"
    },
    "measurements": [
     "measurements/pyscf-real"
@@ -75611,7 +75901,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -75678,11 +75968,11 @@
   },
   "qc-aggregate": {
    "inputs": "stage",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/qc-aggregate-real"
@@ -75698,7 +75988,7 @@
      "quay.io/biocontainers/multiqc@sha256:ceace1ca5329886d92600c225d34a523020c163b1599403e44c8d895d2dfb2a2"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/fastqc@sha256:a4a8edb4754d731a0fd513cb4594a14766d662d5156c4e93299bdd57ef4b2fc3",
@@ -76082,9 +76372,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-19",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rdkit-real"
@@ -76098,7 +76388,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -76165,11 +76455,11 @@
   },
   "relion": {
    "inputs": "stage",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/relion-real"
@@ -76183,7 +76473,7 @@
      "quay.io/biocontainers/relion@sha256:1a60aa8fc33c91ae51027ee9956c1dbde80deca53d011975afe35baa06f793bc"
     ]
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/relion@sha256:74aef38176ce4b9929f1312bb977c54c06994329e63c94fc3accce44ea844119",
@@ -76207,11 +76497,11 @@
   },
   "rnaseq-counts": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rnaseq-counts-real"
@@ -76227,7 +76517,7 @@
      "quay.io/biocontainers/subread@sha256:a0f7ea960dd0f55240b330b5c4515388a493e266a7b427d6a59a39164bc14865"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/subread@sha256:0c2f26ea5f115a11e0178d6f9680001015bddd1fd1339e8f706e68bcd8fe306a",
@@ -76371,9 +76661,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rsem-real"
@@ -76389,7 +76679,7 @@
      "quay.io/biocontainers/rsem@sha256:05b9a0be934d1ac7fe894d965fbe45deff8d4fb1bbbfddb31b339541116b7420"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/rsem@sha256:76f449f796624084750956f93d40cc50e59184990e7fd82e36fed2837dd40847",
@@ -76968,9 +77258,9 @@
    "inputs": "run: mash",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/sourmash-real"
@@ -76984,7 +77274,7 @@
      "quay.io/biocontainers/sourmash@sha256:cf32bc7e7039340772184a79333a88d7988a2213a1209716b6e11977fa0d6719"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/sourmash@sha256:29733e7ac937dd17d8c7b84130f36b41da1a33f02abab0b2276c92c2683abd10",
@@ -77223,9 +77513,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-24",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/structural-variants-real"
@@ -77247,7 +77537,7 @@
      "quay.io/biocontainers/manta@sha256:48d0c2464fa0129935438c5cddec5f67c4b3d65e8f7a647f95164ee51662cc70"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bwa@sha256:19f0eceab80740b821be7ada082d4434acf778912aac658dd1b4c6692dd2e9ba",
@@ -77466,9 +77756,9 @@
    "inputs": "stage",
    "last_updated": "2026-10-20",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/transcript-assembly-real"
@@ -77488,7 +77778,7 @@
      "quay.io/biocontainers/stringtie@sha256:221523fd04f7ffaf76e78617cbb6069e002ee0f16b0068c3033e4bb0869014ee"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/hisat2@sha256:5a967484d6a941ddaba4b57f88ff892a579e0a18cd8c305b45cf9f49bacf10e8",
@@ -77562,8 +77852,8 @@
    "inputs": "stage",
    "last_updated": "2026-10-19",
    "last_verified": {
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/variant-annotation-real"
@@ -77581,7 +77871,7 @@
      "quay.io/biocontainers/ensembl-vep@sha256:fde86b9f4fc1c4b816c7c124d995a664d1711c7513f83920418afdd1fc2bbffa"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/snpeff@sha256:2183d4c0c4a11d58aa6c4cc5939ca26359fa07ba8e444ac4b9de297257eccf3a",
@@ -77681,9 +77971,9 @@
   "vina": {
    "env": "comp-chem",
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "arm64": "2026-10-17"
+    "arm64": "2026-12-19"
    },
    "measurements": [
     "measurements/vina-real"
@@ -77697,7 +77987,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -78599,6 +78889,15 @@
    "symptom": "UCI serves the file chunked with no Content-Length and dropped the first fetch at 1.25 GB"
   },
   {
+   "blames": "glibc, and lammps",
+   "cause": "gromacs 2026.3 mpi_openmpi_cuda depends on cuda-toolkit >=12.9,<13, whose nsight-compute 2025.2 pins krb5 <1.22; libcurl >=8.21 (libnetcdf 4.10.1 for ambertools 26.0, lammps cuda129 directly) needs krb5 >=1.22.2",
+   "fix": "lock_env_x86.py --drop ambertools --drop lammps for the GROMACS CUDA variant; LAMMPS cuda129 solves on its own (249 packages) and needs a separate lock",
+   "id": "gromacs-cuda-toolkit-krb5",
+   "owner": "measurements/gpu-gromacs",
+   "scope": "image",
+   "symptom": "nothing provides __glibc >=2.38 needed by lammps-2025.07.22-cuda129_py311_h0dab30e_mpi_openmpi_7 (the md env solved for linux-64 with gromacs=*=mpi_openmpi_cuda*)"
+  },
+  {
    "cause": "the GDAC's daily files are rebuilt whenever a float's delayed-mode QC arrives; every 2023 file had been rewritten within the 30 days before staging",
    "fix": "results from new bytes are a new measurement; the citable frozen copy is the SEANOE monthly snapshot doi:10.17882/42182",
    "id": "gsw-argo-gdac-live",
@@ -79252,6 +79551,15 @@
    "owner": "measurements/nipype-real",
    "scope": "tool",
    "symptom": "An attempt has been made to start a new process before the current process has finished its bootstrapping phase, followed by ConnectionResetError"
+  },
+  {
+   "blames": "nothing: a non-empty-string check passes on it",
+   "cause": "nvidia-smi reports an NVML failure on stdout, so the error line is what a capture of its output holds",
+   "fix": "require a version pattern (^[0-9]+\\.[0-9]+), not a non-empty string",
+   "id": "nvml-error-on-stdout",
+   "owner": "measurements/gpu-gromacs",
+   "scope": "method",
+   "symptom": "nvidia-smi --query-gpu=driver_version --format=csv,noheader prints 'Failed to initialize NVML: Unknown Error' on stdout"
   },
   {
    "blames": "packing contention ('packing contends, as expected')",
@@ -80458,6 +80766,16 @@
    "symptom": "DATAMIN is exactly 1 DN above the stored minimum in all 343 images; DATAMEDN off by 1 DN in 25"
   },
   {
+   "blames": "the user's mdrun flags (-update gpu)",
+   "cause": "not established. spawn task run's container gets --gpus all and no --privileged or CDI option (pkg/taskproto/wrapper.go:590-593, :668); libcuda is mounted (GROMACS read CUDA driver: 13.50) but no device is usable by the first GPU call, ~65 s after container start. September's launch-path containers lost the GPU ~2 s in until --privileged",
+   "cost": "one g6.2xlarge run, 242 s, $0.0657",
+   "fix": "unverified on spawn 0.178.0: a host-command task running docker run --privileged --gpus all (b1_c0_host.sh, the #125 plan's fallback (i)) could not be placed for capacity",
+   "id": "task-run-container-gpu-unusable",
+   "owner": "measurements/gpu-gromacs",
+   "scope": "platform",
+   "symptom": "Failed to initialize NVML: Unknown Error (nvidia-smi in the container); GROMACS: GPU detection failed: no CUDA-capable device is detected, then 'Inconsistency in user input: Update task can not run on the GPU ... Compatible GPUs must have been found.'"
+  },
+  {
    "cause": "astra's CPU FBP does not accept parallel_vec",
    "fix": "edge-pad the sinogram 48 px a side and Fourier-shift it 43.61 px to put the axis at the detector's middle; read re-projection residuals over the measured columns only",
    "id": "tomography-astra-fbp-parallel-only",
@@ -81095,6 +81413,16 @@
     {
      "measurement": "measurements/lith-vs-copy-real",
      "note": "the CRT-client stage-in fix this measures",
+     "role": "cited"
+    }
+   ]
+  },
+  {
+   "ref": "spawn#1756",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "task run --dry-run omits --gpus all without resources.gpus; reproduced on 0.178.0 for a pinned g6.2xlarge, so every B1 GPU spec sets resources.gpus = 1",
      "role": "cited"
     }
    ]

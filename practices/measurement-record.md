@@ -7,7 +7,7 @@
 ## Who reads it
 
 A program that has to answer "which box, what did it cost, did it hold" without scraping prose
-tables: spore-mcp-server reads it at a pinned commit (`schema_version` says which format). So does
+tables: [spore-host-mcp](https://github.com/spore-host/spore-host-mcp) reads it from a pinned cookbook release (see below). So does
 anyone asking a question across the whole catalog, such as every failed assertion, every unpinned
 input, or every quantity that is a path rather than a fixed point. People still read the
 measurement's README. The record summarises that page and never replaces it.
@@ -64,6 +64,16 @@ README number can only change with a run behind it.
   extrapolation, and `n = 1` is printed as such. `effective_usd_hr` is an upper bound on what
   right-sizing could recover, never a ranking; rank by $/result.
 - The record never stores an upstream issue's open or closed state. GitHub holds that.
+
+## Pinning it
+
+- Read it from a release tag (`v0.x`), where it is also attached as a release asset. Never read `main`.
+- `schema_version` names the format. Within one version, changes are additive only: new records,
+  new fields and new enum values can appear, so a consumer must ignore what it does not know.
+  Removing or renaming a field, or changing what one means, bumps `schema_version`, and the release
+  notes say so.
+- Values change between releases, through re-runs and corrections. Each row's `date` and
+  `date_source` say when it was measured, so a consumer can tell a new number from an old one.
 
 ## Queries
 

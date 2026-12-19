@@ -7,8 +7,8 @@
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
-run through `spawn launch` on the Deep Learning Base OSS Nvidia Driver AMI. `spawn task run` cannot
-provision a GPU AMI (spawn#601). Every GPU `docker run` is `--privileged --gpus all`, the fix for
+run through `spawn launch` on the Deep Learning Base OSS Nvidia Driver AMI. At the time `spawn task run`
+could not provision a GPU AMI (spawn#601; fixed in spawn 0.111.0, 2026-09-17). Every GPU `docker run` is `--privileged --gpus all`, the fix for
 the systemd/cgroup-v2 device reset. The system comes from `gmx solvate -cs spc216 -box 6 6 6` (7,029
 SOL, as `run1-a10g/smoke-check.txt` prints), with PME, 1.0 nm cut-offs, 2 fs, h-bond constraints and
 V-rescale at 300 K.
@@ -104,3 +104,123 @@ run, so any GPU-vs-CPU multiple carries the build difference too.
 Scripts: `gpu_canary.sh` (RUN 1), `gpu_canary2.sh` (RUN 2), `gpu_measure.sh` (g6, g6e and g7),
 `gpu_mps.sh` (MPS) and `cpu_canary.sh`, plus the launch configs in `cfg/`. Artifacts copied verbatim
 from `s3://cookbook-942542972736-us-west-2/{runs,inputs}/gpu/`.
+
+## December 2026, B1 canary (#125): conda-forge's CUDA build under `spawn task run`
+
+**The gate before B2 did not pass.** On the container path the GPU was never usable, and the
+fallback could not be placed: `g6.2xlarge` was refused for capacity three times. C1 did pass: the
+CUDA build runs CPU-only, so B2's GROMACS CPU legs can be the same binary. 2026-12-19 (UTC), spawn
+0.178.0, us-west-2, on-demand, $0.1445 spent of B1's $1.70.
+
+**What ran.** GROMACS 2026.3 `mpi_openmpi_cuda_h56f47eb_0` from
+[`md-f7ed8789d24e-cuda129-gromacs`](../../envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock):
+280 packages, written by `scripts/lock_env_x86.py gromacs --cuda 12.9 --build
+gromacs=mpi_openmpi_cuda* --drop ambertools --drop lammps`. Its header lists every build that
+differs from the CPU twin. 123 of the 280 packages are identical to it. The build is CUDA 12.9
+(`CUDA runtime: 12.90`), and `CUDA targets` include `89-real`, a native cubin for the L4, and
+`120`. The lock was installed offline into micromamba `sha256:9a2239d0…`, the `linux/amd64`
+manifest. Its `2.9.0-debian13` tag now points at `843c3635…`, but the digest still resolves. The
+DLAMI is pinned in `placement.ami` as `ami-08fbb02d44c187ac9` (Deep Learning Base OSS Nvidia Driver
+GPU AMI (Amazon Linux 2023) 20261215), and C0's instance booted that ImageId. The system is
+September's box, built once by C0 with this build: `.mdp` verbatim, 21,087 atoms, 200,000 steps.
+The tpr is pinned in [`tpr.sha256`](results/b1-c0-container/tpr.sha256) and staged at
+`inputs/gpu-gromacs/spc21087.tpr`.
+
+**Why two of the env's packages are dropped.** The CUDA gromacs depends on the whole `cuda-toolkit
+>=12.9,<13`. That pulls in `nsight-compute` 2025.2, which pins `krb5 <1.22`, while `libcurl >=8.21`
+needs `krb5 >=1.22.2`. ambertools 26.0 needs that libcurl through `libnetcdf 4.10.1`, and lammps
+`cuda129` needs it directly. So neither co-solves with the CUDA gromacs. The solver's own message
+blames something else: `nothing provides __glibc >=2.38 needed by lammps-…_mpi_openmpi_7`. LAMMPS
+`cuda129` does solve without the CUDA gromacs (249 packages), so B4 needs its own lock. A gromacs
+package that depended on the CUDA runtime libraries instead of the toolkit would remove the
+conflict.
+
+**Staging.** 2.61 GB in total. 123 packages were copied server-side from the CPU twin's identical
+objects. The other 157 (2,406 MB) were streamed from conda-forge through a sha256 check into S3,
+with no local copy. The lock went up last.
+
+| task | spec | instance | outcome | EC2 window | $ |
+|---|---|---|---|---|---|
+| C0 | [`b1-c0.task.json`](b1-c0.task.json): container, `--gpus all` | `g6.2xlarge`, us-west-2c | **failed**: the GPU was never usable | 242 s | 0.0657 |
+| C0, fallback (i) | [`b1-c0-privileged.task.json`](b1-c0-privileged.task.json): host command, `docker run --privileged` | `g6.2xlarge` | **no capacity**, 3 attempts at 00:56:08, 00:57:14 (us-west-2c) and 01:04:16 | — | 0 |
+| C1 | [`b1-c1.task.json`](b1-c1.task.json): container, no GPU | `c8a.4xlarge`, us-west-2a | **pass** | 329 s | 0.0788 |
+| C2 | [gpu-openmm](../gpu-openmm/README.md) | `g6.2xlarge` | **no capacity** | — | 0 |
+
+The windows are in [`billed-windows.txt`](results/billed-windows.txt). The refusals are verbatim in
+[`spawn-errors.txt`](results/b1-c0-privileged-no-capacity/spawn-errors.txt). The second refusal
+said capacity was available "by not specifying an Availability Zone", which the first had just
+done. Each attempt is three `RunInstances` calls within 3–6 s, according to CloudTrail. That is
+the SDK retrying the 500, not a search across zones.
+
+### The B1 gate
+
+| part | result | evidence |
+|---|---|---|
+| the GPU persists past 60 s | **FAIL** | container path: `Failed to initialize NVML: Unknown Error` at the first call and at the last, 43 s apart, with 0 samples. Fallback: not placed |
+| md.log quotes the offload lines | **FAIL** | mdrun refused: `GPU detection failed: no CUDA-capable device is detected` |
+| the driver is captured | **FAIL** | nvidia-smi could not initialise. GROMACS read `CUDA driver: 13.50`, which is the driver's CUDA API level, not its version. The AMI's release notes give 620.70.10, which is inferred, not captured |
+| the bucket check passes | pass | C0: all 29 run objects and both tprs. Two are empty by design (the MPS logs). C1: 14 of 14 |
+
+### C0: the container path never saw the GPU — `results/b1-c0-container/`
+
+The container started at 00:50:43. The offline install took 60 s. The script's first GPU call,
+about 65 s after the start, already failed:
+
+```
+Failed to initialize NVML: Unknown Error                       (nvidia-smi -L, start and end)
+Running on 1 node with total 4 cores, 8 processing units (GPU detection failed: no CUDA-capable device is detected)
+Inconsistency in user input:
+Update task can not run on the GPU, because the following condition(s) were
+not satisfied:
+  Compatible GPUs must have been found.
+```
+
+**The last message blames the user's `-update gpu`. The flag is not the cause.** In September the
+GPU was visible at container start and lost about 2 s in. This run cannot say whether the GPU was
+ever visible, because the first call came after the install. Its cause is therefore not
+established. `libcuda` was mounted: GROMACS read the driver's version through it. The spawn
+wrapper runs `docker run --rm --user … --gpus all` and has no TaskSpec field for `--privileged`
+or CDI (`pkg/taskproto/wrapper.go:590-593`, `:668`). `nvidia-cuda-mps-control -d` returned 0, but
+no server ever started: `Cannot find MPS control daemon process`. The fallback task runs two
+unprivileged probes beside the privileged run: one as the instance uid, as spawn runs it, and one
+as root. They show whether the loss happens at start, partway through, or only for a non-root uid.
+They have not run.
+
+The in-task `driver_captured` check **passed falsely**. nvidia-smi prints its NVML error on stdout,
+and a non-empty string satisfied the check. `b1_c0_gpu.sh` now requires a version number. C0 ran
+the previous revision (`8bee2d60…`, commit 40a5344e); the specs pin the current one (`21007c6d…`).
+
+### C1: yes, the same binary runs CPU-only — `results/b1-c1/`
+
+| check | assertion | observed |
+|---|---|---|
+| same build as C0 | conda-meta holds `gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0` | `gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json`; `cuda-cudart-12.9.37`, `libcufft-11.4.0.6`, `openmpi-5.0.11-hee33aa4_1` |
+| no GPU on the box | no `/dev/nvidia*` | `ls: cannot access '/dev/nvidia*'` |
+| completes CPU-only | rc 0; 200,001 steps; no `GPU selected` line | rc 0, 200001 steps; `GPU detection failed: No valid CUDA driver found`, `CUDA driver: 0.0` |
+| atoms conserved | `cpu.gro` 21,087 | 21087 |
+| temperature | 280–330 K (a path band) | 300.019 K |
+| step-0 control | fourier-spacing 0.12 → 0.16 moves Epot by more than 1e-5 | 7.869e-05 |
+
+C1 ran 1 rank × 16 OpenMP threads (`-nb cpu -pme cpu -update cpu -resethway`) at **221.428
+ns/day**. mdrun took 158.2 s, on 15.82 average cores. The CUDA package ships only `SSE2`,
+`AVX_256` and `AVX2_256` binaries, and so does the CPU twin's
+([`b0-gromacs-simd-dirs.txt`](results/b0-gromacs-simd-dirs.txt)). So on c8a, md.log reports
+`Likely fastest SIMD instructions supported by all nodes: AVX_512` while it ran AVX2_256 on both
+builds. A CPU number here describes this build, not GROMACS's best on Zen 5. Step-0 potential
+energy on the CPU is -178904.578125 kJ/mol at fourier-spacing 0.12 and -178918.656250 at 0.16. The
+GPU half of the plan's < 1e-5 fixed point has not been measured. The control shows that the bound
+would detect a PME-grid change.
+
+**Measured for re-costing B2.** Fixed overhead on `g6.2xlarge` was about 199 s. Boot took 50 s,
+staging 2.6 GB took 7 s, toolkit configure plus docker restart 9 s, the pull 3 s, the install 60 s,
+stage-out 5 s, and wrapper end to termination 65 s. On `c8a.4xlarge` it was about 162 s. That box
+spent 15 s booting, 32 s on the dnf install of docker, and 50 s on the env install. The #125 plan
+costed 6 and 4 minutes. The GPU rates for this build are unmeasured.
+
+Scripts: [`b1_c0_gpu.sh`](b1_c0_gpu.sh) (C0, either path), [`b1_c0_host.sh`](b1_c0_host.sh)
+(fallback (i), with the unprivileged probes) and [`b1_c1_cpu.sh`](b1_c1_cpu.sh). The artifacts were
+copied verbatim from `s3://cookbook-942542972736-us-west-2/runs-x86_64/gpu-gromacs/b1-*`. Already
+filed: spawn#1756. It reproduces for a pinned `g6.2xlarge` with no `resources.gpus`: the dry-run
+prints `[container (docker run)]` while the launch adds `--gpus all` (`build.go:214` versus
+`plan.go:135`). Not filed yet: the container path has no GPU-privilege or CDI option, and
+`--dry-run` never prints `placement.availability_zone`, although `build.go:55` honours it.

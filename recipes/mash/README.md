@@ -2,12 +2,12 @@
 tool: mash
 tool_version: "2.3"
 image: quay.io/aarchbio/mash@sha256:abad0c5f4d3365661ffc5533bc6eb5f1bd07d773ea61b1abd1bfc00c1df813fe
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/mash@sha256:5ec679a567729361c247addb9725a7b2de4aa3697d2c7220a58b01921fe5e953
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # mash — all-pairs distances over 20 bacterial genomes, in under a second
 
@@ -17,7 +17,7 @@ Sketches 20 complete RefSeq genomes and recovers all ten species from the distan
 
 ```bash
 make stage RECIPE=mash   # once: 20 RefSeq genomes, 10 species x 2 strains
-spawn task run --spec "$(make -s spec RECIPE=mash)" --wait   # ~2 min billed, almost all of it boot
+spawn task run --spec "$(make -s spec RECIPE=mash)" --wait   # 89 s billed, almost all of it boot
 make ls    RECIPE=mash   # dist.tsv + smoke-check.txt
 
 mash sketch -p 8 -k 21 -s 10000 -o all GCF_*.fna.gz
@@ -48,7 +48,7 @@ is what makes the check below sharp; it is not what makes mash interesting at yo
 
 ## Shape, size, cost
 
-`c8g.2xlarge`: **sub-second of mash inside a 106 s billed window, $0.0094.** On the fixture the bill
+`c8g.2xlarge`: **sub-second of mash inside an 89 s billed window, $0.0079** (spawn 0.178.0, staging by its CRT copy, spawn#1256). On the fixture the bill
 is boot; the lever is batching more genomes into one boot, not a faster core.
 
 <details>

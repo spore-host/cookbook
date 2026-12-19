@@ -1,0 +1,11 @@
+# B0 ($0): gmx_mpi binaries in each staged gromacs package (info/paths.json, S3 range GETs 2026-12-19). Both builds ship SSE2, AVX_256 and AVX2_256 only: no AVX_512 directory, so the CUDA build's CPU path on c8a (AVX-512) runs AVX2_256, as the CPU twin's does
+== md-f7ed8789d24e-cuda129-gromacs/pkgs/gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.conda
+bin.AVX2_256/gmx_mpi
+bin.AVX_256/gmx_mpi
+bin.SSE2/gmx_mpi
+bin/gmx_mpi
+== md-f7ed8789d24e/pkgs/gromacs-2026.3-mpi_openmpi_h9cec228_0.conda
+bin.AVX2_256/gmx_mpi
+bin.AVX_256/gmx_mpi
+bin.SSE2/gmx_mpi
+bin/gmx_mpi

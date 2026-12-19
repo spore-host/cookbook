@@ -46,6 +46,10 @@
     {
       "source": "/tmp/smoke-check-fastqc.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/qc-aggregate/r1/smoke-check-fastqc.txt"
+    },
+    {
+      "source": "/tmp/fq.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/qc-aggregate/r1/fq.log"
     }
   ],
   "lifecycle": {

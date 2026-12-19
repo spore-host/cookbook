@@ -31,9 +31,9 @@ This is what makes the big-card question answerable. If a modest L4 saturates at
 A deadline-bound reader should note that wall clock has four parts: **acquisition + boot + setup + compute**, and only the last one appears in a benchmark.
 
 - **Acquisition is the term no rate card shows.** Every CPU type here placed first-try in ~25 s. GPUs needed a capacity watch across multiple regions; L40S was catchable only in a third region, and the newest cards went unobtained for hours. A card you cannot get is infinitely slow, and that risk rises with card size.
-- **Setup can dominate a short job.** A first Amber run spent **36 s before touching the GPU** ([measured](../measurements/gpu-amber/README.md)) — PTX JIT compiling a binary with no native cubin for the card — against 8 s of actual MD. The second run in the same instance started in **1 s**, because the JIT output caches.
+- **Setup can dominate a short job.** A first Amber run spent **36 s before touching the GPU** ([measured](../measurements/gpu-amber/README.md)) against 8 s of actual MD. The second run in the same instance started in **1 s**. The cause is not established: the build carries native code for the card, so it is not a missing cubin.
 
-That 36 s is per *fresh* instance, so it scales with campaign shape, not job count: a thousand one-job instances pay it a thousand times (~10 GPU-hours of recompiling). Bake the warmed cache into an image once the campaign is big enough to amortize building it — or better, compile for your card's native architecture and the cost disappears.
+That 36 s is per *fresh* instance, so it scales with campaign shape, not job count: a thousand one-job instances pay it a thousand times (~10 GPU-hours of recompiling). Measure the first-run cost on your own card before designing around it; if it holds, packing many jobs into one instance pays it once.
 
 ## What to take away
 

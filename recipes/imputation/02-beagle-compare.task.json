@@ -40,6 +40,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/imputation/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/beagle.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/imputation/r1/beagle.log"
     }
   ],
   "lifecycle": {

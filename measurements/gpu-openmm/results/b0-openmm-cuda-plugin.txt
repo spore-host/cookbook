@@ -1,0 +1,19 @@
+# B0 ($0): the file list (info/paths.json) of the staged package s3://<bucket>/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/openmm-8.6.1-py313h85d92b1_0.conda, the openmm of envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock, read by S3 range GETs 2026-12-19
+# repodata depends: cuda-version >=13.0,<14; cuda-nvrtc >=13.0.88,<14.0a0; libcufft >=12.0.0.61,<13.0a0 (the lock: cuda-version 13.4, cuda-nvrtc 13.4.92, libcufft 12.4.0.43)
+lib/plugins/libOpenMMAmoebaCUDA.so 1099776
+lib/plugins/libOpenMMAmoebaHIP.so 992832
+lib/plugins/libOpenMMAmoebaOpenCL.so 999248
+lib/plugins/libOpenMMAmoebaReference.so 796336
+lib/plugins/libOpenMMCPU.so 905104
+lib/plugins/libOpenMMCUDA.so 3266024
+lib/plugins/libOpenMMDrudeCUDA.so 108360
+lib/plugins/libOpenMMDrudeHIP.so 108344
+lib/plugins/libOpenMMDrudeOpenCL.so 114688
+lib/plugins/libOpenMMDrudeReference.so 62640
+lib/plugins/libOpenMMHIP.so 4093216
+lib/plugins/libOpenMMOpenCL.so 4136032
+lib/plugins/libOpenMMPME.so 379288
+lib/plugins/libOpenMMRPMDCUDA.so 123616
+lib/plugins/libOpenMMRPMDHIP.so 123608
+lib/plugins/libOpenMMRPMDOpenCL.so 129944
+lib/plugins/libOpenMMRPMDReference.so 198584

@@ -1,4 +1,4 @@
-# Amber `pmemd.cuda` on L4 and L40S: saturated compute, idle memory, and a 36-second JIT
+# Amber `pmemd.cuda` on L4 and L40S: saturated compute, idle memory, and a 36-second cold start
 
 > **On an 18,310-atom TIP3P box, a 250,000-step run held 91% GPU utilisation on an L4 (544.62
 > ns/day) and 88% on an L40S (768.51), using 386 MB of 23,034 and 653 MB of 46,068.** The first
@@ -6,7 +6,8 @@
 
 Amber 26 `pmemd.cuda_SPFP`, built from Scott's licensed source in `nvidia/cuda:12.8.1-devel` and
 run natively on the Deep Learning Base OSS Nvidia Driver AMI (Amazon Linux 2023), through `spawn
-launch` (spawn#601). 2026-09-18. The data behind [Do you need a GPU, and which
+launch`, because the build runs natively rather than in a container (`spawn task run` gained GPU
+support the day before, in spawn 0.111.0, spawn#601). 2026-09-18. The data behind [Do you need a GPU, and which
 one](../../patterns/gpu-tradeoff.md). The licensed build is not redistributable, so it stays in the
 private bucket. Its numbers are publishable.
 
@@ -28,8 +29,11 @@ bucket): `sys.prmtop` sha256 `1be2c133d6f0b6b6c5936c77af6ad20322139714ae3d1c58c1
 | L40S | warm | 25,000 | 762.24 | 6.2 / 7 s | 1 s | 6, 88% | 653 MB |
 | L40S | **long** | 250,000 | **768.51** | 56.7 / 56 s | 0 s | 57, **88%** (peak 89) | 653 MB |
 
-`~/.nv/ComputeCache` is absent before the cold run and 68K after it. A cold start therefore pays a
-one-off driver JIT of a binary that carries no native cubin for the card. In the long runs every
+`~/.nv/ComputeCache` is absent before the cold run and 68K after it, so some JIT ran. But the
+build configured native code for the L4's SM8.9 (`Configuring for SM7.0 … SM8.9, SM9.0, SM10.0 and
+SM12.0`, `runs/amber/build.log`), so the 36 s is not a missing cubin, and its cause is not
+established. A root volume restored lazily from its snapshot, paid on the first read of the CUDA
+libraries, is another candidate. In the long runs every
 sample after the first is at or above 90% (L4) or 86% (L40S). The plateau is unambiguous there, as
 it is not in the short runs.
 

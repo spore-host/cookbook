@@ -48,6 +48,10 @@
     {
       "source": "/tmp/smoke-check-aligners.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/smoke-check-aligners.txt"
+    },
+    {
+      "source": "/tmp/md.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/md-bwameth.log"
     }
   ],
   "lifecycle": {

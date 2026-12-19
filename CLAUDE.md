@@ -38,7 +38,7 @@ memory-bound, EFA-capable 8g for multi-node — pick by fit), pinned arm64 conta
 runs to completion, self-terminates, and a **smoke check** confirms the output is
 real: it exists, is non-empty, is the right shape. That's done. Don't gold-plate it.
 
-GPU-bound codes are **Round Two** — the only Graviton GPU is g7g, too small to be
+GPU-bound codes are **Round Two** — the only Graviton GPU is g5g (T4G), too small to be
 representative. Don't force them onto Graviton now.
 
 **An x86 verification asserts the same claims, and a failure is reported, never edited.**

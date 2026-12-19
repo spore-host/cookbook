@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the x86_64 twin of the aarch.science env a recipe pins: same versions, linux-64 builds.
 
-    python3 scripts/lock_env_x86.py <recipe> [--repin]
+    python3 scripts/lock_env_x86.py <recipe> [--repin] [--cuda VER --build NAME=GLOB ... [--drop NAME ...]]
 
 aarch.science builds ARM only, so a recipe on one of its envs has no x86 image. This solves the
 SAME environment for linux-64 from conda-forge and writes an explicit lock (URL + sha256 per
@@ -21,6 +21,16 @@ A committed lock is never re-solved (practices/environment-durability.md): conda
 repodata after the fact, so a re-solve can silently change the env a verified run used, or fail
 outright. This refuses to overwrite an existing lock; --repin is for a deliberate repin, which is a
 pin swap and needs re-verification on both chips.
+
+--cuda VER writes a CUDA variant of the same twin, for GPU runs: the solve sets
+CONDA_OVERRIDE_CUDA=VER (a CUDA build depends on the `__cuda` virtual package, which a GPU-less
+solving host does not have), each --build NAME=GLOB replaces that declared package's build
+constraint (gromacs=mpi_openmpi_cuda* where the env says mpi_openmpi*), each --drop NAME removes a
+declared package that will not co-solve with those builds (the header lists it), and the lock is
+named <env>-<lockhash>-cuda<VER without dots>-<the --build names>. Versions are pinned exactly as for
+the CPU twin, and the header lists every build that differs from it. An @EXPLICIT install never
+consults `__cuda`, so the same lock also installs on a CPU box -- whether its binary then RUNS
+without a GPU is a run's question, not the lock's.
 """
 import json
 import os
@@ -159,18 +169,42 @@ def solve(specs, channels):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--repin"]
-    if len(args) != 1:
+    argv, args, cuda, builds, drop = sys.argv[1:], [], None, {}, []
+    while argv:
+        a = argv.pop(0)
+        if a == "--repin":
+            continue
+        if a in ("--cuda", "--build", "--drop") and not argv:
+            sys.exit(__doc__)
+        if a == "--cuda":
+            cuda = argv.pop(0)
+        elif a == "--drop":
+            drop.append(argv.pop(0))
+        elif a == "--build":
+            n, sep, g = argv.pop(0).partition("=")
+            if not (sep and n and g):
+                sys.exit("--build takes NAME=GLOB (gromacs=mpi_openmpi_cuda*)")
+            builds[n] = g
+        else:
+            args.append(a)
+    if len(args) != 1 or bool(cuda) != bool(builds) or (drop and not cuda):
         sys.exit(__doc__)
     recipe, repin = args[0], "--repin" in sys.argv
+    if cuda:
+        SOLVE_ENV["CONDA_OVERRIDE_CUDA"] = cuda
+    suffix = "-cuda" + cuda.replace(".", "") + "".join("-" + n for n in sorted(builds)) if cuda else ""
     env, repo, digest = frontmatter(recipe)
     lock_hash, index = lock_hash_for(repo, digest)
-    early = os.path.join(ROOT, "envs-x86_64", "%s-%s.linux-64.lock" % (env, lock_hash))
+    early = os.path.join(ROOT, "envs-x86_64", "%s-%s%s.linux-64.lock" % (env, lock_hash, suffix))
     if os.path.exists(early) and not repin:   # before the solve: refusing should not cost a solve
         print("%s exists -- a committed lock is never re-solved (practices/environment-durability.md)" % os.path.relpath(early, ROOT))
-        print("env_x86_64: %s-%s" % (env, lock_hash))
+        print("env_x86_64: %s-%s%s" % (env, lock_hash, suffix))
         return
     commit, lock, channels, declared = env_at(env, lock_hash)
+    unknown = sorted((set(builds) | set(drop)) - {n for n, _ in declared})
+    if unknown:
+        sys.exit("--build/--drop names a package envs/%s.yaml does not declare: %s" % (env, ", ".join(unknown)))
+    declared = [(n, builds.get(n, b)) for n, b in declared if n not in drop]
     def pin(n, b):
         v = lock.get(n)
         if b:
@@ -179,6 +213,11 @@ def main():
     pins = [pin(n, b) for n, b in declared]
     declared = [n for n, _ in declared]
     notes = []
+    if cuda:
+        notes.append("CUDA variant: solved with CONDA_OVERRIDE_CUDA=%s; build constraints replaced: %s"
+                     % (cuda, ", ".join("%s=%s" % kv for kv in sorted(builds.items()))))
+        if drop:
+            notes.append("declared packages dropped (they do not co-solve with the CUDA builds on linux-64): %s" % ", ".join(sorted(drop)))
     # `cuda-version` declared in an env is a build SELECTOR, not a dependency: arm64 envs pin an
     # old one to get CPU builds (comp-chem: cuda-version=11.8 -> CPU openmm). linux-64 conda-forge
     # has no CPU openmm at all, so the selector is dropped there and the CUDA build's runtime libs
@@ -226,7 +265,7 @@ def main():
     differ = sorted("%s %s (arm64 %s)" % (n, got[n], lock[n]) for n in lock if n in got and got[n] != lock[n])
     x86_only = sorted(n for n in got if n not in lock)
     arm_only = sorted(n for n in lock if n not in got)
-    name = "%s-%s" % (env, lock_hash)
+    name = "%s-%s%s" % (env, lock_hash, suffix)
     out = os.path.join(ROOT, "envs-x86_64", name + ".linux-64.lock")
     if os.path.exists(out) and not repin:
         print("%s exists -- a committed lock is never re-solved (practices/environment-durability.md)" % os.path.relpath(out, ROOT))
@@ -250,9 +289,26 @@ def main():
             fh.write("# MPI flavour by build: %s\n" % ", ".join(mpi))
         blas = sorted(p["build"] for p in link if p["name"] == "libblas")
         fh.write("# libblas build: %s\n" % (", ".join(blas) or "none"))
+        if cuda:
+            fh.write("# CUDA builds: %s\n" % ", ".join(sorted("%s %s %s" % (p["name"], p["version"], p["build"]) for p in link
+                                                       if p["name"] in builds or p["name"] == "cuda-version")))
+            twin = os.path.join(ROOT, "envs-x86_64", "%s-%s.linux-64.lock" % (env, lock_hash))
+            if os.path.exists(twin):   # the attribution input: same version, other build, or not in the CPU twin
+                cpu = {}
+                for line in open(twin):
+                    m = re.match(r"https?://\S+/([^/#]+)\.(?:conda|tar\.bz2)#", line)
+                    if m:
+                        n, v, b = m.group(1).rsplit("-", 2)
+                        cpu[n] = (v, b)
+                rows = [p for p in link if p["name"] in cpu and cpu[p["name"]] != (p["version"], p["build"])]
+                fh.write("# vs the CPU twin %s: %d of %d packages identical; %d new; %d of its packages absent\n" % (
+                    os.path.basename(twin), sum(1 for p in link if cpu.get(p["name"]) == (p["version"], p["build"])), len(link),
+                    sum(1 for p in link if p["name"] not in cpu), len(set(cpu) - {p["name"] for p in link})))
+                for p in sorted(rows, key=lambda p: p["name"]):
+                    fh.write("# vs CPU twin: %s %s %s (CPU twin %s %s)\n" % (p["name"], p["version"], p["build"], *cpu[p["name"]]))
         for n in notes:
             fh.write("# note: %s\n" % n.replace("\n", " "))
-        fh.write("# generated by scripts/lock_env_x86.py %s\n@EXPLICIT\n" % recipe)
+        fh.write("# generated by scripts/lock_env_x86.py %s\n@EXPLICIT\n" % " ".join(a for a in sys.argv[1:] if a != "--repin"))
         for p in sorted(link, key=lambda p: p["name"]):
             fh.write("%s#%s\n" % (p["url"], p["sha256"]))
     print("wrote %s: %d packages, %d version(s) differ from arm64" % (os.path.relpath(out, ROOT), len(link), len(differ)))

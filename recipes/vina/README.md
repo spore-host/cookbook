@@ -4,8 +4,8 @@ tool_version: 1.2.7
 env: comp-chem
 image: quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d
 env_x86_64: comp-chem-1243f25ebfec
-spawn_version: 0.130.1
-last_verified: 2026-10-17
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # AutoDock Vina — reproduce the published imatinib/Abl docking result
 
@@ -42,7 +42,7 @@ runtime. A screen needs a drug-likeness filter and its own sizing pass.
 
 ## Shape, size, cost
 
-`c8g.large` (2 vCPU): **5 min 52 s command window, ~$0.01** for two 32-exhaustiveness docks.
+`c8g.large` (2 vCPU): **5 min 29 s command window, ~$0.01** for two 32-exhaustiveness docks.
 
 **Which box, [measured](../../measurements/vina-real/README.md) on all 513 PoseBusters redocks** (32 × `cpu=1`): AMD `c8a.8xlarge` 46 min, **$1.34**. Graviton4 `c8g.8xlarge` 61 min, **$1.31**. Intel `c8i.8xlarge` 82 min, $2.05. The top pose is within 2 Å on 49–50 of 85 Astex complexes, and PoseBusters' own Vina run got 49. Crystal-pose scores are identical on all three chips. The docked poses differ on Graviton4 only, because the search path depends on the build.
 

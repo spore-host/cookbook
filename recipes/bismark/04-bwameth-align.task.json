@@ -36,6 +36,18 @@
     {
       "source": "/tmp/smoke-check-bwameth.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/smoke-check-bwameth.txt"
+    },
+    {
+      "source": "/tmp/idx.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/idx.log"
+    },
+    {
+      "source": "/tmp/aln.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/aln.log"
+    },
+    {
+      "source": "/tmp/sort.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bismark/r1/sort.log"
     }
   ],
   "lifecycle": {

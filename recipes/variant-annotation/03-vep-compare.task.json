@@ -65,6 +65,10 @@
     {
       "source": "/tmp/smoke-check-vep.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/variant-annotation/r1/smoke-check-vep.txt"
+    },
+    {
+      "source": "/tmp/vep.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/variant-annotation/r1/vep.log"
     }
   ],
   "lifecycle": {

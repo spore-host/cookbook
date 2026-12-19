@@ -1,0 +1,41 @@
+# measurements/gpu-openmm/record.toml -- B1 canary C2 (#125), schema 2. The only run is an acquisition
+# that never placed (a dated no-capacity row, $0); the one check is the $0 B0 reading of the lock's own
+# package. No gpu table: nothing ran on a GPU. Date in UTC (spawn's error, launched 01:05:39Z).
+schema = 2
+result_unit = "one simulated nanosecond of the recipe's 1,728-atom argon fluid (NVE, Verlet 1 fs, switched LJ, 1.0 nm cut-off)"
+throughput_unit = "ns/day"
+throughput_is_result = true
+
+[workload]
+size = { atoms = 1728, steps = 20000 }
+note = "recipes/openmm-mdanalysis's system, built in Python; the throughput window steps it in 5,000-step chunks for >= 60 s"
+
+[[dataset]]
+id = "12^3 argon fluid built in Python from OpenMM primitives (recipes/openmm-mdanalysis)"
+tier = "built"
+unpinned = "built in-task from OpenMM primitives; nothing is staged, pinned by the lock rather than a hash (as in the recipe)"
+
+[[run]]
+id = "b1-c2-l4-privileged"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+variant = "fallback (i): host command, docker run --privileged --gpus all; AZ unpinned"
+results = "results/b1-c2-no-capacity/spawn-errors.txt"
+note = "launched 01:05:39Z; InsufficientInstanceCapacity: Insufficient capacity. The fourth g6.2xlarge refusal in 10 minutes (gpu-gromacs C0's fallback had three); not retried"
+
+[[check]]
+id = "b0-cuda-plugin-shipped"
+claim = "The package's own file list, read from the staged copy in the bucket, includes `lib/plugins/libOpenMMCUDA.so` (3,266,024 bytes), beside the CPU, OpenCL and HIP plugins."
+kind = "pin"
+bound = "lib/plugins/libOpenMMCUDA.so in info/paths.json of openmm-8.6.1-py313h85d92b1_0"
+observed = "lib/plugins/libOpenMMCUDA.so 3266024"
+outcome = "pass"
+across_chips = "n/a"
