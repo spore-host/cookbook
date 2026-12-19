@@ -13,7 +13,7 @@ set -euo pipefail
 BUCKET="${1:?pass your bucket -- make stage RECIPE=NAME does this}"
 REGION="${AWS_REGION:-us-west-2}"
 SPEC="$(dirname "$0")/00-prep-reads.task.json"
-DST="s3://$BUCKET/inputs/minimap2/hifi.chr20.fq.gz"
+DST="s3://$BUCKET/inputs/minimap2/r2/hifi.chr20.fq.gz"
 
 if aws s3 ls "$DST" --region "$REGION" >/dev/null 2>&1; then
   echo "HiFi reads already staged: $DST"
