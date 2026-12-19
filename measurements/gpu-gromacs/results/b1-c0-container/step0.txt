@@ -1,0 +1,4 @@
+epot_step0_gpu_fs012 
+epot_step0_gpu_fs016 
+control_rel_fs012_vs_fs016 
+wall_first_cuda_step0_s 5.2  wall_second_step0_s 5.2  (mdrun -nsteps 0 + gmx energy each)

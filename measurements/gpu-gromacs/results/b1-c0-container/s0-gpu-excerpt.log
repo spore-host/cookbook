@@ -1,0 +1,6 @@
+GPU support:         CUDA
+CUDA compiler:       /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+CUDA targets:        50;52-real;60-real;61-real;70-real;75-real;80-real;86-real;89-real;90-real;120
+CUDA driver:         13.50
+CUDA runtime:        12.90
+Running on 1 node with total 4 cores, 8 processing units (GPU detection failed: no CUDA-capable device is detected)

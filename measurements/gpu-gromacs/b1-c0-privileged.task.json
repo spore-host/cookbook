@@ -1,0 +1,186 @@
+{
+  "task_id": "gpu-gromacs-b1-c0-privileged",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B1 C0, fallback (i) of the #125 plan: a HOST command (no spec.container), so the same image and script\n# can run under docker run --privileged --gpus all (b1_c0_host.sh). Everything else is the first C0's.\ntouch /tmp/smoke-check.txt /tmp/checks.txt /tmp/gpu-host.txt /tmp/gpu-host-q.txt /tmp/gpus-start.txt /tmp/gpus-end.txt /tmp/gmx-version.txt /tmp/md.log /tmp/solo.out /tmp/offload.txt /tmp/step0.txt /tmp/tpr.sha256 /tmp/util-solo.csv /tmp/util-mps2.csv /tmp/solvate.log /tmp/grompp.log /tmp/grompp-fs016.log /tmp/s0-gpu.log /tmp/s0-gpu-fs016.log /tmp/s0-gpu-energy.log /tmp/s0-gpu-fs016-energy.log /tmp/solo-avg.txt /tmp/mps-1.log /tmp/mps-2.log /tmp/mps-control.log /tmp/mps-server.log /tmp/mps-servers.txt /tmp/mps-start.txt /tmp/mps.txt /tmp/host.txt /tmp/pull.log /tmp/probe-unprivileged.txt /tmp/probe-unprivileged-root.txt /tmp/spc21087.tpr /tmp/spc21087-fs016.tpr\ntrap '[ -s /tmp/smoke-check.txt ] || echo \"status: FAIL reason: exited before the summary (see host.txt, command.log)\" > /tmp/smoke-check.txt' EXIT\nprintf '15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n21007c6d7fefc9bf612d0792c27e68e7423024f385654a098b6b1183a2e50389  /tmp/b1_c0_gpu.sh\\n82e9f0239d1793934e3c4f46c5c6507d07158a7ed7e3dee28523258330ca2d3f  /tmp/b1_c0_host.sh\\n' | sha256sum -c --quiet || { echo \"FAIL: a script does not match its pin\"; exit 1; }\nbash /tmp/b1_c0_host.sh\n"
+  ],
+  "resources": {
+    "instance_type": "g6.2xlarge",
+    "gpus": 1,
+    "architecture": "x86_64",
+    "disk_gib": 60
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/pkgs/",
+      "destination": "/tmp/xenv-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock",
+      "destination": "/tmp/xenv.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/b1_c0_gpu.sh",
+      "destination": "/tmp/b1_c0_gpu.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/b1_c0_host.sh",
+      "destination": "/tmp/b1_c0_host.sh"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/smoke-check.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/checks.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/checks.txt"
+    },
+    {
+      "source": "/tmp/gpu-host.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/gpu-host.txt"
+    },
+    {
+      "source": "/tmp/gpu-host-q.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/gpu-host-q.txt"
+    },
+    {
+      "source": "/tmp/gpus-start.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/gpus-start.txt"
+    },
+    {
+      "source": "/tmp/gpus-end.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/gpus-end.txt"
+    },
+    {
+      "source": "/tmp/gmx-version.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/gmx-version.txt"
+    },
+    {
+      "source": "/tmp/md.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/md.log"
+    },
+    {
+      "source": "/tmp/solo.out",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/solo.out"
+    },
+    {
+      "source": "/tmp/offload.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/offload.txt"
+    },
+    {
+      "source": "/tmp/step0.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/step0.txt"
+    },
+    {
+      "source": "/tmp/tpr.sha256",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/tpr.sha256"
+    },
+    {
+      "source": "/tmp/util-solo.csv",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/util-solo.csv"
+    },
+    {
+      "source": "/tmp/util-mps2.csv",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/util-mps2.csv"
+    },
+    {
+      "source": "/tmp/solvate.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/solvate.log"
+    },
+    {
+      "source": "/tmp/grompp.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/grompp.log"
+    },
+    {
+      "source": "/tmp/grompp-fs016.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/grompp-fs016.log"
+    },
+    {
+      "source": "/tmp/s0-gpu.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/s0-gpu.log"
+    },
+    {
+      "source": "/tmp/s0-gpu-fs016.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/s0-gpu-fs016.log"
+    },
+    {
+      "source": "/tmp/s0-gpu-energy.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/s0-gpu-energy.log"
+    },
+    {
+      "source": "/tmp/s0-gpu-fs016-energy.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/s0-gpu-fs016-energy.log"
+    },
+    {
+      "source": "/tmp/solo-avg.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/solo-avg.txt"
+    },
+    {
+      "source": "/tmp/mps-1.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-1.log"
+    },
+    {
+      "source": "/tmp/mps-2.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-2.log"
+    },
+    {
+      "source": "/tmp/mps-control.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-control.log"
+    },
+    {
+      "source": "/tmp/mps-server.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-server.log"
+    },
+    {
+      "source": "/tmp/mps-servers.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-servers.txt"
+    },
+    {
+      "source": "/tmp/mps-start.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps-start.txt"
+    },
+    {
+      "source": "/tmp/mps.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/mps.txt"
+    },
+    {
+      "source": "/tmp/host.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/host.txt"
+    },
+    {
+      "source": "/tmp/pull.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/pull.log"
+    },
+    {
+      "source": "/tmp/probe-unprivileged.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/probe-unprivileged.txt"
+    },
+    {
+      "source": "/tmp/probe-unprivileged-root.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/probe-unprivileged-root.txt"
+    },
+    {
+      "source": "/tmp/spc21087.tpr",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/spc21087.tpr"
+    },
+    {
+      "source": "/tmp/spc21087-fs016.tpr",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c0-privileged/spc21087-fs016.tpr"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "45m",
+    "on_complete": "terminate",
+    "cost_limit": 0.2
+  }
+}

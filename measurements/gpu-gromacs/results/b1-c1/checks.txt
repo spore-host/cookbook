@@ -1,0 +1,11 @@
+tpr_pin                      PASS  spc21087.tpr d29eee7cc9bee43e... spc21087-fs016.tpr da297800d1fe1075... (C0's, by pin)
+no_gpu_on_box                PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+same_build_as_c0             PASS  cuda-cudart-12.9.37-h5888daf_0.json gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json libcufft-11.4.0.6-h5888daf_0.json openmpi-5.0.11-hee33aa4_1.json 
+gmx_loads_cpu_only           PASS  rc 0  GPU support: CUDA  SIMD: AVX2_256
+step0_cpu_parsed             PASS  Epot(step 0, CPU) fs0.12 -178904.578125000000  fs0.16 -178918.656250000000 kJ/mol
+step0_control_exceeds        PASS  fourier-spacing 0.12 vs 0.16 |dE|/|E| 7.869e-05  must exceed 1e-5 for a 1e-5 GPU-vs-CPU bound to mean anything
+cpu_completed                PASS  rc 0  steps 200001 want 200001  ns/day 221.428  wall 158.2s  avg_cores 15.82
+cpu_one_rank                 PASS  Using 1 MPI process(es), want 1
+cpu_atoms_conserved          PASS  cpu.gro atoms 21087 want 21087
+cpu_temperature_band         PASS  mean T 3.00019e+02 K want 280..330 (a path band)
+nothing_on_a_gpu             PASS  no 'GPU selected' / 'on the GPU' line in md.log

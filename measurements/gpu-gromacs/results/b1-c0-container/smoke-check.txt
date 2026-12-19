@@ -1,0 +1,39 @@
+status: FAIL: gpu_visible_at_start step0_gpu_parsed solo_completed solo_one_rank solo_atoms_conserved solo_temperature_band offload_gpu_selected offload_pme_on_gpu offload_update_on_gpu gpu_sampled_through_run mps2_both_completed gpu_visible_at_end
+task: B1 C0, GROMACS 2026.3 CUDA, 21,087-atom SPC box, 200000 steps, spawn task run (no --privileged)
+gpu: Failed to initialize NVML: Unknown Error  driver: Failed to initialize NVML: Unknown Error (host nvidia-smi)  driver_cuda_ceiling:  (nvidia-smi banner)
+cuda_runtime_used: 12.90 (gmx -version 'CUDA runtime')  cuda_compiler: /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+solo_ns_per_day:   solo_wall_s: 2.6  avg_cores: 0.52  mps2_aggregate_ns_per_day: 0.000  mps2_wall_s: 2.6
+memory_peak_bytes: 11161542656 (container-wide, includes the env install)
+--- checks ---
+gpu_visible_at_start         FAIL  Failed to initialize NVML: Unknown Error
+driver_captured              PASS  driver Failed to initialize NVML: Unknown Error  (driver CUDA ceiling )  Failed to initialize NVML: Unknown Error
+gmx_is_cuda_build            PASS  GPU support: CUDA  CUDA runtime: 12.90  CUDA driver (as GROMACS reads it): 13.50
+tpr_built                    PASS  box.gro atoms 21087 want 21087 (7,029 SOL); d29eee7cc9bee43e...
+step0_gpu_parsed             FAIL  Epot(step 0, GPU) fs0.12   fs0.16  kJ/mol  control |dE|/|E|  (must exceed 1e-5 to be a control)
+solo_completed               FAIL  rc 1  steps  want 200001  ns/day   wall 2.6s  avg_cores 0.52
+solo_one_rank                FAIL  Using  MPI process(es), want 1
+solo_atoms_conserved         FAIL  solo.gro atoms  want 21087
+solo_temperature_band        FAIL  mean T  K want 280..330 (a path band, as on CPU)
+offload_gpu_selected         FAIL  
+offload_pme_on_gpu           FAIL  
+offload_update_on_gpu        FAIL  
+gpu_sampled_through_run      FAIL  0 samples, 1 error lines, over 2.6s of mdrun (want 0 errors, >= 60 samples, >= 60 s)
+mps2_both_completed          FAIL  steps  /   ns/day  +  = 0.000 aggregate  wall 2.6s  (mps: started; server list after 20 s: Cannot find MPS control daemon process ; 'New client' lines in control.log: 0)
+gpu_visible_at_end           FAIL  Failed to initialize NVML: Unknown Error  43 s after the first GPU call
+--- offload lines (solo md.log, verbatim) ---
+CUDA compiler:       /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+CUDA compiler flags:  -O3 -DNDEBUG -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -O3 -DNDEBUG
+CUDA driver:         13.50
+CUDA runtime:        12.90
+--- step 0 ---
+epot_step0_gpu_fs012 
+epot_step0_gpu_fs016 
+control_rel_fs012_vs_fs016 
+wall_first_cuda_step0_s 5.2  wall_second_step0_s 5.2  (mdrun -nsteps 0 + gmx energy each)
+--- tpr sha256 ---
+d29eee7cc9bee43e577d74b1d253b434f4fa51b25a9993000e56dee8948a07f1  spc21087.tpr
+da297800d1fe107583ca2507611b7e7ee064a58f031e018657159e51e5830974  spc21087-fs016.tpr
+6e3ef886286bb724a0efffa49f9fd1f0a9c309b024850f4a9cc4b7658feb9ea2  box.gro
+8074f2672a7fadef9f7b1dd40712f94ad4989e88b7416bb6ad0b03eb1c511eaf  topol.top
+36c9ef5ca99828842fbfb21cb98a6e878aa433537aa560c59d4736d3b44fc34c  md.mdp
+08621ae85b4bcc86ec764f0377429f7e8b34f3cc276c164adf6d3bab0fb01e39  md-fs016.mdp

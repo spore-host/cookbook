@@ -1,0 +1,114 @@
+{
+  "task_id": "gpu-openmm-b1-c2-privileged",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B1 C2 under fallback (i) of the #125 plan: a HOST command (no spec.container), so the pinned image and\n# script run under docker run --privileged --gpus all (b1_c2_host.sh), because C0 lost the GPU on the container path.\ntouch /tmp/smoke-check.txt /tmp/checks.txt /tmp/gpu-host.txt /tmp/gpu-host-q.txt /tmp/gpus-start.txt /tmp/gpus-end.txt /tmp/testinstall.txt /tmp/cuda-plugin.txt /tmp/omm-run.log /tmp/omm.json /tmp/util.csv /tmp/top.pdb /tmp/traj.dcd /tmp/host.txt /tmp/pull.log /tmp/probe-unprivileged.txt /tmp/probe-unprivileged-root.txt\ntrap '[ -s /tmp/smoke-check.txt ] || echo \"status: FAIL reason: exited before the summary (see host.txt, command.log)\" > /tmp/smoke-check.txt' EXIT\nprintf '15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n7fe6046bf0be901f86f22ab9478a54121c288a2d8b6544b6c2d4e8340d0771f3  /tmp/b1_c2_gpu.sh\\n46c373177ceb882e57ef2cabca4d5db434c138aa84640774e3f8dfc378978b70  /tmp/b1_c2_host.sh\\n' | sha256sum -c --quiet || { echo \"FAIL: a script does not match its pin\"; exit 1; }\nbash /tmp/b1_c2_host.sh\n"
+  ],
+  "resources": {
+    "instance_type": "g6.2xlarge",
+    "gpus": 1,
+    "architecture": "x86_64",
+    "disk_gib": 40
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/",
+      "destination": "/tmp/xenv-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/comp-chem-1243f25ebfec.linux-64.lock",
+      "destination": "/tmp/xenv.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-openmm/b1_c2_gpu.sh",
+      "destination": "/tmp/b1_c2_gpu.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-openmm/b1_c2_host.sh",
+      "destination": "/tmp/b1_c2_host.sh"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/smoke-check.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/checks.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/checks.txt"
+    },
+    {
+      "source": "/tmp/gpu-host.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/gpu-host.txt"
+    },
+    {
+      "source": "/tmp/gpu-host-q.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/gpu-host-q.txt"
+    },
+    {
+      "source": "/tmp/gpus-start.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/gpus-start.txt"
+    },
+    {
+      "source": "/tmp/gpus-end.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/gpus-end.txt"
+    },
+    {
+      "source": "/tmp/testinstall.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/testinstall.txt"
+    },
+    {
+      "source": "/tmp/cuda-plugin.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/cuda-plugin.txt"
+    },
+    {
+      "source": "/tmp/omm-run.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/omm-run.log"
+    },
+    {
+      "source": "/tmp/omm.json",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/omm.json"
+    },
+    {
+      "source": "/tmp/util.csv",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/util.csv"
+    },
+    {
+      "source": "/tmp/top.pdb",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/top.pdb"
+    },
+    {
+      "source": "/tmp/traj.dcd",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/traj.dcd"
+    },
+    {
+      "source": "/tmp/host.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/host.txt"
+    },
+    {
+      "source": "/tmp/pull.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/pull.log"
+    },
+    {
+      "source": "/tmp/probe-unprivileged.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/probe-unprivileged.txt"
+    },
+    {
+      "source": "/tmp/probe-unprivileged-root.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-openmm/b1-c2-privileged/probe-unprivileged-root.txt"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "40m",
+    "on_complete": "terminate",
+    "cost_limit": 0.5
+  }
+}
