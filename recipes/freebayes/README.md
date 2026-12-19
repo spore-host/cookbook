@@ -2,13 +2,13 @@
 tool: freebayes
 tool_version: "1.3.10"
 image: quay.io/aarchbio/freebayes@sha256:033f0f12b3a31db97ebceee72604c904d1436f877e288ff247f22a9eedfacdf9
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/freebayes@sha256:212b2e7182fec427e0d6956ac8e9636e87de9a19c92cb7a20326a9ce8f99a9c6
   - quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0
-spawn_version: 0.111.4
-last_verified: 2026-09-30
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # freebayes — haplotype calling on a whole chromosome at 36×, scored against GIAB
 
@@ -20,7 +20,7 @@ Calls all of chr20 in NA12878 at 36× on Graviton, then measures precision and r
 
 ```bash
 make stage RECIPE=gatk4       # shared: reference, GIAB truth slice, the 36x chr20 BAM
-for s in $(make -s spec RECIPE=freebayes); do spawn task run --spec "$s" --wait; done   # call (~11 min) then score against GIAB
+for s in $(make -s spec RECIPE=freebayes); do spawn task run --spec "$s" --wait; done   # call (~13 min) then score against GIAB
 make ls    RECIPE=freebayes   # freebayes.vcf.gz + concordance.txt
 
 freebayes -f chr20.fa -r chr20 NA12878.chr20.30x.bam > freebayes.vcf
@@ -48,7 +48,7 @@ freebayes -f chr20.fa -r chr20 NA12878.chr20.30x.bam > freebayes.vcf
 
 ## Shape, size, cost
 
-Two tasks on `c8g.xlarge`: **644 s of calling**, then scoring in the bcftools image ([one tool per image](../../practices/container-path.md)). 385,371 variants — 3× the others, which is the QUAL tail above.
+Two tasks on `c8g.xlarge`: **694 s of calling** (2026-12-19; 644 s in the October run above), then scoring in the bcftools image ([one tool per image](../../practices/container-path.md)). 385,371 variants — 3× the others, which is the QUAL tail above.
 
 **Generation is the biggest lever measured in this catalog: 2.65× Gv2→Gv5** (1349 → 509 s), the same call getting **52% cheaper** while `$/hr` rises 27.9% — with *no weak step* (1.59× / 1.32× / 1.27×), like MACS2 and picard and unlike most ladders here. The variant count is identical on all four chips. **But x86 is faster here:** same-generation AMD (`c8a.xlarge`) calls chr20 in 357 s, 1.80× Graviton4 and 25% cheaper, Intel in 476 s — same count, same `QUAL≥30` calls. [Full ladder](../../measurements/freebayes-real/README.md).
 
