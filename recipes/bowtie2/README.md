@@ -2,12 +2,12 @@
 tool: bowtie2
 tool_version: 2.5.5
 image: quay.io/aarchbio/bowtie2@sha256:a6807f0611a1c276235f47d175471ebbaec863aa751a0c3771c324be57d8fc59
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/bowtie2@sha256:d568130f2f569f7ea2e2453e5f22e82d960d644b9a533b74f8ac737da6faf556
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Bowtie 2 — short-read alignment, cross-checked against bwa
 
@@ -34,7 +34,7 @@ Bowtie 2 is deterministic — **nothing here is determinism scaffolding**. **Lea
 
 ## Shape, size, cost
 
-One task; `bowtie2-build` 35 s + `--local` align 35 s. `c8g.xlarge`, ~$0.02, **~114s** wall — boot and image pull ([why](../../practices/what-this-does-not-cover.md)). Reuses [bwa](../bwa-samtools/README.md)'s staged inputs — run that first.
+One task; `bowtie2-build` 35 s + `--local` align 35 s. `c8g.xlarge`, $0.0092 for a 208 s billed window, **125 s** wall (spawn 0.178.0, staging by its CRT copy, spawn#1256) — boot and image pull ([why](../../practices/what-this-does-not-cover.md)). Reuses [bwa](../bwa-samtools/README.md)'s staged inputs — run that first.
 
 **Sizing:** compute-bound `c8g`, but Bowtie 2 loads the FM-index into RAM — ~3.5 GiB for a human genome, so size RAM to your reference (chr20 here is tiny).
 
