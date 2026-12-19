@@ -34,6 +34,14 @@
     {
       "source": "/tmp/mm4ver.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/imputation/r1/mm4ver.txt"
+    },
+    {
+      "source": "/tmp/compress.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/imputation/r1/compress.log"
+    },
+    {
+      "source": "/tmp/mm4.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/imputation/r1/mm4.log"
     }
   ],
   "lifecycle": {

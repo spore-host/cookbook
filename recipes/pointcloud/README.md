@@ -4,10 +4,10 @@ tool_version: "2.10.1"
 env: pointcloud
 image: quay.io/aarchsci/pointcloud@sha256:1e53023e25dc060315e5e693be3f942aa733c4e7ca6cab65fa915a34e2862823
 env_x86_64: pointcloud-792583991793
-last_verified_x86_64: 2026-10-17
-last_verified_amd: 2026-10-18
-spawn_version: 0.115.0
-last_verified: 2026-10-03
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # PDAL (pointcloud env) — decode the canonical autzen cloud, header vs a decode statistic
 
@@ -45,7 +45,7 @@ Deterministic — **nothing is determinism scaffolding**. **Leave the fixture:**
 
 ## Shape, size, cost
 
-One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02. Measured phase split: stage-in of the 54 MB cloud **1 s**, Docker install **38 s**, image pull **76 s**, decoding 10.6M points and computing stats **7 s**. Provisioning is 94% of the 123 s window ([why](../../practices/what-this-does-not-cover.md)), so **these timings are not compute cost** ([layout](../../patterns/layout-and-effective-cost.md)). The cloud stages into `/tmp` — [tmpfs at ½ the instance RAM](../../patterns/data-movement.md), not the root disk — which is trivial at this size but is what sizes the box at real scale.
+One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02. Measured phase split: stage-in of the 54 MB cloud **1 s**, Docker install **46 s**, image pull **64 s**, decoding 10.6M points and computing stats **7 s**. Provisioning is 94% of the 118 s window ([why](../../practices/what-this-does-not-cover.md)), so **these timings are not compute cost** ([layout](../../patterns/layout-and-effective-cost.md)). The cloud stages into `/tmp` — [tmpfs at ½ the instance RAM](../../patterns/data-movement.md), not the root disk — which is trivial at this size but is what sizes the box at real scale.
 
 **Sizing:** a tiled, streamed pipeline over a whole project is compute-bound (15.5 of 16 vCPU, 1.4 GiB per job, [measured](../../measurements/pointcloud-real/README.md)). Size on cores, read the EPT in place, and keep tile outputs on the root disk, not the tmpfs ([data movement](../../patterns/data-movement.md)).
 

@@ -60,6 +60,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/phasing/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/phase.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/phasing/r1/phase.log"
     }
   ],
   "lifecycle": {

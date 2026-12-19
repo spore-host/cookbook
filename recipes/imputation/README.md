@@ -4,13 +4,13 @@ tool_version: "Beagle 5.5 (27Feb25.75f) / Minimac4 4.1.6"
 images:
   - quay.io/aarchbio/minimac4@sha256:cea08321a8ab3632633b2ba0f2b68c98d7e6fcfb1c9c624f9b790a61a0e4b3c2
   - quay.io/aarchbio/beagle@sha256:7a22203b34a80d9b832ea84c3c46d9fdf83f4f679b6e53fcf1baebeeba06ce63
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/minimac4@sha256:cdf67fb7fe83cc2aeeb4dac927777e68d6edc4d95bff79a969326d4b49b80f08
   - quay.io/biocontainers/beagle@sha256:503733eb23bdb0509e75298cf6524ac65437830bcceb7f7acef22e7ee6ea581d
-spawn_version: 0.111.1
-last_verified: 2026-09-20
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Genotype imputation — two tools, and truth we deleted ourselves
 
@@ -44,7 +44,7 @@ Two tasks: Minimac4 builds the fixture and imputes, then Beagle imputes the same
 
 ## Shape, size, cost
 
-Two tasks on `c8g.large` (2 vCPU / 4 GiB), TTL 15m each, caps $0.05 each. Recorded windows **~1m** (fixture + Minimac4) and **1m16s** (Beagle + scoring). **These timings are not compute cost.** **Which box — [measured](../../measurements/imputation-real/README.md)** on 1000 Genomes chr20: 250 held-out people typed at the Omni2.5's 55,178 sites, imputed to 1.65M SNPs from the other 2,254, 16 threads on a `4xlarge`. **Take Graviton4 or AMD; they are within 4%.** Both tools reach dosage r² 0.983 on common variants and agree on 99.93% of calls, every output is byte-identical across chips, and most of the wall is the one-time panel build:
+Two tasks on `c8g.large` (2 vCPU / 4 GiB), TTL 15m each, caps $0.05 each. Recorded windows **1m17s** (fixture + Minimac4) and **1m16s** (Beagle + scoring). **These timings are not compute cost.** **Which box — [measured](../../measurements/imputation-real/README.md)** on 1000 Genomes chr20: 250 held-out people typed at the Omni2.5's 55,178 sites, imputed to 1.65M SNPs from the other 2,254, 16 threads on a `4xlarge`. **Take Graviton4 or AMD; they are within 4%.** Both tools reach dosage r² 0.983 on common variants and agree on 99.93% of calls, every output is byte-identical across chips, and most of the wall is the one-time panel build:
 
 | chip | Beagle / Minimac4 impute | chain tool wall | **billed $/result** |
 |---|---|---|---|

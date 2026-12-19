@@ -30,6 +30,10 @@
     {
       "source": "/tmp/fc_counts.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/rnaseq-counts/r1/fc_counts.txt"
+    },
+    {
+      "source": "/tmp/fc.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/rnaseq-counts/r1/fc.log"
     }
   ],
   "lifecycle": {

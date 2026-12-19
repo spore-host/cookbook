@@ -18,6 +18,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/cromwell-wdl/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/run.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/cromwell-wdl/r1/run.log"
     }
   ],
   "lifecycle": {
