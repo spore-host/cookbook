@@ -2,12 +2,12 @@
 tool: cromwell
 tool_version: "0.40"
 image: quay.io/aarchbio/cromwell@sha256:0d86efb43d8df392362fb54c0ef1ea2a6449b776cabe5089dd1b5a0cafce230e
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/cromwell@sha256:71738c6e849f45197f746e5aeb9a80d607498ae48d87ebb923ab61faf8f5199b
-spawn_version: 0.111.1
-last_verified: 2026-09-20
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Cromwell — running WDL, checked by an identity the engine can't fake
 
@@ -45,7 +45,7 @@ cromwell run sumcheck.wdl -m meta.json # local backend
 
 ## Shape, size, cost
 
-One task, `c8g.large` (2 vCPU / 4 GiB), TTL 15m, cap $0.05. Recorded window **1m37s**, nearly all of it JVM startup and Cromwell's own initialisation rather than the workflow. **These timings are not compute cost.**
+One task, `c8g.large` (2 vCPU / 4 GiB), TTL 15m, cap $0.05. Recorded window **2m01s**: Docker install 46 s, image pull 40 s, then 35 s of Cromwell, nearly all of it JVM startup and Cromwell's own initialisation rather than the workflow. **These timings are not compute cost.**
 
 <details>
 <summary>As shipped: three layered checks, why the total alone isn't enough, the WDL brace trap, pins</summary>
