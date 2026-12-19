@@ -70595,11 +70595,11 @@
  "recipes": {
   "abundance": {
    "inputs": "stage: abundance, kraken2",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/abundance-real"
@@ -70615,7 +70615,7 @@
      "quay.io/biocontainers/bracken@sha256:b86467a34e157dfa086a40e8e7ca7d6f4af1c559030024efbab76381e448d097"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/kraken2@sha256:fc6dd9becb7fec054ee01575d85e12c7fc509e53001c0ade5ed2e095c3cbe455",
@@ -71634,11 +71634,11 @@
   "climate": {
    "env": "climate",
    "inputs": "stage",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-03",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/climate-real"
@@ -71652,7 +71652,7 @@
      "env_lock": "envs-x86_64/climate-60e8dca4df0d.linux-64.lock"
     }
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/climate@sha256:5b3d840e79eabaa222b8766f08e998dea87313696da6cafd8a9740cde69b9ac7",
@@ -71760,11 +71760,11 @@
   },
   "cromwell-wdl": {
    "inputs": "build-in-task",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/cromwell-wdl-real"
@@ -71778,7 +71778,7 @@
      "quay.io/biocontainers/cromwell@sha256:71738c6e849f45197f746e5aeb9a80d607498ae48d87ebb923ab61faf8f5199b"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/cromwell@sha256:0d86efb43d8df392362fb54c0ef1ea2a6449b776cabe5089dd1b5a0cafce230e",
@@ -71946,11 +71946,11 @@
   },
   "deeptools": {
    "inputs": "stage",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/deeptools-real"
@@ -71966,7 +71966,7 @@
      "quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7",
@@ -72177,7 +72177,7 @@
   },
   "fastp": {
    "inputs": "stage: bwa-mem2, bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-10-28",
    "last_verified": {
     "amd": "2026-10-18",
     "arm64": "2026-10-01",
@@ -73281,11 +73281,11 @@
   },
   "imputation": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/imputation-real"
@@ -73301,7 +73301,7 @@
      "quay.io/biocontainers/beagle@sha256:503733eb23bdb0509e75298cf6524ac65437830bcceb7f7acef22e7ee6ea581d"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/minimac4@sha256:cea08321a8ab3632633b2ba0f2b68c98d7e6fcfb1c9c624f9b790a61a0e4b3c2",
@@ -74978,11 +74978,11 @@
   },
   "phasing": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/phasing-real"
@@ -75000,7 +75000,7 @@
      "quay.io/biocontainers/whatshap@sha256:d63cdf64c29f99016ace7f8a4ace72d7a1dbbec262831e65d1a97d6a57960a30"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bwa@sha256:19f0eceab80740b821be7ada082d4434acf778912aac658dd1b4c6692dd2e9ba",
@@ -75287,11 +75287,11 @@
   "pointcloud": {
    "env": "pointcloud",
    "inputs": "stage",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-03",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/pointcloud-real"
@@ -75305,7 +75305,7 @@
      "env_lock": "envs-x86_64/pointcloud-792583991793.linux-64.lock"
     }
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/pointcloud@sha256:1e53023e25dc060315e5e693be3f942aa733c4e7ca6cab65fa915a34e2862823",
@@ -75593,11 +75593,11 @@
   "pyscf": {
    "env": "comp-chem",
    "inputs": "build-in-task",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-18",
+    "arm64": "2026-12-18",
+    "x86_64": "2026-12-18"
    },
    "measurements": [
     "measurements/pyscf-real"
@@ -75611,7 +75611,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -75678,11 +75678,11 @@
   },
   "qc-aggregate": {
    "inputs": "stage",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/qc-aggregate-real"
@@ -75698,7 +75698,7 @@
      "quay.io/biocontainers/multiqc@sha256:ceace1ca5329886d92600c225d34a523020c163b1599403e44c8d895d2dfb2a2"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/fastqc@sha256:a4a8edb4754d731a0fd513cb4594a14766d662d5156c4e93299bdd57ef4b2fc3",
@@ -76165,11 +76165,11 @@
   },
   "relion": {
    "inputs": "stage",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/relion-real"
@@ -76183,7 +76183,7 @@
      "quay.io/biocontainers/relion@sha256:1a60aa8fc33c91ae51027ee9956c1dbde80deca53d011975afe35baa06f793bc"
     ]
    },
-   "spawn_version": "0.115.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/relion@sha256:74aef38176ce4b9929f1312bb977c54c06994329e63c94fc3accce44ea844119",
@@ -76207,11 +76207,11 @@
   },
   "rnaseq-counts": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-20",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rnaseq-counts-real"
@@ -76227,7 +76227,7 @@
      "quay.io/biocontainers/subread@sha256:a0f7ea960dd0f55240b330b5c4515388a493e266a7b427d6a59a39164bc14865"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/subread@sha256:0c2f26ea5f115a11e0178d6f9680001015bddd1fd1339e8f706e68bcd8fe306a",
@@ -77681,9 +77681,9 @@
   "vina": {
    "env": "comp-chem",
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "arm64": "2026-10-17"
+    "arm64": "2026-12-19"
    },
    "measurements": [
     "measurements/vina-real"
@@ -77697,7 +77697,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
