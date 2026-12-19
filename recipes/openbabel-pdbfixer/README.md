@@ -40,7 +40,7 @@ checkable. **Scale it** freely: 0.22 ms per molecule.
 
 ## Shape, size, cost
 
-`c8g.xlarge`: **23 s inside a 149 s billed window, $0.0066**, plus the prep task's 147 s on `c8g.large`, $0.0033 (spawn 0.178.0, staging by its CRT copy, spawn#1256). At archive scale ([measured](../../measurements/openbabel-pdbfixer-real/README.md): 2.9M compounds, 247 PDB entries):
+`c8g.xlarge`: **23 s inside a 149 s billed window, $0.0066** (spawn 0.178.0, staging by its CRT copy, spawn#1256), plus the prep task's 147 s on `c8g.large`, $0.0033. At archive scale ([measured](../../measurements/openbabel-pdbfixer-real/README.md): 2.9M compounds, 247 PDB entries):
 
 | chip | Open Babel, `c8*.2xlarge` | billed $/result | PDBFixer, `m8*.4xlarge` | billed $/result |
 |---|---|---|---|---|
