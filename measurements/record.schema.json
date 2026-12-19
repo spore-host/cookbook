@@ -510,7 +510,7 @@
               },
               "util_series": {
                 "type": "string",
-                "description": "Path to the committed 1 Hz nvidia-smi / DCGM CSV (a utilization.gpu column, % values; a memory.used column in MiB if present). gen_catalog derives util_plateau_pct (median over the active window: first to last sample >= 50% of the series max), util_mean_pct, util_peak_pct, active_fraction and, when memory.used is present, hbm_peak_mib. None of those is authored."
+                "description": "Path to the committed 1 Hz nvidia-smi / DCGM CSV (a utilization.gpu column, % values; a memory.used column in MiB if present). gen_catalog derives util_plateau_pct (median over the active window: first to last sample >= half the series' 90th-percentile sample, given only with >= 5 samples), util_mean_pct, util_peak_pct, active_fraction and, when memory.used is present, hbm_peak_mib. None of those is authored."
               },
               "hbm_peak_mib": {
                 "type": "integer",

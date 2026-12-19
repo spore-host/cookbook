@@ -7,8 +7,8 @@
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
-run through `spawn launch` on the Deep Learning Base OSS Nvidia Driver AMI. `spawn task run` cannot
-provision a GPU AMI (spawn#601). Every GPU `docker run` is `--privileged --gpus all`, the fix for
+run through `spawn launch` on the Deep Learning Base OSS Nvidia Driver AMI. At the time `spawn task run`
+could not provision a GPU AMI (spawn#601; fixed in spawn 0.111.0, 2026-09-17). Every GPU `docker run` is `--privileged --gpus all`, the fix for
 the systemd/cgroup-v2 device reset. The system comes from `gmx solvate -cs spc216 -box 6 6 6` (7,029
 SOL, as `run1-a10g/smoke-check.txt` prints), with PME, 1.0 nm cut-offs, 2 fs, h-bond constraints and
 V-rescale at 300 K.
