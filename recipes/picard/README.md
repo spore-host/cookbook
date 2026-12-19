@@ -2,16 +2,16 @@
 tool: picard
 tool_version: 3.5.0
 image: quay.io/aarchbio/picard@sha256:c6a742e8277b9010df9aa3b9a6bb40651792ff319627cc1c2bf8a70ac633e6bd
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/picard@sha256:84923e37c5a43b0984fdb152a89f8ac952878fafc3e6076c534e5e5c82e278be
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Picard MarkDuplicates — a whole-genome BAM, and a partition that must add up
 
-Marks duplicates in bwa's own 48,817,006-record sorted BAM in 591 s. For anyone putting MarkDuplicates in a real pipeline.
+Marks duplicates in bwa's own 48,817,006-record sorted BAM in 585 s. For anyone putting MarkDuplicates in a real pipeline.
 
 ## Run it
 
