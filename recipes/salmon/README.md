@@ -2,12 +2,12 @@
 tool: salmon
 tool_version: "2.7.0"
 image: quay.io/aarchbio/salmon@sha256:7134f5116644d29ab5b8fbc1c1199214842d7391094438ba6166e5631ecb7a5e
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/salmon@sha256:85b0addd8a145f0ffda525daa86004e77ee5efe5fae323b7a1167429ecfced46
-spawn_version: 0.111.1
-last_verified: 2026-09-25
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # salmon — a complete RNA-seq run against the whole human transcriptome
 
@@ -19,7 +19,7 @@ Quantifies a full **15.8M-read** Geuvadis run against all **453,553** Ensembl 11
 
 ```bash
 make stage RECIPE=salmon   # once: Ensembl 116 cDNA + the full ERR188026 run
-for s in $(make -s spec RECIPE=salmon); do spawn task run --spec "$s" --wait; done   # index 50 s, then quant ~1 min; self-terminating
+for s in $(make -s spec RECIPE=salmon); do spawn task run --spec "$s" --wait; done   # index 52 s, then quant ~1 min; self-terminating
 make ls    RECIPE=salmon   # quant.sf + smoke-check.txt
 ```
 
@@ -46,7 +46,7 @@ salmon quant -i sidx -l A -1 ERR188026_1.fastq.gz -2 ERR188026_2.fastq.gz -o squ
 | In the recipe | Swap for | What to know |
 |---|---|---|
 | `ERR188026` | your FASTQs — edit `stage-inputs.sh` | one sample per task; a cohort is this task [fanned out](../../patterns/job-arrays.md) against one shared index. |
-| Ensembl 116 cDNA | your transcriptome / a different release | the index is **built once and reused** — 50 s, 1.68 GB. Rebuild only when the annotation changes. |
+| Ensembl 116 cDNA | your transcriptome / a different release | the index is **built once and reused** — 52 s, 1.68 GB. Rebuild only when the annotation changes. |
 | `-p 16` | fewer cores | quant is ~1 minute at 16; the box is already faster than the data path, so more cores buys nothing. |
 
 **Leave the workload** — a complete run against a complete transcriptome, so these numbers transfer to your samples. **Scale it** by fanning out samples against the one index, not by growing the box.
@@ -91,7 +91,7 @@ which is why each recipe carries its own table instead of inheriting a rule of t
 
 ### The index is a separate task on purpose
 
-`salmon index` takes **50 s** and produces a **1.68 GB** index; `salmon quant` consumes it. They
+`salmon index` takes **52 s** and produces a **1.68 GB** index; `salmon quant` consumes it. They
 are two tasks because the index is built once and reused by every sample, so it should not be
 rebuilt per run — and because a salmon index is a *directory*, which
 [cannot be staged as such](../../practices/container-path.md), it travels as a flat
@@ -136,5 +136,11 @@ make ls  RECIPE=salmon
 
 Expect `smoke-check.txt` with `tpm_sum 1000000.00`, `numreads_sum 14913565`, and
 `reads_processed 15800127`.
+
+Outputs go to `runs/salmon/r2/` (and `runs-x86_64/`, `runs-amd/` likewise): `r1/` holds the index tars and
+`quant.sf` that [salmon-real](../../measurements/salmon-real/README.md) and
+[quant-depth](../../measurements/quant-depth/README.md) pin, and the bucket keeps no versions. The 2026-12-19
+re-run's `quant.sf` is byte-identical to that pinned `r1` table on all three chips; the index tar is not (tar
+records mtimes), which is why it does not overwrite.
 
 </details>

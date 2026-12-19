@@ -2,18 +2,18 @@
 tool: kallisto
 tool_version: 0.52.0
 image: quay.io/aarchbio/kallisto@sha256:b8f0e24c8a014b202f7ef9eeafffd4a6fa1cd27ac4214850cd65b0b1f684f18d
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/kallisto@sha256:6efe95704074d76fec299e4848185ccb1dc2b6805f48695b73717743dc22ca81
-spawn_version: 0.111.4
-last_verified: 2026-10-13
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # kallisto — a complete RNA-seq run quantified, and how it compares to salmon
 
 Pseudoaligns the full 15.8M-fragment ERR188026 run against all 465,769 Ensembl 116 transcripts, and agrees with salmon on abundance rank to 0.9083. For anyone choosing a quantifier.
 
-> **salmon is 3.0× faster and 3.0× cheaper on the same reads** (74 s against 221 s), and builds its index in 50 s where kallisto takes 491. The two agree on the science; the cost difference is the reason to choose.
+> **salmon is 3.0× faster and 3.0× cheaper on the same reads** (74 s against 221 s), and builds its index in 52 s where kallisto takes 427. The two agree on the science; the cost difference is the reason to choose.
 
 ## Run it
 
@@ -30,8 +30,8 @@ kallisto quant -i kallisto.idx -o out -t 16 ERR188026_1.fastq.gz ERR188026_2.fas
 
 | | box | index build | quant | compute $ | **billed $/result** | mapped |
 |---|---|---|---|---|---|---|
-| [salmon](../salmon/README.md) | `c8g.4xlarge` | **50 s** | **74 s** | **0.0131** | **0.0222** | 94.39% |
-| kallisto | `c8g.4xlarge` (Graviton4) | 491 s | 221 s | 0.0392 | 0.0496 | 91.8% |
+| [salmon](../salmon/README.md) | `c8g.4xlarge` | **52 s** | **74 s** | **0.0131** | **0.0222** | 94.39% |
+| kallisto | `c8g.4xlarge` (Graviton4) | 427 s | 221 s | 0.0392 | 0.0496 | 91.8% |
 | kallisto | `c8i.4xlarge` (Intel) | | 233 s | 0.0485 | 0.0610 | 91.8% |
 | kallisto | `c8a.4xlarge` (AMD) | | 162 s | 0.0388 | 0.0493 | 91.8% |
 
@@ -45,7 +45,7 @@ RSEM gene rank (0.988) hold on all three. The abundances agree, so this is a cos
 | In the recipe | Swap for | What to know |
 |---|---|---|
 | `ERR188026` | your FASTQs | one sample per task; a cohort is this task [fanned out](../../patterns/job-arrays.md) against the one index. |
-| Ensembl 116 cDNA | your transcriptome | the index is built once and reused — 491 s is a one-time cost, not per sample. |
+| Ensembl 116 cDNA | your transcriptome | the index is built once and reused — 427 s is a one-time cost, not per sample. |
 | `-t 16` | fewer threads | quant is ~4 min at 16 and most of the bill; the chip moves it 1.4× (table above). |
 
 **Leave the workload** — a complete run against a complete transcriptome, so the timings and the
@@ -98,7 +98,7 @@ Asserting those equal would assert a filtering policy, not a result.
 | kallisto | `quay.io/aarchbio/kallisto@sha256:b8f0e24c…` (0.52.0, cosign-verified, `linux/arm64`) |
 | transcriptome | Ensembl 116 `Homo_sapiens.GRCh38.cdna.all.fa.gz` — staged by [salmon](../salmon/README.md) |
 | reads | ENA `ERR188026_{1,2}.fastq.gz` — the complete run, staged by salmon |
-| salmon's table | `runs/salmon/r1/quant-c8g-16t.sf` — the cross-check reads the real run's output |
+| salmon's table | `runs/salmon/r2/quant-c8g-16t.sf` — the cross-check reads the real run's output |
 
 Nothing is staged twice: the cDNA, the reads and salmon's own quant table are the same objects salmon
 produced, because the comparison only means something on identical bytes.
@@ -127,8 +127,8 @@ fragment-length estimate, not the architecture. kallisto estimates it from the f
 pseudoalign, which with `-t 16` depends on thread order, so every `eff_length` shifts by the same
 0.06 and the EM follows. The same arm64 pin gave both outcomes: the shipped 2026-09-30 run produced
 the x86 run's numbers (87,169, 0.9083, a 17,715,728-byte table), both arm64 re-runs on 2026-10-13 the
-others. The whole chain also runs on x86: `make run ... ARCH=x86_64` builds its own index into
-`inputs-x86_64/` (931,288,520 bytes against arm64's 931,285,390 — the build is not byte-stable), and
+others, and so did the 2026-12-19 re-run, byte for byte, on a freshly built index. The whole chain also runs on x86: `make run ... ARCH=x86_64` builds its own index into
+`inputs-x86_64/kallisto/r2/` (931,286,434 bytes against arm64's 931,291,614 — the build is not byte-stable), and
 quant on it reproduces the same 0.9083 over 87,169 and the same 17,715,728-byte table.
 
 ### Run + verify
@@ -141,5 +141,10 @@ make ls  RECIPE=kallisto
 
 Expect `smoke-check.txt` with `tpm_sum 1000000`, `fragments_processed 15800127` and
 `spearman_vs_salmon 0.9083`.
+
+The index goes to `inputs/kallisto/r2/` and the tables to `runs/kallisto/r2/` (x86 and AMD likewise under
+their own prefixes): the `r1` index and `abundance.tsv` are what [quant-depth](../../measurements/quant-depth/README.md)
+and [kallisto-real](../../measurements/kallisto-real/README.md) pin, the index build is not byte-stable (above), and
+the bucket keeps no versions. Index build in the 2026-12-19 re-run: 427 s Graviton4, 458 s Intel, 353 s AMD.
 
 </details>

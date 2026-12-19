@@ -48,6 +48,10 @@
     {
       "source": "/tmp/truth-support.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/minimap2/r1/truth-support.txt"
+    },
+    {
+      "source": "/tmp/mp.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/minimap2/r1/mp.log"
     }
   ],
   "lifecycle": {

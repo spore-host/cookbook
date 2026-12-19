@@ -4,10 +4,10 @@ tool_version: "0.14.1"
 env: neuroimaging
 image: quay.io/aarchsci/neuroimaging@sha256:f57c5cc3637cfcf20dfdf8a1627f3a57b56b397dde9f99805d35fa4b4a7a657c
 env_x86_64: neuroimaging-d0a05a385703
-last_verified_x86_64: 2026-10-17
+last_verified_x86_64: 2026-12-19
 last_verified_amd: 2026-10-18
-spawn_version: 0.127.0
-last_verified: 2026-10-17
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Nilearn — its own 8,211 tests, plus masking, a GLM, connectivity and cleaning against closed forms
 
@@ -48,7 +48,7 @@ ConnectivityMeasure(kind="correlation", cov_estimator=EmpiricalCovariance())    
 
 ## Shape, size, cost
 
-One task on `c8g.4xlarge` (16 vCPU / 32 GiB), TTL 120m as a **backstop** with `cost_limit` $0.80 as the real guard. The suite's three groups take 40 s, 133 s and 505 s (the serial one) inside a ~13-minute window ([layout](../../patterns/layout-and-effective-cost.md)) — these timings are not compute cost.
+One task on `c8g.4xlarge` (16 vCPU / 32 GiB), TTL 120m as a **backstop** with `cost_limit` $0.80 as the real guard. The suite's three groups take 44 s, 142 s and 521 s (the serial one) inside a ~14-minute window (2026-12-19) ([layout](../../patterns/layout-and-effective-cost.md)) — these timings are not compute cost.
 
 <details>
 <summary>As shipped: Nilearn's own 8,211 tests with 0 failures and every one accounted for, an exact masker round trip, a GLM equal to least squares to 6e-15, Pearson to 2e-16</summary>
@@ -144,7 +144,7 @@ against.
 
 The same suite and identities run on `c8i` (Intel) through the env's [locked x86 twin](../../envs-x86_64/neuroimaging-d0a05a385703.linux-64.lock): the same versions, linux-64 builds, installed offline in 4 s (289 of 294 package versions identical; the four that differ, glib, sqlite and charset-normalizer, are listed in the lock). **All 8,211 tests: 0 failures on both chips**, the same counts in every group. Of the identities, the exact ones (masker 0, Pearson 2.220e-16) and every control are identical; only round-off residuals move, e.g. GLM vs `lstsq` 5.995e-15 → 6.328e-15, all far inside their bounds.
 
-One `flaky`-marked check, `check_img_estimator_dtype_bool`, needed Nilearn's own reruns on **both** chips (estimator10 4 retries on Graviton4; CanICA 7 on Intel). That is what its `@pytest.mark.flaky(reruns=10)` is for, and `suite-summary.txt` reports retries per test rather than counting them as outcomes.
+One `flaky`-marked check, `check_img_estimator_dtype_bool`, has needed Nilearn's own reruns on every run: in October estimator10 4 retries on Graviton4, CanICA 3 on Intel and 7 on AMD; on 2026-12-19 CanICA 4 on Graviton4 and 3 on Intel. That is what its `@pytest.mark.flaky(reruns=10)` is for, and `suite-summary.txt` reports retries per test rather than counting them as outcomes. **On AMD on 2026-12-19 it failed all 11 attempts** (CanICA returned 18 components where the check's `inverse_transform` expects 20, then raised no `UserWarning`), so that run failed in the serial group with every other test passing, the identities did not run, and `last_verified_amd` keeps its October date. It was not retried.
 
 ### Run + verify
 

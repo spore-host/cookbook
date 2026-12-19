@@ -32,6 +32,10 @@
     {
       "source": "/tmp/dup_metrics.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/picard/r1/dup_metrics.txt"
+    },
+    {
+      "source": "/tmp/md.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/picard/r1/md.log"
     }
   ],
   "lifecycle": {

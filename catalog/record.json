@@ -5502,6 +5502,88 @@
      "vendor": "AMD",
      "wall_s": 1030,
      "workers": 16
+    },
+    {
+     "arch": "arm64",
+     "attempt": "r1",
+     "billed_basis": "spawn-task",
+     "billed_s": 580,
+     "billed_usd": 0.1519,
+     "chip": "Graviton4",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-10-24",
+     "date_source": "run",
+     "generation": 8,
+     "id": "recipe-mem2-r8g-r1",
+     "image": "recipe",
+     "image_resolved": [
+      "quay.io/aarchbio/bwa-mem2@sha256:f9759b09a39aab57d879babbcb5a876a9ed4a55a698eb10b476f70a9cec81c15"
+     ],
+     "instance": "r8g.4xlarge",
+     "n": 1,
+     "note": "recipes/bwa-mem2 02-mem2-compare, task cookbook-bwamem2-mem2-leg-r2-20261023182530 (2026-10-23 local, 2026-10-24 UTC); bwa-mem2 mem only, 48,817,006 records",
+     "physical_cores": 16,
+     "pin_current": true,
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/billed-windows.txt",
+     "run_outcome": "completed",
+     "simd_path": "AVX",
+     "size": {
+      "read_pairs": 24148993
+     },
+     "spawn_version": "0.140.0",
+     "task": "02-mem2-compare",
+     "threads_per_core": 1,
+     "threads_per_rank": 16,
+     "usd_hr": 0.9426,
+     "vcpus": 16,
+     "vendor": "AWS",
+     "wall_s": 508,
+     "workers": 16
+    },
+    {
+     "arch": "arm64",
+     "attempt": "r2",
+     "billed_basis": "spawn-task",
+     "billed_s": 612,
+     "billed_usd": 0.1602,
+     "chip": "Graviton4",
+     "concurrent": 1,
+     "data_path": "stage-crt",
+     "date": "2026-12-19",
+     "date_source": "run",
+     "generation": 8,
+     "id": "recipe-mem2-r8g-r2",
+     "image": "recipe",
+     "image_resolved": [
+      "quay.io/aarchbio/bwa-mem2@sha256:f9759b09a39aab57d879babbcb5a876a9ed4a55a698eb10b476f70a9cec81c15"
+     ],
+     "instance": "r8g.4xlarge",
+     "n": 1,
+     "note": "the #124 re-run of the same spec (log staging only), task cookbook-bwamem2-mem2-leg-r2-20261218201243; 48,817,006 records again. Stage-in is spawn's CRT client (spawn#1256), 14 s for the 17.7 GB index and the reads, yet the window is 32 s longer than r1's because the aligner took 27 s longer",
+     "physical_cores": 16,
+     "pin_current": true,
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/billed-windows.txt",
+     "run_outcome": "completed",
+     "simd_path": "AVX",
+     "size": {
+      "read_pairs": 24148993
+     },
+     "spawn_version": "0.178.0",
+     "task": "02-mem2-compare",
+     "threads_per_core": 1,
+     "threads_per_rank": 16,
+     "usd_hr": 0.9426,
+     "vcpus": 16,
+     "vendor": "AWS",
+     "wall_s": 535,
+     "workers": 16
     }
    ],
    "schema": 2,
@@ -71496,11 +71578,11 @@
   },
   "bwa-mem2": {
    "inputs": "stage: bwa-mem2, bwa-samtools",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-23",
-    "arm64": "2026-10-23",
-    "x86_64": "2026-10-23"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bwa-mem2-real"
@@ -71515,7 +71597,7 @@
      "quay.io/biocontainers/bwa@sha256:99a35e5ee4e9c329e8746c4689890b97a3ac5620cb36d374cba69ba52016e72a"
     ]
    },
-   "spawn_version": "0.140.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bwa-mem2@sha256:f9759b09a39aab57d879babbcb5a876a9ed4a55a698eb10b476f70a9cec81c15",
@@ -72467,11 +72549,11 @@
   },
   "fastp": {
    "inputs": "stage: bwa-mem2, bwa-samtools",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-18",
+    "x86_64": "2026-12-18"
    },
    "measurements": [
     "measurements/fastp-real"
@@ -72485,7 +72567,7 @@
      "quay.io/biocontainers/fastp@sha256:cbbe2402b6b6704df470d7d77dcb498eefd5bcd01f4c38be0ec69899e79ac134"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/fastp@sha256:061ee7c6b8e5af265dfed6f25c51e482e3bb403c51f167561405010e5c5f632a",
@@ -72693,11 +72775,11 @@
   },
   "freebayes": {
    "inputs": "stage: bwa-samtools, gatk4",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-30",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/freebayes-real"
@@ -72712,7 +72794,7 @@
      "quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/freebayes@sha256:033f0f12b3a31db97ebceee72604c904d1436f877e288ff247f22a9eedfacdf9",
@@ -73673,11 +73755,11 @@
   },
   "kallisto": {
    "inputs": "stage · run: salmon",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/kallisto-real"
@@ -73691,7 +73773,7 @@
      "quay.io/biocontainers/kallisto@sha256:6efe95704074d76fec299e4848185ccb1dc2b6805f48695b73717743dc22ca81"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/kallisto@sha256:b8f0e24c8a014b202f7ef9eeafffd4a6fa1cd27ac4214850cd65b0b1f684f18d",
@@ -74359,11 +74441,11 @@
   },
   "minimap2": {
    "inputs": "stage: gatk4, minimap2 · run: bwa-samtools",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-13",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/minimap2-real"
@@ -74379,7 +74461,7 @@
      "quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7",
@@ -74721,11 +74803,11 @@
   "nilearn": {
    "env": "neuroimaging",
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/nilearn-real"
@@ -74739,7 +74821,7 @@
      "env_lock": "envs-x86_64/neuroimaging-d0a05a385703.linux-64.lock"
     }
    },
-   "spawn_version": "0.127.0",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/neuroimaging@sha256:f57c5cc3637cfcf20dfdf8a1627f3a57b56b397dde9f99805d35fa4b4a7a657c",
@@ -75389,11 +75471,11 @@
   },
   "picard": {
    "inputs": "run: bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/picard-real"
@@ -75407,7 +75489,7 @@
      "quay.io/biocontainers/picard@sha256:84923e37c5a43b0984fdb152a89f8ac952878fafc3e6076c534e5e5c82e278be"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/picard@sha256:c6a742e8277b9010df9aa3b9a6bb40651792ff319627cc1c2bf8a70ac633e6bd",
@@ -76735,11 +76817,11 @@
   },
   "salmon": {
    "inputs": "stage: kallisto, salmon",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-09-25",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/salmon-real"
@@ -76753,7 +76835,7 @@
      "quay.io/biocontainers/salmon@sha256:85b0addd8a145f0ffda525daa86004e77ee5efe5fae323b7a1167429ecfced46"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/salmon@sha256:7134f5116644d29ab5b8fbc1c1199214842d7391094438ba6166e5631ecb7a5e",
@@ -77469,11 +77551,11 @@
   },
   "star": {
    "inputs": "stage: kallisto, salmon, star",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/star-real"
@@ -77487,7 +77569,7 @@
      "quay.io/biocontainers/star@sha256:c43295cdbc28a7be7d88296775a29cc65b30296c996d8242ef90c031c8b9739b"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/star@sha256:90331f64bd73eadaefbebc8d4aecfed3ebed1a7e40b761041acbbcf53b3e13ae",

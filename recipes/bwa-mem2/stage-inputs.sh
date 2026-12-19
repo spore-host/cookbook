@@ -29,8 +29,8 @@ fi
 # 2. the bwa-mem2 index, built on the box and published as one flat tar.
 #    A directory output cannot work on the container path (output parents are never mkdir-ed, so
 #    dockerd creates them as root), so it travels as mem2-index.tar and the consumer untars it.
-if aws s3 ls "s3://$BUCKET/inputs/bwa-mem2/mem2-index.tar" --region "$REGION" >/dev/null 2>&1; then
-  echo "bwa-mem2 index already staged: s3://$BUCKET/inputs/bwa-mem2/mem2-index.tar"
+if aws s3 ls "s3://$BUCKET/inputs/bwa-mem2/r2/mem2-index.tar" --region "$REGION" >/dev/null 2>&1; then
+  echo "bwa-mem2 index already staged: s3://$BUCKET/inputs/bwa-mem2/r2/mem2-index.tar"
 else
   echo "building the bwa-mem2 index on r8g.4xlarge (~14 min, ~\$0.23, self-terminating)..."
   tmp=$(mktemp); trap 'rm -f "$tmp"' EXIT
@@ -40,5 +40,5 @@ fi
 
 echo "staged:"
 echo "  $DST"
-echo "  s3://$BUCKET/inputs/bwa-mem2/mem2-index.tar   (16.5 GiB, 3.14x bwa's index)"
+echo "  s3://$BUCKET/inputs/bwa-mem2/r2/mem2-index.tar   (16.5 GiB, 3.14x bwa's index)"
 echo "reads and the bwa index come from 'make stage RECIPE=bwa-samtools'."

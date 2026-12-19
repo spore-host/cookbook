@@ -32,6 +32,10 @@
     {
       "source": "/tmp/sort-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/minimap2/r1/sort-check.txt"
+    },
+    {
+      "source": "/tmp/sort.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/minimap2/r1/sort.log"
     }
   ],
   "lifecycle": {

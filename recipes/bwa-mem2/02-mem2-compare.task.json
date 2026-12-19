@@ -17,7 +17,7 @@
   },
   "inputs": [
     {
-      "source": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/mem2-index.tar",
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/r2/mem2-index.tar",
       "destination": "/tmp/mem2-index.tar"
     },
     {

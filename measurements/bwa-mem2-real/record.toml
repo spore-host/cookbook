@@ -183,6 +183,55 @@ simd_path = "avx512bw"
 results = "results/amd/mem2/"
 note = "bwa-mem2, bwa-mem2 kernel avx512bw; wall = the three mem invocations summed, index load included"
 
+# --- recipes/bwa-mem2's own single run (SRR062634 only) of the bwa-mem2 leg, two attempts -------------
+# The recipe's per-result tie (bwa on c8g.4xlarge, $0.1572 in recipes/bwa-samtools, against this leg's
+# spawn window on r8g.4xlarge) rests on these rows, not on the whole-genome rows above; size marks one run.
+[[run]]
+id = "recipe-mem2-r8g-r1"
+instance = "r8g.4xlarge"
+task = "02-mem2-compare"
+attempt = "r1"
+date = "2026-10-24"
+date_source = "run"
+spawn_version = "0.140.0"
+workers = 16
+threads_per_core = 1
+ranks = 1
+threads_per_rank = 16
+size = { read_pairs = 24148993 }
+wall_s = 508
+billed_s = 580
+billed_basis = "spawn-task"
+usd_hr = 0.9426
+billed_usd = 0.1519
+data_path = "stage-default"
+simd_path = "AVX"
+results = "results/billed-windows.txt"
+note = "recipes/bwa-mem2 02-mem2-compare, task cookbook-bwamem2-mem2-leg-r2-20261023182530 (2026-10-23 local, 2026-10-24 UTC); bwa-mem2 mem only, 48,817,006 records"
+
+[[run]]
+id = "recipe-mem2-r8g-r2"
+instance = "r8g.4xlarge"
+task = "02-mem2-compare"
+attempt = "r2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+workers = 16
+threads_per_core = 1
+ranks = 1
+threads_per_rank = 16
+size = { read_pairs = 24148993 }
+wall_s = 535
+billed_s = 612
+billed_basis = "spawn-task"
+usd_hr = 0.9426
+billed_usd = 0.1602
+data_path = "stage-crt"
+simd_path = "AVX"
+results = "results/billed-windows.txt"
+note = "the #124 re-run of the same spec (log staging only), task cookbook-bwamem2-mem2-leg-r2-20261218201243; 48,817,006 records again. Stage-in is spawn's CRT client (spawn#1256), 14 s for the 17.7 GB index and the reads, yet the window is 32 s longer than r1's because the aligner took 27 s longer"
+
 # --- checks: the README's "What held at scale, on all three chips" rows -----------------
 [[check]]
 id = "read-md5"

@@ -6,14 +6,14 @@ images:
   - quay.io/aarchbio/minimap2@sha256:ef4a5fb788815f5f9fd88544affa6764b5dacfc425aaf249a4adcd51416c041a
   - quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7
   - quay.io/aarchbio/bcftools@sha256:8171fe74464620a0585cc8998fd9bacbfc04480ac5571229f22f390ecfd5658e
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0
   - quay.io/biocontainers/minimap2@sha256:f7e4a9a17912eea542500988ee96013e37a887b3746673636f2773cc81052590
   - quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561
-spawn_version: 0.111.4
-last_verified: 2026-10-13
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # minimap2 — 33× PacBio HiFi across a chromosome, checked against the GIAB truth set
 
@@ -31,7 +31,7 @@ minimap2 -ax map-hifi -t 16 --MD chr20.fa hifi.chr20.fq.gz > aln.sam
 
 ## What it costs
 
-The chr20 path is prep 209 s on `m8g.2xlarge` ($0.021), **align 276 s on `c8g.4xlarge` ($0.064, 7.8 Mbp/s on 16 Graviton4 cores)**, then sort 20 s and truth check 17 s ($0.016): **$0.10** for the four tasks. The short-read recipe spends [$0.15 on 4.83 Gbp](../bwa-samtools/README.md). Per base the two are within 2×, so alignment is not the expensive part of a long-read pipeline.
+The chr20 path is prep 202 s on `m8g.2xlarge` ($0.020), **align 277 s on `c8g.4xlarge` ($0.064, 7.8 Mbp/s on 16 Graviton4 cores)**, then sort 21 s and truth check 17 s ($0.017): **$0.10** for the four tasks (2026-12-19; spawn's CRT staging, [spawn#1256](https://github.com/spore-host/spawn/issues/1256), left these windows within 7 s of October's). The short-read recipe spends [$0.15 on 4.83 Gbp](../bwa-samtools/README.md). Per base the two are within 2×, so alignment is not the expensive part of a long-read pipeline.
 
 ## Which box — [measured](../../measurements/minimap2-real/README.md) (the whole 30× genome, 90.5 Gbp vs all of GRCh38, 32 threads)
 
@@ -162,5 +162,9 @@ make ls  RECIPE=minimap2
 
 Expect `smoke-check.txt` with `primary_records 217281` and `mean_identity 98.7056`, and
 `truth-support.txt` with `truth_snv_recall 0.99961`.
+
+The prep task writes the reads to `inputs/minimap2/r2/`: the earlier copy one level up is what
+[minimap2-real](../../measurements/minimap2-real/README.md) pins, and the bucket keeps no versions. The
+2026-12-19 extraction reproduced it byte for byte on Graviton4 (server-side CRC64NVME equal to the pinned object).
 
 </details>

@@ -16,7 +16,7 @@
   },
   "inputs": [
     {
-      "source": "s3://${COOKBOOK_BUCKET}/runs/salmon/r1/salmon-index.tar",
+      "source": "s3://${COOKBOOK_BUCKET}/runs/salmon/r2/salmon-index.tar",
       "destination": "/tmp/salmon-index.tar"
     },
     {
@@ -31,11 +31,15 @@
   "outputs": [
     {
       "source": "/tmp/size-c8g-16t.txt",
-      "destination": "s3://${COOKBOOK_BUCKET}/runs/salmon/r1/size-c8g-16t.txt"
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/salmon/r2/size-c8g-16t.txt"
     },
     {
       "source": "/tmp/quant.sf",
-      "destination": "s3://${COOKBOOK_BUCKET}/runs/salmon/r1/quant-c8g-16t.sf"
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/salmon/r2/quant-c8g-16t.sf"
+    },
+    {
+      "source": "/tmp/quant.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/salmon/r2/quant.log"
     }
   ],
   "lifecycle": {

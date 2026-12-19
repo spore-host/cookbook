@@ -5,13 +5,13 @@ image: quay.io/aarchbio/bwa-mem2@sha256:f9759b09a39aab57d879babbcb5a876a9ed4a55a
 images:
   - quay.io/aarchbio/bwa@sha256:19f0eceab80740b821be7ada082d4434acf778912aac658dd1b4c6692dd2e9ba
   - quay.io/aarchbio/bwa-mem2@sha256:f9759b09a39aab57d879babbcb5a876a9ed4a55a698eb10b476f70a9cec81c15
-last_verified_x86_64: 2026-10-23
-last_verified_amd: 2026-10-23
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/bwa-mem2@sha256:374f4b910b4b04d32772fccd4cab1cdcd0758356856a960cfa8b1edebfd38c9f
   - quay.io/biocontainers/bwa@sha256:99a35e5ee4e9c329e8746c4689890b97a3ac5620cb36d374cba69ba52016e72a
-spawn_version: 0.140.0
-last_verified: 2026-10-23
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # bwa-mem2 — 1.6–2.1× faster than bwa, with byte-identical output; whether it is cheaper depends on the box
 
@@ -40,7 +40,7 @@ bwa-mem2 mem -t 16 -R '@RG\tID:SRR062634\tSM:HG00096\tPL:ILLUMINA' \
 | Xeon 6975P-C | `avx512bw` | 3,080 s | 1,505 s | 1.115 | 0.674 |
 | EPYC 9R45 | `avx512bw` | 1,992 s | **1,030 s** | 0.866 | 0.579 |
 
-**Graviton4 is cheapest per genome for either aligner, and AMD is fastest.** bwa-mem2's x86 margin (about 2×) includes its AVX-512 kernel, which the arm64 build doesn't have. All 148,188,350 records came out identical across the three chips and between the two aligners, once bwa's newer `MQ` tag is set aside. On a fixed box bwa-mem2 is cheaper, but the box is not fixed. On one run (`SRR062634`, table below the fold) it was **1.55× faster on Graviton4 for 3.14× the index**, and the index sets the instance, not just the disk bill. Staging is [tmpfs at half of RAM](../../practices/container-path.md), so the 16.5 GiB index tar needs a 64 GiB box before the aligner's 25.8 GiB peak is counted, where bwa does the job on 32 (this recipe runs `r8g`; `m8g.4xlarge` was not tried). Per result on each tool's cheapest viable box, both writing SAM to disk, both on spawn's task window, **bwa `c8g.4xlarge` $0.1572 ([bwa-samtools](../bwa-samtools/README.md), pre-`.alt`, which runs 7% shorter than ALT-aware) vs bwa-mem2 `r8g.4xlarge` $0.1519** ([window](../../measurements/bwa-mem2-real/results/billed-windows.txt)) — 3% apart, inside the 13% between bwa's own two runs below, so at n = 1 a tie and the speedup costs nothing (EC2 launch to terminate says the same: $0.1677 vs $0.1691); on compute alone, ALT-aware, bwa-mem2 is cheaper ($0.1330 vs $0.1436). **The index build pays back in wall clock and never in cost**: mem2 saves 281 s per alignment on Graviton4 against the 831 s its index took to build, so you are ahead on time from the third alignment on, while the $0.23 build is never earned back by per-run differences of a cent or less.
+**Graviton4 is cheapest per genome for either aligner, and AMD is fastest.** bwa-mem2's x86 margin (about 2×) includes its AVX-512 kernel, which the arm64 build doesn't have. All 148,188,350 records came out identical across the three chips and between the two aligners, once bwa's newer `MQ` tag is set aside. On a fixed box bwa-mem2 is cheaper, but the box is not fixed. On one run (`SRR062634`, table below the fold) it was **1.55× and 1.48× faster on Graviton4 in two attempts, for 3.14× the index**, and the index sets the instance, not just the disk bill. Staging is [tmpfs at half of RAM](../../practices/container-path.md), so the 16.5 GiB index tar needs a 64 GiB box before the aligner's 25.8 GiB peak is counted, where bwa does the job on 32 (this recipe runs `r8g`; `m8g.4xlarge` was not tried). Per result on each tool's cheapest viable box, both writing SAM to disk, both on spawn's task window, **bwa `c8g.4xlarge` $0.1572 ([bwa-samtools](../bwa-samtools/README.md), pre-`.alt`, which runs 7% shorter than ALT-aware) vs bwa-mem2 `r8g.4xlarge` $0.1519 and $0.1602** in two attempts ([windows](../../measurements/bwa-mem2-real/results/billed-windows.txt); the second on spawn 0.178.0, whose CRT stage-in took 14 s, longer only because the aligner ran 27 s longer) — 3% under and 2% over, both inside the 13% between bwa's own two runs below, so **over two runs the tie holds** and the speedup costs nothing (EC2 launch to terminate: $0.1677 vs $0.1691 and $0.1801); on compute alone, ALT-aware, bwa-mem2 is cheaper ($0.1330 and $0.1401 vs $0.1436). **The index build pays back in wall clock and never in cost**: mem2 saved 281 s and 255 s per alignment on Graviton4 against the 831 s and 885 s its index took to build, so you are ahead on time from the third or fourth alignment on, while the $0.23–0.25 build is never earned back by per-run differences of a cent or less.
 
 ## Make it yours
 
@@ -59,16 +59,17 @@ bwa-mem2 mem -t 16 -R '@RG\tID:SRR062634\tSM:HG00096\tPL:ILLUMINA' \
 
 The timer covers the aligner alone, writing SAM to the container disk; nothing compresses on the
 timed path. (An earlier version piped through `gzip -1`, which on the x86 images is BusyBox gzip
-and timed the compressor: 1,114 s recorded on AMD for a 337 s alignment.) n = 1 per cell.
+and timed the compressor: 1,114 s recorded on AMD for a 337 s alignment.) Two attempts per cell,
+2026-10-23 / 2026-12-19; the second is the #124 re-run on spawn 0.178.0, whose stage-in is the CRT client.
 
 | chip | `bwa mem` | **`bwa-mem2 mem`** | speedup | bwa billed $ | **bwa-mem2 billed $** | records, both |
 |---|---|---|---|---|---|---|
-| Graviton4 `r8g` | 789 s | **508 s** (`AVX`) | 1.55× | 0.232 | **0.169** | 48,817,006 |
-| Xeon 6975P-C `r8i` | 1,028 s | 489 s (`AVX512`) | 2.10× | 0.366 | 0.199 | 48,817,006 |
-| EPYC 9R45 `r8a` | 660 s | **332 s** (`AVX512`) | 1.99× | 0.270 | 0.185 | 48,817,006 |
+| Graviton4 `r8g` | 789 / 790 s | **508 / 535 s** (`AVX`) | 1.55× / 1.48× | 0.232 / 0.243 | **0.169 / 0.180** | 48,817,006 |
+| Xeon 6975P-C `r8i` | 1,028 / 1,052 s | 489 / 500 s (`AVX512`) | 2.10× / 2.10× | 0.366 / 0.361 | 0.199 / 0.194 | 48,817,006 |
+| EPYC 9R45 `r8a` | 660 / 664 s | **332 / 333 s** (`AVX512`) | 1.99× / 1.99× | 0.270 / 0.287 | 0.185 / 0.180 | 48,817,006 |
 
 These agree with the whole-genome [measurement](../../measurements/bwa-mem2-real/README.md) to
-within 4% per run (its `SRR062634` rows: 761/495, 1,014/496, 654/337 s), and so do the ratios
+within 4% per run, except Graviton4's second bwa-mem2 at 8% (its `SRR062634` rows: 761/495, 1,014/496, 654/337 s), and so do the ratios
 (1.57×, 2.05×, 1.93× over three runs). Index on disk: bwa 5.26 GiB, bwa-mem2 16.48 GiB. *Billed* is
 EC2 launch to terminate, at the instance's on-demand rate.
 
@@ -81,7 +82,7 @@ EC2 launch to terminate, at the instance's on-demand rate.
 | SAM header | `@SQ` lines > 0 | 3,366, both aligners |
 
 **bwa-mem2 documents output identical to `bwa mem`, so this is an exact assertion rather than a
-band** — and it held on all six runs (one per aligner per chip), against a count that was itself
+band** — and it held on all twelve runs (one per aligner per chip per attempt), against a count that was itself
 [cross-validated by two independent data paths](../bwa-samtools/README.md).
 
 What it does *not* say is that the files are byte-identical: the SAM came out 16,938,011,182
@@ -92,23 +93,24 @@ claim the tool makes here.
 
 ### The index build
 
-`r8g.4xlarge`, 16 threads: **831 s** to produce **17,695,876,677 bytes** against bwa's
+`r8g.4xlarge`, 16 threads: **831 s** (885 s in the second attempt) to produce **17,695,876,677 bytes** against bwa's
 5,644,394,452 — **3.14×**. It ships as one flat `mem2-index.tar`, one
 [staged object for a big intermediate](../../practices/container-path.md), and the consuming task
-untars it. Build once and reuse: at 831 s plus $0.23 it is not something to repeat
+untars it. Build once and reuse: at 831–885 s plus $0.23–0.25 it is not something to repeat
 per sample.
 
 A detail worth knowing before you expect x86 numbers here: bioconda's x86 bwa-mem2 ships
 `bwa-mem2.avx512bw`, `.avx2`, `.avx`, `.sse42` and `.sse41` binaries and dispatches on CPU features at run time.
-The arm64 build ships **one** binary — there is no AVX to dispatch to. The 1.55× above is therefore
+The arm64 build ships **one** binary — there is no AVX to dispatch to. The 1.48–1.55× above is therefore
 what bwa-mem2's re-engineering buys *without* its x86 vector kernels, which is the number that
 matters on Graviton and is not the number its README quotes.
 
 ### Run-to-run variance
 
 Earlier Graviton4 runs (through `gzip`, n = 2) put bwa at 817 and 927 s, 13% apart, and bwa-mem2
-at 542 and 529 s. The table above is n = 1 per chip; the record count is identical on every run,
-so the spread is timing, not science.
+at 542 and 529 s. The table's second attempt moved Graviton4's bwa-mem2 by 5% (508 → 535 s) and
+every other cell by 2.3% or less; the record count is identical on every run, so the spread is
+timing, not science.
 
 ### Pins
 
@@ -142,8 +144,9 @@ the digest is the pin. The index was rebuilt on x86 from the same staged referen
 The cross-implementation identity holds on x86 as well: the dispatched AVX-512 kernel and the
 arm64 build give the same record count as `bwa mem` on either chip. The x86 package ships five
 kernels (`.avx`, `.avx2`, `.avx512bw`, `.sse41`, `.sse42`). The SAM is byte-for-byte the same
-size on all three chips; the index tar differs from arm64 only because bioconda's x86 images use
-BusyBox `tar`, the ARM images GNU's.
+size on all three chips; the index tar differs from arm64 in size only because bioconda's x86 images use
+BusyBox `tar`, the ARM images GNU's. Its bytes are not stable even on one chip: the two Graviton4 builds'
+tars are the same size and differ (server-side CRC64NVME), because tar records file times.
 
 ### Run + verify
 
@@ -158,5 +161,8 @@ Expect both `smoke-check.txt` files to report `sam_records 48817006` and
 `alt_contigs_read 3171`, and bwa-mem2's to report `version 2.2.1`. The SAM goes to `/var/tmp`
 (container disk, `disk_gib`), not the half-RAM tmpfs that holds the staged inputs. The checks run inside the tasks; the bucket listing is the second half,
 because [stage-out happens even when a command fails](../../practices/container-path.md).
+
+The index goes to `inputs/bwa-mem2/r2/` (`inputs-x86_64/`, `inputs-amd/` likewise): the build one level up
+is what [bwa-mem2-real](../../measurements/bwa-mem2-real/README.md) pins, and the bucket keeps no versions.
 
 </details>

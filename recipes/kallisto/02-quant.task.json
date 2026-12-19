@@ -16,7 +16,7 @@
   },
   "inputs": [
     {
-      "source": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/kallisto.idx",
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/r2/kallisto.idx",
       "destination": "/tmp/kallisto.idx"
     },
     {
@@ -28,18 +28,22 @@
       "destination": "/tmp/ERR188026_2.fastq.gz"
     },
     {
-      "source": "s3://${COOKBOOK_BUCKET}/runs/salmon/r1/quant-c8g-16t.sf",
+      "source": "s3://${COOKBOOK_BUCKET}/runs/salmon/r2/quant-c8g-16t.sf",
       "destination": "/tmp/salmon_quant.sf"
     }
   ],
   "outputs": [
     {
       "source": "/tmp/smoke-check.txt",
-      "destination": "s3://${COOKBOOK_BUCKET}/runs/kallisto/r1/smoke-check.txt"
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/kallisto/r2/smoke-check.txt"
     },
     {
       "source": "/tmp/abundance.tsv",
-      "destination": "s3://${COOKBOOK_BUCKET}/runs/kallisto/r1/abundance.tsv"
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/kallisto/r2/abundance.tsv"
+    },
+    {
+      "source": "/tmp/quant.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/kallisto/r2/quant.log"
     }
   ],
   "lifecycle": {

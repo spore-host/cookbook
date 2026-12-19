@@ -2,18 +2,18 @@
 tool: fastp
 tool_version: 1.3.6
 image: quay.io/aarchbio/fastp@sha256:061ee7c6b8e5af265dfed6f25c51e482e3bb403c51f167561405010e5c5f632a
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-18
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/fastp@sha256:cbbe2402b6b6704df470d7d77dcb498eefd5bcd01f4c38be0ec69899e79ac134
-spawn_version: 0.111.4
-last_verified: 2026-10-01
+spawn_version: 0.178.0
+last_verified: 2026-12-18
 ---
-# fastp — QC and trim a complete 48M-read run in 36 seconds
+# fastp — QC and trim a complete 48M-read run in 35 seconds
 
 Filters and trims the whole SRR062634 run (4.83 Gbp) and balances its books exactly. For anyone putting read QC in front of an aligner.
 
-> **The compute is free; the staging is what you pay for.** 36 s of fastp sits in a 162 s billed
+> **The compute is free; the staging is what you pay for.** 35 s of fastp sits in a 168 s billed
 > window, and the box is chosen by RAM, not cores — see below before you rent a big one.
 
 ## Run it
@@ -40,13 +40,14 @@ by read length or depth; both move the staging footprint, which is the thing tha
 
 ## Shape, size, cost
 
-`m8g.2xlarge` (8 vCPU, 32 GiB): **36 s of fastp in a 162 s billed window, $0.0162.**
+`m8g.2xlarge` (8 vCPU, 32 GiB): **35 s of fastp in a 168 s billed window, $0.0168** (2026-12-18). Spawn's CRT copy
+([spawn#1256](https://github.com/spore-host/spawn/issues/1256)) cut stage-in from 9 s to 4 s; Docker install and the task's own hashing fill the rest.
 
 **Size by RAM, and the reason is counter-intuitive.** Input (3.6 GiB) and output (~3.4 GiB) sit in
 tmpfs *together* — a measured **7,154 MB peak** — and tmpfs is
 [half of RAM](../../practices/container-path.md), so ≥16 GiB of tmpfs means ≥32 GiB of RAM. On `c8g`
 the only 32 GiB box is `4xlarge`, which drags along 8 more vCPU than fastp needs, at $0.6381/hr; `m8g.2xlarge`
-has the same 32 GiB for **$0.3590**. Measured both: **$0.0273 on `c8g.4xlarge` at 16 threads against
+has the same 32 GiB for **$0.3590**. Measured both (2026-10): **$0.0273 on `c8g.4xlarge` at 16 threads against
 $0.0162 on `m8g.2xlarge` at 8 — 41% cheaper for 5 s slower** — and 39% on AMD, 33% on Intel (`m8a.2xlarge` $0.0176, `m8i` $0.0199). Reading the core count right would still
 have picked the wrong box, because the binding resource was never compute ([measurement](../../measurements/fastp-real/README.md)).
 
@@ -119,7 +120,7 @@ cosign-signed, so the digest is the pin). Same staged reads (sha256 `01b9c92f…
 
 The whole 8-thread QC report matches bit for bit, quality curves and duplication histogram
 included. `fastp.html` differs only in the two report timestamps; `smoke-check.txt` only in wall
-time and the tmpfs high-water mark (7,154 vs 7,201 MB).
+time and the tmpfs high-water mark (7,069 vs 7,140 MB).
 
 ### Run + verify
 

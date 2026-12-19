@@ -53,6 +53,13 @@ spawn task run --spec measurements/quant-depth/02-salmon-sub-and-compare.task.js
 The subset is the first 200,000 pairs of the same FASTQs, cut with `awk 'NR<=800000'` rather than
 `head` — `head` closes the pipe early, SIGPIPEs `zcat`, and under `pipefail` kills the task.
 
+The two specs read the `r1` objects in [pins.sha256](pins.sha256): `inputs/kallisto/kallisto.idx`,
+`runs/kallisto/r1/abundance.tsv`, `runs/salmon/r1/quant-c8g-16t.sf` and `salmon-index.tar`. Since 2026-12-19 the
+two `make run` lines above write `inputs/kallisto/r2/` and `runs/{salmon,kallisto}/r2/` instead, so that the
+pinned bytes are never overwritten. That re-run reproduced both full-depth tables byte for byte (server-side
+CRC64NVME equal to the pinned `r1` objects), but not the two indexes, whose builds are not byte-stable, so in a
+clean account these specs still need the `r1` objects; pointing them at `r2` would be a pin swap.
+
 ## Caveats
 
 n = 1 per cell; both quantifiers are deterministic given fixed threads, so repetition buys nothing.
