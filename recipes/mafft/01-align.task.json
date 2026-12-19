@@ -36,6 +36,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/mafft/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/mafft.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/mafft/r1/mafft.log"
     }
   ],
   "lifecycle": {
