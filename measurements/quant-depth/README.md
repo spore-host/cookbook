@@ -46,6 +46,7 @@ the stability above than it was by the single figure. The figure itself should n
 export AWS_PROFILE=aws COOKBOOK_BUCKET=<your bucket>
 make run RECIPE=salmon      # full-depth salmon table
 make run RECIPE=kallisto    # full-depth kallisto table + its own cross-check
+bash measurements/quant-depth/stage-inputs.sh "$COOKBOOK_BUCKET"   # the four objects below, each against its pin
 spawn task run --spec measurements/quant-depth/01-kallisto-sub.task.json --wait
 spawn task run --spec measurements/quant-depth/02-salmon-sub-and-compare.task.json --wait
 ```
@@ -56,9 +57,11 @@ The subset is the first 200,000 pairs of the same FASTQs, cut with `awk 'NR<=800
 The two specs read the `r1` objects in [pins.sha256](pins.sha256): `inputs/kallisto/kallisto.idx`,
 `runs/kallisto/r1/abundance.tsv`, `runs/salmon/r1/quant-c8g-16t.sf` and `salmon-index.tar`. Since 2026-12-19 the
 two `make run` lines above write `inputs/kallisto/r2/` and `runs/{salmon,kallisto}/r2/` instead, so that the
-pinned bytes are never overwritten. That re-run reproduced both full-depth tables byte for byte (server-side
-CRC64NVME equal to the pinned `r1` objects), but not the two indexes, whose builds are not byte-stable, so in a
-clean account these specs still need the `r1` objects; pointing them at `r2` would be a pin swap.
+pinned bytes are never overwritten. The two index pins are this account's builds, and a rebuilt index differs
+in bytes, but that re-run's rebuilds left both full-depth tables byte-identical (salmon's `quant.sf` and
+kallisto's Graviton4 `abundance.tsv`, server-side sha256 equal to the pins), so the science is unchanged.
+[`stage-inputs.sh`](stage-inputs.sh) copies any missing `r1` object from `r2`, has S3 hash all four, and
+tells you which pin to change when your bytes differ.
 
 ## Caveats
 

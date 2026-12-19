@@ -20,7 +20,7 @@
       "destination": "/tmp/chr20.fa"
     },
     {
-      "source": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/r2/hifi.chr20.fq.gz",
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/hifi.chr20.fq.gz",
       "destination": "/tmp/hifi.chr20.fq.gz"
     }
   ],

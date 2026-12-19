@@ -18,11 +18,23 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 P="$BUCKET/inputs/bwa-mem2-real"
 R=GRCh38_full_analysis_set_plus_decoy_hla.fa
 
-for f in "inputs/bwa-real/$R.bwt" "inputs/bwa-real/$R.alt" inputs/bwa-real/SRR062634_1.filt.fastq.gz \
-         inputs/bwa-mem2/mem2-index.tar; do
+for f in "inputs/bwa-real/$R.bwt" "inputs/bwa-real/$R.alt" inputs/bwa-real/SRR062634_1.filt.fastq.gz; do
   aws s3 ls --region "$REGION" "$BUCKET/$f" > /dev/null \
     || { echo "missing $BUCKET/$f -- stage measurements/bwa-real and recipes/bwa-mem2 first" >&2; exit 1; }
 done
+# 02-mem2 reads inputs/bwa-mem2/mem2-index.tar, the build index.sha256 pins. Since 2026-12-19 the recipe
+# writes its build to inputs/bwa-mem2/r2/ instead (#127), so that pinned object is never overwritten. In
+# a bucket without the first, copy the second into place, server-side (17.7 GB, nothing downloaded). A
+# rebuilt index differs in bytes, so collect.sh compares what every box hashed with index.sha256 and
+# says when to re-pin.
+IDX="$BUCKET/inputs/bwa-mem2/mem2-index.tar"
+if ! aws s3 ls --region "$REGION" "$IDX" > /dev/null 2>&1; then
+  aws s3 ls --region "$REGION" "$BUCKET/inputs/bwa-mem2/r2/mem2-index.tar" > /dev/null \
+    || { echo "missing $BUCKET/inputs/bwa-mem2/r2/mem2-index.tar -- stage recipes/bwa-mem2 first" >&2; exit 1; }
+  echo "copying recipes/bwa-mem2's index from inputs/bwa-mem2/r2/ to $IDX (server-side, 17.7 GB)"
+  aws s3 cp --only-show-errors --region "$REGION" "$BUCKET/inputs/bwa-mem2/r2/mem2-index.tar" "$IDX"
+  echo "note: this is your build, not the one index.sha256 pins; collect.sh will ask you to re-pin"
+fi
 for run in SRR062635 SRR062641; do
   for m in 1 2; do
     f=${run}_$m.filt.fastq.gz

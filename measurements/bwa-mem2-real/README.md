@@ -16,7 +16,7 @@ the shape changes.
 
 ```sh
 export AWS_PROFILE=aws B=$COOKBOOK_BUCKET N=$(date +%s)
-bash stage-inputs.sh $B                     # 2 runs server-side from RODA + the scripts
+bash stage-inputs.sh $B                     # 2 runs server-side from RODA + the scripts (+ the index, if missing)
 for a in arm64 x86_64 amd; do
   for s in $(python3 ../../scripts/spec_arch.py bwa-mem2 $a $B $N 01-bwa.task.json 02-mem2.task.json); do
     spawn task run --spec "$s" --wait       # bwa, then bwa-mem2 against bwa's output on the same chip
@@ -28,6 +28,11 @@ bash collect.sh $B $N                       # results/<chip>/<tool>/ and results
 `mkspec.py` writes the two arm64 specs, which pin `align.sh`, `lib.sh` and `sample.tsv` by sha256.
 The bwa index is the one RODA publishes, and the bwa-mem2 index is `recipes/bwa-mem2`'s 00-index
 tar. Every chip reads the same bytes, and `collect.sh` checks each input's sha256 on all three.
+[`index.sha256`](index.sha256) pins this account's build of that tar. A rebuilt index differs in bytes
+(the recipe's 2026-12-19 rebuild, now written to `inputs/bwa-mem2/r2/`, is the same size and different),
+and the recipe's rebuilds wrote the same 48,817,006 records on all three chips, so the science is
+unchanged. In a fresh bucket `stage-inputs.sh` copies your build to the path `02-mem2` reads, and
+`collect.sh` tells you to re-pin.
 
 ## Results
 

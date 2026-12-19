@@ -18,14 +18,18 @@ quantifiers on identical input.
 `fastq_md5` ([`reads.md5`](reads.md5)) and checked on every box. The cDNA is Ensembl release 116,
 pinned by Ensembl's `CHECKSUMS` when salmon-real staged it. The index is the one `recipes/kallisto`
 builds from that cDNA (931,285,390 bytes, sha256 `424b0343…`), hashed on every box; the check asserts
-all three chips read the same file. The salmon and RSEM outputs the check compares against are pinned
+all three chips read the same file. That pin is this account's build: a rebuilt index differs in bytes
+(the recipe's 2026-12-19 rebuild, now written to `inputs/kallisto/r2/`, is 931,291,614), and that rebuild
+left the recipe's Graviton4 `abundance.tsv` byte-identical, so the science is unchanged. In a fresh bucket
+[`stage-inputs.sh`](stage-inputs.sh) copies your build to the path the spec reads, and
+[`collect.sh`](collect.sh) tells you to re-pin. The salmon and RSEM outputs the check compares against are pinned
 in [`siblings.sha256`](siblings.sha256).
 
 ## Run it
 
 ```sh
 export AWS_PROFILE=aws B=<your bucket>
-bash measurements/kallisto-real/stage-inputs.sh "$B"     # scripts only; reads, cDNA and index are already staged
+bash measurements/kallisto-real/stage-inputs.sh "$B"     # the scripts; reads and cDNA are already staged, and the index is copied into place if missing
 for a in arm64 x86_64 amd; do
   spawn task run --wait --spec "$(python3 scripts/spec_arch.py kallisto $a "$B" r1 measurements/kallisto-real/02-quant.task.json)"
 done

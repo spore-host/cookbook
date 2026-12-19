@@ -18,11 +18,11 @@
   "outputs": [
     {
       "source": "/tmp/hifi.chr20.fq.gz",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/r2/hifi.chr20.fq.gz"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/hifi.chr20.fq.gz"
     },
     {
       "source": "/tmp/prep-check.txt",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/r2/prep-check.txt"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/minimap2/prep-check.txt"
     }
   ],
   "lifecycle": {
