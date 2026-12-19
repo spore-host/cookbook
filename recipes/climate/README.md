@@ -4,10 +4,10 @@ tool_version: "0.9.2"
 env: climate
 image: quay.io/aarchsci/climate@sha256:5b3d840e79eabaa222b8766f08e998dea87313696da6cafd8a9740cde69b9ac7
 env_x86_64: climate-60e8dca4df0d
-spawn_version: 0.115.0
-last_verified: 2026-10-03
-last_verified_x86_64: 2026-10-17
-last_verified_amd: 2026-10-18
+spawn_version: 0.178.0
+last_verified: 2026-12-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 ---
 # xESMF (climate env) — conservative regridding between global grids
 
@@ -38,7 +38,7 @@ Deterministic — **nothing is determinism scaffolding**. **Leave the fixture:**
 
 ## Shape, size, cost
 
-One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02 — retightened from the first real run (10m → 5m, $0.03 → $0.02). Measured phase split: stage-in of the 7 MB netCDF **1 s**, Docker install **46 s**, image pull **75 s**, reader + regrid + calc **5 s**. Provisioning is 96% of the 127 s window ([why](../../practices/what-this-does-not-cover.md)), so **these timings are not compute cost** ([layout](../../patterns/layout-and-effective-cost.md)).
+One task, `c8g.large` (2 vCPU / 4 GiB), TTL 5m, cap $0.02 — retightened from the first real run (10m → 5m, $0.03 → $0.02). Measured phase split: stage-in of the 7 MB netCDF **1 s**, Docker install **40 s**, image pull **81 s**, reader + regrid + calc **4 s**. Provisioning is 97% of the 125 s window ([why](../../practices/what-this-does-not-cover.md)), so **these timings are not compute cost** ([layout](../../patterns/layout-and-effective-cost.md)).
 
 ## Which box — [measured](../../measurements/climate-real/README.md) (all 8,760 hours of 2023 ERA5 2 m temperature, 0.25°, 8 threads)
 
