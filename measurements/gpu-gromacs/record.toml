@@ -523,6 +523,105 @@ results = "results/tradeoff/cpu-c8g2"
 note = "status: FAIL reason: no-gmx-on-path on the aarchsci md image; kept as a failure (README)"
 
 # --- checks --------------------------------------------------------------------------------------
+# --- December 2026, B1 canary (#125): spawn task run, conda-forge GROMACS 2026.3 CUDA lock -------
+# Dates here are UTC (the completion records), not the PDT of the September rows above.
+[[dataset]]
+id = "the September box rebuilt once by B1 C0 with conda-forge GROMACS 2026.3 (mpi_openmpi_cuda): inputs/gpu-gromacs/spc21087.tpr and spc21087-fs016.tpr"
+tier = "built"
+pins = "results/b1-c0-container/tpr.sha256"
+note = "gmx solvate -cs spc216 -box 6 6 6 + grompp of September's .mdp at nsteps = 200000; the fs016 tpr adds fourier-spacing = 0.16, the step-0 control"
+
+[[run]]
+id = "b1-c0-l4-container"
+instance = "g6.2xlarge"
+purpose = "diagnostic"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 21087, steps = 200000 }
+run_outcome = "failed"
+results = "results/b1-c0-container"
+note = "the GPU was never usable in the container (--gpus all, no --privileged): nvidia-smi 'Failed to initialize NVML: Unknown Error' at the first call, about 65 s after container start (after the 60 s offline install), and 43 s later at the end; mdrun 'GPU detection failed: no CUDA-capable device is detected'. No gpu table: nothing ran on a GPU. It did build and stage the tpr"
+
+[[run]]
+id = "b1-c0-l4-privileged-a1"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "a1"
+variant = "fallback (i): host command, docker run --privileged --gpus all; AZ unpinned"
+results = "results/b1-c0-privileged-no-capacity/spawn-errors.txt"
+note = "launched 00:56:08Z; InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b1-c0-l4-privileged-a2"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "a2"
+variant = "fallback (i); placement.availability_zone = us-west-2c, where C0 had placed"
+results = "results/b1-c0-privileged-no-capacity/spawn-errors.txt"
+note = "launched 00:57:14Z; 'We currently do not have sufficient g6.2xlarge capacity in the Availability Zone you requested (us-west-2c) ... by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d.'"
+
+[[run]]
+id = "b1-c0-l4-privileged-a3"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "a3"
+variant = "fallback (i); AZ unpinned, after C1"
+results = "results/b1-c0-privileged-no-capacity/spawn-errors.txt"
+note = "launched 01:04:16Z; InsufficientInstanceCapacity: Insufficient capacity. The last attempt (no retry loop)"
+
+[[run]]
+id = "b1-c1-c8a-same-binary"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline: the C0 lock, run on a GPU-less box"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 21087, steps = 200000 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 158.2
+wall_basis = "date +%s.%N around mdrun (-nb cpu -pme cpu -update cpu -resethway)"
+avg_cores = 15.82
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 221.428
+results = "results/b1-c1/smoke-check.txt"
+note = "same binary CPU-only: 'GPU detection failed: No valid CUDA driver found', CUDA driver 0.0, 200001 steps; runs AVX2_256 on an AVX-512 box (the package ships no AVX_512 binary, nor does the CPU twin's)"
+
 [[check]]
 id = "gpu-runs-complete"
 claim = "GROMACS refuses explicit GPU tasks it cannot run, so a completed run is evidence the offload happened."
@@ -573,7 +672,118 @@ observed = "status: OK on the ten CPU boxes; cpu-c8g and cpu-c8g2 status: FAIL r
 outcome = "pass"
 across_chips = "n/a"
 
+[[check]]
+id = "b1-gpu-persists"
+claim = "the GPU persists past 60 s"
+kind = "sentinel"
+bound = ">= 60 nvidia-smi samples, 0 NVML error lines, >= 60 s of mdrun; nvidia-smi -L lists GPU 0 at start and end"
+observed = "container path: Failed to initialize NVML: Unknown Error at the first call and at the last, 43 s apart, with 0 samples. Fallback: not placed"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-offload-quoted"
+claim = "md.log quotes the offload lines"
+kind = "offload"
+bound = "md.log: a 'GPU selected' line, PME and the update 'on the GPU'"
+observed = "mdrun refused: GPU detection failed: no CUDA-capable device is detected"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-driver-captured"
+claim = "the driver is captured"
+kind = "sentinel"
+bound = "nvidia-smi driver_version, a version number"
+observed = "nvidia-smi could not initialise; GROMACS read CUDA driver: 13.50 (the driver's CUDA API level); the in-task check passed falsely on the NVML error line"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-bucket-check"
+claim = "the bucket check passes"
+kind = "sentinel"
+bound = "every declared output in the bucket after the task"
+observed = "C0: all 29 run objects and both tprs. C1: 14 of 14"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-c1-completes-cpu-only"
+claim = "completes CPU-only"
+kind = "sentinel"
+bound = "rc 0; 200,001 steps; no `GPU selected` line"
+observed = "rc 0, 200001 steps; GPU detection failed: No valid CUDA driver found, CUDA driver: 0.0"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-c1-same-build"
+claim = "same build as C0"
+kind = "pin"
+bound = "conda-meta holds `gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0`"
+observed = "gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-c1-atoms"
+claim = "atoms conserved"
+kind = "identity"
+bound = "`cpu.gro` 21,087"
+observed = "21087"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-c1-temperature"
+claim = "temperature"
+kind = "band"
+bound = "280–330 K (a path band)"
+observed = "300.019 K"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-step0-control"
+claim = "step-0 control"
+kind = "band"
+bound = "fourier-spacing 0.12 → 0.16 moves Epot by more than 1e-5"
+observed = "7.869e-05"
+outcome = "pass"
+across_chips = "n/a"
+
 [[upstream]]
 ref = "spawn#601"
 role = "blocker"
 note = "spawn task run cannot provision a GPU AMI; every GPU row is spawn launch on the DLAMI"
+
+[[upstream]]
+ref = "spawn#1756"
+role = "cited"
+note = "task run --dry-run omits --gpus all without resources.gpus; reproduced on 0.178.0 for a pinned g6.2xlarge, so every B1 GPU spec sets resources.gpus = 1"
+
+[[trap]]
+id = "task-run-container-gpu-unusable"
+scope = "platform"
+symptom = "Failed to initialize NVML: Unknown Error (nvidia-smi in the container); GROMACS: GPU detection failed: no CUDA-capable device is detected, then 'Inconsistency in user input: Update task can not run on the GPU ... Compatible GPUs must have been found.'"
+blames = "the user's mdrun flags (-update gpu)"
+cause = "not established. spawn task run's container gets --gpus all and no --privileged or CDI option (pkg/taskproto/wrapper.go:590-593, :668); libcuda is mounted (GROMACS read CUDA driver: 13.50) but no device is usable by the first GPU call, ~65 s after container start. September's launch-path containers lost the GPU ~2 s in until --privileged"
+fix = "unverified on spawn 0.178.0: a host-command task running docker run --privileged --gpus all (b1_c0_host.sh, the #125 plan's fallback (i)) could not be placed for capacity"
+cost = "one g6.2xlarge run, 242 s, $0.0657"
+
+[[trap]]
+id = "nvml-error-on-stdout"
+scope = "method"
+symptom = "nvidia-smi --query-gpu=driver_version --format=csv,noheader prints 'Failed to initialize NVML: Unknown Error' on stdout"
+blames = "nothing: a non-empty-string check passes on it"
+cause = "nvidia-smi reports an NVML failure on stdout, so the error line is what a capture of its output holds"
+fix = "require a version pattern (^[0-9]+\\.[0-9]+), not a non-empty string"
+
+[[trap]]
+id = "gromacs-cuda-toolkit-krb5"
+scope = "image"
+symptom = "nothing provides __glibc >=2.38 needed by lammps-2025.07.22-cuda129_py311_h0dab30e_mpi_openmpi_7 (the md env solved for linux-64 with gromacs=*=mpi_openmpi_cuda*)"
+blames = "glibc, and lammps"
+cause = "gromacs 2026.3 mpi_openmpi_cuda depends on cuda-toolkit >=12.9,<13, whose nsight-compute 2025.2 pins krb5 <1.22; libcurl >=8.21 (libnetcdf 4.10.1 for ambertools 26.0, lammps cuda129 directly) needs krb5 >=1.22.2"
+fix = "lock_env_x86.py --drop ambertools --drop lammps for the GROMACS CUDA variant; LAMMPS cuda129 solves on its own (249 packages) and needs a separate lock"
