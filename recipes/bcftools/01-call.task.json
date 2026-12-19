@@ -56,6 +56,10 @@
     {
       "source": "/tmp/concordance.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/bcftools/r1/concordance.txt"
+    },
+    {
+      "source": "/tmp/bc.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/bcftools/r1/bc.log"
     }
   ],
   "lifecycle": {
