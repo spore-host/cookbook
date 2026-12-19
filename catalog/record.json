@@ -70910,11 +70910,11 @@
   },
   "bcftools": {
    "inputs": "stage: bcftools, bwa-samtools, gatk4",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-30",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bcftools-real"
@@ -70928,7 +70928,7 @@
      "quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bcftools@sha256:8171fe74464620a0585cc8998fd9bacbfc04480ac5571229f22f390ecfd5658e",
@@ -71010,11 +71010,11 @@
   },
   "bismark": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bismark-real"
@@ -71034,7 +71034,7 @@
      "quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bismark@sha256:1bdd5895c5b9b458f8f4c1a19fd1b177f3ffab951262c37c543f2ce767150302",
@@ -71164,11 +71164,11 @@
   },
   "bowtie2": {
    "inputs": "run: bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-19",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/bowtie2-real"
@@ -71182,7 +71182,7 @@
      "quay.io/biocontainers/bowtie2@sha256:d568130f2f569f7ea2e2453e5f22e82d960d644b9a533b74f8ac737da6faf556"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bowtie2@sha256:a6807f0611a1c276235f47d175471ebbaec863aa751a0c3771c324be57d8fc59",
@@ -72177,7 +72177,7 @@
   },
   "fastp": {
    "inputs": "stage: bwa-mem2, bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-10-28",
    "last_verified": {
     "amd": "2026-10-18",
     "arm64": "2026-10-01",
@@ -73671,10 +73671,10 @@
   },
   "mafft": {
    "inputs": "stage · run: hmmer",
-   "last_updated": "2026-10-18",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "arm64": "2026-10-02",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-18",
+    "x86_64": "2026-12-18"
    },
    "measurements": [
     "measurements/mafft-real"
@@ -73688,7 +73688,7 @@
      "quay.io/biocontainers/mafft@sha256:b8ccc402a9156868fefda5caa8693f847b47dcc69aae848557f7115850e60790"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/mafft@sha256:f23e4545b6c186ffa31ebbb0a70a051c06ff3e7dcc91853e84f6eced74fa3df9",
@@ -73754,11 +73754,11 @@
   },
   "mash": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/mash-real"
@@ -73772,7 +73772,7 @@
      "quay.io/biocontainers/mash@sha256:5ec679a567729361c247addb9725a7b2de4aa3697d2c7220a58b01921fe5e953"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/mash@sha256:abad0c5f4d3365661ffc5533bc6eb5f1bd07d773ea61b1abd1bfc00c1df813fe",
@@ -74323,10 +74323,10 @@
   },
   "muscle": {
    "inputs": "run: mafft",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "arm64": "2026-10-02",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/muscle-real"
@@ -74340,7 +74340,7 @@
      "quay.io/biocontainers/muscle@sha256:d8a60b266ec5ff7c3be76e2ed3ffb8d42cb4ecc882d5d6e0af6d5c54a428bcdb"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/muscle@sha256:ecfe0f7405a5e3e1237b93202c35bd984aab96e1a3466ef64a6fd0a3b7d5c2e4",
@@ -74602,11 +74602,11 @@
   "openbabel-pdbfixer": {
    "env": "comp-chem",
    "inputs": "run: rdkit",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/openbabel-pdbfixer-real"
@@ -74620,7 +74620,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -76080,11 +76080,11 @@
   "rdkit": {
    "env": "comp-chem",
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-17",
-    "x86_64": "2026-10-17"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rdkit-real"
@@ -76098,7 +76098,7 @@
      "env_lock": "envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock"
     }
    },
-   "spawn_version": "0.130.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d",
@@ -76369,11 +76369,11 @@
   },
   "rsem": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/rsem-real"
@@ -76389,7 +76389,7 @@
      "quay.io/biocontainers/rsem@sha256:05b9a0be934d1ac7fe894d965fbe45deff8d4fb1bbbfddb31b339541116b7420"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/rsem@sha256:76f449f796624084750956f93d40cc50e59184990e7fd82e36fed2837dd40847",
@@ -76966,11 +76966,11 @@
   },
   "sourmash": {
    "inputs": "run: mash",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-10-01",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/sourmash-real"
@@ -76984,7 +76984,7 @@
      "quay.io/biocontainers/sourmash@sha256:cf32bc7e7039340772184a79333a88d7988a2213a1209716b6e11977fa0d6719"
     ]
    },
-   "spawn_version": "0.111.4",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/sourmash@sha256:29733e7ac937dd17d8c7b84130f36b41da1a33f02abab0b2276c92c2683abd10",
@@ -77221,11 +77221,11 @@
   },
   "structural-variants": {
    "inputs": "stage",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/structural-variants-real"
@@ -77247,7 +77247,7 @@
      "quay.io/biocontainers/manta@sha256:48d0c2464fa0129935438c5cddec5f67c4b3d65e8f7a647f95164ee51662cc70"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/bwa@sha256:19f0eceab80740b821be7ada082d4434acf778912aac658dd1b4c6692dd2e9ba",
@@ -77464,11 +77464,11 @@
   },
   "transcript-assembly": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "amd": "2026-10-18",
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "amd": "2026-12-19",
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/transcript-assembly-real"
@@ -77488,7 +77488,7 @@
      "quay.io/biocontainers/stringtie@sha256:221523fd04f7ffaf76e78617cbb6069e002ee0f16b0068c3033e4bb0869014ee"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/hisat2@sha256:5a967484d6a941ddaba4b57f88ff892a579e0a18cd8c305b45cf9f49bacf10e8",
@@ -77560,10 +77560,10 @@
   },
   "variant-annotation": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
-    "arm64": "2026-09-22",
-    "x86_64": "2026-10-13"
+    "arm64": "2026-12-19",
+    "x86_64": "2026-12-19"
    },
    "measurements": [
     "measurements/variant-annotation-real"
@@ -77581,7 +77581,7 @@
      "quay.io/biocontainers/ensembl-vep@sha256:fde86b9f4fc1c4b816c7c124d995a664d1711c7513f83920418afdd1fc2bbffa"
     ]
    },
-   "spawn_version": "0.111.1",
+   "spawn_version": "0.178.0",
    "specs": [
     {
      "container": "quay.io/aarchbio/snpeff@sha256:2183d4c0c4a11d58aa6c4cc5939ca26359fa07ba8e444ac4b9de297257eccf3a",
