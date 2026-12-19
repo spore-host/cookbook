@@ -6,15 +6,15 @@ images:
   - quay.io/aarchbio/samtools@sha256:1191739637fb6f46ef97c02b28f693b25ca3ca61f90e1337f349b7b7cc0be4f7
   - quay.io/aarchbio/stringtie@sha256:e0eb6ef15f2c8d329c3b24381b7614b80e97f056dece5fbd2f4ec2f6121b6964
   - quay.io/aarchbio/gffcompare@sha256:9674f300816f52f289453f514c14ebcc8dd6ab1361b2f29ac1c1b283e66e3547
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/gffcompare@sha256:2a8868cca6c21b413a83a5f16299ec0e3bcd86dcc31a218d7da921640f5f2175
   - quay.io/biocontainers/hisat2@sha256:dd9d15d12d46a3c49e7aa1cbf12cf49b2f80b54483fea1756b3fda4dde67e385
   - quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561
   - quay.io/biocontainers/stringtie@sha256:221523fd04f7ffaf76e78617cbb6069e002ee0f16b0068c3033e4bb0869014ee
-spawn_version: 0.111.1
-last_verified: 2026-09-22
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Transcript assembly — a gene reassembled from its own spliced reads
 

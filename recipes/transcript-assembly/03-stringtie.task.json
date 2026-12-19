@@ -48,6 +48,10 @@
     {
       "source": "/tmp/smoke-check-stringtie.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/smoke-check-stringtie.txt"
+    },
+    {
+      "source": "/tmp/st.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/st.log"
     }
   ],
   "lifecycle": {

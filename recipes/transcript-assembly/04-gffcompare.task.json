@@ -36,6 +36,10 @@
     {
       "source": "/tmp/smoke-check.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/gffcmp.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/transcript-assembly/r1/gffcmp.log"
     }
   ],
   "lifecycle": {
