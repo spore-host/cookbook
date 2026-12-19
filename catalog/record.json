@@ -74441,7 +74441,7 @@
   },
   "minimap2": {
    "inputs": "stage: gatk4, minimap2 · run: bwa-samtools",
-   "last_updated": "2026-12-18",
+   "last_updated": "2026-12-19",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
