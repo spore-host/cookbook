@@ -23,11 +23,15 @@
   "outputs": [
     {
       "source": "/tmp/mem2-index.tar",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/mem2-index.tar"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/r2/mem2-index.tar"
     },
     {
       "source": "/tmp/index-check.txt",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/index-check.txt"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/r2/index-check.txt"
+    },
+    {
+      "source": "/tmp/idx.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/bwa-mem2/r2/idx.log"
     }
   ],
   "lifecycle": {
