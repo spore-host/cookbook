@@ -107,10 +107,15 @@ from `s3://cookbook-942542972736-us-west-2/{runs,inputs}/gpu/`.
 
 ## December 2026, B1 canary (#125): conda-forge's CUDA build under `spawn task run`
 
-**The gate before B2 did not pass.** On the container path the GPU was never usable, and the
-fallback could not be placed: `g6.2xlarge` was refused for capacity three times. C1 did pass: the
-CUDA build runs CPU-only, so B2's GROMACS CPU legs can be the same binary. 2026-12-19 (UTC), spawn
-0.178.0, us-west-2, on-demand, $0.1445 spent of B1's $1.70.
+**On the retry, the privileged fallback met the gate, with one failed check.** On the container
+path the GPU was never usable. The fallback, a host-command task that runs `docker run
+--privileged` itself, was refused for `g6.2xlarge` capacity a fourth time. It then placed on
+`g6.4xlarge`, the same L4 with 16 vCPU instead of 8, and ran the CUDA build on the card at
+**925.497 ns/day**. Its two unprivileged probes saw the GPU at container start and lost it 13–14 s
+later, one second after a host systemd reload. One scripted check failed: its window was sized
+too short. C1 passed: the CUDA build runs CPU-only, so B2's GROMACS CPU legs can be the same
+binary. C2 was refused again. 2026-12-19 (UTC), spawn 0.178.0, us-west-2, on-demand, $0.2540
+spent of B1's $1.70.
 
 **What ran.** GROMACS 2026.3 `mpi_openmpi_cuda_h56f47eb_0` from
 [`md-f7ed8789d24e-cuda129-gromacs`](../../envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock):
@@ -142,9 +147,10 @@ with no local copy. The lock went up last.
 | task | spec | instance | outcome | EC2 window | $ |
 |---|---|---|---|---|---|
 | C0 | [`b1-c0.task.json`](b1-c0.task.json): container, `--gpus all` | `g6.2xlarge`, us-west-2c | **failed**: the GPU was never usable | 242 s | 0.0657 |
-| C0, fallback (i) | [`b1-c0-privileged.task.json`](b1-c0-privileged.task.json): host command, `docker run --privileged` | `g6.2xlarge` | **no capacity**, 3 attempts at 00:56:08, 00:57:14 (us-west-2c) and 01:04:16 | — | 0 |
+| C0, fallback (i) | [`b1-c0-privileged.task.json`](b1-c0-privileged.task.json): host command, `docker run --privileged` | `g6.2xlarge` | **no capacity**, 4 attempts at 00:56:08, 00:57:14 (us-west-2c), 01:04:16 and 19:03:46 | — | 0 |
+| C0, fallback (i) | the same spec with `resources.instance_type` `g6.4xlarge` | `g6.4xlarge`, us-west-2a | **completed**; one check failed (window too short) | 298 s | 0.1095 |
 | C1 | [`b1-c1.task.json`](b1-c1.task.json): container, no GPU | `c8a.4xlarge`, us-west-2a | **pass** | 329 s | 0.0788 |
-| C2 | [gpu-openmm](../gpu-openmm/README.md) | `g6.2xlarge` | **no capacity** | — | 0 |
+| C2 | [gpu-openmm](../gpu-openmm/README.md) | `g6.2xlarge`, then `g6.4xlarge` | **no capacity** at 01:05:39 and 19:11:53 | — | 0 |
 
 The windows are in [`billed-windows.txt`](results/billed-windows.txt). The refusals are verbatim in
 [`spawn-errors.txt`](results/b1-c0-privileged-no-capacity/spawn-errors.txt). The second refusal
@@ -152,14 +158,26 @@ said capacity was available "by not specifying an Availability Zone", which the 
 done. Each attempt is three `RunInstances` calls within 3–6 s, according to CloudTrail. That is
 the SDK retrying the 500, not a search across zones.
 
+**The retry, 18 hours later.** It made two changes before launching:
+
+- The cost cap went from $0.20 to $0.40. The GPU rate was unmeasured, so a slow card could have
+  been killed at 12 minutes of `g6.2xlarge`.
+- The "root" probe was not root. The image's default user is `mambauser`, so the probe now
+  passes `--user 0:0`, and both probes print their uid first. `b1_c0_host.sh` is repinned to
+  `e4a8ad82…`.
+
+`g6.2xlarge` was refused once more. `g6.4xlarge` was then tried once, as approved for the canary
+only. Its host has twice the vCPU and memory, but the card and the script's thread counts are the
+same, so the L4 rates below are for an L4 driven by 8 threads.
+
 ### The B1 gate
 
-| part | result | evidence |
-|---|---|---|
-| the GPU persists past 60 s | **FAIL** | container path: `Failed to initialize NVML: Unknown Error` at the first call and at the last, 43 s apart, with 0 samples. Fallback: not placed |
-| md.log quotes the offload lines | **FAIL** | mdrun refused: `GPU detection failed: no CUDA-capable device is detected` |
-| the driver is captured | **FAIL** | nvidia-smi could not initialise. GROMACS read `CUDA driver: 13.50`, which is the driver's CUDA API level, not its version. The AMI's release notes give 620.70.10, which is inferred, not captured |
-| the bucket check passes | pass | C0: all 29 run objects and both tprs. Two are empty by design (the MPS logs). C1: 14 of 14 |
+| part | container path | fallback (i), `g6.4xlarge` | evidence |
+|---|---|---|---|
+| the GPU persists past 60 s | **FAIL** | **pass** | Container path: `Failed to initialize NVML: Unknown Error` at the first call and at the last, 43 s apart, with 0 samples. Fallback: the MPS window holds 82 samples with 0 NVML errors over 81.2 s of mdrun, and GPU 0 is listed at start and 154 s after the first call. The scripted check on the solo window **failed**, for its length (below) |
+| md.log quotes the offload lines | **FAIL** | **pass** | Container path: `GPU detection failed: no CUDA-capable device is detected`. Fallback: `1 GPU selected for this run.`, `PP:0,PME:0`, `PME tasks will do all aspects on the GPU`, `PP task will update and constrain coordinates on the GPU` |
+| the driver is captured | **FAIL** | **pass** | Container path: nvidia-smi could not initialise; 620.70.10 was inferred from the AMI's release notes. Fallback: nvidia-smi reports 620.70.10. The CUDA runtime, 12.9, and the driver's CUDA ceiling, 13.5, are recorded separately |
+| the bucket check passes | pass | **pass** | C0: all 29 run objects and both tprs, two empty by design (the MPS logs). Fallback: 35 of 35, one empty by design (`mps-start.txt`: `nvidia-cuda-mps-control -d` prints nothing when it starts). C1: 14 of 14 |
 
 ### C0: the container path never saw the GPU — `results/b1-c0-container/`
 
@@ -181,14 +199,116 @@ ever visible, because the first call came after the install. Its cause is theref
 established. `libcuda` was mounted: GROMACS read the driver's version through it. The spawn
 wrapper runs `docker run --rm --user … --gpus all` and has no TaskSpec field for `--privileged`
 or CDI (`pkg/taskproto/wrapper.go:590-593`, `:668`). `nvidia-cuda-mps-control -d` returned 0, but
-no server ever started: `Cannot find MPS control daemon process`. The fallback task runs two
-unprivileged probes beside the privileged run: one as the instance uid, as spawn runs it, and one
-as root. They show whether the loss happens at start, partway through, or only for a non-root uid.
-They have not run.
+no server ever started: `Cannot find MPS control daemon process`. The fallback's unprivileged
+probes, below, show when the loss happens.
 
 The in-task `driver_captured` check **passed falsely**. nvidia-smi prints its NVML error on stdout,
 and a non-empty string satisfied the check. `b1_c0_gpu.sh` now requires a version number. C0 ran
 the previous revision (`8bee2d60…`, commit 40a5344e); the specs pin the current one (`21007c6d…`).
+
+### C0, fallback (i): `--privileged` keeps the GPU; without it the GPU goes at a systemd reload — `results/b1-c0-privileged/`
+
+The host script configured the toolkit, restarted docker and pulled the image. It then started
+three containers within 2 s of each other, all with `--gpus all`:
+
+- a probe with spawn's own flags (`--user 1000:1000`);
+- a probe as root (`--user 0:0`);
+- the run: the same image, lock and `b1_c0_gpu.sh` as the first C0, plus `--privileged`.
+
+[`host.txt`](results/b1-c0-privileged/host.txt) holds both probe summaries and the host journal.
+
+| UTC | event |
+|---|---|
+| 19:05:39 | uid 1000 probe starts: `GPU 0: NVIDIA L4 (UUID: GPU-0217b711-…)` |
+| 19:05:40 | root probe starts: `GPU 0: NVIDIA L4`. The privileged container starts |
+| 19:05:52 | host journal: `systemd[1]: Reloading.` |
+| 19:05:53 | **both probes:** `Failed to initialize NVML: Unknown Error`, for every sample from here to the end (160 and 159 samples) |
+| 19:05:55–58 | four more `Reloading.` lines |
+| 19:05:58 | the privileged container's first GPU call (after an 18 s install): GPU 0 listed, driver read |
+| 19:06:27–19:08:31 | the privileged container samples the GPU at 1 Hz through both mdrun windows: 125 samples, 0 NVML errors |
+
+**So the GPU is visible when an unprivileged container starts, and is gone after the host's next
+systemd reload, as root as well as uid 1000.** Root losing it too rules out device-node
+permissions. The privileged container lived through the same reloads and kept the card. That
+matches September's loss about 2 s in, which `--privileged` also fixed. Which process issued the reloads is not in the
+journal lines the script kept. The first C0's call at +65 s came after the point where these
+probes had already lost the GPU.
+
+| check | assertion | observed |
+|---|---|---|
+| GPU at start and end | `nvidia-smi -L` lists GPU 0; the end is > 60 s after the first call | listed both times, 154 s apart |
+| driver | nvidia-smi reports a version number | 620.70.10 |
+| CUDA build | `gmx -version`: `GPU support: CUDA` | CUDA; `CUDA runtime: 12.90` |
+| tpr built | `box.gro` 21,087 atoms | 21087 |
+| step-0 control on the GPU | fourier-spacing 0.12 → 0.16 moves Epot by more than 1e-5 | 7.860e-05 |
+| one job completes | rc 0; 200,001 steps; 1 MPI process; `solo.gro` 21,087 atoms | rc 0, 200001, 1, 21087 |
+| temperature | 280–330 K (a path band) | 300.015 K |
+| offload | md.log: `GPU selected`, PME and the update `on the GPU` | the four lines quoted in the gate |
+| **GPU sampled through the one-job run** | ≥ 60 samples, 0 NVML errors, ≥ 60 s of mdrun | **FAIL**: 43 samples, 0 errors, 42.9 s |
+| MPS, N = 2, completes | 200,001 steps each | 200001 / 200001 |
+
+**The failed check is a sizing miss, not a device loss, and it is reported as a failure.**
+`NSTEPS = 200000` was sized from September's 393 ns/day (NGC 2023.2). This build ran 925.497, so
+mdrun finished in 42.9 s. The gate's bound is the record's: ≥ 60 samples, 0 NVML errors, ≥ 60 s of
+mdrun, and GPU 0 listed at start and end. The same task's MPS window meets it, with 82 samples, 0
+errors and 81.2 s. B2 sizes its windows from this rate.
+
+**Rates, for re-costing B2.**
+
+- **One job**, 1 rank × 8 OpenMP threads: **925.497 ns/day**. The plateau is 91% (mean 78.8%), and
+  HBM peaks at 218 MiB of 23,034. mdrun used 7.13 average cores.
+- **Two jobs under MPS**, 4 threads each: 445.701 + 451.370 = **897.071 ns/day** aggregate. The
+  plateau is 96%, and HBM peaks at 457 MiB.
+
+MPS was running: the control log shows server 1170 with both mdrun clients attached. In the
+privileged container it started, and on the container path it did not. A second job **lost 3%**
+of throughput where September's NGC 2023.2 gained 73% (51% plateau). One job already holds the L4
+at 91%. The card ran at its 72 W power limit in both windows: median 71.6 W and 71.7 W, with the SM
+clock at a median 1,605 and 1,470 MHz against 2,040 at idle.
+
+The same binary on `c8a.4xlarge` (C1, 16 threads) ran 221.428, so the L4 is 4.18× faster. At
+the rates spawn printed, that is $0.0343 per ns on `g6.4xlarge` against $0.0935 on
+`c8a.4xlarge`.
+
+September's L4 ran 392.759. This rate differs from it in three things at once: the version
+(2023.2 → 2026.3), the run length (25,000 → 200,000 steps, with `-resethway`) and the host (8 → 16
+vCPU). Read it as this build's rate, not as an upgrade's speedup. The first CUDA step 0 (`mdrun -nsteps 0` plus `gmx energy`) took 8.9 s and the
+second 6.5 s. The build carries a native `89-real` cubin.
+
+**Driver and CUDA, each under its own label** ([`gpu-host.txt`](results/b1-c0-privileged/gpu-host.txt),
+[`gmx-version.txt`](results/b1-c0-privileged/gmx-version.txt)):
+
+- driver 620.70.10, from nvidia-smi;
+- the CUDA runtime the binary used, 12.9 (`CUDA runtime: 12.90`, nvcc 12.9.86);
+- the driver's CUDA ceiling, 13.5, from the banner's `CUDA UMD Version: 13.5`. GROMACS reads the
+  same ceiling as `CUDA driver: 13.50`.
+
+Driver 620's banner renamed `CUDA Version` to `CUDA UMD Version` and added `KMD Version`. So the
+script's ceiling parse came back empty, and the value is read from the committed file.
+
+**Step 0, GPU against CPU: 1.266e-5 relative, which fails the plan's < 1e-5.** The GPU gives
+-178902.3125 kJ/mol and C1's CPU gives -178904.578125. The whole difference is in `Coulomb (SR)`:
+-3.32545e+05 against -3.32547e+05 in the two md.logs. `LJ (SR)` and `Coul. recip.` agree to the
+six digits md.log prints.
+
+This task rebuilt the tpr instead of reading the staged one. The two files differ in exactly 4
+bytes, which are the big-endian LD random seeds grompp printed: `ebb7f7b9` = -340265031 here, and
+`efeffcfb` = -269484805 in C0's staged copy. The seed drives the thermostat, not the step-0
+potential, but that is an argument, not a run. B2's GPU step 0 reads the staged tpr. The plan
+justified the bound as "about 80 ulp", and this gap is about 106 float32 ulp. The control moved
+the GPU's Epot by 7.860e-05, 6.2× the gap.
+
+**Fixed overhead, host-command path, `g6.4xlarge`.** The EC2 window was 298 s, and the GPU script
+ran for 154 s of it. The rest:
+
+| phase | s |
+|---|---|
+| boot, `RunInstances` to wrapper start | 47 |
+| stage-in, 2.6 GB | 6 |
+| toolkit configure, docker restart and pull | 13 |
+| env install | 18 (60 on `g6.2xlarge`) |
+| stage-out | 6 |
+| wrapper end to `TerminateInstances` | 50 |
 
 ### C1: yes, the same binary runs CPU-only — `results/b1-c1/`
 
@@ -208,19 +328,22 @@ ns/day**. mdrun took 158.2 s, on 15.82 average cores. The CUDA package ships onl
 `Likely fastest SIMD instructions supported by all nodes: AVX_512` while it ran AVX2_256 on both
 builds. A CPU number here describes this build, not GROMACS's best on Zen 5. Step-0 potential
 energy on the CPU is -178904.578125 kJ/mol at fourier-spacing 0.12 and -178918.656250 at 0.16. The
-GPU half of the plan's < 1e-5 fixed point has not been measured. The control shows that the bound
-would detect a PME-grid change.
+GPU half, from the fallback above, is 1.266e-5 away, which fails the plan's < 1e-5. The control
+shows that the bound would detect a PME-grid change.
 
 **Measured for re-costing B2.** Fixed overhead on `g6.2xlarge` was about 199 s. Boot took 50 s,
 staging 2.6 GB took 7 s, toolkit configure plus docker restart 9 s, the pull 3 s, the install 60 s,
 stage-out 5 s, and wrapper end to termination 65 s. On `c8a.4xlarge` it was about 162 s. That box
 spent 15 s booting, 32 s on the dnf install of docker, and 50 s on the env install. The #125 plan
-costed 6 and 4 minutes. The GPU rates for this build are unmeasured.
+costed 6 and 4 minutes. The fallback's host-command path on `g6.4xlarge` spent about 144 s
+outside its script, and its GPU rates are above.
 
 Scripts: [`b1_c0_gpu.sh`](b1_c0_gpu.sh) (C0, either path), [`b1_c0_host.sh`](b1_c0_host.sh)
 (fallback (i), with the unprivileged probes) and [`b1_c1_cpu.sh`](b1_c1_cpu.sh). The artifacts were
-copied verbatim from `s3://cookbook-942542972736-us-west-2/runs-x86_64/gpu-gromacs/b1-*`. Already
-filed: spawn#1756. It reproduces for a pinned `g6.2xlarge` with no `resources.gpus`: the dry-run
+copied verbatim from `s3://cookbook-942542972736-us-west-2/runs-x86_64/gpu-gromacs/b1-*`, without the
+two tprs, whose sha256 are in each `tpr.sha256`. Filed: spawn#1758, the container path's missing
+GPU-privilege or CDI option; the fallback's probe timeline answers the question it left open.
+Also filed: spawn#1756. It reproduces for a pinned `g6.2xlarge` with no `resources.gpus`: the dry-run
 prints `[container (docker run)]` while the launch adds `--gpus all` (`build.go:214` versus
-`plan.go:135`). Not filed yet: the container path has no GPU-privilege or CDI option, and
-`--dry-run` never prints `placement.availability_zone`, although `build.go:55` honours it.
+`plan.go:135`). Not filed yet: `--dry-run` never prints `placement.availability_zone`, although
+`build.go:55` honours it.

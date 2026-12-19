@@ -1,0 +1,88 @@
+host_start 2026-12-19T19:05:27Z
+imds_ami_id ami-08fbb02d44c187ac9  (pin ami-08fbb02d44c187ac9)
+kernel 6.12.120-145.219.amzn2023.x86_64  cgroup cgroup2fs
+host_uid 1000:1000 (ec2-user)
+name, driver_version, memory.total [MiB], compute_cap, pci.bus_id
+NVIDIA L4, 620.70.10, 23034 MiB, 8.9, 00000000:35:00.0
+NVIDIA Container Toolkit CLI version 1.20.3
+Docker version 25.0.14, build 0bab007
+time="2026-12-19T19:05:29Z" level=info msg="Loading config from /etc/docker/daemon.json"
+time="2026-12-19T19:05:29Z" level=info msg="Wrote updated config to /etc/docker/daemon.json"
+time="2026-12-19T19:05:29Z" level=info msg="It is recommended that docker daemon be restarted."
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Runtimes: io.containerd.runc.v2 nvidia runc
+ Default Runtime: runc
+  cgroupns
+host_end 2026-12-19T19:08:36Z  privileged_rc 1
+--- probe-unprivileged: the first sample, every change, and the last ---
+19:05:39 uid 1000
+19:05:39 GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)
+19:05:53 Failed to initialize NVML: Unknown Error
+last: 19:08:35 Failed to initialize NVML: Unknown Error
+--- probe-unprivileged-root: the first sample, every change, and the last ---
+19:05:40 uid 0
+19:05:40 GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)
+19:05:53 Failed to initialize NVML: Unknown Error
+last: 19:08:34 Failed to initialize NVML: Unknown Error
+--- host journal: systemd reloads and docker/nvidia events since boot ---
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia_default_imex_channel comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal sudo[5099]:     root : PWD=/ ; USER=root ; COMMAND=/usr/bin/nvidia-persistenced
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal audit[5099]: USER_CMD pid=5099 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='cwd="/" cmd="nvidia-persistenced" exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia-persistenced[5102]: Failed to lock PID file: Resource temporarily unavailable
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia-persistenced[5102]: Shutdown (5102)
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5101]: nvidia-persistenced failed to initialize. Check syslog for more details.
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5053]: GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5107]: GPU clocks set to "(gpuClkMin 2040, gpuClkMax 2040)" for GPU 00000000:35:00.0
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5107]: All done.
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5109]: Memory clocks set to "(memClkMin 6251, memClkMax 6251)" for GPU 00000000:35:00.0
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal nvidia_gpu_settings.sh[5109]: All done.
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal systemd[1]: Finished nvidia_gpu_settings_service.service - nvidia_gpu_settings_service AWS Helper Service.
+2026-12-19T19:05:08+0000 ip-172-31-24-23.us-west-2.compute.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia_gpu_settings_service comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-19T19:05:11+0000 ip-172-31-24-23.us-west-2.compute.internal systemd[1]: Starting docker.service - Docker Application Container Engine...
+2026-12-19T19:05:15+0000 ip-172-31-24-23.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-19T19:05:16+0000 ip-172-31-24-23.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-19T19:05:21+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Started docker.service - Docker Application Container Engine.
+2026-12-19T19:05:22+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:28+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:29+0000 gpu-gromacs-b1-c0-privileged sudo[6087]: ec2-user : PWD=/tmp ; USER=root ; COMMAND=/usr/bin/nvidia-ctk runtime configure --runtime=docker
+2026-12-19T19:05:29+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Stopping docker.service - Docker Application Container Engine...
+2026-12-19T19:05:29+0000 gpu-gromacs-b1-c0-privileged systemd[1]: docker.service: Deactivated successfully.
+2026-12-19T19:05:29+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Stopped docker.service - Docker Application Container Engine.
+2026-12-19T19:05:29+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Starting docker.service - Docker Application Container Engine...
+2026-12-19T19:05:31+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Started docker.service - Docker Application Container Engine.
+2026-12-19T19:05:38+0000 gpu-gromacs-b1-c0-privileged sudo[18838]: ec2-user : PWD=/tmp ; USER=root ; COMMAND=/usr/bin/docker run -d --name gpuprobe --gpus all --user 1000:1000 -e NVIDIA_DRIVER_CAPABILITIES=compute,utility docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72 bash -c 'echo "$(date -u +%T) uid $(id -u)"; for i in $(seq 1 900); do echo "$(date -u +%T) $(nvidia-smi -L 2>&1 | head -1)"; sleep 1; done'
+2026-12-19T19:05:38+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Started docker-19fd0b78bed618f06fa9ee0d92618bcac973c2b4d11458a107360b9bcaada07b.scope - libcontainer container 19fd0b78bed618f06fa9ee0d92618bcac973c2b4d11458a107360b9bcaada07b.
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=321 success=yes exit=11 a0=5 a1=27e2f0d617a0 a2=78 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=321 success=yes exit=12 a0=5 a1=27e2f0d615e0 a2=78 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=c a1=0 a2=0 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=321 success=yes exit=13 a0=5 a1=27e2f0d617a0 a2=78 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=321 success=yes exit=15 a0=5 a1=27e2f0d617a0 a2=78 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged audit[21064]: SYSCALL arch=c000003e syscall=321 success=yes exit=17 a0=5 a1=27e2f0d617a0 a2=78 a3=0 items=0 ppid=20213 pid=21064 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged sudo[22063]: ec2-user : PWD=/tmp ; USER=root ; COMMAND=/usr/bin/docker run -d --name gpuprobe-root --user 0:0 --gpus all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72 bash -c 'echo "$(date -u +%T) uid $(id -u)"; for i in $(seq 1 900); do echo "$(date -u +%T) $(nvidia-smi -L 2>&1 | head -1)"; sleep 1; done'
+2026-12-19T19:05:39+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Started docker-22a1b6001862000b57304d9a93757ec5969d8c62858aa937c1f2268675298595.scope - libcontainer container 22a1b6001862000b57304d9a93757ec5969d8c62858aa937c1f2268675298595.
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=321 success=yes exit=11 a0=5 a1=4b0c433b7a0 a2=78 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=321 success=yes exit=12 a0=5 a1=4b0c433b5e0 a2=78 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=c a1=0 a2=0 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=321 success=yes exit=13 a0=5 a1=4b0c433b7a0 a2=78 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=321 success=yes exit=15 a0=5 a1=4b0c433b7a0 a2=78 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[22991]: SYSCALL arch=c000003e syscall=321 success=yes exit=17 a0=5 a1=4b0c433b7a0 a2=78 a3=0 items=0 ppid=22870 pid=22991 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged sudo[23353]: ec2-user : PWD=/tmp ; USER=root ; COMMAND=/usr/bin/docker run --rm --privileged --gpus all --user 1000:1000 --shm-size=2g -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility -e OMPI_MCA_plm_rsh_agent=false -v /tmp:/tmp docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72 bash -c '. /tmp/xenv-install.sh; . /tmp/b1_c0_gpu.sh'
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Started docker-1beadc5ea2066f1847b4ee0a021691344c48377a9a26a5bcad067c2f42e7c988.scope - libcontainer container 1beadc5ea2066f1847b4ee0a021691344c48377a9a26a5bcad067c2f42e7c988.
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=321 success=yes exit=11 a0=5 a1=39584f33f7a0 a2=78 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=321 success=yes exit=12 a0=5 a1=39584f33f5e0 a2=78 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=c a1=0 a2=0 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=321 success=yes exit=13 a0=5 a1=39584f33f7a0 a2=78 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=321 success=yes exit=15 a0=5 a1=39584f33f7a0 a2=78 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:40+0000 gpu-gromacs-b1-c0-privileged audit[24069]: SYSCALL arch=c000003e syscall=321 success=yes exit=17 a0=5 a1=39584f33f7a0 a2=78 a3=0 items=0 ppid=23982 pid=24069 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nvc:[nvcgo]" exe="/usr/bin/nvidia-container-cli" subj=system_u:system_r:container_runtime_t:s0 key=(null)
+2026-12-19T19:05:52+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:55+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:55+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:56+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:05:58+0000 gpu-gromacs-b1-c0-privileged systemd[1]: Reloading.
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: gpu: NVIDIA L4  driver: 620.70.10 (host nvidia-smi)  driver_cuda_ceiling:  (nvidia-smi banner)
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: cuda_runtime_used: 12.90 (gmx -version 'CUDA runtime')  cuda_compiler: /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: gpu_visible_at_start         PASS  GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: driver_captured              PASS  driver 620.70.10  (driver CUDA ceiling )  NVIDIA L4
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: gpu_visible_at_end           PASS  GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)  154 s after the first GPU call
+2026-12-19T19:08:32+0000 gpu-gromacs-b1-c0-privileged cloud-init[4891]: CUDA compiler:       /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)

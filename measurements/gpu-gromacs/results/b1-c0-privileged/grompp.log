@@ -1,0 +1,44 @@
+                :-) GROMACS - gmx grompp, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp
+Command line:
+  gmx_mpi grompp -f md.mdp -c box.gro -p topol.top -o spc21087.tpr -maxwarn 5
+
+Setting the LD random seed to -340265031
+
+Generated 330891 of the 330891 non-bonded parameter combinations
+Generating 1-4 interactions: fudge = 0.5
+
+Generated 330891 of the 330891 1-4 parameter combinations
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+turning H bonds into constraints...
+
+Taking velocities from 'box.gro', all velocities are zero
+Analysing residue names:
+There are:  7029      Water residues
+Number of degrees of freedom in T-Coupling group System is 42171.00
+
+The largest distance between excluded atoms is 0.164 nm between atom 6863 and 6864
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 1.035 nm, buffer size 0.035 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 1.000 nm, buffer size 0.000 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 52x52x52, spacing 0.115 0.115 0.115
+
+Estimate for the relative computational load of the PME mesh part: 0.27
+
+This run will generate roughly 2 Mb of data
+
+Back Off! I just backed up spc21087.tpr to ./#spc21087.tpr.1#
+
+GROMACS reminds you: "Carbohydrates is all they groove" (Frank Zappa)
+

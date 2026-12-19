@@ -1,8 +1,9 @@
 # OpenMM on GPUs: the comp-chem x86 twin's CUDA platform — not yet run
 
-> **The B1 canary (#125) could not be placed.** `g6.2xlarge` was refused for capacity at
-> 2026-12-19 01:05:39 UTC, so OpenMM has no GPU row yet. What is established costs $0: the lock the
-> recipe already verified CPU-only on `c8i`/`c8a` ships OpenMM's CUDA platform.
+> **The B1 canary (#125) could not be placed, twice.** `g6.2xlarge` was refused for capacity at
+> 2026-12-19 01:05:39 UTC, and `g6.4xlarge` at 19:11:53. So OpenMM has no GPU row yet. What is
+> established costs $0: the lock the recipe already verified CPU-only on `c8i`/`c8a` ships
+> OpenMM's CUDA platform.
 
 This directory is the GPU leg of [openmm-mdanalysis](../../recipes/openmm-mdanalysis/README.md),
 under the #125 plan. Its CPU rows are in
@@ -25,9 +26,9 @@ for.
 | | |
 |---|---|
 | spec | [`b1-c2-privileged.task.json`](b1-c2-privileged.task.json): `spawn task run`, host command, `g6.2xlarge` (L4), `placement.ami` `ami-08fbb02d44c187ac9`, `resources.gpus: 1`, cost limit $0.50, TTL 40m |
-| why a host command | [gpu-gromacs](../gpu-gromacs/README.md) C0 showed that the container path never got a usable GPU. [`b1_c2_host.sh`](b1_c2_host.sh) therefore runs the image under `docker run --privileged --gpus all`, the #125 plan's fallback (i). It also starts the same two unprivileged probes |
+| why a host command | [gpu-gromacs](../gpu-gromacs/README.md) C0 showed that the container path never got a usable GPU, and its fallback showed that `--privileged` keeps it. [`b1_c2_host.sh`](b1_c2_host.sh) therefore runs the image under `docker run --privileged --gpus all`, the #125 plan's fallback (i). It also starts the same two unprivileged probes, one as uid 1000 and one as root (`--user 0:0`, repinned to `668ca624…` before the retry) |
 | script | [`b1_c2_gpu.sh`](b1_c2_gpu.sh): host-side driver capture (`nvidia-smi`); `python -m openmm.testInstallation`; the recipe's 20 ps argon NVE on `CUDA` at `Precision=mixed`, then `single`; a ≥ 60 s throughput window under a 1 Hz util/HBM sampler; MDAnalysis read-back |
-| outcome | `InsufficientInstanceCapacity: Insufficient capacity.` ([`spawn-errors.txt`](results/b1-c2-no-capacity/spawn-errors.txt)). This was the fourth `g6.2xlarge` refusal in 10 minutes. The attempt was not retried |
+| outcome | `InsufficientInstanceCapacity: Insufficient capacity.` twice ([`spawn-errors.txt`](results/b1-c2-no-capacity/spawn-errors.txt)). The first, at 01:05:39, was the fourth `g6.2xlarge` refusal in 10 minutes. The retry, at 19:11:53, asked for `g6.4xlarge`, the size gpu-gromacs C0's fallback had placed on six minutes earlier, with `resources.instance_type` the only change. Neither was retried |
 
 The assertions are registered here, so they stand before any run. C2 must show:
 

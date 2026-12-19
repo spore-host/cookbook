@@ -3,7 +3,7 @@
   "command": [
     "bash",
     "-c",
-    "set +e\n# B1 C0, fallback (i) of the #125 plan: a HOST command (no spec.container), so the same image and script\n# can run under docker run --privileged --gpus all (b1_c0_host.sh). Everything else is the first C0's.\ntouch /tmp/smoke-check.txt /tmp/checks.txt /tmp/gpu-host.txt /tmp/gpu-host-q.txt /tmp/gpus-start.txt /tmp/gpus-end.txt /tmp/gmx-version.txt /tmp/md.log /tmp/solo.out /tmp/offload.txt /tmp/step0.txt /tmp/tpr.sha256 /tmp/util-solo.csv /tmp/util-mps2.csv /tmp/solvate.log /tmp/grompp.log /tmp/grompp-fs016.log /tmp/s0-gpu.log /tmp/s0-gpu-fs016.log /tmp/s0-gpu-energy.log /tmp/s0-gpu-fs016-energy.log /tmp/solo-avg.txt /tmp/mps-1.log /tmp/mps-2.log /tmp/mps-control.log /tmp/mps-server.log /tmp/mps-servers.txt /tmp/mps-start.txt /tmp/mps.txt /tmp/host.txt /tmp/pull.log /tmp/probe-unprivileged.txt /tmp/probe-unprivileged-root.txt /tmp/spc21087.tpr /tmp/spc21087-fs016.tpr\ntrap '[ -s /tmp/smoke-check.txt ] || echo \"status: FAIL reason: exited before the summary (see host.txt, command.log)\" > /tmp/smoke-check.txt' EXIT\nprintf '15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n21007c6d7fefc9bf612d0792c27e68e7423024f385654a098b6b1183a2e50389  /tmp/b1_c0_gpu.sh\\n82e9f0239d1793934e3c4f46c5c6507d07158a7ed7e3dee28523258330ca2d3f  /tmp/b1_c0_host.sh\\n' | sha256sum -c --quiet || { echo \"FAIL: a script does not match its pin\"; exit 1; }\nbash /tmp/b1_c0_host.sh\n"
+    "set +e\n# B1 C0, fallback (i) of the #125 plan: a HOST command (no spec.container), so the same image and script\n# can run under docker run --privileged --gpus all (b1_c0_host.sh). Everything else is the first C0's.\ntouch /tmp/smoke-check.txt /tmp/checks.txt /tmp/gpu-host.txt /tmp/gpu-host-q.txt /tmp/gpus-start.txt /tmp/gpus-end.txt /tmp/gmx-version.txt /tmp/md.log /tmp/solo.out /tmp/offload.txt /tmp/step0.txt /tmp/tpr.sha256 /tmp/util-solo.csv /tmp/util-mps2.csv /tmp/solvate.log /tmp/grompp.log /tmp/grompp-fs016.log /tmp/s0-gpu.log /tmp/s0-gpu-fs016.log /tmp/s0-gpu-energy.log /tmp/s0-gpu-fs016-energy.log /tmp/solo-avg.txt /tmp/mps-1.log /tmp/mps-2.log /tmp/mps-control.log /tmp/mps-server.log /tmp/mps-servers.txt /tmp/mps-start.txt /tmp/mps.txt /tmp/host.txt /tmp/pull.log /tmp/probe-unprivileged.txt /tmp/probe-unprivileged-root.txt /tmp/spc21087.tpr /tmp/spc21087-fs016.tpr\ntrap '[ -s /tmp/smoke-check.txt ] || echo \"status: FAIL reason: exited before the summary (see host.txt, command.log)\" > /tmp/smoke-check.txt' EXIT\nprintf '15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n21007c6d7fefc9bf612d0792c27e68e7423024f385654a098b6b1183a2e50389  /tmp/b1_c0_gpu.sh\\ne4a8ad82ea09bc4fb4947f19b1b704b988f96314573a723a942a473f76f23b76  /tmp/b1_c0_host.sh\\n' | sha256sum -c --quiet || { echo \"FAIL: a script does not match its pin\"; exit 1; }\nbash /tmp/b1_c0_host.sh\n"
   ],
   "resources": {
     "instance_type": "g6.2xlarge",
@@ -181,6 +181,6 @@
   "lifecycle": {
     "ttl": "45m",
     "on_complete": "terminate",
-    "cost_limit": 0.2
+    "cost_limit": 0.4
   }
 }

@@ -1,0 +1,3 @@
+Potential=-2.89974e+05
+Temperature=3.00015e+02
+Pressure=1.57674e+02

@@ -17,6 +17,7 @@ IMG=docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774d
   T=$(curl -s -m 5 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')
   echo "imds_ami_id $(curl -s -m 5 -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/ami-id)  (pin ami-08fbb02d44c187ac9)"
   echo "kernel $(uname -r)  cgroup $(stat -fc %T /sys/fs/cgroup)"
+  echo "host_uid $(id -u):$(id -g) ($(id -un))"
   nvidia-smi --query-gpu=name,driver_version,memory.total,compute_cap,pci.bus_id --format=csv
   nvidia-ctk --version 2>&1 | head -1
   docker --version 2>&1
@@ -31,11 +32,12 @@ sudo docker info 2>/dev/null | grep -iE 'cgroup|runtimes|default runtime' >> /tm
 sudo docker pull "$IMG" > /tmp/pull.log 2>&1 || { echo "status: FAIL reason: image pull (see pull.log)" > /tmp/smoke-check.txt; exit 1; }
 
 # the diagnostic: two UNPRIVILEGED containers sampling the GPU once a second for up to 15 min, one
-# with spawn's own flags (--user the instance uid, --gpus all) and one as the image's root, so a lost
+# with spawn's own flags (--user the instance uid, --gpus all) and one as root (--user 0:0: the image's
+# default user is mambauser, not root), so a lost
 # GPU can be told apart from a device-permission problem
-PROBE='for i in $(seq 1 900); do echo "$(date -u +%T) $(nvidia-smi -L 2>&1 | head -1)"; sleep 1; done'
+PROBE='echo "$(date -u +%T) uid $(id -u)"; for i in $(seq 1 900); do echo "$(date -u +%T) $(nvidia-smi -L 2>&1 | head -1)"; sleep 1; done'
 sudo docker run -d --name gpuprobe --gpus all --user "$(id -u):$(id -g)" -e NVIDIA_DRIVER_CAPABILITIES=compute,utility "$IMG" bash -c "$PROBE" > /tmp/probe-id.txt 2>&1
-sudo docker run -d --name gpuprobe-root --gpus all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility "$IMG" bash -c "$PROBE" >> /tmp/probe-id.txt 2>&1
+sudo docker run -d --name gpuprobe-root --user 0:0 --gpus all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility "$IMG" bash -c "$PROBE" >> /tmp/probe-id.txt 2>&1
 
 # the run: the pinned image, the comp-chem env twin and b1_c2_gpu.sh, under --privileged
 sudo docker run --rm --privileged --gpus all --user "$(id -u):$(id -g)" \
