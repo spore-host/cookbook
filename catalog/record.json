@@ -71200,7 +71200,7 @@
   },
   "bcftools": {
    "inputs": "stage: bcftools, bwa-samtools, gatk4",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -71300,7 +71300,7 @@
   },
   "bismark": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -71454,7 +71454,7 @@
   },
   "bowtie2": {
    "inputs": "run: bwa-samtools",
-   "last_updated": "2026-10-25",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -73961,7 +73961,7 @@
   },
   "mafft": {
    "inputs": "stage · run: hmmer",
-   "last_updated": "2026-10-18",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "arm64": "2026-12-18",
     "x86_64": "2026-12-18"
@@ -74044,7 +74044,7 @@
   },
   "mash": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -74613,7 +74613,7 @@
   },
   "muscle": {
    "inputs": "run: mafft",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "arm64": "2026-12-19",
     "x86_64": "2026-12-19"
@@ -74892,7 +74892,7 @@
   "openbabel-pdbfixer": {
    "env": "comp-chem",
    "inputs": "run: rdkit",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -76370,7 +76370,7 @@
   "rdkit": {
    "env": "comp-chem",
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -76659,7 +76659,7 @@
   },
   "rsem": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -77256,7 +77256,7 @@
   },
   "sourmash": {
    "inputs": "run: mash",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -77511,7 +77511,7 @@
   },
   "structural-variants": {
    "inputs": "stage",
-   "last_updated": "2026-10-24",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -77754,7 +77754,7 @@
   },
   "transcript-assembly": {
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-18",
    "last_verified": {
     "amd": "2026-12-19",
     "arm64": "2026-12-19",
@@ -77850,8 +77850,9 @@
   },
   "variant-annotation": {
    "inputs": "stage",
-   "last_updated": "2026-10-19",
+   "last_updated": "2026-12-18",
    "last_verified": {
+    "amd": "2026-12-19",
     "arm64": "2026-12-19",
     "x86_64": "2026-12-19"
    },

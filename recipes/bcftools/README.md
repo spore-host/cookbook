@@ -13,7 +13,7 @@ last_verified: 2026-12-19
 
 Pileup-calls all of chr20 in NA12878 at 36× on Graviton, then measures precision and recall against NIST's published benchmark. For anyone choosing a germline caller and what to pay for it.
 
-> **This is the cheap one, and on SNVs it is not a downgrade.** 230 s against GATK's 7,929 s on identical bytes, for a marginally *better* SNV F1. GATK earns its 27× cost on indels, not SNVs.
+> **This is the cheap one, and on SNVs it is not a downgrade.** 228 s against GATK's 7,929 s on identical bytes, for a marginally *better* SNV F1. GATK earns its 28× cost on indels, not SNVs.
 
 ## Run it
 
@@ -30,11 +30,11 @@ bcftools mpileup -f chr20.fa -r chr20 NA12878.chr20.30x.bam -Ou \
 
 | caller | wall | $/result | SNV F1 | indel recall |
 |---|---|---|---|---|
-| **bcftools** | **230 s** | **0.0129** | **0.99395** | 0.97077 |
+| **bcftools** | **228 s** | **0.0127** | **0.99395** | 0.97077 |
 | freebayes | 644 s | 0.0312 | 0.97570 | 0.92146 |
 | [GATK4](../gatk4/README.md) | 7,929 s | 0.3537 | 0.99272 | **0.99372** |
 
-**SNV-driven work: bcftools first** — GATK's accuracy band for 1/27th the money. **Indels: GATK**, the one place re-assembly clearly wins ([full three-way](../../measurements/callers-real/README.md)).
+**SNV-driven work: bcftools first** — GATK's accuracy band for 1/28th the money. **Indels: GATK**, the one place re-assembly clearly wins ([full three-way](../../measurements/callers-real/README.md)).
 
 ## Make it yours
 
@@ -48,7 +48,7 @@ bcftools mpileup -f chr20.fa -r chr20 NA12878.chr20.30x.bam -Ou \
 
 ## Shape, size, cost
 
-One task on `c8g.xlarge`: **230 s of calling inside a 292 s command window** — 79% compute, **$0.0129** (spawn 0.178.0, staging by its CRT copy, spawn#1256; the EC2 window is 330 s, $0.0146). Cheap enough that the data path, not the chip, is what you would optimise next.
+One task on `c8g.xlarge`: **228 s of calling inside a 286 s command window** — 80% compute, **$0.0127** (spawn 0.178.0, staging by its CRT copy, spawn#1256; the EC2 window is 328 s, $0.0145). Cheap enough that the data path, not the chip, is what you would optimise next.
 **Processing a cohort VCF, [measured](../../measurements/bcftools-real/README.md):** 1000 Genomes chr20–22, all 2,504 samples, through `norm -m -any -f`, `+fill-tags`, `stats`, `view -i`, `annotate -a`, `concat` and `merge` — **3,750 s, $0.3444 on `c8g.2xlarge`** against 3,553 s, $0.3796 on `c8i.2xlarge` and 2,997 s, $0.3713 on `c8a.2xlarge`, with identical outputs. Peak RSS is 16–18 MiB, so size the box by `/tmp` staging, not RAM.
 
 <details>
@@ -87,7 +87,7 @@ both ways in [the three-way measurement](../../measurements/callers-real/README.
 ### Why this is fast, and stays predictable
 
 A pileup's cost tracks **depth × bases**, not local complexity, so runtime scales with the
-interval and TTLs are easy to size: whole chr20 took 230 s against 193 s extrapolated linearly
+interval and TTLs are easy to size: whole chr20 took 228 s against 193 s extrapolated linearly
 from a 2 Mb slice, a 1.2× miss. A local-assembly caller on the same input is off by 3.2×, because
 its cost tracks repeat complexity instead — [measured](../../measurements/gatk4-real/README.md).
 
