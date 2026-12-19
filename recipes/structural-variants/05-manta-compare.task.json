@@ -56,6 +56,10 @@
     {
       "source": "/tmp/manta-wf.log",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/manta-wf.log"
+    },
+    {
+      "source": "/tmp/manta-cfg.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/manta-cfg.log"
     }
   ],
   "lifecycle": {

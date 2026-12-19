@@ -30,6 +30,14 @@
     {
       "source": "/tmp/fixture.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/fixture.txt"
+    },
+    {
+      "source": "/tmp/bwaindex.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/bwaindex.log"
+    },
+    {
+      "source": "/tmp/bwamem.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/bwamem.log"
     }
   ],
   "lifecycle": {

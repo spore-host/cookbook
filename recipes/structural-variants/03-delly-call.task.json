@@ -44,6 +44,10 @@
     {
       "source": "/tmp/delly-stats.txt",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/delly-stats.txt"
+    },
+    {
+      "source": "/tmp/delly.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/structural-variants/r1/delly.log"
     }
   ],
   "lifecycle": {

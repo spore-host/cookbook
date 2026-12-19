@@ -7,16 +7,16 @@ images:
   - quay.io/aarchbio/delly@sha256:c1d0492cb7d52d56f0a01e790dd1434ba9ddbb47cc5c95cf90dc12c20d5aaeb5
   - quay.io/aarchbio/bcftools@sha256:8171fe74464620a0585cc8998fd9bacbfc04480ac5571229f22f390ecfd5658e
   - quay.io/aarchbio/manta@sha256:0cae7f334d4a0929f985dfdbf24801de50c421e29fc529d71ba35f342ea1e0d5
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/bwa@sha256:99a35e5ee4e9c329e8746c4689890b97a3ac5620cb36d374cba69ba52016e72a
   - quay.io/biocontainers/samtools@sha256:a130447589651ed09252aa95a5e4f4132942cdb54d835d81a04a9a930d656561
   - quay.io/biocontainers/delly@sha256:4b6978924509c19272a77e98d58f2c77401349005251c288f2567321e369d641
   - quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0
   - quay.io/biocontainers/manta@sha256:48d0c2464fa0129935438c5cddec5f67c4b3d65e8f7a647f95164ee51662cc70
-spawn_version: 0.111.1
-last_verified: 2026-09-22
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Structural variants — a deletion we cut out ourselves
 
@@ -124,7 +124,7 @@ Exception: Task memory requirement exceeds full available resources
 
 **pyflow sizes tasks against the memory it detects and refuses to schedule a task larger than that**, and manta's `mergeLocusGraph` asks for 4 GiB — on a 20 kb genome, because the figure is a fixed default, not a function of input size. So manta runs on `c8g.xlarge` while the other four tasks stay on `c8g.large`, and `runWorkflow.py -g 6` tells pyflow what it may use.
 
-The reason this reached a real box at all is the interesting part: **it passed locally under `docker run --memory 3g`.** A cgroup memory limit does not change `/proc/meminfo`, and on macOS the container sees the Docker VM's memory — so manta believed it had plenty. The recipe now prints `MemTotal` as a diagnostic (**7948144 kB** on the `c8g.xlarge`) precisely because that is the number the tool actually reads. This is the memory sibling of the project's existing rule that [local Docker on macOS cannot prove uid or permission behaviour](../../practices/container-path.md) — when the question is *resources*, a green local run is not evidence either.
+The reason this reached a real box at all is the interesting part: **it passed locally under `docker run --memory 3g`.** A cgroup memory limit does not change `/proc/meminfo`, and on macOS the container sees the Docker VM's memory — so manta believed it had plenty. The recipe now prints `MemTotal` as a diagnostic (**7947956 kB** on the `c8g.xlarge`) precisely because that is the number the tool actually reads. This is the memory sibling of the project's existing rule that [local Docker on macOS cannot prove uid or permission behaviour](../../practices/container-path.md) — when the question is *resources*, a green local run is not evidence either.
 
 Because that failure produced no staged output at all the first time, the manta task now writes its diagnostics **before** anything can fail and copies the workflow log to a flat path on exit, so a failing run still delivers evidence rather than an empty prefix.
 
