@@ -10,7 +10,7 @@ set -euo pipefail
 BUCKET="${1:?pass your bucket -- make stage RECIPE=NAME does this}"
 REGION="${AWS_REGION:-us-west-2}"
 SPEC="$(dirname "$0")/01-index.task.json"
-DST="s3://$BUCKET/inputs/kallisto/kallisto.idx"
+DST="s3://$BUCKET/inputs/kallisto/r2/kallisto.idx"
 
 if ! aws s3 ls "s3://$BUCKET/inputs/salmon-real/ensembl116_cdna.fa.gz" --region "$REGION" >/dev/null 2>&1; then
   echo "run 'make stage RECIPE=salmon' first -- this recipe reads its cDNA and reads" >&2
@@ -27,4 +27,4 @@ else
 fi
 
 echo "staged $DST   (0.87 GiB; salmon's equivalent is 1.6 GiB)"
-echo "the cross-check also reads runs/salmon/r1/quant-c8g-16t.sf -- run 'make run RECIPE=salmon' first."
+echo "the cross-check also reads runs/salmon/r2/quant-c8g-16t.sf -- run 'make run RECIPE=salmon' first."

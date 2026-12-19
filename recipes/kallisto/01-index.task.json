@@ -23,11 +23,15 @@
   "outputs": [
     {
       "source": "/tmp/kallisto.idx",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/kallisto.idx"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/r2/kallisto.idx"
     },
     {
       "source": "/tmp/index-stats.txt",
-      "destination": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/index-stats.txt"
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/r2/index-stats.txt"
+    },
+    {
+      "source": "/tmp/index.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/kallisto/r2/index.log"
     }
   ],
   "lifecycle": {
