@@ -4,10 +4,10 @@ tool_version: 3.2.1
 env: comp-chem
 image: quay.io/aarchsci/comp-chem@sha256:b5c1b1ec10cfbb5374d0e733310244f84b59dc4ce99620b645c4efb6f49c439d
 env_x86_64: comp-chem-1243f25ebfec
-spawn_version: 0.130.1
-last_verified: 2026-10-17
-last_verified_x86_64: 2026-10-17
-last_verified_amd: 2026-10-18
+spawn_version: 0.178.0
+last_verified: 2026-12-19
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 ---
 # Open Babel — 100,000 InChIKeys, checked against RDKit and against ChEMBL
 
@@ -20,7 +20,7 @@ Regenerates ChEMBL 37's published keys with a second engine, so the two toolkits
 
 ```bash
 for s in $(make -s spec RECIPE=openbabel-pdbfixer); do spawn task run --spec "$s" --wait; done   # produces rdkit_keys.tsv; this recipe reads it
-make run RECIPE=openbabel-pdbfixer   # 22 s + the structure-prep task
+make run RECIPE=openbabel-pdbfixer   # 23 s + the structure-prep task
 make ls  RECIPE=openbabel-pdbfixer
 
 python3 -c "from openbabel import pybel; print(pybel.readstring('smi','CC(=O)Oc1ccccc1C(=O)O').write('inchikey').strip())"
@@ -40,7 +40,7 @@ checkable. **Scale it** freely: 0.22 ms per molecule.
 
 ## Shape, size, cost
 
-`c8g.xlarge`: **22 s, ~$0.01**. At archive scale ([measured](../../measurements/openbabel-pdbfixer-real/README.md): 2.9M compounds, 247 PDB entries):
+`c8g.xlarge`: **23 s inside a 149 s billed window, $0.0066**, plus the prep task's 147 s on `c8g.large`, $0.0033 (spawn 0.178.0, staging by its CRT copy, spawn#1256). At archive scale ([measured](../../measurements/openbabel-pdbfixer-real/README.md): 2.9M compounds, 247 PDB entries):
 
 | chip | Open Babel, `c8*.2xlarge` | billed $/result | PDBFixer, `m8*.4xlarge` | billed $/result |
 |---|---|---|---|---|
