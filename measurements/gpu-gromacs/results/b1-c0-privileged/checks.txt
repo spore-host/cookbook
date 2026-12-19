@@ -1,0 +1,15 @@
+gpu_visible_at_start         PASS  GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)
+driver_captured              PASS  driver 620.70.10  (driver CUDA ceiling )  NVIDIA L4
+gmx_is_cuda_build            PASS  GPU support: CUDA  CUDA runtime: 12.90  CUDA driver (as GROMACS reads it): 13.50
+tpr_built                    PASS  box.gro atoms 21087 want 21087 (7,029 SOL); 182b275abfb94f19...
+step0_gpu_parsed             PASS  Epot(step 0, GPU) fs0.12 -178902.312500000000  fs0.16 -178916.375000000000 kJ/mol  control |dE|/|E| 7.860e-05 (must exceed 1e-5 to be a control)
+solo_completed               PASS  rc 0  steps 200001 want 200001  ns/day 925.497  wall 42.9s  avg_cores 7.13
+solo_one_rank                PASS  Using 1 MPI process(es), want 1
+solo_atoms_conserved         PASS  solo.gro atoms 21087 want 21087
+solo_temperature_band        PASS  mean T 3.00015e+02 K want 280..330 (a path band, as on CPU)
+offload_gpu_selected         PASS  1 GPU selected for this run.
+offload_pme_on_gpu           PASS  PME tasks will do all aspects on the GPU
+offload_update_on_gpu        PASS  PP task will update and constrain coordinates on the GPU
+gpu_sampled_through_run      FAIL  43 samples, 0 error lines, over 42.9s of mdrun (want 0 errors, >= 60 samples, >= 60 s)
+mps2_both_completed          PASS  steps 200001 / 200001  ns/day 445.701 + 451.370 = 897.071 aggregate  wall 81.2s  (mps: started; server list after 20 s: 1170 ; 'New client' lines in control.log: 0)
+gpu_visible_at_end           PASS  GPU 0: NVIDIA L4 (UUID: GPU-0217b711-a2f9-01da-2a3f-feff9762dae9)  154 s after the first GPU call

@@ -525,6 +525,24 @@ note = "status: FAIL reason: no-gmx-on-path on the aarchsci md image; kept as a 
 # --- checks --------------------------------------------------------------------------------------
 # --- December 2026, B1 canary (#125): spawn task run, conda-forge GROMACS 2026.3 CUDA lock -------
 # Dates here are UTC (the completion records), not the PDT of the September rows above.
+[[series]]
+id = "b1-accelerator"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b1-same-work"
+attribution = "same-binary"
+attribution_note = "one CUDA lock (md-f7ed8789d24e-cuda129-gromacs) installed offline into one micromamba digest on both boxes (b1-c1-same-build); the CPU leg runs it with no GPU present"
+note = "B1 (#125): c8a.4xlarge at 16 threads (C1) against one L4 on g6.4xlarge at 8 threads (C0's fallback): 4.18x on throughput. The two tprs differ only in grompp's 4-byte LD seed. Host CPUs differ, so this is the box-for-box multiple, not a per-core one"
+
+[[series]]
+id = "b1-mps"
+axis = "concurrent"
+held = ["image", "instance", "size"]
+equal_work = "b1-same-work"
+attribution = "same-binary"
+verdict = { shape = "flat", through = 2, on = "throughput" }
+note = "B1 (#125), one L4: one job at 8 threads 925.497 ns/day (plateau 91%), two MPS-packed jobs at 4 threads each 897.071 aggregate (plateau 96%). The second job lost 3%; September's NGC 2023.2 gained 73% from 1 to 2"
+
 [[dataset]]
 id = "the September box rebuilt once by B1 C0 with conda-forge GROMACS 2026.3 (mpi_openmpi_cuda): inputs/gpu-gromacs/spc21087.tpr and spc21087-fs016.tpr"
 tier = "built"
@@ -600,10 +618,84 @@ results = "results/b1-c0-privileged-no-capacity/spawn-errors.txt"
 note = "launched 01:04:16Z; InsufficientInstanceCapacity: Insufficient capacity. The last attempt (no retry loop)"
 
 [[run]]
+id = "b1-c0-l4-privileged-a4"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "a4"
+variant = "fallback (i); AZ unpinned; the retry, cost_limit 0.4, root probe as --user 0:0 (b1_c0_host.sh e4a8ad82...)"
+results = "results/b1-c0-privileged-no-capacity/spawn-errors.txt"
+note = "launched 19:03:46Z; InsufficientInstanceCapacity: Insufficient capacity. The same spec then placed on g6.4xlarge (the next row)"
+
+[[run]]
+id = "b1-c0-l4-privileged-solo"
+in = ["b1-accelerator", "b1-mps"]
+instance = "g6.4xlarge"
+purpose = "primary"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 21087, steps = 200000 }
+variant = "fallback (i): host command, docker run --privileged --gpus all; resources.instance_type = g6.4xlarge (the spec's g6.2xlarge was refused)"
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 42.9
+wall_basis = "date +%s.%N around mdrun (-nb gpu -pme gpu -update gpu -resethway); ns/day is md.log's, over the second half"
+avg_cores = 7.13
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 925.497
+results = "results/b1-c0-privileged"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node: PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b1-c0-privileged/util-solo.csv" }
+note = "the run completed; its smoke check failed one check, gpu_sampled_through_run (43 samples over 42.9 s, sized for September's 393 ns/day). The card sat at its 72 W power limit (median 71.6 W, SM clock 1,605 MHz vs 2,040 idle). Driver CUDA ceiling 13.5 (banner 'CUDA UMD Version'); EC2 window 298 s, $0.1095 (billed-windows.txt)"
+
+[[run]]
+id = "b1-c0-l4-privileged-mps2"
+in = ["b1-mps"]
+instance = "g6.4xlarge"
+purpose = "primary"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-19"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 21087, steps = 200000 }
+variant = "fallback (i): host command, docker run --privileged --gpus all; resources.instance_type = g6.4xlarge (the spec's g6.2xlarge was refused)"
+workers = 8
+ranks = 1
+threads_per_rank = 4
+concurrent = 2
+wall_s = 81.2
+wall_basis = "date +%s.%N around both packed mdruns; throughput is the sum of the two md.logs' ns/day (445.701 + 451.370)"
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 897.071
+results = "results/b1-c0-privileged"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node: PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU (mps-1.log; mps-2.log the same)", util_series = "results/b1-c0-privileged/util-mps2.csv", mps_clients = 2 }
+note = "MPS on: control.log 'Starting new server 1170 for user 1000', both mdrun clients (1163, 1166) attached. One job already held the L4 at 91%, so the second lost 3% of throughput"
+
+[[run]]
 id = "b1-c1-c8a-same-binary"
+in = ["b1-accelerator"]
 instance = "c8a.4xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
-build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline: the C0 lock, run on a GPU-less box"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
 launch = "task"
 region = "us-west-2"
 date = "2026-12-19"
@@ -620,7 +712,7 @@ usd_hr = 0.8622
 price_source = "spawn"
 throughput = 221.428
 results = "results/b1-c1/smoke-check.txt"
-note = "same binary CPU-only: 'GPU detection failed: No valid CUDA driver found', CUDA driver 0.0, 200001 steps; runs AVX2_256 on an AVX-512 box (the package ships no AVX_512 binary, nor does the CPU twin's)"
+note = "the C0 lock, run on a GPU-less box: same binary CPU-only: 'GPU detection failed: No valid CUDA driver found', CUDA driver 0.0, 200001 steps; runs AVX2_256 on an AVX-512 box (the package ships no AVX_512 binary, nor does the CPU twin's)"
 
 [[check]]
 id = "gpu-runs-complete"
@@ -753,10 +845,96 @@ observed = "7.869e-05"
 outcome = "pass"
 across_chips = "n/a"
 
+[[check]]
+id = "b1p-gpu-persists"
+claim = "the GPU persists past 60 s"
+kind = "sentinel"
+bound = ">= 60 nvidia-smi samples, 0 NVML error lines, >= 60 s of mdrun; nvidia-smi -L lists GPU 0 at start and end"
+observed = "fallback (i) on g6.4xlarge: the MPS window holds 82 samples, 0 NVML errors, over 81.2 s of mdrun; GPU 0 listed at start and 154 s after the first call. The solo window is b1p-solo-window-sampled"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-solo-window-sampled"
+claim = "GPU sampled through the one-job run"
+kind = "sentinel"
+bound = ">= 60 samples, 0 NVML errors, >= 60 s of mdrun"
+observed = "43 samples, 0 errors, 42.9 s: the run was sized for 393 ns/day and ran 925.497"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-offload-quoted"
+claim = "md.log quotes the offload lines"
+kind = "offload"
+bound = "md.log: a 'GPU selected' line, PME and the update 'on the GPU'"
+observed = "1 GPU selected for this run.; PP:0,PME:0; PME tasks will do all aspects on the GPU; PP task will update and constrain coordinates on the GPU"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-driver-captured"
+claim = "the driver is captured"
+kind = "sentinel"
+bound = "nvidia-smi driver_version, a version number"
+observed = "620.70.10; CUDA runtime 12.9 (gmx -version), driver CUDA ceiling 13.5 (banner 'CUDA UMD Version'), each labelled"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-bucket-check"
+claim = "the bucket check passes"
+kind = "sentinel"
+bound = "every declared output in the bucket after the task"
+observed = "35 of 35; mps-start.txt empty by design"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-mps-on"
+claim = "MPS was running: the control log shows server 1170 with both mdrun clients attached."
+kind = "sentinel"
+bound = "an MPS server started and both mdrun PIDs connected to it"
+observed = "Starting new server 1170 for user 1000; Client {PID: 1166} and {PID: 1163} connected"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1p-unprivileged-probes"
+claim = "the GPU is visible when an unprivileged container starts, and is gone after the host's next systemd reload, as root as well as uid 1000"
+kind = "reported"
+bound = "—"
+observed = "uid 1000 and uid 0 probes list GPU 0 at 19:05:39/40; host systemd Reloading at 19:05:52; both probes Failed to initialize NVML: Unknown Error from 19:05:53 to the end (160 and 159 samples). The privileged container, started at 19:05:40, sampled the GPU through 19:08:31 with 0 errors"
+outcome = "reported"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-same-work"
+claim = "every B1 GROMACS run computed the same system for the same step count"
+kind = "sentinel"
+bound = "200,001 steps and 21,087 atoms out, on tprs identical but for grompp's LD seed"
+observed = "C1 200001; the fallback's solo run 200001 and both MPS jobs 200001; atoms 21087; the tprs differ in 4 bytes, ebb7f7b9 vs efeffcfb, the two seeds grompp printed"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b1-step0-gpu-vs-cpu"
+claim = "Step 0, GPU against CPU: 1.266e-5 relative, which fails the plan's < 1e-5."
+kind = "band"
+bound = "|dE|/|E| < 1e-5 (the #125 plan, both mixed precision, same tpr)"
+observed = "GPU -178902.3125, CPU -178904.578125 kJ/mol: 1.266e-5. All of it in Coulomb (SR), -3.32545e+05 vs -3.32547e+05; the tprs differ only in the LD seed, so B2 re-runs it on the staged tpr"
+outcome = "fail"
+across_chips = "n/a"
+
 [[upstream]]
 ref = "spawn#601"
 role = "blocker"
 note = "spawn task run cannot provision a GPU AMI; every GPU row is spawn launch on the DLAMI"
+
+[[upstream]]
+ref = "spawn#1758"
+role = "filed"
+note = "task run GPU containers lose the GPU: no privileged or CDI option. The fallback's probes answer its open question: visible at container start, gone one second after the host's first systemd reload, for uid 1000 and root"
 
 [[upstream]]
 ref = "spawn#1756"
@@ -768,9 +946,10 @@ id = "task-run-container-gpu-unusable"
 scope = "platform"
 symptom = "Failed to initialize NVML: Unknown Error (nvidia-smi in the container); GROMACS: GPU detection failed: no CUDA-capable device is detected, then 'Inconsistency in user input: Update task can not run on the GPU ... Compatible GPUs must have been found.'"
 blames = "the user's mdrun flags (-update gpu)"
-cause = "not established. spawn task run's container gets --gpus all and no --privileged or CDI option (pkg/taskproto/wrapper.go:590-593, :668); libcuda is mounted (GROMACS read CUDA driver: 13.50) but no device is usable by the first GPU call, ~65 s after container start. September's launch-path containers lost the GPU ~2 s in until --privileged"
-fix = "unverified on spawn 0.178.0: a host-command task running docker run --privileged --gpus all (b1_c0_host.sh, the #125 plan's fallback (i)) could not be placed for capacity"
+cause = "an unprivileged --gpus all container sees the GPU at start and loses it one second after the host's next systemd reload, as uid 1000 and as root (the fallback's probes: listed 19:05:39/40, Reloading 19:05:52, NVML error from 19:05:53). spawn task run's container gets --gpus all and no --privileged or CDI option (pkg/taskproto/wrapper.go:590-593, :668). Which process issues the reloads is not established"
+fix = "a host-command task running docker run --privileged --gpus all (b1_c0_host.sh, the #125 plan's fallback (i)): verified on spawn 0.178.0, g6.4xlarge, 125 samples and 0 NVML errors through the same reloads"
 cost = "one g6.2xlarge run, 242 s, $0.0657"
+refs = ["spawn#1758"]
 
 [[trap]]
 id = "nvml-error-on-stdout"
@@ -787,3 +966,20 @@ symptom = "nothing provides __glibc >=2.38 needed by lammps-2025.07.22-cuda129_p
 blames = "glibc, and lammps"
 cause = "gromacs 2026.3 mpi_openmpi_cuda depends on cuda-toolkit >=12.9,<13, whose nsight-compute 2025.2 pins krb5 <1.22; libcurl >=8.21 (libnetcdf 4.10.1 for ambertools 26.0, lammps cuda129 directly) needs krb5 >=1.22.2"
 fix = "lock_env_x86.py --drop ambertools --drop lammps for the GROMACS CUDA variant; LAMMPS cuda129 solves on its own (249 packages) and needs a separate lock"
+
+[[trap]]
+id = "driver-620-banner-cuda-umd"
+scope = "method"
+symptom = "the driver's CUDA ceiling parsed from the nvidia-smi banner comes back empty (driver_cuda_ceiling: blank in smoke-check.txt)"
+blames = "nothing: the check that reads the driver version still passes"
+cause = "driver 620's banner reads 'NVIDIA-SMI 620.70.10  KMD Version: 620.70.10  CUDA UMD Version: 13.5'; 'CUDA Version:' no longer appears"
+fix = "match 'CUDA UMD Version' as well, or read the ceiling from libcuda's cuDriverGetVersion (GROMACS prints it as 'CUDA driver: 13.50')"
+
+[[trap]]
+id = "window-sized-from-another-build"
+scope = "method"
+symptom = "gpu_sampled_through_run FAIL: 43 samples, 0 errors, 42.9 s of mdrun (want >= 60)"
+blames = "the GPU, by reading as a device loss"
+cause = "NSTEPS = 200000 was sized from September's NGC 2023.2 rate (393 ns/day); the conda-forge 2026.3 CUDA build ran 925.497 on the same card"
+fix = "size every timed window from the build's own measured rate, >= 60 s on the fastest card the batch will use"
+cost = "one failed check, no rerun"

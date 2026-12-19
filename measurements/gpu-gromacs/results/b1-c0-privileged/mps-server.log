@@ -1,0 +1,87 @@
+[2026-12-19 19:07:10.943 Other INFO  1163] Using MPS V2 protocol
+[2026-12-19 19:07:10.945 Other INFO  1166] Using MPS V2 protocol
+[2026-12-19 19:07:10.947 Server INFO  1170] Starting MPS Server
+[2026-12-19 19:07:10.947 Server INFO  1170] Connected to control daemon on socket: /tmp/mps-pipe/control
+[2026-12-19 19:07:11.018 Server INFO  1170] Creating server context on device 0 (NVIDIA L4)
+[2026-12-19 19:07:11.060 Server INFO  1170] Created anonymous shared memory region mps.shm.1000.1170
+[2026-12-19 19:07:11.060 Server INFO  1170] CUDA MPS Server for Linux/Unix. Binary version: 13050
+[2026-12-19 19:07:11.060 Server INFO  1170] Display Driver version: 620
+[2026-12-19 19:07:11.060 Server INFO  1170] Active Threads Percentage set to 100.0
+[2026-12-19 19:07:11.060 Server INFO  1170] Server Priority set to 0
+[2026-12-19 19:07:11.060 Server INFO  1170] Static Partitioning mode disabled
+[2026-12-19 19:07:11.060 Server INFO  1170] Server has started
+[2026-12-19 19:07:11.060 Client INFO  1166] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:11.060 Server INFO  1170] Received new client request from PID 1166
+[2026-12-19 19:07:11.060 Server INFO  1170] Priority level of client {1166} is: 0 (NORMAL)
+[2026-12-19 19:07:11.060 Server INFO  1170] Client {PID: 1166, Context ID: 0} connected
+[2026-12-19 19:07:11.060 Server INFO  1170] Creating worker thread for client {PID: 1166, Context ID: 0}
+[2026-12-19 19:07:11.060 Client INFO  1163] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:11.060 Server INFO  1170] Received new client request from PID 1163
+[2026-12-19 19:07:11.060 Server INFO  1170] Priority level of client {1163} is: 0 (NORMAL)
+[2026-12-19 19:07:11.060 Server INFO  1170] Client {PID: 1163, Context ID: 0} connected
+[2026-12-19 19:07:11.060 Server INFO  1170] Creating worker thread for client {PID: 1163, Context ID: 0}
+[2026-12-19 19:07:11.080 Client ERROR  1166] No CUDA context is current to the calling thread
+[2026-12-19 19:07:11.080 Client ERROR  1166] Returning 201 (CUDA_ERROR_INVALID_CONTEXT) from cuCtxSetFlags
+[2026-12-19 19:07:11.081 Client ERROR  1163] No CUDA context is current to the calling thread
+[2026-12-19 19:07:11.081 Client ERROR  1163] Returning 201 (CUDA_ERROR_INVALID_CONTEXT) from cuCtxSetFlags
+[2026-12-19 19:07:12.994 Client INFO  1163] Using MPS V2 protocol
+[2026-12-19 19:07:12.994 Client INFO  1163] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:12.994 Server INFO  1170] Received new client request from PID 1163
+[2026-12-19 19:07:12.994 Server INFO  1170] Priority level of client {1163} is: 0 (NORMAL)
+[2026-12-19 19:07:12.994 Server INFO  1170] Client {PID: 1163, Context ID: 1} connected
+[2026-12-19 19:07:12.994 Server INFO  1170] Creating worker thread for client {PID: 1163, Context ID: 1}
+[2026-12-19 19:07:12.994 Server INFO  1170] Device NVIDIA L4 (uuid GPU-0217b711-a2f9-01da-2a3f-feff9762dae9) is associated
+[2026-12-19 19:07:12.995 Server INFO  1170] Status of client {PID: 1163, Context ID: 1} is ACTIVE
+[2026-12-19 19:07:12.995 Client INFO  1163] Static partitioning mode disabled
+[2026-12-19 19:07:12.998 Client INFO  1166] Using MPS V2 protocol
+[2026-12-19 19:07:13.095 Client INFO  1166] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:13.095 Server INFO  1170] Received new client request from PID 1166
+[2026-12-19 19:07:13.095 Server INFO  1170] Priority level of client {1166} is: 0 (NORMAL)
+[2026-12-19 19:07:13.095 Server INFO  1170] Client {PID: 1166, Context ID: 1} connected
+[2026-12-19 19:07:13.095 Server INFO  1170] Creating worker thread for client {PID: 1166, Context ID: 1}
+[2026-12-19 19:07:13.095 Server INFO  1170] Device NVIDIA L4 (uuid GPU-0217b711-a2f9-01da-2a3f-feff9762dae9) is associated
+[2026-12-19 19:07:13.095 Server INFO  1170] Status of client {PID: 1166, Context ID: 1} is ACTIVE
+[2026-12-19 19:07:13.096 Client INFO  1166] Static partitioning mode disabled
+[2026-12-19 19:07:13.196 Client WARN  1163] Resetting device while there are still other users claiming to use it
+[2026-12-19 19:07:13.239 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:07:13.239 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1163, Context ID: 1} has exited
+[2026-12-19 19:07:13.239 Server WARN  1170] Client {PID: 1163, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-19 19:07:13.244 Client INFO  1163] Using MPS V2 protocol
+[2026-12-19 19:07:13.244 Client INFO  1163] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:13.244 Server INFO  1170] Received new client request from PID 1163
+[2026-12-19 19:07:13.244 Server INFO  1170] Priority level of client {1163} is: 0 (NORMAL)
+[2026-12-19 19:07:13.244 Server INFO  1170] Creating worker thread for client {PID: 1163, Context ID: 2}
+[2026-12-19 19:07:13.244 Server INFO  1170] Client {PID: 1163, Context ID: 2} connected
+[2026-12-19 19:07:13.245 Server INFO  1170] Device NVIDIA L4 (uuid GPU-0217b711-a2f9-01da-2a3f-feff9762dae9) is associated
+[2026-12-19 19:07:13.245 Server INFO  1170] Status of client {PID: 1163, Context ID: 2} is ACTIVE
+[2026-12-19 19:07:13.245 Client INFO  1163] Static partitioning mode disabled
+[2026-12-19 19:07:13.296 Client WARN  1166] Resetting device while there are still other users claiming to use it
+[2026-12-19 19:07:13.339 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:07:13.339 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1166, Context ID: 1} has exited
+[2026-12-19 19:07:13.339 Server WARN  1170] Client {PID: 1166, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-19 19:07:13.342 Client INFO  1166] Using MPS V2 protocol
+[2026-12-19 19:07:13.343 Client INFO  1166] MPS server type: V2, Compatibility mode: Enabled
+[2026-12-19 19:07:13.343 Server INFO  1170] Received new client request from PID 1166
+[2026-12-19 19:07:13.343 Server INFO  1170] Priority level of client {1166} is: 0 (NORMAL)
+[2026-12-19 19:07:13.343 Server INFO  1170] Client {PID: 1166, Context ID: 2} connected
+[2026-12-19 19:07:13.343 Server INFO  1170] Creating worker thread for client {PID: 1166, Context ID: 2}
+[2026-12-19 19:07:13.343 Server INFO  1170] Device NVIDIA L4 (uuid GPU-0217b711-a2f9-01da-2a3f-feff9762dae9) is associated
+[2026-12-19 19:07:13.343 Server INFO  1170] Status of client {PID: 1166, Context ID: 2} is ACTIVE
+[2026-12-19 19:07:13.343 Client INFO  1166] Static partitioning mode disabled
+[2026-12-19 19:08:30.945 Client WARN  1163] Resetting device while there are still other users claiming to use it
+[2026-12-19 19:08:30.999 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:08:30.999 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1163, Context ID: 2} has exited
+[2026-12-19 19:08:30.999 Server WARN  1170] Client {PID: 1163, Context ID: 2} exiting. Number of active client contexts is 1.
+[2026-12-19 19:08:31.063 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:08:31.063 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1163, Context ID: 0} has exited
+[2026-12-19 19:08:31.063 Server WARN  1170] Client process 1163 disconnected
+[2026-12-19 19:08:31.612 Client WARN  1166] Resetting device while there are still other users claiming to use it
+[2026-12-19 19:08:31.659 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:08:31.659 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1166, Context ID: 2} has exited
+[2026-12-19 19:08:31.659 Server WARN  1170] Client {PID: 1166, Context ID: 2} exiting. Number of active client contexts is 0.
+[2026-12-19 19:08:31.719 Server ERROR  1170] Message receive failed, assuming the other end is dead
+[2026-12-19 19:08:31.719 Server ERROR  1170] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 1166, Context ID: 0} has exited
+[2026-12-19 19:08:31.719 Server WARN  1170] Client process 1166 disconnected
+[2026-12-19 19:08:32.536 Server WARN  1170] Server has been notified to shut down
+[2026-12-19 19:08:32.536 Server INFO  1170] Waiting for current clients to finish
+[2026-12-19 19:08:32.536 Server INFO  1170] Exiting

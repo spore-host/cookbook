@@ -9,3 +9,7 @@ rc=1
 # the same spec, AZ unpinned again, launched 2026-12-19T01:04:16Z after C1 had run (the last attempt: no retry loop)
 launch task: provision: launch: failed to launch instance: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 7e511625-ba85-4050-aa40-1088c5a50c99, api error InsufficientInstanceCapacity: Insufficient capacity.
 rc=1
+
+# 2026-12-19, B1 retry (Scott approved): the same spec, AZ unpinned, cost_limit raised 0.2 -> 0.4, the root probe run as --user 0:0 (b1_c0_host.sh e4a8ad82...), launched 2026-12-19T19:03:46Z
+launch task: provision: launch: failed to launch instance: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: bc2da118-3eda-4786-85c8-8477cd83cea8, api error InsufficientInstanceCapacity: Insufficient capacity.
+rc=1
