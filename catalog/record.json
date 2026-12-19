@@ -12948,7 +12948,7 @@
     },
     {
      "note": "the double-applied offset this run corrects",
-     "ref": "scttfrdmn/scientific-codes-cookbook#120",
+     "ref": "spore-host/cookbook#120",
      "role": "cited"
     }
    ],
@@ -81306,16 +81306,6 @@
    ]
   },
   {
-   "ref": "scttfrdmn/scientific-codes-cookbook#120",
-   "uses": [
-    {
-     "measurement": "measurements/earth-observation-real",
-     "note": "the double-applied offset this run corrects",
-     "role": "cited"
-    }
-   ]
-  },
-  {
    "ref": "snakemake-executor-plugin-spawn#18",
    "uses": [
     {
@@ -81582,6 +81572,16 @@
      "measurement": "measurements/lith-kraken2-roda",
      "note": "asks for the effective shell options to be echoed into command.log",
      "role": "filed"
+    }
+   ]
+  },
+  {
+   "ref": "spore-host/cookbook#120",
+   "uses": [
+    {
+     "measurement": "measurements/earth-observation-real",
+     "note": "the double-applied offset this run corrects",
+     "role": "cited"
     }
    ]
   },

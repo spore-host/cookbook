@@ -217,6 +217,6 @@ role = "cited"
 note = "boa_offset_applied false on an item whose DNs are already offset; our S2C_11SKA_20241206_1 case is added there. The cause of the failing guard."
 
 [[upstream]]
-ref = "scttfrdmn/scientific-codes-cookbook#120"
+ref = "spore-host/cookbook#120"
 role = "cited"
 note = "the double-applied offset this run corrects"

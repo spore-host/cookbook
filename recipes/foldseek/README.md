@@ -155,7 +155,7 @@ outscored by another, or a structure absent from the results — but check the b
 `foldseek easy-search`, clustering (`foldseek cluster`), the `prostt5` sequence-to-structure
 mode, comparison against **TM-align** (now published in aarchbio, and the obvious cross-code
 partner for TM-score), and an ESMFold recipe's own predictions
-([#1](https://github.com/scttfrdmn/scientific-codes-cookbook/issues/1)). A real database search,
+([#1](https://github.com/spore-host/cookbook/issues/1)). A real database search,
 over 23,586 AlphaFold predictions on three chips, is in
 [foldseek-real](../../measurements/foldseek-real/README.md).
 
