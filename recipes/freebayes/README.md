@@ -30,7 +30,7 @@ freebayes -f chr20.fa -r chr20 NA12878.chr20.30x.bam > freebayes.vcf
 
 | caller | wall | $/result | SNV precision (`QUAL≥30`) | SNV recall (unfiltered) |
 |---|---|---|---|---|
-| [bcftools](../bcftools/README.md) | 228 s | 0.0126 | 0.99525 | **0.99491** |
+| [bcftools](../bcftools/README.md) | 230 s | 0.0129 | 0.99525 | **0.99491** |
 | **freebayes** | 644 s | 0.0312 | **0.99695** | 0.95953 |
 | [GATK4](../gatk4/README.md) | 7,929 s | 0.3537 | 0.99000 | **0.99545** |
 
