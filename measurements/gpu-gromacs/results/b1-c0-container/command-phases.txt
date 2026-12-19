@@ -1,0 +1,14 @@
+spawn: [2026-12-19T00:50:23.988Z] wrapper start
+spawn: [2026-12-19T00:50:24.449Z] docker install start
+spawn: [2026-12-19T00:50:24.452Z] stage-in start
+spawn: [2026-12-19T00:50:30.741Z] stage-in done rc=0
+spawn: [2026-12-19T00:50:30.888Z] docker install wait
+spawn: [2026-12-19T00:50:37.597Z] docker install done
+spawn: [2026-12-19T00:50:37.598Z] nvidia container toolkit start
+spawn: [2026-12-19T00:50:39.657Z] nvidia container toolkit done
+spawn: [2026-12-19T00:50:39.661Z] image pull start
+spawn: [2026-12-19T00:50:42.881Z] image pull done; command start
+spawn: [2026-12-19T00:52:30.713Z] command exit rc=1
+spawn: [2026-12-19T00:52:30.876Z] stage-out start
+spawn: [2026-12-19T00:52:35.767Z] stage-out done rc=0
+x86 env twin: 280 packages installed offline in 60s
