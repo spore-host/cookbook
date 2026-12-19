@@ -66,3 +66,20 @@ out.append("ALL AGREE WITH GRAVITON4" if not fail else "DIFFER FROM GRAVITON4: %
 print("\n".join(out))
 open(os.path.join(R, "summary.txt"), "w").write("\n".join(out) + "\n")
 PY
+# index.sha256 pins the index this repo's runs read: this account's build of recipes/bwa-mem2. A rebuild
+# differs in bytes, so in another account this is expected and the pin has to follow your bytes (#127).
+PIN=$(awk '!/^#/ && NF {print $1; exit}' "$HERE/index.sha256")
+REPIN=0
+for chip in arm64 x86_64 amd; do
+  f="$HERE/results/$chip/mem2/results.tsv"
+  [ -f "$f" ] || continue
+  GOT=$(awk -F'\t' '$1 == "sha256_mem2-index.tar" {s = $2} END {print s}' "$f")
+  if [ "$GOT" = "$PIN" ]; then echo "index: $chip read the pinned mem2-index.tar"
+  else echo "RE-PIN: $chip read mem2-index.tar $GOT, and index.sha256 pins $PIN" >&2; REPIN=1; fi
+done
+if [ "$REPIN" = 1 ]; then
+  echo "Your index is a different build. Index builds are not byte-reproducible; recipes/bwa-mem2's" >&2
+  echo "2026-12-19 rebuilds wrote the same 48,817,006 records on all three chips, so the science is unchanged." >&2
+  echo "But index.sha256 no longer names the bytes you ran: put the sha256 above in it." >&2
+  exit 1
+fi

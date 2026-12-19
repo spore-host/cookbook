@@ -31,7 +31,7 @@ minimap2 -ax map-hifi -t 16 --MD chr20.fa hifi.chr20.fq.gz > aln.sam
 
 ## What it costs
 
-The chr20 path is prep 202 s on `m8g.2xlarge` ($0.020), **align 277 s on `c8g.4xlarge` ($0.064, 7.8 Mbp/s on 16 Graviton4 cores)**, then sort 21 s and truth check 17 s ($0.017): **$0.10** for the four tasks (2026-12-19; spawn's CRT staging, [spawn#1256](https://github.com/spore-host/spawn/issues/1256), left these windows within 7 s of October's). The short-read recipe spends [$0.15 on 4.83 Gbp](../bwa-samtools/README.md). Per base the two are within 2×, so alignment is not the expensive part of a long-read pipeline.
+The chr20 path is prep 206 s on `m8g.2xlarge` ($0.021), **align 278 s on `c8g.4xlarge` ($0.064, 7.8 Mbp/s on 16 Graviton4 cores)**, then sort 21 s and truth check 17 s ($0.017): **$0.10** for the four tasks (2026-12-19; spawn's CRT staging, [spawn#1256](https://github.com/spore-host/spawn/issues/1256), left these windows within 7 s of October's). The short-read recipe spends [$0.15 on 4.83 Gbp](../bwa-samtools/README.md). Per base the two are within 2×, so alignment is not the expensive part of a long-read pipeline.
 
 ## Which box — [measured](../../measurements/minimap2-real/README.md) (the whole 30× genome, 90.5 Gbp vs all of GRCh38, 32 threads)
 
@@ -163,8 +163,9 @@ make ls  RECIPE=minimap2
 Expect `smoke-check.txt` with `primary_records 217281` and `mean_identity 98.7056`, and
 `truth-support.txt` with `truth_snv_recall 0.99961`.
 
-The prep task writes the reads to `inputs/minimap2/r2/`: the earlier copy one level up is what
-[minimap2-real](../../measurements/minimap2-real/README.md) pins, and the bucket keeps no versions. The
-2026-12-19 extraction reproduced it byte for byte on Graviton4 (server-side CRC64NVME equal to the pinned object).
+The prep task rewrites `inputs/minimap2/hifi.chr20.fq.gz`, the object
+[minimap2-real](../../measurements/minimap2-real/README.md) pins, and the bucket keeps no versions. That is
+safe because the extraction is byte-reproducible: two extractions on Graviton4 on 2026-12-19 both came out as
+the pinned bytes (S3's own SHA256, computed server-side, equal to the pin).
 
 </details>
