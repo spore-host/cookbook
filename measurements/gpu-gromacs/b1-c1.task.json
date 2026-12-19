@@ -1,0 +1,106 @@
+{
+  "task_id": "gpu-gromacs-b1-c1",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B1 (#125): the x86 env twin md-f7ed8789d24e-cuda129-gromacs (envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock) installed offline by scripts/xenv_install.sh,\n# then the pinned script. smoke-check.txt is written on every path, including an install failure.\ntouch /tmp/smoke-check.txt /tmp/checks.txt /tmp/no-gpu.txt /tmp/build.txt /tmp/gmx-version.txt /tmp/md.log /tmp/cpu.out /tmp/gpu-detect.txt /tmp/step0-cpu.txt /tmp/s0-cpu.log /tmp/s0-cpu-energy.log /tmp/s0-cpu-fs016.log /tmp/s0-cpu-fs016-energy.log /tmp/cpu-avg.txt\ntrap '[ -s /tmp/smoke-check.txt ] || echo \"status: FAIL reason: exited before the summary (env install or script pin; see command.log)\" > /tmp/smoke-check.txt' EXIT\nprintf '15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n94cf8fadbc4d31a2f6bd8f7ab6adda542d2ed20b05a025bf470049c8b970a8ee  /tmp/b1_c1_cpu.sh\\n' | sha256sum -c --quiet || { echo \"FAIL: a script does not match its pin\"; exit 1; }\n. /tmp/xenv-install.sh\n. /tmp/b1_c1_cpu.sh\n"
+  ],
+  "container": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+  "resources": {
+    "instance_type": "c8a.4xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 60
+  },
+  "env": {
+    "OMPI_MCA_plm_rsh_agent": "false"
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/pkgs/",
+      "destination": "/tmp/xenv-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock",
+      "destination": "/tmp/xenv.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/b1_c1_cpu.sh",
+      "destination": "/tmp/b1_c1_cpu.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/spc21087.tpr",
+      "destination": "/tmp/spc21087.tpr"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/spc21087-fs016.tpr",
+      "destination": "/tmp/spc21087-fs016.tpr"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/smoke-check.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/smoke-check.txt"
+    },
+    {
+      "source": "/tmp/checks.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/checks.txt"
+    },
+    {
+      "source": "/tmp/no-gpu.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/no-gpu.txt"
+    },
+    {
+      "source": "/tmp/build.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/build.txt"
+    },
+    {
+      "source": "/tmp/gmx-version.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/gmx-version.txt"
+    },
+    {
+      "source": "/tmp/md.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/md.log"
+    },
+    {
+      "source": "/tmp/cpu.out",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/cpu.out"
+    },
+    {
+      "source": "/tmp/gpu-detect.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/gpu-detect.txt"
+    },
+    {
+      "source": "/tmp/step0-cpu.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/step0-cpu.txt"
+    },
+    {
+      "source": "/tmp/s0-cpu.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/s0-cpu.log"
+    },
+    {
+      "source": "/tmp/s0-cpu-energy.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/s0-cpu-energy.log"
+    },
+    {
+      "source": "/tmp/s0-cpu-fs016.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/s0-cpu-fs016.log"
+    },
+    {
+      "source": "/tmp/s0-cpu-fs016-energy.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/s0-cpu-fs016-energy.log"
+    },
+    {
+      "source": "/tmp/cpu-avg.txt",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-gromacs/b1-c1/cpu-avg.txt"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "40m",
+    "on_complete": "terminate",
+    "cost_limit": 0.4
+  }
+}

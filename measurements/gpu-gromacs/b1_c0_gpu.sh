@@ -33,7 +33,9 @@ nvidia-smi -q > /tmp/gpu-host-q.txt 2>&1
 DRIVER=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -1)
 GPUNAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
 DRV_CEIL=$(awk -F'CUDA Version: ' 'NF>1{split($2,a," "); print a[1]; exit}' /tmp/gpu-host.txt)
-chk driver_captured $([ -n "$DRIVER" ]; echo $?) "driver $DRIVER  (driver CUDA ceiling $DRV_CEIL)  $GPUNAME"
+# a version, not merely a non-empty line: under an NVML failure nvidia-smi prints its error on stdout,
+# and the first C0 counted "Failed to initialize NVML: Unknown Error" as a captured driver
+chk driver_captured $(echo "$DRIVER" | grep -qE '^[0-9]+\.[0-9]+'; echo $?) "driver $DRIVER  (driver CUDA ceiling $DRV_CEIL)  $GPUNAME"
 
 # --- 1. the CUDA runtime the binary uses, in GROMACS's own words ---
 $GMX -version > /tmp/gmx-version.txt 2>&1

@@ -1,0 +1,36 @@
+status: PASS
+task: B1 C1, the C0 CUDA lock CPU-only on a GPU-less box, 21,087-atom SPC box, 200000 steps, 1 rank x 16 threads
+ns_per_day: 221.428  wall_s: 158.2  avg_cores: 15.82  memory_peak_bytes: 11021443072 (container-wide)
+--- checks ---
+tpr_pin                      PASS  spc21087.tpr d29eee7cc9bee43e... spc21087-fs016.tpr da297800d1fe1075... (C0's, by pin)
+no_gpu_on_box                PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+same_build_as_c0             PASS  cuda-cudart-12.9.37-h5888daf_0.json gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json libcufft-11.4.0.6-h5888daf_0.json openmpi-5.0.11-hee33aa4_1.json 
+gmx_loads_cpu_only           PASS  rc 0  GPU support: CUDA  SIMD: AVX2_256
+step0_cpu_parsed             PASS  Epot(step 0, CPU) fs0.12 -178904.578125000000  fs0.16 -178918.656250000000 kJ/mol
+step0_control_exceeds        PASS  fourier-spacing 0.12 vs 0.16 |dE|/|E| 7.869e-05  must exceed 1e-5 for a 1e-5 GPU-vs-CPU bound to mean anything
+cpu_completed                PASS  rc 0  steps 200001 want 200001  ns/day 221.428  wall 158.2s  avg_cores 15.82
+cpu_one_rank                 PASS  Using 1 MPI process(es), want 1
+cpu_atoms_conserved          PASS  cpu.gro atoms 21087 want 21087
+cpu_temperature_band         PASS  mean T 3.00019e+02 K want 280..330 (a path band)
+nothing_on_a_gpu             PASS  no 'GPU selected' / 'on the GPU' line in md.log
+--- GPU detection and SIMD, md.log verbatim ---
+GPU support:         CUDA
+NBNxM GPU setup:     super-cluster 2x2x2 / cluster 8 (cluster-pair splitting on)
+SIMD instructions:   AVX2_256
+GPU FFT library:     cuFFT
+Multi-GPU FFT:       none
+CUDA compiler:       /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+CUDA compiler flags:  -O3 -DNDEBUG -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -O3 -DNDEBUG
+CUDA targets:        50;52-real;60-real;61-real;70-real;75-real;80-real;86-real;89-real;90-real;120
+CUDA driver:         0.0
+CUDA runtime:        12.90
+Running on 1 node with total 16 cores, 16 processing units (GPU detection failed: No valid CUDA driver found)
+Likely fastest SIMD instructions supported by all nodes: AVX_512
+SIMD instructions selected at compile time:              AVX2_256
+Using 1 MPI process
+Using 16 OpenMP threads 
+On 1 MPI rank, each using 16 OpenMP threads
+--- step 0 ---
+epot_step0_cpu_fs012 -178904.578125000000
+epot_step0_cpu_fs016 -178918.656250000000
+control_rel_fs012_vs_fs016 7.869e-05
