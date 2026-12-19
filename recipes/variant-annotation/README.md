@@ -5,13 +5,13 @@ images:
   - quay.io/aarchbio/snpeff@sha256:2183d4c0c4a11d58aa6c4cc5939ca26359fa07ba8e444ac4b9de297257eccf3a
   - quay.io/aarchbio/bcftools@sha256:8171fe74464620a0585cc8998fd9bacbfc04480ac5571229f22f390ecfd5658e
   - quay.io/aarchbio/ensembl-vep@sha256:48593f3f9f40cd15c77adcf68f83fb7ee00d7fa35849d449cece48a504c76e01
-last_verified_x86_64: 2026-10-13
+last_verified_x86_64: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/snpeff@sha256:832e86061ab3c1ef4339ec42f10fb98c4eaaecd498cd37d2bbe747e6bcc14de7
   - quay.io/biocontainers/bcftools@sha256:186c45de3059dbb1837006c27788284c89d17f8e693e7804624b6cf6ca5caca0
   - quay.io/biocontainers/ensembl-vep@sha256:fde86b9f4fc1c4b816c7c124d995a664d1711c7513f83920418afdd1fc2bbffa
-spawn_version: 0.111.1
-last_verified: 2026-09-22
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Variant annotation — three annotators on a gene we designed
 
@@ -42,7 +42,7 @@ vep -i variants.vcf --gff genes.sorted.gff.gz --fasta chrA.fa --vcf -o vep.vcf -
 
 ## Shape, size, cost
 
-Three tasks. snpEff and bcftools on `c8g.large` (TTL 15m/12m, caps $0.05); **VEP on `c8g.xlarge` with `disk_gib: 40`** because its image is **4.68 GB** — by far the largest in the catalog, where the others are tens of MB. That pull *is* the runtime: VEP's task took **5m43s** end to end for seconds of annotation. The bioconda snpEff wrapper pins `-Xmx1g`, so 4 GiB is ample there. **These timings are not compute cost.** **Which box — [measured](../../measurements/variant-annotation-real/README.md)** on 1000 Genomes chr20–22 sites (4.04M records) against Ensembl GRCh37.87, all three annotators, one verified chain:
+Three tasks. snpEff and bcftools on `c8g.large` (TTL 15m/12m, caps $0.05); **VEP on `c8g.xlarge` with `disk_gib: 40`** because its image is **4.68 GB** — by far the largest in the catalog, where the others are tens of MB. That pull *is* the runtime: VEP's task took **2m35s** end to end for 10 s of annotation, 97 s of it the pull (5m43s and 289 s on 2026-09-22). The bioconda snpEff wrapper pins `-Xmx1g`, so 4 GiB is ample there. **These timings are not compute cost.** **Which box — [measured](../../measurements/variant-annotation-real/README.md)** on 1000 Genomes chr20–22 sites (4.04M records) against Ensembl GRCh37.87, all three annotators, one verified chain:
 
 | chip | tool wall | **billed $/result** | `csq` / `snpEff ann` / VEP ×16 forks |
 |---|---|---|---|
