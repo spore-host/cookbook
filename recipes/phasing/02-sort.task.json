@@ -36,6 +36,10 @@
     {
       "source": "/tmp/ref.fa.fai",
       "destination": "s3://${COOKBOOK_BUCKET}/runs/phasing/r1/ref.fa.fai"
+    },
+    {
+      "source": "/tmp/sort.log",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs/phasing/r1/sort.log"
     }
   ],
   "lifecycle": {
