@@ -4,13 +4,13 @@ tool_version: "3.0.1"
 images:
   - quay.io/aarchbio/kraken2@sha256:fc6dd9becb7fec054ee01575d85e12c7fc509e53001c0ade5ed2e095c3cbe455
   - quay.io/aarchbio/bracken@sha256:f2cf8671bef1b9892efeadfa4ee0a9c9b7c961704e0b2991ea1fb2258c838abd
-last_verified_x86_64: 2026-10-13
-last_verified_amd: 2026-10-18
+last_verified_x86_64: 2026-12-19
+last_verified_amd: 2026-12-19
 images_x86_64:
   - quay.io/biocontainers/kraken2@sha256:c5eb4764f23e9db975cbc3e545d330e1fe468307f5e59a99c0ce8f4c1f6f09e2
   - quay.io/biocontainers/bracken@sha256:b86467a34e157dfa086a40e8e7ca7d6f4af1c559030024efbab76381e448d097
-spawn_version: 0.111.1
-last_verified: 2026-09-22
+spawn_version: 0.178.0
+last_verified: 2026-12-19
 ---
 # Abundance — why a kraken2 report is not a composition
 
@@ -40,7 +40,7 @@ bracken -d dbmin -i mix.report -o mix.bracken -r 100 -l S -t 1
 
 ## Shape, size, cost
 
-Two tasks, kraken2 classifying the mixture and Bracken re-estimating from its report, both checked against the planted proportions: kraken2 on `c8g.large` with **8 GiB** (the index is 633 MiB on disk and loads into RAM, and [staging space is tmpfs at half of RAM](../../practices/container-path.md)), Bracken on `c8g.large` with 4 GiB. TTL 12m / 10m, caps $0.05 / $0.03. **These timings are not compute cost.**
+Two tasks, kraken2 classifying the mixture and Bracken re-estimating from its report, both checked against the planted proportions: kraken2 with **8 GiB**, which sizes it to `c8g.xlarge` (the index is 633 MiB on disk and loads into RAM, and [staging space is tmpfs at half of RAM](../../practices/container-path.md)), Bracken on `c8g.large` with 4 GiB. TTL 12m / 10m, caps $0.05 / $0.03. **These timings are not compute cost.**
 
 ## Which box — [measured](../../measurements/abundance-real/README.md) (two whole ZymoBIOMICS runs, 8.8M and 47.8M pairs)
 
@@ -135,7 +135,8 @@ so the digests are the pins. Same staged index and genomes:
 | hepadnavirus recovered | 29 across 5 siblings | 29 across 5 siblings |
 | all 8 outputs (`mix.report`, `mix.bracken`, …) | — | **byte-identical** to arm64 |
 
-Every file both tasks write is the same bytes on both chips, including the synthesised mixture's
+Every data file both tasks write is the same bytes on both chips (the staged `kraken2.log` and
+`bracken.log` differ only in throughput and timestamps), including the synthesised mixture's
 `planted.tsv` and `fixture.txt` — the reads are cut from the genomes deterministically, with no
 `rand()`, so x86 classifies exactly the reads arm64 did.
 
