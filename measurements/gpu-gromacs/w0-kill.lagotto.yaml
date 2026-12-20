@@ -1,0 +1,25 @@
+# #125 capacity-blocked leg, armed as a hosted `lagotto watch --action spawn` (lagotto spawn-config schema).
+# pre-stop canary: its command outlives this TTL on purpose
+# The poller launches this config (spawn launch --command); watch_run.sh then runs w0-kill.task.json, the
+# repo's task-run spec, unchanged: its inputs, command and output prefix. Both are checked against pins.
+# The cost cap is ~2x the estimate; the TTL is only a hang backstop (cost_limit is the spend guard).
+name: cookbook-w0-kill
+instance_type: c7i.large
+region: us-west-2
+ami: ami-08fbb02d44c187ac9
+volume_size: 75
+iam_role: cookbook-gpu-watch-instance
+ttl: 6m
+cost_limit: 0.05
+on_complete: terminate
+pre_stop: "[ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop w0-kill"
+pre_stop_timeout: 5m
+tags:
+  project: cookbook
+  issue: "125"
+  leg: w0-kill
+command: |
+  set +e
+  aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
+  echo '69fa5c1706d51e781e2da3e4f5d2479be0b6174a1fb855d0029b5c6d3cad21c8  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; exit 3; }
+  bash /tmp/watch_run.sh run w0-kill 8a25836eea7ae4266be8fb98610170aec228ccc72114dc4cd43410f2fd0d0196

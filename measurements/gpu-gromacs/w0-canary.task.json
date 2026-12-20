@@ -1,0 +1,37 @@
+{
+  "task_id": "gpu-w0-canary",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# #125 capacity-blocked legs: the launch-path wiring canary, on a CPU box through a hosted lagotto watch.\n# It checks what every GPU watch shares and no science: the authorized instance role reads a file and a\n# directory from the bucket, the DLAMI's Docker pulls and runs a pinned image as the host user, the\n# container writes /tmp/out, and the runner stages it out beside its own log and completion record.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\npull \"$MM_IMG\"\nrun_in w0-docker \"$MM_IMG\" 0 \"$H_UID\" 'id -u > /tmp/out/w0-docker-uid.txt; ls /tmp/w0-debs | wc -l > /tmp/out/w0-docker-debs.txt'\nmkdir -p /tmp/out/w0\nF=\"\"\n[ \"$(ls /tmp/w0-debs | wc -l)\" = 80 ] || F=\"$F staged-dir-count($(ls /tmp/w0-debs | wc -l))\"\n[ \"$(cat /tmp/out/w0-docker-debs.txt 2>/dev/null)\" = 80 ] || F=\"$F container-sees-staged-dir\"\n[ \"$(cat /tmp/out/w0-docker-uid.txt 2>/dev/null)\" = \"$(id -u)\" ] || F=\"$F container-uid\"\ncommand -v python3 > /dev/null || F=\"$F host-python3\"\nif [ -z \"$F\" ]; then echo \"status: OK\" > /tmp/out/w0/smoke-check.txt; else echo \"status: FAIL reason:$F\" > /tmp/out/w0/smoke-check.txt; fi\nhost_end\ncat /tmp/out/w0/smoke-check.txt\ngrep -qx 'status: OK' /tmp/out/w0/smoke-check.txt\n"
+  ],
+  "resources": {
+    "instance_type": "c7i.large",
+    "architecture": "x86_64",
+    "disk_gib": 75
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/w0-debs/"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-watch/w0-canary/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "45m",
+    "on_complete": "terminate",
+    "cost_limit": 0.1
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "gpu-w0-kill",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# #125 capacity-blocked legs: the launch-path kill canary. The command outlives the watch config's TTL on\n# purpose, so the only way its partial output and a completion record reach the bucket is the config's\n# pre_stop (watch_run.sh prestop). That is the evidence path every GPU leg relies on if its cost cap fires.\nmkdir -p /tmp/out/w0-kill && chmod 1777 /tmp/out\necho \"partial: written $(date -u +%FT%TZ), before the TTL kill\" > /tmp/out/w0-kill/partial.txt\necho \"status: FAIL reason: killed before it finished, as designed\" > /tmp/out/w0-kill/smoke-check.txt\nsleep 3600\n"
+  ],
+  "resources": {
+    "instance_type": "c7i.large",
+    "architecture": "x86_64",
+    "disk_gib": 75
+  },
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-watch/w0-kill/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "6m",
+    "on_complete": "terminate",
+    "cost_limit": 0.1
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}
