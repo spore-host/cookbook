@@ -5,7 +5,7 @@
 > packed onto the L4 with MPS add 25% from a 98% plateau. OpenMM cannot load the suite's FactorIX
 > topology, so the M size is ApoA1 (92,224 atoms) from OpenMM's own benchmarks: 255.039 ns/day at a 100%
 > plateau on the L4 ($0.0920/ns), 544.551 on the RTX PRO 4500 ($0.1111/ns), and 22.7× the same binary
-> on 16 Zen 5 cores.
+> on 16 Zen 5 cores. **On ApoA1 the L40S is the cheapest nanosecond**: 630.622 ns/day at $0.0853.
 
 ## December 2026, B2 (#125) — `results/b2-*`
 
@@ -158,12 +158,14 @@ double precision is 1.410e-07 from the Reference platform.
 | card | instance | ApoA1 ns/day | plateau | HBM peak | $/hr | $/ns |
 |---|---|---|---|---|---|---|
 | L4 | `g6.2xlarge` | 255.039 | 100% | 300 MiB | 0.9776 | **0.0920** |
-| L40S | `g6e.2xlarge` | — refused, 10 placements | | | 2.2421 | |
+| L40S | `g6e.2xlarge` | **630.622** | 95.0% | 543 MiB | 2.2421 | **0.0853** |
 | RTX PRO 4500 | `g7.2xlarge` | **544.551** | 95% | 371 MiB | 2.52 | 0.1111 |
 
-**At four times the atoms, the RTX PRO 4500 gains more and is still the dearer nanosecond.** It runs
-2.14× the L4 here against 1.58× on JAC, and costs 21% more per ns against 64%. The L4 holds a 100%
-plateau. Each job uses one host core (avg_cores 1.00) and about 1% of the card's memory.
+**At four times the atoms, the bigger cards gain more, and the L40S becomes the cheaper nanosecond.** It
+runs 2.47× the L4 here against 1.49× on JAC, and costs 7% less per ns against 54% more. That is the first
+card pair in this batch where the L4 is not the cheapest ns. The RTX PRO 4500 runs 2.14× the L4 here
+against 1.58× on JAC, and still costs 21% more per ns, against 64%. The L4 holds a 100% plateau. Each
+job uses one host core (avg_cores 0.99–1.00) and about 1% of the card's memory.
 
 **The same binary on the CPU platform** ([`b2f-c8a.task.json`](b2f-c8a.task.json)), against the L4's
 70,000-step comparator in the same task. The count was fixed before either ran, about 70 s on an L4:
@@ -187,7 +189,33 @@ are dated, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt).
 | L4, `g6.2xlarge` | refused in all five placements at 08:09–08:10Z; placed unpinned on the later pass (09:48Z, us-west-2c) | 721 s | 0.1958 |
 | RTX PRO 4500, `g7.2xlarge` | placed first try (us-west-2c) | 294 s | 0.2058 |
 | CPU leg, `c8a.4xlarge` | placed first try (us-west-2a) | 2,308 s | 0.5528 |
-| L40S, `g6e.2xlarge` | refused in all five placements at 08:53Z and again at 09:59Z: no row | — | 0 |
+| L40S, `g6e.2xlarge` | refused in all five placements at 08:53Z and again at 09:59Z; then a hosted lagotto watch, refused 27 times, landed at 22:32:31Z in us-west-2a (8,111.7 s after arming) | see below | — |
+
+**The L40S through a hosted lagotto watch — `results/b2f-l40s/`.** The spec is
+[`b2f-l40s.task.json`](b2f-l40s.task.json) plus tach, run on the launch path
+([`b2f-l40s.lagotto.yaml`](b2f-l40s.lagotto.yaml); mechanism in
+[gpu-gromacs](../gpu-gromacs/README.md#hosted-lagotto-watches-for-the-capacity-blocked-legs-125-2026-12-20)).
+Its leg passed (`status: PASS`), every file is in the bucket, and the instance terminated itself. It
+passes the same assertions as the other cards: 92,224 particles, platform `CUDA`, 302.86 K at the last
+step, 149 samples over 148.3 s, a single point 5.682e-07 from the CPU platform, and its control at
+3.955e-04.
+
+tach 0.1.2 on DCGM 4.8 (`--profile hpc`) ran over the whole container: 183.8 s, the run plus the single
+points. Its 30 s canary had 31 samples, `sample_coverage` 1 and `dcp: true`. `fp64_active`,
+`tensor_imma_active` and `tensor_hmma_active` are unsupported on the L40S and were dropped, and the raw
+twelve-field `dcgmi dmon` failed with `Feature not supported`.
+
+| tach, `omm-b2f-l40s` | container (busy samples) | the 250,000-step run's window ([`tach_slice.py`](../gpu-gromacs/tach_slice.py)) |
+|---|---|---|
+| verdict / findings | `oversized memory` / `memory_headroom` only (1.0 of 45.0 GiB) | — |
+| `busy_fraction` | 0.751 | — |
+| sm_active / sm_occupancy / dram_active / fp32_active / tensor_active | 0.572 (0.761) / 0.198 (0.264) / 0.053 (0.070) / 0.088 (0.117) / 0.000 | 0.708 / 0.245 / 0.065 / 0.108 / 0.000 |
+| peak `fb_used`, power | 987 of 46,068 MiB; 183.5 W mean | 542 MiB; 209.2 W |
+| `sample_coverage`, gaps | 1, none; no `partial_sampling` | — |
+| energy, per ns | 33,833 J (counter); 183.8 s, 33,833 J, $0.1145 per ns over the container (`tach annotate --work 1.0`) | 30,849 J per ns (sampled power) |
+
+The L40S keeps 71% of its SMs active through the run while `utilization.gpu` reads 95%, at 209 W of a
+350 W limit, using 1% of its memory.
 
 The CPU leg ran before the stricter pass line below. It ended on the old line, and its own smoke check
 reads `status: PASS`. Every later task ran the stricter line.

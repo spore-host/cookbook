@@ -1,0 +1,1 @@
+util-b2f-l40s-M.csv window 148.0 s, 148 tach samples: sm_active 0.708 sm_occupancy 0.245 dram 0.065 fp32 0.108 tensor 0.000 power 209.2 W fb_peak 542 MiB; energy 30849 J (power integral); per ns 30849 J, $0.0922 (window x $2.2421/hr)

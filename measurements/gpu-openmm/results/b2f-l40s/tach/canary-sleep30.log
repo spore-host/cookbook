@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 30.0s, exit 0, g6e.2xlarge
+GPU 0 (31 samples)
+  sm_active      mean 0          p50 0          p95 0          max 0
+  sm_occupancy   mean 0          p50 0          p95 0          max 0
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  power_w        mean 77.8142    p50 77.872     p95 78.096     max 78.169
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 0          p50 0          p95 0          max 0
+  fb_total_mib   mean 46068      p50 46068      p95 46068      max 46068
+  gpu_util_pct   mean 0          p50 0          p95 0          max 0
+  gpu_temp_c     mean 28.9677    p50 29         p95 29         max 29
+energy: 2330.6 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.00: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware.
+  - Peak memory 0.0 GiB of 45.0 GiB (0%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/canary-sleep30.csv.summary.json

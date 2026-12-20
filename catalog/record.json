@@ -26454,7 +26454,7 @@
      "claim": "single point, same binary",
      "id": "b2f-sp-cuda-vs-cpu",
      "kind": "band",
-     "observed": "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500)",
+     "observed": "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500), 5.682e-07 (L40S)",
      "outcome": "pass"
     },
     {
@@ -26463,7 +26463,7 @@
      "claim": "its control",
      "id": "b2f-sp-control",
      "kind": "band",
-     "observed": "3.955e-04 on both cards",
+     "observed": "3.955e-04 on all three cards",
      "outcome": "pass"
     },
     {
@@ -26481,7 +26481,7 @@
      "claim": "temperature",
      "id": "b2f-temperature",
      "kind": "band",
-     "observed": "300.01 K (L4), 301.63 K (RTX PRO 4500), 301.12 K (c8a)",
+     "observed": "300.01 K (L4), 301.63 K (RTX PRO 4500), 302.86 K (L40S), 301.12 K (c8a)",
      "outcome": "pass"
     },
     {
@@ -26490,7 +26490,7 @@
      "claim": "It runs 250,000 steps (1.0 ns) on every card.",
      "id": "b2f-same-work-m",
      "kind": "sentinel",
-     "observed": "250000 on the L4 and the RTX PRO 4500; 70000 on both comparator rows",
+     "observed": "250000 on the L4, the RTX PRO 4500 and the L40S; 70000 on both comparator rows",
      "outcome": "pass"
     },
     {
@@ -27444,6 +27444,71 @@
      "workers": 1
     },
     {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 0.99,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.36,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.919,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 543,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 88.4,
+      "util_peak_pct": 99.0,
+      "util_plateau_pct": 95.0,
+      "util_series": "results/b2f-l40s/omm-b2f-l40s/util-b2f-l40s-M.csv"
+     },
+     "id": "b2f-l40s-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2f-card-m"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "the B2 follow-up spec through a hosted lagotto watch (b2f-l40s.lagotto.yaml): landed after 27 refusals, us-west-2a. The cheapest ApoA1 ns of the three cards. tach (DCGM 4.8, --profile hpc), sliced to this run's window (results/b2f-l40s/tach/slices.txt): sm_active 0.708, sm_occupancy 0.245, dram_active 0.065, fp32_active 0.108, tensor_active 0.000, 209.2 W, 30,849 J per ns. Over the container (183.8 s, with the single points): verdict oversized memory (memory_headroom only), sm_active 0.572 (0.761 busy), busy_fraction 0.751, fb_used peak 987 of 46,068 MiB, coverage 1, no gaps, 33,833 J (counter)",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2f-l40s/omm-b2f-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 92224,
+      "steps": 250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 630.622,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0853,
+     "usd_per_unit": 0.08533,
+     "util": {
+      "cpu": 0.124,
+      "gpu": 0.95,
+      "hbm": 0.012
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps",
+     "wall_s": 148.3,
+     "workers": 1
+    },
+    {
      "arch": "amd",
      "avg_cores": 13.3,
      "binding": "cpu",
@@ -27996,7 +28061,7 @@
      "axis": "gpu_model",
      "curve": {
       "cost_knee": {
-       "at": "NVIDIA L4",
+       "at": "NVIDIA L40S",
        "on": "compute_usd"
       },
       "points": [
@@ -28008,6 +28073,15 @@
         "n": 1,
         "throughput": 255.039,
         "wall_s": 349.3
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.0853,
+        "id": "b2f-l40s-m",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 630.622,
+        "wall_s": 148.3
        },
        {
         "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
@@ -28028,7 +28102,7 @@
       "workers"
      ],
      "id": "b2f-card-m",
-     "note": "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements"
+     "note": "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements, then landed through a hosted lagotto watch"
     },
     {
      "attribution": "same-binary",

@@ -93,7 +93,7 @@ axis = "gpu_model"
 held = ["image", "size", "layout", "workers"]
 equal_work = "b2f-same-work-m"
 attribution = "same-binary"
-note = "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements"
+note = "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements, then landed through a hosted lagotto watch"
 
 [[series]]
 id = "b2f-accelerator-m"
@@ -469,6 +469,32 @@ price_source = "spawn"
 throughput = 544.551
 results = "results/b2f-rtx4500/omm-b2f-rtx4500/smoke-check.txt"
 gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_mib = 32623, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 4500 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2f-rtx4500/omm-b2f-rtx4500/util-b2f-rtx4500-M.csv" }
+
+[[run]]
+id = "b2f-l40s-m"
+in = ["b2f-card-m"]
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+size = { atoms = 92224, steps = 250000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 148.3
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 0.99
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 630.622
+results = "results/b2f-l40s/omm-b2f-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)", util_series = "results/b2f-l40s/omm-b2f-l40s/util-b2f-l40s-M.csv" }
+note = "the B2 follow-up spec through a hosted lagotto watch (b2f-l40s.lagotto.yaml): landed after 27 refusals, us-west-2a. The cheapest ApoA1 ns of the three cards. tach (DCGM 4.8, --profile hpc), sliced to this run's window (results/b2f-l40s/tach/slices.txt): sm_active 0.708, sm_occupancy 0.245, dram_active 0.065, fp32_active 0.108, tensor_active 0.000, 209.2 W, 30,849 J per ns. Over the container (183.8 s, with the single points): verdict oversized memory (memory_headroom only), sm_active 0.572 (0.761 busy), busy_fraction 0.751, fb_used peak 987 of 46,068 MiB, coverage 1, no gaps, 33,833 J (counter)"
 
 [[run]]
 id = "b2f-c8a-m"
@@ -853,7 +879,7 @@ id = "b2f-sp-cuda-vs-cpu"
 claim = "single point, same binary"
 kind = "band"
 bound = "< 1e-5 rel, CUDA mixed vs the CPU platform at the PDB geometry, one box"
-observed = "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500)"
+observed = "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500), 5.682e-07 (L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -862,7 +888,7 @@ id = "b2f-sp-control"
 claim = "its control"
 kind = "band"
 bound = "> 1e-5 (ewaldErrorTolerance 5e-4 -> 5e-3 on CUDA)"
-observed = "3.955e-04 on both cards"
+observed = "3.955e-04 on all three cards"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -880,7 +906,7 @@ id = "b2f-temperature"
 claim = "temperature"
 kind = "band"
 bound = "280-330 K at the last step (a path band)"
-observed = "300.01 K (L4), 301.63 K (RTX PRO 4500), 301.12 K (c8a)"
+observed = "300.01 K (L4), 301.63 K (RTX PRO 4500), 302.86 K (L40S), 301.12 K (c8a)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -889,7 +915,7 @@ id = "b2f-same-work-m"
 claim = "It runs 250,000 steps (1.0 ns) on every card."
 kind = "sentinel"
 bound = "250,000 steps and 92,224 atoms on every card row; 70,000 on the L4 comparator and the CPU leg"
-observed = "250000 on the L4 and the RTX PRO 4500; 70000 on both comparator rows"
+observed = "250000 on the L4, the RTX PRO 4500 and the L40S; 70000 on both comparator rows"
 outcome = "pass"
 across_chips = "n/a"
 

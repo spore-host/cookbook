@@ -1,0 +1,1 @@
+b2f-l40s-M size=M steps=250000 N=1 ns_day=630.622 step_wall_s=137.0 wall_s=148.3 avg_cores=0.99 rc=0 T=302.86 plateau=95.0 mean=88.4 hbm_peak_mib=543 n=149 active=137
