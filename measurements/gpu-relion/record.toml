@@ -1,6 +1,6 @@
 # measurements/gpu-relion/record.toml -- B3 (#125), schema 2. relion-real's Refine3D/job019 in NGC's RELION
 # image (5.0.0 tag, which reports 5.0-beta-3-commit-6331fe). The same-digest CPU leg ran under task run; both GPU
-# legs were refused (dated no-capacity rows), and 1xL4 then landed through a hosted lagotto watch (b3-l4x1).
+# legs were refused (dated no-capacity rows), then landed through hosted lagotto watches (b3-l4x1, b3-l4x4).
 # UTC dates. Prices are the on-demand rates spawn printed at launch; billed is the spawn window, as in
 # relion-real (results/billed-windows.txt), and for a watch leg the EC2 window.
 schema = 2
@@ -14,9 +14,13 @@ note = "relion-real's Refine3D/job019, its staged inputs read in place: D2 beta-
 wall = "relion_refine_mpi, date +%s.%N around mpirun (refine_wall_s)"
 billed_basis = "spawn-task"
 
-[[not_swept]]
+[[series]]
+id = "b3-gpu-count"
 axis = "gpu_count"
-reason = "1×L4 (g6.4xlarge) landed through a hosted lagotto watch on 2026-12-20; 4×L4 (g6.12xlarge) has not, so there is no 1×L4-against-4×L4 scaling here"
+held = ["image", "size"]
+equal_work = "b3-same-work"
+attribution = "same-binary"
+note = "the pre-registered layouts: 1xL4 at 3 ranks x 6 threads (two followers on one card), 4xL4 at the depositors' 5 x 6 (one follower per card), so layout moves with the card count"
 
 [[series]]
 id = "b3-accelerator"
@@ -256,7 +260,7 @@ note = "refused at 2026-12-20T08:19:01Z: InsufficientInstanceCapacity in us-west
 [[run]]
 id = "b3-l4x1"
 attempt = "a1"
-in = ["b3-accelerator"]
+in = ["b3-accelerator", "b3-gpu-count"]
 instance = "g6.4xlarge"
 image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
 build = "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm60 build the entrypoint chose on the L4 (sm_89), binary 83c20ead..."
@@ -287,6 +291,38 @@ tmpfs_peak_gib = 3.12
 phase_s = { acquire = 41.3, boot = 36, stage_in = 8.4, pull = 14, tool = 234.3, stage_out = 1.2, source = "results/b3-l4x1/launch-phases.txt" }
 gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.3", runtime = "docker-privileged", offload = ["expectation"], offload_evidence = "run.out: 'Follower 1 will distribute threads over devices 0' and 12 'Thread t on follower f mapped to device 0' lines = 2 followers x 6 threads; Precision: BASE=double, CUDA-ACC=single", util_series = "results/b3-l4x1/l4x1/util-l4x1.csv" }
 note = "landed on the watch's first poll (us-west-2c). 1.14x faster than the same digest CPU-only on c8a.16xlarge (266.0 s), at 0.34x the compute $/result. tach (DCGM 4.8, --profile hpc, the whole container, 260.8 s): sm_active mean 0.200 (0.274 over busy samples), sm_occupancy 0.050, dram_active 0.019, fp32_active 0.018, tensor_active 0.000, fp64 unsupported on the L4; busy_fraction 0.725; fb_used peak 20,387 of 23,034 MiB; sample_coverage 1, no gaps; 11,934 J (counter), so $0.0958 and 11,934 J per refinement; verdict underutilized (starved). The billed window holds 111 s of the runner's minimum-uptime hold"
+
+[[run]]
+id = "b3-l4x4"
+attempt = "a1"
+in = ["b3-gpu-count"]
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+build = "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm60 build the entrypoint chose on the L4 (sm_89), binary 83c20ead..."
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+results = "results/b3-l4x4/"
+host = "results/b3-l4x4/host.txt"
+workers = 30
+ranks = 5
+threads_per_rank = 6
+bind = "--bind-to none"
+wall_s = 109.8
+billed_basis = "ec2"
+usd_hr = 4.6016
+price_source = "spawn"
+compute_usd = 0.1404
+peak_gib = 11.13
+peak_kind = "cgroup-memory.peak"
+avg_cores = 13.33
+tmpfs_peak_gib = 2.93
+phase_s = { acquire = 6057.0, boot = 33, stage_in = 8.2, pull = 13, tool = 109.8, stage_out = 1.2, source = "results/b3-l4x4/launch-phases.txt" }
+gpu = { model = "NVIDIA L4", count = 4, mem_mib = 23034, driver = "620.70.10", cuda = "12.3", runtime = "docker-privileged", offload = ["expectation"], offload_evidence = "run.out: 'Follower f will distribute threads over devices f-1' for followers 1-4 and 24 'Thread t on follower f mapped to device d' lines = 4 followers x 6 threads over devices 0-3; Precision: BASE=double, CUDA-ACC=single", util_series = "results/b3-l4x4/l4x4/util-l4x4.csv" }
+note = "the depositors' shape, landed after 20 refusals (1 h 41 min) in us-west-2c. 2.13x faster than 1xL4 (234.3 s) at 1.63x its compute $/result; 2.42x faster than the same digest CPU-only on c8a.16xlarge at 0.55x its compute $/result. tach (DCGM 4.8, the whole container, 140.4 s, 4 GPUs): sm_active mean 0.087-0.088 per card (0.198-0.203 over busy samples), sm_occupancy 0.022, dram_active 0.011, fp32_active 0.007-0.008, tensor_active 0.000; busy_fraction 0.42-0.43; fb_used peak 21,480 MiB per card; sample_coverage 1, no gaps; 22,870 J (counter, 4 cards), so $0.1795 and 22,870 J per refinement; verdict underutilized (starved, idle in 58% of samples)"
 
 # checks: the README's same-digest CPU-only table (relion-real's check.py, unchanged), then the reported path rows
 [[check]]
@@ -396,10 +432,10 @@ outcome = "reported"
 # checks for the 1xL4 leg (b3-l4x1): relion-real's check.py, unchanged, plus b3_relion.sh's GPU assertions
 [[check]]
 id = "b3-same-work"
-claim = "both legs refine the same 4,452 particles from relion-real's 40 pinned inputs, seed 1697716706, to convergence"
+claim = "every leg refines the same 4,452 particles from relion-real's 40 pinned inputs, seed 1697716706, to convergence"
 kind = "conservation"
 bound = "40 of 40 pins; 4,452 = 4,452 in and out; converged with RELION_JOB_EXIT_SUCCESS"
-observed = "c8a.16xlarge: 40 of 40, 4,452, converged; 1×L4: 40 of 40, 4,452, converged"
+observed = "c8a.16xlarge, 1×L4 and 4×L4: 40 of 40, 4,452, converged, each"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -438,10 +474,44 @@ observed = "16 iterations (theirs 16); 3.18464 Å masked, 3.793783 Å unmasked (
 outcome = "reported"
 
 [[check]]
+id = "b3-l4x4-relion-real"
+claim = "4×L4: relion-real's check.py, every assertion"
+kind = "reference"
+bound = "5 × 6 from run.out; converged; 4,452 of 4,452 in the depositors' halves; their half-maps through this build max|diff| ≤ 1e-6; our resolution > 2.489 Å and ≤ 4.0 Å"
+observed = "5 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); 0.000e+00, 3.153109 Å, −31.39202; 3.153109 Å"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-l4x4-offload"
+claim = "4×L4: the offload, in RELION's own words"
+kind = "offload"
+bound = "followers × threads 'mapped to device' lines (4 × 6 = 24), naming exactly the launched devices {0 1 2 3}"
+observed = "24 lines, devices {0 1 2 3}"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-l4x4-gpu-window"
+claim = "4×L4: a 1 Hz nvidia-smi series per device, and the cards still visible after the run"
+kind = "sentinel"
+bound = "≥ 60 samples per device, 0 NVML errors; nvidia-smi -L lists 4 cards after the run"
+observed = "110 samples on each of 4 devices, 0 errors, refinement 109.8 s; 4 cards"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-l4x4-path"
+claim = "4×L4 against the depositors' 4-GPU run: the refinement is a path"
+kind = "reported"
+observed = "15 iterations (theirs 16); 3.153109 Å masked, 3.793783 Å unmasked (theirs the same); B −31.50038; corrected FSC max|diff| 0.0229 at 2.508 Å; map-to-map FSC ≥ 0.706 to Nyquist; run_data.star b66092ee…"
+outcome = "reported"
+
+[[check]]
 id = "b3-nventry-gpu"
 claim = "On the L4 the entrypoint hands over the sm60 build"
 kind = "reported"
-observed = "nventry -build=gpu_native put /usr/local/relion/sm60/bin first on PATH on an sm_89 card; binary 83c20ead…"
+observed = "nventry -build=gpu_native put /usr/local/relion/sm60/bin first on PATH on an sm_89 card, on 1 and on 4 L4s; binary 83c20ead…"
 outcome = "reported"
 
 [[cross_code]]

@@ -1,0 +1,15 @@
+      fsc_shells_ours_theirs                       129 / 129
+      max|ours-theirs| FourierShellCorrelationCorrected 0.0229 (at 2.508 A), over 129 shells
+      max|ours-theirs| FourierShellCorrelationMaskedMaps 0.0220 (at 3.185 A), over 129 shells
+      max|ours-theirs| FourierShellCorrelationUnmaskedMaps 0.0158 (at 4.304 A), over 129 shells
+      FinalResolution ours vs theirs               3.153109 vs 3.153109
+      BfactorUsedForSharpening ours vs theirs      -31.50038 vs -31.39202
+      map_to_map_fsc_vs_depositors_map             min 0.706 over 129 shells to Nyquist (2.489 A)
+      iterations                                   15 (depositors' 4-GPU run: 16; relion-real x86 9x8: 16)
+      precision                                    BASE=double, CUDA-ACC=single
+      relion_version                               5.0-beta-3-commit-6331fe
+      run_data_star_sha256                         b66092ee2bbc9e3fc6ab9dc32a952e978ddbef6452a755ffa22635331984e9a4 (!= relion-real's x86 9x8 b8d0cd0c...)
+      gpu0_util                                    plateau 44.0%  mean 32.6%  active 91/110 s  hbm_peak 21481 MiB  power_mean_active 43.9 W
+      gpu1_util                                    plateau 45.5%  mean 31.4%  active 90/110 s  hbm_peak 21481 MiB  power_mean_active 42.8 W
+      gpu2_util                                    plateau 49.0%  mean 32.8%  active 91/110 s  hbm_peak 21481 MiB  power_mean_active 43.9 W
+      gpu3_util                                    plateau 44.0%  mean 31.4%  active 91/110 s  hbm_peak 21481 MiB  power_mean_active 43.4 W

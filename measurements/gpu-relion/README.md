@@ -1,9 +1,9 @@
 # RELION on GPUs: B3 (#125), NGC's CUDA build of relion-real's Refine3D
 
 > **One L4 refines the tutorial's 4,452 particles in 234.3 s, at a third of the CPU leg's compute
-> $/result** ($0.0861 against $0.2548), and every relion-real assertion holds. It landed through a hosted
-> lagotto watch after ten refusals. 4×L4 (`g6.12xlarge`) has not been placed. The same-digest CPU leg
-> runs on `c8a.16xlarge` once you bypass the image's entrypoint, which refuses to start without a GPU.
+> $/result** ($0.0861 against $0.2548). Four L4s take 109.8 s and cost 1.63× more per refinement.
+> Every relion-real assertion holds on both. They landed through hosted lagotto watches after task
+> run's refusals. The same-digest CPU leg needs the image's entrypoint bypassed: it refuses a box with no GPU.
 
 This is the GPU leg of [relion](../../recipes/relion/README.md) under the #125 plan. Its CPU rows,
 on bioconda's 5.1.0 on three chips, are in [relion-real](../relion-real/README.md). The workload,
@@ -121,8 +121,7 @@ outputs, and they are never a verdict. It cost $0.3726.
 
 Each refusal pinned to a zone named the other three as available. Each leg got one unpinned try
 and one pass over the zones, with no second pass (spawn#1757: task run has no zone fallback). Both
-then went to hosted lagotto watches (below). 1×L4 landed; there is still no 1×L4-against-4×L4
-scaling.
+then went to hosted lagotto watches, and both landed (below).
 
 The GPU assertions stand before any run, in [`b3_relion.sh`](b3_relion.sh), beside relion-real's
 table above:
@@ -190,6 +189,46 @@ A kernel ran in 94% of seconds, yet a quarter of the SMs were active when busy. 
 counts time with a kernel resident, not how full the card is. Two followers on one card leave the L4
 mostly idle, and 89% of its memory is in use, so a card's memory, not its SMs, would bound packing more
 followers onto it.
+
+### 4×L4, the depositors' shape — [`b3-l4x4.task.json`](b3-l4x4.task.json), `results/b3-l4x4/`
+
+The `g6.12xlarge` watch was refused 20 times. It landed at 21:58:14Z in us-west-2c, 1 h 41 min
+(6,057.0 s) after arming. The leg passed (`status: OK`), its files are in the bucket, and the instance
+terminated itself. Boot took 33 s, staging 0.93 GB 8.2 s and the pull 13 s. It runs 5 ranks × 6
+threads, one follower per card, on the same `sm60` binary.
+
+| assertion | bound | observed |
+|---|---|---|
+| relion-real's `check.py` | as in the CPU table, at 5 × 6 | 5 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); **0.000e+00**, 3.153109 Å, −31.39202; 3.153109 Å |
+| the offload | 4 followers × 6 threads = 24 `mapped to device` lines, devices {0 1 2 3} | 24, {0 1 2 3} |
+| a 1 Hz series per device, and the cards after the run | ≥ 60 samples per device, 0 errors; 4 cards | 110 on each, 0 errors; 4 cards |
+
+Reported (a path): 15 iterations against the depositors' 16. Both resolutions equal theirs (3.153109 Å
+masked, 3.793783 Å unmasked), and the B-factor is −31.50038. The corrected FSC differs by at most 0.0229
+(at 2.508 Å), and the map-to-map FSC is ≥ 0.706 to Nyquist.
+
+| leg | instance | refine wall | $/hr | compute $/result | speed-up | per-refinement cost |
+|---|---|---|---|---|---|---|
+| 1×L4, 3 × 6 | `g6.4xlarge` | 234.3 s | 1.3232 | **0.0861** | 1 | 1 |
+| 4×L4, 5 × 6 | `g6.12xlarge` | **109.8 s** | 4.6016 | 0.1404 | 2.13× | 1.63× |
+
+**Four cards buy 2.13×, not 4×, and cost 63% more per refinement.** The layouts differ by design (two
+followers on one card against one per card), so this is the shape a user would choose, not a
+one-variable scaling curve. The 1 Hz `utilization.gpu` plateaus were 44.0, 45.5, 49.0 and 44.0% per
+card.
+
+| tach, `relion-l4x4` (140.4 s, 4 GPUs) | value |
+|---|---|
+| verdict / findings | `underutilized` / `starved`: SM active 0.09, idle in 58% of samples |
+| `busy_fraction` | 0.42–0.43 per card |
+| means per card, whole run (busy) | sm_active 0.087–0.088 (0.198–0.203), sm_occupancy 0.022, dram_active 0.011, fp32_active 0.007–0.008, tensor_active 0.000 |
+| peak `fb_used` | 21,480 of 23,034 MiB per card |
+| `sample_coverage`, gaps | 1, none; no `partial_sampling`; the 30 s canary had 31 samples on each of 4 GPUs |
+| energy, per refinement | 22,870 J for 4 cards (counter); 140.4 s, 22,870 J and $0.1795 per refinement |
+
+Per card it is the same picture as 1×L4, only idler. A fifth of the SMs are active when busy, and the
+cards are idle in more than half the samples. Four cards spent 1.92× the energy of one (22,870 against
+11,934 J) for 2.13× the speed.
 
 ### Spend — [`billed-windows.txt`](results/billed-windows.txt)
 

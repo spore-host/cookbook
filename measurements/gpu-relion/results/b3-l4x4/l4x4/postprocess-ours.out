@@ -1,0 +1,27 @@
+== Reading input half-reconstructions: 
+  + half1-map:                     Refine3D/job100/run_half1_class001_unfil.mrc
+  + half2-map:                     Refine3D/job100/run_half2_class001_unfil.mrc
+== Using a user-provided mask ... 
+  + input mask:                    MaskCreate/job020/mask.mrc
+  + fraction f (solvent mask based): 12.1463
+  + molecular weight inside protein mask: 1.02525e+06
+== Masking input maps ...
+  + randomize phases beyond:       12.2486 Angstroms
+== Dividing map by the MTF of the detector ...
+  + mtf STAR-file:                 mtf_k2_200kV.star
+== Applying sqrt(2*FSC/(FSC+1)) weighting (as in Rosenthal & Henderson, 2003) ...
+== Fitting straight line through Guinier plot to find B-factor ...
+  + fit from resolution:           10
+  + fit until resolution:          0
+  + slope of fit:                  -7.8751
+  + intercept of fit:              -12.62
+  + correlation of fit:            0.713985
+  + apply b-factor of:             -31.5004
+== Writing output files ...
+  + Processed map:                 /tmp/proj/PostProcess/job101/postprocess.mrc
+  + Processed masked map:          /tmp/proj/PostProcess/job101/postprocess_masked.mrc
+  + Metadata file:                 /tmp/proj/PostProcess/job101/postprocess.star
+sh: 1: gs: not found
+ ERROR in executing: gs -sDEVICE=pdfwrite -dNOPAUSE -dBATCH -dSAFER -dDEVICEWIDTHPOINTS=800 -dDEVICEHEIGHTPOINTS=800 -sOutputFile=/tmp/proj/PostProcess/job101/logfile.pdf @/tmp/proj/PostProcess/job101/logfile.pdf.lst > /dev/null
+ + Will make an empty PDF-file in /tmp/proj/PostProcess/job101/logfile.pdf
+  + FINAL RESOLUTION:              3.15311
