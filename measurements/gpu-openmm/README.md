@@ -195,8 +195,9 @@ are dated, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt).
 [`b2f-l40s.task.json`](b2f-l40s.task.json) plus tach, run on the launch path
 ([`b2f-l40s.lagotto.yaml`](b2f-l40s.lagotto.yaml); mechanism in
 [gpu-gromacs](../gpu-gromacs/README.md#hosted-lagotto-watches-for-the-capacity-blocked-legs-125-2026-12-20)).
-Its leg passed (`status: PASS`), every file is in the bucket, and the instance terminated itself. It
-passes the same assertions as the other cards: 92,224 particles, platform `CUDA`, 302.86 K at the last
+Its leg passed (`status: PASS`), every file is in the bucket, and the instance terminated itself after
+553 s, **$0.3444** at $2.24208/hr ([`billed-windows.txt`](results/billed-windows.txt)), 195 s of it the
+runner's minimum-uptime hold. It passes the same assertions as the other cards: 92,224 particles, platform `CUDA`, 302.86 K at the last
 step, 149 samples over 148.3 s, a single point 5.682e-07 from the CPU platform, and its control at
 3.955e-04.
 
