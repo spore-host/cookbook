@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-b2-l40s-20261219223755",
+  "run_id": "07b98104-6c2c-4ef6-901c-0612574dfa6d",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T06:38:52Z",
+  "ended_at": "2026-12-20T06:58:26Z",
+  "cost_estimate": 0.731167,
+  "instance_type": "g6e.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-b2-l40s-20261219223755/command.log"],
+  "retry_class": "app_error"
+}

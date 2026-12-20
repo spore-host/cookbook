@@ -1,0 +1,2 @@
+nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13
+cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050

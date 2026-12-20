@@ -1,0 +1,60 @@
+x86 env twin: 280 packages installed offline in 59s
+status: FAIL: l4-M-completed l4-M-atoms l4-M-temperature-band l4-M-offload l4-M-window l4-mpsM-n1-all-completed l4-mpsM-n1-window l4-mpsM-n2-all-completed l4-mpsM-n2-window l4-mpsM-n3-all-completed l4-mpsM-n3-window l4-mpsM-n4-all-completed l4-mpsM-n4-window
+task: B2 GROMACS 2026.3 CUDA lock, l4 (gpu), runs [S:1250000 M:400000] mps S [1 2 3 4] x 320000, M [1 2 3 4] x 10000, ntomp 8
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.90  hbm_total_mib: 23034
+memory_peak_bytes: 11683950592 (container-wide)
+--- rows ---
+l4-S size=S steps=1250000 N=1 ntomp=8 ns_day=771.426 wall_s=282.8 avg_cores=7.80 rc=0 plateau=90.0 mean=87.8 hbm_peak_mib=218 n=283 active=277
+l4-M size=M steps=400000 N=1 ntomp=8 ns_day= wall_s=3.4 avg_cores=0.62 rc=1 plateau=nan mean=0.0 hbm_peak_mib=3 n=4 active=4
+l4-mpsS-n1 size=S steps=320000 N=1 ntomp=8 per_job=[ 760.230 ] ns_day=760.230 wall_s=76.8 avg_cores=7.60 mps_clients=1 plateau=91.0 mean=85.6 hbm_peak_mib=246 n=77 active=73
+l4-mpsS-n2 size=S steps=320000 N=2 ntomp=4 per_job=[ 431.220 435.411 ] ns_day=866.631 wall_s=132.8 avg_cores=7.75 mps_clients=2 plateau=99.0 mean=94.3 hbm_peak_mib=457 n=133 active=129
+l4-mpsS-n3 size=S steps=320000 N=3 ntomp=2 per_job=[ 283.921 286.294 281.047 ] ns_day=851.262 wall_s=200.1 avg_cores=5.89 mps_clients=3 plateau=100.0 mean=97.2 hbm_peak_mib=668 n=201 active=197
+l4-mpsS-n4 size=S steps=320000 N=4 ntomp=2 per_job=[ 174.583 174.727 174.592 177.719 ] ns_day=701.621 wall_s=321.4 avg_cores=6.91 mps_clients=4 plateau=100.0 mean=98.3 hbm_peak_mib=878 n=322 active=318
+l4-mpsM-n1 size=M steps=10000 N=1 ntomp=8 per_job=[  ] ns_day=0.000 wall_s=3.5 avg_cores=0.61 mps_clients=1 plateau=nan mean=1.0 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n2 size=M steps=10000 N=2 ntomp=4 per_job=[   ] ns_day=0.000 wall_s=3.5 avg_cores=1.18 mps_clients=2 plateau=nan mean=1.2 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n3 size=M steps=10000 N=3 ntomp=2 per_job=[    ] ns_day=0.000 wall_s=3.6 avg_cores=1.77 mps_clients=3 plateau=nan mean=1.0 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n4 size=M steps=10000 N=4 ntomp=2 per_job=[     ] ns_day=0.000 wall_s=3.7 avg_cores=2.32 mps_clients=4 plateau=nan mean=2.0 hbm_peak_mib=36 n=4 active=1
+--- checks ---
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+l4-S-completed                     PASS  rc 0 steps 1250001 want 1250001  ns/day 771.426  wall 282.8s avg_cores 7.80
+l4-S-atoms                         PASS  out 21087 want 21087
+l4-S-temperature-band              PASS  mean T 3.00010e+02 K want 280..330 (a path band)
+l4-S-offload                       PASS  4 'on the GPU' lines; PME tasks will do all aspects on the GPU
+l4-S-window                        PASS  283 samples, 0 error lines, 282.8s (want >= 60, 0, >= 60)
+l4-S-util                          ----  plateau=90.0 mean=87.8 hbm_peak_mib=218 n=283 active=277
+l4-M-completed                     FAIL  rc 1 steps  want 400001  ns/day   wall 3.4s avg_cores 0.62
+l4-M-atoms                         FAIL  out  want 81743
+l4-M-temperature-band              FAIL  mean T  K want 280..330 (a path band)
+l4-M-offload                       FAIL  0 'on the GPU' lines; 
+l4-M-window                        FAIL  4 samples, 0 error lines, 3.4s (want >= 60, 0, >= 60)
+l4-M-util                          ----  plateau=nan mean=0.0 hbm_peak_mib=3 n=4 active=4
+mps_S_per_job_steps                ----  320000 (from the S solo rate 771.426 ns/day, ~70 s per job)
+mps_M_per_job_steps                ----  10000 (from the M solo rate  ns/day, ~70 s per job)
+l4-mpsS-n1-all-completed           PASS  1 of 1 jobs at 320001 steps; per-job ns/day 760.230; aggregate 760.230; wall 76.8s; MPS clients 1
+l4-mpsS-n1-window                  PASS  77 samples, 0 error lines, 76.8s
+l4-mpsS-n1-util                    ----  plateau=91.0 mean=85.6 hbm_peak_mib=246 n=77 active=73
+l4-mpsS-n2-all-completed           PASS  2 of 2 jobs at 320001 steps; per-job ns/day 431.220 435.411; aggregate 866.631; wall 132.8s; MPS clients 2
+l4-mpsS-n2-window                  PASS  133 samples, 0 error lines, 132.8s
+l4-mpsS-n2-util                    ----  plateau=99.0 mean=94.3 hbm_peak_mib=457 n=133 active=129
+l4-mpsS-n3-all-completed           PASS  3 of 3 jobs at 320001 steps; per-job ns/day 283.921 286.294 281.047; aggregate 851.262; wall 200.1s; MPS clients 3
+l4-mpsS-n3-window                  PASS  201 samples, 0 error lines, 200.1s
+l4-mpsS-n3-util                    ----  plateau=100.0 mean=97.2 hbm_peak_mib=668 n=201 active=197
+l4-mpsS-n4-all-completed           PASS  4 of 4 jobs at 320001 steps; per-job ns/day 174.583 174.727 174.592 177.719; aggregate 701.621; wall 321.4s; MPS clients 4
+l4-mpsS-n4-window                  PASS  322 samples, 0 error lines, 321.4s
+l4-mpsS-n4-util                    ----  plateau=100.0 mean=98.3 hbm_peak_mib=878 n=322 active=318
+l4-mpsM-n1-all-completed           FAIL  0 of 1 jobs at 10001 steps; per-job ns/day ; aggregate 0.000; wall 3.5s; MPS clients 1
+l4-mpsM-n1-window                  FAIL  4 samples, 0 error lines, 3.5s
+l4-mpsM-n1-util                    ----  plateau=nan mean=1.0 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n2-all-completed           FAIL  0 of 2 jobs at 10001 steps; per-job ns/day  ; aggregate 0.000; wall 3.5s; MPS clients 2
+l4-mpsM-n2-window                  FAIL  4 samples, 0 error lines, 3.5s
+l4-mpsM-n2-util                    ----  plateau=nan mean=1.2 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n3-all-completed           FAIL  0 of 3 jobs at 10001 steps; per-job ns/day   ; aggregate 0.000; wall 3.6s; MPS clients 3
+l4-mpsM-n3-window                  FAIL  4 samples, 0 error lines, 3.6s
+l4-mpsM-n3-util                    ----  plateau=nan mean=1.0 hbm_peak_mib=36 n=4 active=1
+l4-mpsM-n4-all-completed           FAIL  0 of 4 jobs at 10001 steps; per-job ns/day    ; aggregate 0.000; wall 3.7s; MPS clients 4
+l4-mpsM-n4-window                  FAIL  4 samples, 0 error lines, 3.7s
+l4-mpsM-n4-util                    ----  plateau=nan mean=2.0 hbm_peak_mib=36 n=4 active=1
+step0_M_gpu_vs_cpu                 ----  benchMEM Epot(step 0) GPU  CPU -1287819.250000000000 kJ/mol: |dE|/|E| 1.000e+00 (same binary, this box; reported, no control)

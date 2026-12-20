@@ -10,7 +10,9 @@ Water boxes of about 20k atoms: GROMACS on 21,087 SPC atoms at 25,000 steps ([me
 
 **The faster card is the worse buy per result.** On Amber, L40S computes 1.41× faster than L4 and costs 1.62× more per result. The newest mid-card beat the older bigger one outright: L4 is both faster *and* cheaper than A10G.
 
-**Amber saturates a mid-range GPU; GROMACS does not.** `pmemd.cuda` holds 88–91% on both cards and is ~1.4× faster than GROMACS here, so for Amber a faster card buys real speedup and the decision is honestly price-per-result. One GROMACS job averages 24–35% of the card and never settles into a plateau in a 25,000-step run, so it has headroom to fill instead (below).
+**Amber saturates a mid-range GPU; GROMACS 2023.2 did not, and 2026.3 does.** `pmemd.cuda` holds 88–91% on both cards and is ~1.4× faster than GROMACS here, so for Amber a faster card buys real speedup and the decision is honestly price-per-result. One NGC GROMACS 2023.2 job averaged 24–35% of the card and never settled into a plateau in a 25,000-step run. The conda-forge 2026.3 CUDA build holds an L4 at a 90% plateau on the same box over 1,250,000 steps, but only 55% on the 82k-atom benchMEM, whose update has to run on the CPU ([measured](../measurements/gpu-gromacs/README.md)). The build and the system decide it, not the code's name.
+
+**December's pinned builds say the same about price.** On the same bytes, an L40S or an RTX PRO 4500 (Blackwell) computes 1.12–2.14× faster than an L4 for GROMACS, Amber and OpenMM at ~20k and ~90k atoms, and costs 7–105% more per nanosecond in every one of those ten pairs; the closest is Amber's 90k-atom FactorIX on the L40S ([GROMACS](../measurements/gpu-gromacs/README.md), [Amber](../measurements/gpu-amber/README.md), [OpenMM](../measurements/gpu-openmm/README.md)).
 
 ## The binding constraint decides — and memory usually isn't it
 
@@ -24,16 +26,18 @@ Nobody runs one system. Packing concurrent jobs onto one GPU with NVIDIA MPS con
 
 Per-system throughput **degrades 2.3×** while aggregate **recovers 1.76×** and cost per result falls **42%**. The knee is sharp at **N=2**: past it you are slicing a saturated card into thinner pieces — latency lost, no throughput gained. Same shape as the CPU [scaling knee](sizing.md), one resource over: pack until saturation, then stop.
 
-This is what makes the big-card question answerable. If a modest L4 saturates at N=2 on a 20k-atom system, a card 3–5× more capable needs **N ≈ 6–10 concurrent jobs** to fill. An H100/H200 is justified when you can keep it that full — or when one system is large enough to need the memory — and not otherwise.
+This is what makes the big-card question answerable. If a modest L4 saturates at N=2 on a 20k-atom system, a card 3–5× more capable needs **N ≈ 6–10 concurrent jobs** to fill. That is still an extrapolation: the RTX PRO 6000 ladder that was to measure it could not be placed. An H100/H200 is justified when you can keep it that full — or when one system is large enough to need the memory — and not otherwise.
+
+**A high plateau is not a full card.** `utilization.gpu` is the fraction of time a kernel is running, not the fraction of the chip in use. On one L4, packing still added 25% to OpenMM from a 98% plateau and 33% to Amber from 92%, while GROMACS 2026.3 gained 14% at N = 2 and then lost 19% by N = 4, four jobs on 4 host cores ([OpenMM](../measurements/gpu-openmm/README.md), [Amber](../measurements/gpu-amber/README.md), [GROMACS](../measurements/gpu-gromacs/README.md)). Measure the packing curve; the plateau only says whether the card is ever idle.
 
 ## Time to answer is not compute time
 
 A deadline-bound reader should note that wall clock has four parts: **acquisition + boot + setup + compute**, and only the last one appears in a benchmark.
 
 - **Acquisition is the term no rate card shows.** Every CPU type here placed first-try in ~25 s. GPUs needed a capacity watch across multiple regions; L40S was catchable only in a third region, and the newest cards went unobtained for hours. A card you cannot get is infinitely slow, and that risk rises with card size.
-- **Setup can dominate a short job.** A first Amber run spent **36 s before touching the GPU** ([measured](../measurements/gpu-amber/README.md)) against 8 s of actual MD. The second run in the same instance started in **1 s**. The cause is not established: the build carries native code for the card, so it is not a missing cubin.
+- **Setup can dominate a short job.** A first Amber run in September spent **36 s before touching the GPU** ([measured](../measurements/gpu-amber/README.md)) against 8 s of actual MD; the second run in the same instance started in **1 s**. In December, rebuilt with native cubins and no PTX and run from a container with the tree on tmpfs, the first run took **3 s** and the second 1 s. So it was not a JIT, and the September route (native, on a lazily restored DLAMI root disk) is the one that paid it; which part of that route is not separated.
 
-That 36 s is per *fresh* instance, so it scales with campaign shape, not job count: a thousand one-job instances pay it a thousand times (~10 GPU-hours of recompiling). Measure the first-run cost on your own card before designing around it; if it holds, packing many jobs into one instance pays it once.
+That kind of cost is per *fresh* instance, so it scales with campaign shape, not job count: a thousand one-job instances pay it a thousand times. Measure the first-run cost on your own card and route before designing around it; if it holds, packing many jobs into one instance pays it once.
 
 ## What to take away
 
@@ -42,4 +46,4 @@ That 36 s is per *fresh* instance, so it scales with campaign shape, not job cou
 3. **Price the wait.** Include acquisition and setup, and remember an unobtainable card has infinite time-to-answer.
 4. **Two axes, stated separately** — $/result and time-to-answer genuinely disagree here, and which one rules is the reader's constraint, not ours.
 
-Numbers here are the small-system rung; utilization rises with system size, which moves the crossover. H100 rows are pending capacity. The one Blackwell card placed (`g7`, 2026-09-21) failed in GROMACS `mdrun`, and its cause was not captured ([measured](../measurements/gpu-gromacs/README.md)).
+Numbers here are the small- and medium-system rungs; utilization rises with system size, which moves the crossover. H100 rows are pending capacity, and so is the RTX PRO 6000 in December (refused in every us-west-2 zone, twice, on 2026-12-20). The Blackwell `g7` that failed in GROMACS `mdrun` in September ran GROMACS, Amber and OpenMM cleanly in December on builds with `sm_120` code ([measured](../measurements/gpu-gromacs/README.md)).

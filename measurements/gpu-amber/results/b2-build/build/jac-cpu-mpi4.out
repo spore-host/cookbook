@@ -1,0 +1,25 @@
+At line 226 of file /amber/src/pmemd26_src/src/pmemd/src/master_setup.F90 (unit = 115, file = 'mdin')
+Fortran runtime error: End of file
+
+Error termination. Backtrace:
+#0  0x7f618a023e59 in ???
+#1  0x7f618a024a71 in ???
+#2  0x7f618a2bb6c3 in ???
+#3  0x7f618a2bbcda in ???
+#4  0x7f618a2b7e84 in ???
+#5  0x7f618a2bd274 in ???
+#6  0x7f618a2be5e2 in ???
+#7  0x556d535dd60b in __master_setup_mod_MOD_master_setup
+#8  0x556d535be797 in MAIN__
+#9  0x556d5339dc0e in main
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[61492,1],0]
+  Exit code:    2
+--------------------------------------------------------------------------

@@ -4,6 +4,10 @@
 > 287.294. The best CPU box, `c8a` at 8 threads, ran 160.513.** None of the GPUs is saturated by
 > one job: the mean utilisation is 24–35%. Packing four jobs onto one L4 with MPS takes the
 > aggregate from 430.1 to 758.2 ns/day, and it is flat after two.
+>
+> **December (B2, #125), conda-forge GROMACS 2026.3 CUDA on pinned bytes: an L4 runs the same box at
+> 771.426 ns/day at a 90% plateau ($0.0304/ns) and an RTX PRO 4500 at 1578.424 ($0.0383/ns); the GPU
+> step-0 potential is still 1.258e-5 from the CPU's, against a 1e-5 bound.**
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
@@ -347,3 +351,173 @@ Also filed: spawn#1756. It reproduces for a pinned `g6.2xlarge` with no `resourc
 prints `[container (docker run)]` while the launch adds `--gpus all` (`build.go:214` versus
 `plan.go:135`). Not filed yet: `--dry-run` never prints `placement.availability_zone`, although
 `build.go:55` honours it.
+
+## December 2026, B2 (#125): the step-0 re-check, the card ladder, MPS and the same-binary CPU leg
+
+Every B2 GPU task is the B1 fallback made the template: a host-command `spawn task run` whose
+[`b2_host.sh`](b2_host.sh) runs each pinned image under `docker run --privileged --gpus all`
+(spawn#1758), with the DLAMI pinned (`ami-08fbb02d44c187ac9`). The in-container scripts share
+[`b2_in_lib.sh`](b2_in_lib.sh): a check ladder, a 1 Hz `nvidia-smi` sampler per tool invocation,
+stopped by PID, and the window rule B1 missed (≥ 60 samples, 0 NVML errors, ≥ 60 s of tool wall).
+2026-12-20 (UTC), spawn 0.178.0, us-west-2, on-demand.
+
+### Step 1: the step-0 fixed point on the staged tpr — still 1.258e-5, so it still fails — `results/b2-step0/`
+
+[`b2-step0.task.json`](b2-step0.task.json), [`b2_step0.sh`](b2_step0.sh). The GPU half now reads
+the staged tpr that C1 read (pin `d29eee7c…`), so both halves see the same bytes.
+**The gap did not close:**
+
+| check | assertion | observed |
+|---|---|---|
+| the tpr | the staged one, by pin | `d29eee7cc9bee43e…` |
+| control | fourier-spacing 0.12 → 0.16 moves the GPU's Epot by more than 1e-5 | 7.930e-05 |
+| **GPU vs C1's CPU** | \|ΔE\|/\|E\| < 1e-5, the plan's bound, unchanged | **FAIL: 1.258e-05** (GPU −178902.328125, C1 −178904.578125 kJ/mol) |
+
+So the 4-byte LD-seed difference was not the cause: B1's rebuilt tpr gave 1.266e-5. The task also
+ran six diagnostics in the same container, reported and not asserted:
+
+| step 0 | Epot, kJ/mol | from C1's CPU value |
+|---|---|---|
+| GPU, a second call | −178902.453125 | 6.99e-7 from the first GPU call |
+| the same binary CPU-only on this box, 16 threads | −178904.578125 | **0** (bit-identical to c8a) |
+| the same, 8 threads | −178904.843750 | 1.485e-6 from 16 threads |
+| GPU nonbonded, PME on the CPU | −178902.609375 | 1.100e-5 |
+| GPU, tabulated Ewald correction forced | −178902.203125 | 1.328e-5 |
+| GPU, analytical Ewald correction forced | −178902.562500 | 1.127e-5 |
+
+[`step0-terms.txt`](results/b2-step0/gmx-step0/step0-terms.txt) has every term. `Coul. recip.` agrees
+to 5e-4 kJ/mol (5132.3496 against 5132.3491). `Coulomb (SR)` differs by 2.06 kJ/mol (−332544.59
+against −332546.66) and `LJ (SR)` by 0.19. **So the gap is in the short-range kernels**, the
+GPU's 8×4 against the CPU's AVX2_256, and in neither PME, the seed, the host nor the Ewald-correction
+variant. It is about 6.2e-6 of `Coulomb (SR)` itself, against a bound that divides by \|Epot\|,
+which is 54% of \|`Coulomb (SR)`\| because the terms cancel. The GPU step 0 is not deterministic
+(7e-7 between two calls), and reduction order alone moves the CPU by 1.5e-6, so the noise floor is a
+tenth of the bound. The bound stays where it was registered, and the check stays failed; whether it
+was the right bound is a decision for Scott. `g6.2xlarge` was refused at 02:27Z and the task ran on
+`g6.4xlarge` in us-west-2a: 240 s, $0.0882.
+
+### Step 3: the first B2 runs on an L4 — `results/b2-l4/`, `results/b2-l4M/`
+
+[`b2-l4.task.json`](b2-l4.task.json) and [`b2-l4M.task.json`](b2-l4M.task.json), both on
+`g6.2xlarge` (us-west-2d), [`b2_gmx.sh`](b2_gmx.sh). S is B1's staged 21,087-atom box. M is benchMEM,
+81,743 atoms, by the [gromacs](../../recipes/gromacs/README.md) recipe's pin (`5099268b…`). Both
+card-series step counts are fixed for every card: 1,250,000 steps (2.5 ns) for S and 400,000 (0.8 ns)
+for M, sized for ≥ 60 s on the fastest card the batch could place. One rank, 8 OpenMP threads,
+`-resethway`.
+
+**benchMEM cannot update on the GPU.** The first M run stopped at once: `Update task can not run on
+the GPU, because the following condition(s) were not satisfied: The number of coupled constraints is
+higher than supported in the GPU LINCS code.` The script's fallback looked for that line in md.log,
+but mdrun prints it to stderr, so the fallback never fired and every M row in `b2-l4` **failed**
+(kept as evidence). `b2-l4M` re-ran M with `-update cpu`: nonbonded and PME on the GPU, the update on
+the CPU. Every later M row is that configuration.
+
+| run | ns/day | plateau | HBM peak | $/hr | $/ns |
+|---|---|---|---|---|---|
+| S, 1,250,000 steps | **771.426** | 90% | 218 MiB | 0.9776 | 0.0304 |
+| M, 400,000 steps, `-update cpu` | **161.495** | 55% | 250 MiB | 0.9776 | 0.1453 |
+
+S held the card at 90%, as in B1. **This L4 is 17% slower than B1's** (925.497), on the same card
+and binary at the same 8 threads. B1 ran on `g6.4xlarge`, whose 16 vCPU are 8 physical cores. A
+`g6.2xlarge`'s 8 vCPU are 4 cores with two hyperthreads each, and GROMACS still does work on the CPU
+every step (avg_cores 7.80). So the host size is part of the GPU rate, and every card row below is a
+`.2xlarge`.
+
+### MPS on the L4: a knee at N = 2 for S; M keeps climbing to N = 4
+
+Per-job steps were sized from each size's own solo rate to about 70 s: 320,000 for S and 70,000 for M.
+Threads per job are 8/N (2 at N = 3).
+
+| N | S per-job ns/day | **S aggregate** | S plateau | M aggregate | M plateau | HBM, S / M |
+|---|---|---|---|---|---|---|
+| 1 | 760.230 | 760.230 | 91% | 161.832 | 55% | 246 / 278 MiB |
+| 2 | 431.220, 435.411 | **866.631** | 99% | 187.314 | 63% | 457 / 521 MiB |
+| 3 | 281.0–286.3 | 851.262 | 100% | 198.102 | 65% | 668 / 760 MiB |
+| 4 | 174.6–177.7 | 701.621 | 100% | **210.680** | 75% | 878 / 1,002 MiB |
+
+**S gains 14% at N = 2 and then falls**, 19% from N = 2 to 4, where four jobs share 4 physical
+cores at 2 threads each. B1 lost 3% at N = 2, on the 16-vCPU host and at 200,000 steps; which of the
+two differences moves the knee is not separated. **M, a 55% plateau, gains 30% by N = 4** and has
+not flattened. MPS was serving every
+job (one `NEW CLIENT` per job in each `control.log`). In `$/ns`, the best S rung is 0.0271 and the best
+M rung 0.1114, against 0.0309 and 0.1450 for one job.
+
+### The card ladder: L4, L40S, RTX PRO 4500 — `results/b2-l40s/`, `results/b2-rtx4500/`
+
+One task per card runs all three codes ([`b2-rtx4500.task.json`](b2-rtx4500.task.json),
+[`b2-l40s.task.json`](b2-l40s.task.json)), each a `.2xlarge` (8 vCPU), so the card is the variable.
+September's `g7` failure (`FAIL reason: mdrun`, NGC 2023.2) does not reproduce: this build carries
+`sm_120` code, and both sizes completed on the Blackwell RTX PRO 4500 with the offload lines quoted.
+
+| card | instance | S ns/day | S plateau | S $/ns | M ns/day | M plateau | M $/ns | HBM S / M |
+|---|---|---|---|---|---|---|---|---|
+| L4 | `g6.2xlarge` | 771.426 | 90% | **0.0304** | 161.495 | 55% | **0.1453** | 218 / 250 MiB |
+| L40S | `g6e.2xlarge` | 1417.639 | 83% | 0.0380 | 181.019 | 45% | 0.2973 | 461 / 495 MiB |
+| RTX PRO 4500 | `g7.2xlarge` | **1578.424** | 83% | 0.0383 | **279.124** | 54% | 0.2167 | 291 / 323 MiB |
+
+The L4 is the cheapest nanosecond at both sizes. The record derives each row's binding resource, and for every single GROMACS job it is the host CPU (7.6–7.8 of 8 vCPU busy), not the card: on an 8-vCPU host GROMACS is CPU-bound before it is GPU-bound. The bigger cards are 1.84× and 2.05× faster on S and
+about 25% dearer per ns. M is where the host shows: with the update on the CPU, the L40S, whose host is
+the same 4-core EPYC 7R13 as the L4's, gains only 1.12× and costs 2.05× per ns, while the RTX PRO
+4500 (a Xeon 6975P-C host) gains 1.73×. HBM use is about 1% of every card. The RTX PRO 6000
+(`g7e.2xlarge`) was refused in every us-west-2 zone twice, so its MPS ladder, which was to measure the
+"N ≈ 6–10" extrapolation, did not run; the L40S landed on the second pass.
+
+### The same binary CPU-only — `results/b2-c8a/`
+
+[`b2-c8a.task.json`](b2-c8a.task.json), `c8a.4xlarge`, 1 rank × 16 threads, `-nb cpu -pme cpu -update
+cpu`, at the L4 MPS series' N = 1 step counts, so each pair is the same work:
+
+| size | c8a.4xlarge ns/day | $/ns | L4 (N = 1, same steps) ns/day | $/ns | L4 multiple |
+|---|---|---|---|---|---|
+| S, 320,000 steps | 243.583 | 0.0850 | 760.230 | 0.0309 | 3.12× |
+| M, 70,000 steps | 66.672 | 0.3104 | 161.832 | 0.1450 | 2.43× |
+
+All checks passed (steps, atoms, the 280–330 K band, no GPU on the box, the same conda-meta build).
+The step-0 potential of benchMEM on the GPU (update on the CPU) and CPU-only, same binary and box,
+differs by 3.591e-06 on the L4, 2.718e-06 on the L40S and 6.503e-06 on the RTX PRO 4500. That is reported, not asserted: M
+has no fourier-spacing control tpr.
+
+### Acquisition, spend and what was not run
+
+**A refused task got one pass: an unpinned `spawn task run`, then (from the Amber suite on) one try
+pinned to each us-west-2 zone** (spawn#1757: task run has no zone fallback of its own), and no loop
+beyond that. 34 tries were refused
+([`b2-no-capacity.txt`](results/b2-no-capacity.txt), the record's `no-capacity` rows). Three times an
+unpinned refusal was followed by a pinned zone that placed, so a single unpinned try under-reports
+what is available.
+
+| card | instance | outcome |
+|---|---|---|
+| L4 | `g6.2xlarge` (`g6.4xlarge` for step 0) | placed for every task, after 1 to 4 refusals for three of them |
+| L40S | `g6e.2xlarge` | refused in all five placements at 05:00Z; placed in us-west-2c on one later pass at 06:38Z |
+| RTX PRO 4500 | `g7.2xlarge` | placed first try |
+| RTX PRO 6000 | `g7e.2xlarge` | **refused in all five placements, twice** (05:20Z and 06:59Z): no row, no N = 8 MPS ladder |
+| ¼ L4 | `g6f.2xlarge` | **refused in all five placements, twice** (07:01Z and 07:07Z): no row |
+
+Spend, from CloudTrail's RunInstances → TerminateInstances window × the rate spawn printed
+([`billed-windows.txt`](results/billed-windows.txt)), **$5.2057 for the batch**, against a $15
+ceiling. The combined card tasks are counted once:
+
+| task | instance | EC2 window | $ |
+|---|---|---|---|
+| step 0 (GROMACS) | `g6.4xlarge` | 240 s | 0.0882 |
+| Amber build | `c7a.8xlarge` | 1,650 s | 0.7527 |
+| Amber test suite | `g6.2xlarge` | 775 s | 0.2105 |
+| OpenMM L4 | `g6.2xlarge` | 958 s | 0.2602 |
+| Amber L4 (+ OpenMM FactorIX) | `g6.2xlarge` | 1,440 s | 0.3910 |
+| GROMACS L4 (+ OpenMM FactorIX, Amber single points) | `g6.2xlarge` | 1,736 s | 0.4714 |
+| GROMACS L4 M re-run (+ Amber single points) | `g6.2xlarge` | 1,435 s | 0.3897 |
+| RTX PRO 4500, three codes | `g7.2xlarge` | 1,137 s | 0.7959 |
+| L40S, three codes | `g6e.2xlarge` | 1,260 s | 0.7847 |
+| GROMACS CPU leg | `c8a.4xlarge` | 568 s | 0.1360 |
+| Amber CPU leg, first try (a script pin was stale, so it stopped before running anything) | `c8a.4xlarge` | 88 s | 0.0211 |
+| Amber CPU leg | `c8a.4xlarge` | 2,008 s | 0.4809 |
+| OpenMM CPU leg | `c8a.4xlarge` | 1,768 s | 0.4234 |
+
+**The scripts here are their last revision.** Each spec pins, by sha256, the revision its task ran.
+Earlier tasks ran earlier revisions, which differed in: the GROMACS fallback reading stderr and the
+per-size update flag; the MPS client count (`NEW CLIENT`, not `New client`); Amber's three dpkg
+passes, `auto` rank count and the reworked single points (pinned grid, the cut-8 control); and
+OpenMM's torsion repair, Reference per-force energies, the cross-code checks and the nvrtc lookup. None
+changed a timed configuration that had already run; the M runs' `-update cpu` is recorded as its own
+variant.

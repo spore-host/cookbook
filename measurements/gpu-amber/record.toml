@@ -189,3 +189,658 @@ fix = "export LD_LIBRARY_PATH=$W/pmemd26/lib before running (amber_firm.sh)"
 ref = "spawn#601"
 role = "blocker"
 note = "spawn task run cannot provision a GPU AMI; every row is spawn launch on the DLAMI"
+
+# --- December 2026, B2 (#125): the MPI + CUDA rebuild, its own test suite, the timings --------------------
+# UTC dates. Prices are the on-demand rates spawn printed (results/billed-windows.txt). $/ns, plateau and HBM
+# peak are derived (usd_hr / ns/day; each row's committed util CSV), never authored. The tree is the licensed
+# build (private bucket), so image is the pinned runtime image it runs in and build names the tree.
+[[series]]
+id = "b2-card-s"
+axis = "gpu_model"
+held = ["image", "size", "layout", "workers"]
+equal_work = "b2-card-same-work"
+attribution = "same-binary"
+note = "B2: the suite's JAC by its own mdin.GPU, 550,000 steps (4 fs), pmemd.cuda_SPFP, one per card"
+
+[[series]]
+id = "b2-card-m"
+axis = "gpu_model"
+held = ["image", "size", "layout", "workers"]
+equal_work = "b2-card-same-work"
+attribution = "same-binary"
+note = "B2: FactorIX by its own mdin.GPU, 200,000 steps, pmemd.cuda_SPFP"
+
+[[series]]
+id = "b2-mps-l4-s"
+axis = "concurrent"
+held = ["image", "instance", "size"]
+equal_work = "b2-mps-same-work"
+attribution = "same-binary"
+verdict = { shape = "knee", at = 3, through = 4, on = "throughput" }
+note = "B2, one L4: 874.80, 1088.91, 1159.52, 1157.14 aggregate ns/day at N = 1..4 (190,000 steps per job): +24.5%, +6.5%, flat, from a 92% plateau"
+
+[[series]]
+id = "b2-accelerator-s"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b2-accelerator-same-work"
+attribution = "same-version-other-build"
+attribution_note = "pmemd.cuda_SPFP on the L4 and pmemd.MPI (16 ranks) on c8a.4xlarge, both from the one B2 build tree and run in the same pinned runtime image; the CPU code path is double precision"
+note = "B2: JAC at 190,000 steps, the L4's MPS N = 1 rung against the CPU leg"
+
+[[series]]
+id = "b2-accelerator-m"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b2-accelerator-same-work"
+attribution = "same-version-other-build"
+attribution_note = "pmemd.cuda_SPFP and pmemd.MPI from the same build tree; pmemd.cuda picks a 144x84x80 PME grid for FactorIX where pmemd.MPI picks 144x90x80, so the two legs also differ in that"
+note = "B2: FactorIX at 60,000 steps, sized to ~70 s on the L4"
+
+[[dataset]]
+id = "Amber20 benchmark suite (ambermd.org), JAC and FactorIX: inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz"
+tier = "versioned-release"
+pins = "measurements/openmm-mdanalysis-real/inputs.sha256"
+note = "74,935,770 B, staged on AWS in October by openmm-mdanalysis-real; B2's re-fetch could not reach ambermd.org:443, so that copy is the only one"
+
+[[run]]
+id = "b2-l4-s"
+in = ["b2-card-s"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 213.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 891.53
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-S.csv" }
+
+[[run]]
+id = "b2-rtx4500-s"
+in = ["b2-card-s"]
+instance = "g7.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 156.1
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 0.98
+usd_hr = 2.52
+price_source = "spawn"
+throughput = 1294.68
+results = "results/b2-rtx4500/amber-rtx4500/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_mib = 32623, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 4500 Blackwell Server Edition", util_series = "results/b2-rtx4500/amber-rtx4500/util-rtx4500-S.csv" }
+
+[[run]]
+id = "b2-l40s-s"
+in = ["b2-card-s"]
+instance = "g6e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 166.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 0.99
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 1163.28
+results = "results/b2-l40s/amber-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S", util_series = "results/b2-l40s/amber-l40s/util-l40s-S.csv" }
+
+[[run]]
+id = "b2-l4-m"
+in = ["b2-card-m"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 200000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 245.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 282.54
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-M.csv" }
+
+[[run]]
+id = "b2-rtx4500-m"
+in = ["b2-card-m"]
+instance = "g7.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 200000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 130.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 2.52
+price_source = "spawn"
+throughput = 532.77
+results = "results/b2-rtx4500/amber-rtx4500/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_mib = 32623, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 4500 Blackwell Server Edition", util_series = "results/b2-rtx4500/amber-rtx4500/util-rtx4500-M.csv" }
+
+[[run]]
+id = "b2-l40s-m"
+in = ["b2-card-m"]
+instance = "g6e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 200000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 115.4
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 604.41
+results = "results/b2-l40s/amber-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S", util_series = "results/b2-l40s/amber-l40s/util-l40s-M.csv" }
+
+[[run]]
+id = "b2-l4-mshort"
+in = ["b2-accelerator-m"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 60000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 74.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 281.08
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-Mshort.csv" }
+
+[[run]]
+id = "b2-l4-mpss-n1"
+in = ["b2-mps-l4-s", "b2-accelerator-s"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 190000 }
+variant = "MPS on"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 75.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 874.80
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-mpsS-n1.csv", mps_clients = 1 }
+
+[[run]]
+id = "b2-l4-mpss-n2"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 190000 }
+variant = "MPS on"
+concurrent = 2
+workers = 2
+ranks = 1
+threads_per_rank = 1
+wall_s = 121.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 2.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1088.91
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-mpsS-n2.csv", mps_clients = 2 }
+
+[[run]]
+id = "b2-l4-mpss-n3"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 190000 }
+variant = "MPS on"
+concurrent = 3
+workers = 3
+ranks = 1
+threads_per_rank = 1
+wall_s = 172.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 2.97
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1159.52
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-mpsS-n3.csv", mps_clients = 3 }
+
+[[run]]
+id = "b2-l4-mpss-n4"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 190000 }
+variant = "MPS on"
+concurrent = 4
+workers = 4
+ranks = 1
+threads_per_rank = 1
+wall_s = 227.9
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 4.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1157.14
+results = "results/b2-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b2-l4/amber-l4/util-l4-mpsS-n4.csv", mps_clients = 4 }
+
+[[run]]
+id = "b2-c8a-s"
+in = ["b2-accelerator-s"]
+instance = "c8a.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 190000 }
+workers = 16
+ranks = 16
+threads_per_rank = 1
+wall_s = 767.9
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 15.99
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 85.56
+results = "results/b2-c8a/amber-c8a/smoke-check.txt"
+
+[[run]]
+id = "b2-c8a-m"
+in = ["b2-accelerator-m"]
+instance = "c8a.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 60000 }
+workers = 16
+ranks = 16
+threads_per_rank = 1
+wall_s = 1073.4
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 15.99
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 19.33
+results = "results/b2-c8a/amber-c8a/smoke-check.txt"
+
+[[run]]
+id = "b2-nocap-01-suite"
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "nc01"
+variant = "B2 task suite; AZ unpinned"
+results = "results/b2-no-capacity.txt"
+note = "refused at 2026-12-20T03:03:29Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ac0ae3"
+
+[[run]]
+id = "b2-nocap-02-suite"
+instance = "g6.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "nc02"
+variant = "B2 task suite; AZ unpinned"
+results = "results/b2-no-capacity.txt"
+note = "refused at 2026-12-20T03:03:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 8a1afb"
+
+[[run]]
+id = "b2-nocap-03-suite-us-west-2a"
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "nc03"
+variant = "B2 task suite; placement.availability_zone = us-west-2a"
+results = "results/b2-no-capacity.txt"
+note = "refused at 2026-12-20T03:06:19Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 7d7e15"
+
+[[run]]
+id = "b2-nocap-04-suite-us-west-2b"
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "nc04"
+variant = "B2 task suite; placement.availability_zone = us-west-2b"
+results = "results/b2-no-capacity.txt"
+note = "refused at 2026-12-20T03:06:28Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 718db8"
+
+
+[[check]]
+id = "b2-build"
+claim = "The rebuild worked first time, carries native code for every card in the plan"
+kind = "native-arch"
+bound = "make rc 0; cuobjdump lists native cubins for sm_89 (L4, L40S), sm_90 (H100) and sm_120 (Blackwell) in every CUDA binary"
+observed = "make rc=0 in 1206 s; 37 cubins each for sm_70, 75, 80, 86, 89, 90, 100, 120 and no PTX in pmemd.cuda_SPFP, _DPFP, _SPFP.MPI, _DPFP.MPI"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-runtime-image-ldd"
+claim = "`ldd` finds every library for all six binaries in it"
+kind = "sentinel"
+bound = "ldd: no 'not found' for pmemd, pmemd.MPI, pmemd.cuda_SPFP/_DPFP and their .MPI in the pinned runtime image"
+observed = "missing [] for all six (results/b2-build/build/runtime-check.txt)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-debs-offline"
+claim = "The suite task ran two passes and its `debs_offline_install` check failed on `python3` alone"
+kind = "sentinel"
+bound = "dpkg -i of the staged .debs exits 0"
+observed = "suite task, 2 passes: rc 1 (python3 pre-depends on python3-minimal); every timing task, 3 passes: rc 0"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-suite-dpfp"
+claim = "DPFP, which it calls the testing mode, passes only if every failure is one the tests mark as ignorable and nothing errors."
+kind = "reference"
+bound = "the runner's own rule: possible FAILURE <= ignorable and 0 program errors, at each test's own dacdif tolerance"
+observed = "325 comparisons passed, 8 possible FAILURE (8 ignorable), 0 program errors; 323.0 s on an L4"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-suite-spfp"
+claim = "SPFP passes if failures do not outnumber passes and nothing errors"
+kind = "reference"
+bound = "the runner's own rule: possible FAILURE <= passed and 0 program errors"
+observed = "199 comparisons passed, 134 possible FAILURE (14 ignorable), 0 program errors; 235.5 s on an L4"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-suite-spfp-timed-features"
+claim = "The 120 SPFP failures that are not ignorable are all in features the timed runs do not use"
+kind = "reported"
+bound = "—"
+observed = "TI (about 85), virtual sites (14), GaMD/aMD, TIP4P-Ew/TIP5P NPT, middle scheme, GB, NMR restraints, constant pH/redox, one CHARMM minimisation; jac/Run.jac, every dhfr/Run.dhfr* and the 4096-water PME tests pass"
+outcome = "reported"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-io-guard"
+claim = "The I/O guard is asserted on every run: exactly one restart file, no trajectory."
+kind = "sentinel"
+bound = "restart files == 1 and no mdcrd (ntwx=0, ntwr=nstlim)"
+observed = "1 and 0 on every timed run, both cards and the CPU leg"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-offload"
+claim = "`CUDA Capable Devices Detected: 1` and `CUDA Device Name: NVIDIA L4` in each mdout"
+kind = "offload"
+bound = "mdout: CUDA Capable Devices Detected: 1, and the device name"
+observed = "every GPU run, L4, L40S and RTX PRO 4500 Blackwell Server Edition"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-window"
+claim = "the window"
+kind = "sentinel"
+bound = ">= 60 samples, 0 NVML errors, >= 60 s per configuration"
+observed = "every GPU run; the shortest 75 samples over 74.7 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-temperature"
+claim = "the 280–330 K band (a path band)"
+kind = "band"
+bound = "mean TEMP(K) 280-330"
+observed = "295.44-301.74 K"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-card-same-work"
+claim = "JAC runs 550,000 steps (2.2 ns) and FactorIX 200,000 (0.8 ns), the same on every card"
+kind = "sentinel"
+bound = "last NSTEP 550000 (JAC) and 200000 (FactorIX) on every card row"
+observed = "550000 and 200000 on the L4, the L40S and the RTX PRO 4500"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-mps-same-work"
+claim = "Per-job `nstlim` 190,000"
+kind = "sentinel"
+bound = "every job of every rung reaches NSTEP 190000"
+observed = "1 of 1, 2 of 2, 3 of 3, 4 of 4"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-sp-spfp-vs-cpu"
+claim = "SPFP vs CPU < 1e-5"
+kind = "band"
+bound = "|dE|/|E| < 1e-5, pmemd.cuda_SPFP vs pmemd.MPI from the same tree, same box, same grid"
+observed = "JAC 1.020e-06 (L4, L40S, RTX PRO 4500); FactorIX 1.793e-06 at the builds' own grids (L4), 1.403e-06 with 144x96x80 pinned (L40S, RTX PRO 4500)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-sp-dpfp-vs-cpu"
+claim = "DPFP vs CPU < 1e-8"
+kind = "band"
+bound = "|dE|/|E| < 1e-8"
+observed = "JAC 0 (L4, L40S, RTX PRO 4500); FactorIX 0 with 144x96x80 pinned (L40S, RTX PRO 4500), but 3.902e-07 at the builds' own grids on the L4 (pmemd.cuda 144x84x80, pmemd.MPI 144x90x80)"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-sp-controls"
+claim = "Two pre-registered controls **failed to exceed** the 1e-5 bound"
+kind = "band"
+bound = "each control must move the CPU's EPtot by more than 1e-5"
+observed = "order 4 -> 5: 5.429e-07 (JAC), 4.845e-07 (FactorIX); 0.75x grid: 8.536e-06, 9.239e-06; cut 9 -> 8 A: 3.179e-03, 2.908e-03"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-xcode-sander"
+claim = "`pmemd.MPI` at order 5 reproduces the committed `sander` single point of openmm-mdanalysis-real on JAC in every printed digit of all seven terms"
+kind = "cross-code"
+bound = "every printed term equal"
+observed = "BOND 458.7319, ANGLE 1240.8415, DIHED 1009.5200, VDWAALS 9072.6691, EEL -91601.9738, 1-4 VDW 551.7171, 1-4 EEL 6697.6910 on both"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-xcode-openmm-bonded"
+claim = "Against OpenMM's Reference platform on the same bytes, the bonded terms agree within the plan's 1e-6"
+kind = "cross-code"
+bound = "< 1e-6 rel per bonded term"
+observed = "JAC bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07; FactorIX bond 5.65e-09, angle 7.18e-09"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-cold-start"
+claim = "The 36-second cold start does not reproduce."
+kind = "reported"
+bound = "—"
+observed = "first CUDA process 3 s to first GPU activity (Amber's own 7 s), the next 1 s (4 s), with CUDA_CACHE_DISABLE=1 1 s (4 s); 2.8 GB of binaries and libraries read in 0.59 s"
+outcome = "reported"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-accelerator-same-work"
+claim = "at the L4's step counts for the same system, so each pair is the same work"
+kind = "sentinel"
+bound = "c8a JAC NSTEP 190000 and FactorIX 60000, as the L4's MPS N = 1 rung and its FactorIX comparator"
+observed = "190000 and 60000 on both boxes"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-cpu-rank-count"
+claim = "Running AMBER/MPI version on 16 MPI tasks"
+kind = "rank-count"
+bound = "mdout: Running AMBER/MPI version on 16 MPI task(s), as launched"
+observed = "16 on both c8a runs"
+outcome = "pass"
+across_chips = "n/a"
+
+[[trap]]
+id = "pmemd-gpu-and-cpu-grids-differ"
+scope = "tool"
+symptom = "DPFP vs pmemd.MPI on FactorIX 3.902e-07 at each binary's default (the whole difference in EEL)"
+blames = "double precision on the GPU"
+cause = "pmemd.cuda picks a 144x84x80 PME grid where pmemd.MPI picks 144x90x80, and neither accepts the other's: pmemd.cuda 'nfft2 must be a multiple of 4 with prime factors of only 2,3,5,7'; pmemd.MPI on 84 (a factor of 7) aborts with no message in mdout"
+fix = "pin a grid both accept (144x96x80) for a GPU-vs-CPU comparison: DPFP then agrees to 0"
+cost = "two extra single-point blocks on two L4 landings"
+
+[[trap]]
+id = "dpkg-offline-pre-depends"
+scope = "method"
+symptom = "dpkg: pre-dependency problem - not installing gawk / python3-minimal / python3 (dpkg -i of staged .debs)"
+blames = "the .debs"
+cause = "dpkg -i takes the files in name order, so a package whose Pre-Depends sorts after it is refused on that pass"
+fix = "run dpkg -i over the set three times (b2_amber.sh)"
+
+[[trap]]
+id = "ambermd-org-unreachable"
+scope = "platform"
+symptom = "curl: (7) Failed to connect to ambermd.org:443 after 111 ms: Could not connect to server (from a c7a.8xlarge in us-west-2, 2026-12-20)"
+blames = "the network"
+cause = "not established; openmm-mdanalysis-real fetched the same URL on AWS in October"
+fix = "read the copy staged in October, by its pin"

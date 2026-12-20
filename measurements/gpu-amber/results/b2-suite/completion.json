@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-amber-b2-suite-20261219190628",
+  "run_id": "9b59459d-c3f3-4562-932d-2875e1c61a2d",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T03:07:17Z",
+  "ended_at": "2026-12-20T03:18:13Z",
+  "cost_estimate": 0.178140,
+  "instance_type": "g6.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-amber-b2-suite-20261219190628/command.log"],
+  "retry_class": "app_error"
+}

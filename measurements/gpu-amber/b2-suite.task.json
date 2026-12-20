@@ -1,0 +1,54 @@
+{
+  "task_id": "gpu-amber-b2-suite",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B2 (#125): a host command (no spec.container), so each pinned image runs under docker run --privileged\n# --gpus all (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\ne677869abf712a890f50ff7866369b4b576a20ca5c072abb5a980ef4f94e0f4d  /tmp/b2_amber_suite.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\nmkdir -p /tmp/amber-tree /tmp/private && chmod 1777 /tmp/private && echo '521cc71afe555a0b0771a0f4d76eb88c787fa131644016e8eda1deafa0efc5c4  /tmp/pmemd26-b2.tar.gz' | sha256sum -c --quiet && tar xzf /tmp/pmemd26-b2.tar.gz -C /tmp/amber-tree; hlog \"amber tree pin+extract rc=$?\"\npull \"$CUDA_RT_IMG\"\nrun_in amber-suite \"$CUDA_RT_IMG\" 1 0:0 '. /tmp/b2_amber_suite.sh' -v /tmp/amber-tree:/amber\nRC=$?\nhost_end\nexit $RC\n"
+  ],
+  "resources": {
+    "instance_type": "g6.2xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 100,
+    "gpus": 1
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_amber_suite.sh",
+      "destination": "/tmp/b2_amber_suite.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/pmemd26-b2.tar.gz",
+      "destination": "/tmp/pmemd26-b2.tar.gz"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/amber-debs/"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-amber/b2-suite/"
+    },
+    {
+      "source": "/tmp/private/",
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/suite-run/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "90m",
+    "on_complete": "terminate",
+    "cost_limit": 1.5
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

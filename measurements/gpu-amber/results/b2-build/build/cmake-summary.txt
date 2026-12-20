@@ -1,0 +1,38 @@
+cmake rc=0
+cmake -DCOMPILER=GNU -DMPI=TRUE -DCUDA=TRUE -DINSTALL_TESTS=TRUE -DDOWNLOAD_MINICONDA=FALSE -DBUILD_PYTHON=FALSE -DBUILD_PERL=FALSE -DBUILD_GUI=FALSE -DPMEMD_ONLY=TRUE -DCHECK_UPDATES=FALSE
+-- Setting C compiler to gcc
+-- Setting CXX compiler to g++
+-- Setting Fortran compiler to gfortran
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- The Fortran compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting Fortran compiler ABI info
+-- Detecting Fortran compiler ABI info - done
+-- Check for working Fortran compiler: /usr/bin/gfortran - skipped
+-- Found MPI_C: /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so (found version "3.1") 
+-- Found MPI_CXX: /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi_cxx.so (found version "3.1") 
+-- Found MPI_Fortran: /usr/lib/x86_64-linux-gnu/libmpi_usempif08.so (found version "3.1") 
+-- Found MPI: TRUE (found version "3.1")  
+-- MPI C Compiler: /usr/bin/mpicc
+-- MPI CXX Compiler: /usr/bin/mpicxx
+-- MPI Fortran Compiler: /usr/bin/mpif90
+-- If these are not the correct MPI wrappers, then set MPI_<language>_COMPILER to the correct wrapper and reconfigure.
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- CUDA version 12.8 detected
+-- Configuring for SM7.0, SM7.5, SM8.0, SM8.6, SM8.9, SM9.0, SM10.0 and SM12.0
+make rc=0 wall_s=1206 jobs=32
+make.log lines matching error: 225
+bundled libgfortran.so.5 b924330a718cdb98
+bundled libquadmath.so.0 87b70a3b62b30f6a
+2.4G	/amber/pmemd26
+tree tar 674597134 bytes

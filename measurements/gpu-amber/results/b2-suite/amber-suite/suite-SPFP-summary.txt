@@ -1,0 +1,6 @@
+
+199 file comparisons passed
+134 file comparisons failed (14 of which can be ignored)
+0 tests experienced errors
+Test log file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-08-53.log
+Test diffs file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-08-53.diff

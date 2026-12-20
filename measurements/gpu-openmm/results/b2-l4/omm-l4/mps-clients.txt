@@ -1,0 +1,4 @@
+l4-mpsS-n1 mps_clients=1 servers_started=1 (distinct 'NEW CLIENT <pid>' in l4-mpsS-n1.mps-control.log; rows.txt's 0 is a case-sensitive grep for 'New client' that the 620 driver's log never matches)
+l4-mpsS-n2 mps_clients=2 servers_started=1 (distinct 'NEW CLIENT <pid>' in l4-mpsS-n2.mps-control.log; rows.txt's 0 is a case-sensitive grep for 'New client' that the 620 driver's log never matches)
+l4-mpsS-n3 mps_clients=3 servers_started=1 (distinct 'NEW CLIENT <pid>' in l4-mpsS-n3.mps-control.log; rows.txt's 0 is a case-sensitive grep for 'New client' that the 620 driver's log never matches)
+l4-mpsS-n4 mps_clients=4 servers_started=1 (distinct 'NEW CLIENT <pid>' in l4-mpsS-n4.mps-control.log; rows.txt's 0 is a case-sensitive grep for 'New client' that the 620 driver's log never matches)

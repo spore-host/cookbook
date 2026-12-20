@@ -1,0 +1,17 @@
+dpkg -i (offline, staged debs) rc=1
+ldd pmemd: missing []
+ldd pmemd.MPI: missing []
+ldd pmemd.cuda_SPFP: missing []
+ldd pmemd.cuda_DPFP: missing []
+ldd pmemd.cuda_SPFP.MPI: missing []
+ldd pmemd.cuda_DPFP.MPI: missing []
+tool csh: /usr/bin/csh
+tool tcsh: /usr/bin/tcsh
+tool make: /usr/bin/make
+tool gawk: 
+tool bc: /usr/bin/bc
+tool mpirun: /usr/bin/mpirun
+tool python3: 
+tool perl: /usr/bin/perl
+jac dir   mdin   prmtop   inpcrd 
+pmemd.MPI rc=2 wall=1s

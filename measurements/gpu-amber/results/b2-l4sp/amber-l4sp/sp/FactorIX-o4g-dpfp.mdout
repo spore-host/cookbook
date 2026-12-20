@@ -1,0 +1,102 @@
+
+          -------------------------------------------------------
+          Amber 26 PMEMD                              2026
+          -------------------------------------------------------
+
+| PMEMD implementation of SANDER, Release 26
+
+|  Compiled date/time: Sun Apr 19 15:01:55 2026
+| Run on 12/20/2026 at 04:32:25
+
+|   Executable path: pmemd.cuda_DPFP
+| Working directory: /tmp/out/amber-l4sp/sp
+|          Hostname: 6db6d2456cec
+
+| WARNING: Stack usage limited by a hard resource limit of   10485760 bytes!
+|          If segment violations occur, get your sysadmin to increase the limit.
+  [-O]verwriting output
+
+File Assignments:
+|   MDIN: FactorIX-o4g.in                                                       
+|  MDOUT: FactorIX-o4g-dpfp.mdout                                               
+| INPCRD: /var/tmp/suite/PME/Coordinates/FactorIX.inpcrd                        
+|   PARM: /var/tmp/suite/PME/Topologies/FactorIX.prmtop                         
+| RESTRT: FactorIX-o4g-dpfp.rst                                                 
+|   REFC: refc                                                                  
+|  MDVEL: mdvel                                                                 
+|   MDEN: mden                                                                  
+|  MDCRD: mdcrd                                                                 
+| MDINFO: mdinfo                                                                
+|  MDFRC: mdfrc                                                                 
+
+
+ Here is the input file:
+
+single point, Amber20 suite production settings                                
+ &cntrl                                                                        
+  imin=1, maxcyc=1, ncyc=0, ntx=1, ntb=1, cut=9.0, ntc=1, ntf=2, ntpr=1, igb=0,
+ /                                                                             
+ &ewald                                                                        
+  order=4, vdwmeth=0, nfft1=144, nfft2=90, nfft3=80,                           
+ /                                                                             
+
+
+Note: ig = -1. Setting random seed to   267077 based on wallclock time in 
+      microseconds.
+| irandom = 1, using AMBER's internal random number generator (default).
+ 
+|--------------------- INFORMATION ----------------------
+| GPU (CUDA) Version of PMEMD in use: NVIDIA GPU IN USE.
+|                    Version 18.0.0
+| 
+|                      03/25/2018
+| 
+| Implementation by:
+|                    Ross C. Walker     (SDSC)
+|                    Scott Le Grand     (nVIDIA)
+| 
+| Version 18 performance extensions by:
+|                    David Cerutti     (Rutgers)
+| 
+| Precision model in use:
+|      [DPFP] - Double Precision Forces, 64-bit Fixed point
+|               Accumulation.
+| 
+|--------------------------------------------------------
+ 
+|----------------- CITATION INFORMATION -----------------
+|
+|    When publishing work that utilized the CUDA version
+|    of AMBER, please cite the following in addition to
+|    the regular AMBER citations:
+|
+|  - Romelia Salomon-Ferrer; Andreas W. Goetz; Duncan
+|    Poole; Scott Le Grand; Ross C. Walker "Routine
+|    microsecond molecular dynamics simulations with
+|    AMBER - Part II: Particle Mesh Ewald", J. Chem.
+|    Theory Comput., 2013, 9 (9), pp3878-3888,
+|    DOI: 10.1021/ct400314y.
+|
+|  - Andreas W. Goetz; Mark J. Williamson; Dong Xu;
+|    Duncan Poole; Scott Le Grand; Ross C. Walker
+|    "Routine microsecond molecular dynamics simulations
+|    with AMBER - Part I: Generalized Born", J. Chem.
+|    Theory Comput., 2012, 8 (5), pp1542-1555.
+|
+|--------------------------------------------------------
+ 
+|------------------- GPU DEVICE INFO --------------------
+|
+|            CUDA_VISIBLE_DEVICES: not set
+|   CUDA Capable Devices Detected:      1
+|           CUDA Device ID in use:      0
+|                CUDA Device Name: NVIDIA L4
+|     CUDA Device Global Mem Size:  22614 MB
+| CUDA Device Num Multiprocessors:     58
+|           CUDA Device Core Freq:   2.04 GHz
+|
+|--------------------------------------------------------
+ 
+| ERROR:   nfft2 must be a multiple of 4 with prime factors of only 2,3,5,7 for fft efficiency!
+
+ Input errors occurred. Terminating execution.

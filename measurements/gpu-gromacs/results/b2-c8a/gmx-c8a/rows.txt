@@ -1,0 +1,2 @@
+c8a-S size=S steps=320000 N=1 ntomp=16 ns_day=243.583 wall_s=228.8 avg_cores=15.87 rc=0 
+c8a-M size=M steps=70000 N=1 ntomp=16 ns_day=66.672 wall_s=184.5 avg_cores=15.73 rc=0 

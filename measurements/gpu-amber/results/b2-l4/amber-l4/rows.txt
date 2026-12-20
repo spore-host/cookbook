@@ -1,0 +1,7 @@
+l4-S size=S nstlim=550000 N=1 ns_day=891.53 wall_s=213.8 avg_cores=1.00 rc=0 T=295.49 plateau=92.0 mean=91.4 hbm_peak_mib=326 n=214 active=213
+l4-M size=M nstlim=200000 N=1 ns_day=282.54 wall_s=245.7 avg_cores=1.00 rc=0 T=301.44 plateau=96.0 mean=95.2 hbm_peak_mib=532 n=246 active=244
+l4-Mshort size=M nstlim=60000 N=1 ns_day=281.08 wall_s=74.7 avg_cores=1.00 rc=0 T=301.35 plateau=96.0 mean=94.1 hbm_peak_mib=532 n=75 active=74
+l4-mpsS-n1 size=S nstlim=190000 N=1 per_job=[ 874.80 ] ns_day=874.80 wall_s=75.6 avg_cores=1.00 mps_clients=1 plateau=92.0 mean=90.6 hbm_peak_mib=356 n=76 active=75
+l4-mpsS-n2 size=S nstlim=190000 N=2 per_job=[ 544.74 544.17 ] ns_day=1088.91 wall_s=121.3 avg_cores=2.00 mps_clients=2 plateau=100.0 mean=99.1 hbm_peak_mib=677 n=122 active=121
+l4-mpsS-n3 size=S nstlim=190000 N=3 per_job=[ 392.76 383.76 383.00 ] ns_day=1159.52 wall_s=172.2 avg_cores=2.97 mps_clients=3 plateau=100.0 mean=99.4 hbm_peak_mib=998 n=173 active=172
+l4-mpsS-n4 size=S nstlim=190000 N=4 per_job=[ 289.00 289.52 289.30 289.32 ] ns_day=1157.14 wall_s=227.9 avg_cores=4.00 mps_clients=4 plateau=100.0 mean=99.6 hbm_peak_mib=1318 n=228 active=227

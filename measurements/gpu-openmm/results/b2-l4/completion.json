@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-openmm-b2-l4-20261219192000",
+  "run_id": "77ecd660-cce2-4c53-b8c2-04d31fc42197",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T03:20:54Z",
+  "ended_at": "2026-12-20T03:35:13Z",
+  "cost_estimate": 0.233266,
+  "instance_type": "g6.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-openmm-b2-l4-20261219192000/command.log"],
+  "retry_class": "app_error"
+}

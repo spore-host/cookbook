@@ -1,0 +1,12 @@
+tpr_is_the_staged_one              PASS  d29eee7cc9bee43e... (want d29eee7c..., the tpr C1 read)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+cuda_runtime_used                  ----  CUDA runtime 12.90 (gmx -version); CUDA driver (as GROMACS reads it) 13.50
+step0_gpu_parsed                   PASS  GPU Epot(step 0) -178902.328125000000 (fs 0.12)  -178916.515625000000 (fs 0.16) kJ/mol
+step0_control_exceeds_bound        PASS  GPU fs 0.12 vs 0.16 |dE|/|E| 7.930e-05  must exceed 1e-5
+step0_gpu_vs_c1_cpu                FAIL  GPU -178902.328125000000 vs C1 CPU -178904.578125: |dE|/|E| 1.258e-05  want < 1e-5 (the plan's bound, unchanged)
+step0_gpu_repeat                   ----  -178902.453125000000  (6.987e-07 from the first GPU call)
+step0_cpu_this_box_16t             ----  -178904.578125000000  (0.000e+00 from C1's c8a value; same binary, same threads, other host)
+step0_cpu_this_box_8t              ----  -178904.843750000000  (1.485e-06 from 16 threads: reduction order alone)
+step0_gpu_pme_on_cpu               ----  -178902.609375000000  (1.100e-05 from C1)
+step0_gpu_tab_ewald                ----  -178902.203125000000  (1.328e-05 from C1)
+step0_gpu_ana_ewald                ----  -178902.562500000000  (1.127e-05 from C1)

@@ -1,0 +1,4 @@
+timestamp, index, utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W], clocks.current.sm [MHz]
+2026/12/20 03:24:29.054, 0, 0 %, 0 MiB, 23034 MiB, 51.03 W, 2040 MHz
+2026/12/20 03:24:30.057, 0, 0 %, 0 MiB, 23034 MiB, 31.62 W, 2040 MHz
+2026/12/20 03:24:31.057, 0, 0 %, 210 MiB, 23034 MiB, 32.10 W, 2040 MHz

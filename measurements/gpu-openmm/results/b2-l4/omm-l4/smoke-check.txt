@@ -1,0 +1,78 @@
+status: FAIL: l4-M-completed l4-M-platform l4-M-atoms l4-M-temperature-band l4-M-window sp
+task: B2 OpenMM 8.6.1 comp-chem twin, l4 (CUDA), runs [S:550000 M:200000] mps S [1 2 3 4] argon 1 testInstallation 1 sp 1
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  hbm_total_mib: 23034  nvrtc (env, the runtime compiler the CUDA platform uses): unavailable: libnvrtc.so: cannot open shared object file: No such file or directory cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050 
+memory_peak_bytes: 4097179648 (container-wide)
+--- rows ---
+l4-S size=S steps=550000 N=1 ns_day=1156.426 step_wall_s=164.4 wall_s=167.9 avg_cores=1.00 rc=0 T=295.45 plateau=98.0 mean=95.1 hbm_peak_mib=220 n=168 active=164
+l4-M size=M steps=200000 N=1 ns_day= step_wall_s= wall_s=2.8 avg_cores=1.23 rc=1 T= plateau=nan mean=0.0 hbm_peak_mib=210 n=3 active=3
+l4-mpsS-n1 size=S steps=240000 N=1 per_job=[ 1128.727 ] ns_day=1128.727 wall_s=74.6 avg_cores=1.01 mps_clients=0 plateau=98.0 mean=95.1 hbm_peak_mib=248 n=75 active=73
+l4-mpsS-n2 size=S steps=240000 N=2 per_job=[ 665.003 665.095 ] ns_day=1330.098 wall_s=126.2 avg_cores=2.00 mps_clients=0 plateau=100.0 mean=98.4 hbm_peak_mib=461 n=127 active=125
+l4-mpsS-n3 size=S steps=240000 N=3 per_job=[ 465.291 465.223 465.394 ] ns_day=1395.908 wall_s=179.8 avg_cores=3.00 mps_clients=0 plateau=100.0 mean=98.9 hbm_peak_mib=674 n=180 active=178
+l4-mpsS-n4 size=S steps=240000 N=4 per_job=[ 353.279 353.102 353.009 353.142 ] ns_day=1412.532 wall_s=236.6 avg_cores=4.00 mps_clients=0 plateau=100.0 mean=99.2 hbm_peak_mib=909 n=237 active=235
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+cuda_versions                      ----  nvrtc (env, the runtime compiler the CUDA platform uses): unavailable: libnvrtc.so: cannot open shared object file: No such file or directory;cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050;
+testinstall_cuda_forces            PASS  3 CUDA - Successfully computed forces
+testinstall_within_tol             PASS  rc 0; Reference vs. CPU: 6.30486e-06;Reference vs. CUDA: 6.73639e-06;CPU vs. CUDA: 7.38005e-07;
+argon_platform_cuda                PASS  CUDA
+argon_nve_conserved_mixed          PASS  6.42e-07 rel over 20 ps  want < 1e-5 (the CPU recipe's bound)
+argon_nve_single                   ----  1.29e-06 rel at Precision=single, not asserted
+/var/tmp/env/lib/python3.13/site-packages/MDAnalysis/coordinates/DCD.py:171: DeprecationWarning: DCDReader currently makes independent timesteps by copying self.ts while other readers update self.ts inplace. This behavior will be changed in 3.0 to be the same as other readers. Read more at https://github.com/MDAnalysis/mdanalysis/issues/3889 to learn if this change in behavior might affect you.
+  warnings.warn("DCDReader currently makes independent timesteps"
+argon_mda_atoms                    PASS  1728 == OpenMM 1728 want 1728
+argon_mda_frames                   PASS  100 want 100
+argon_mda_box                      PASS  45.840 want 45.840 A
+argon_lattice_spacing              PASS  3.820 want 3.820 A
+l4-S-completed                     PASS  rc 0  550000 steps  ns/day 1156.426 (stepping 164.4s; process 167.9s)  avg_cores 1.00  energies finite True
+l4-S-platform                      PASS  context platform CUDA want CUDA 
+l4-S-atoms                         PASS  23558 want 23558
+l4-S-temperature-band              PASS  T at the last step 295.45 K want 280..330 (a path band)
+l4-S-nve-drift                     ----  8.788e-04 rel over 550000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+l4-S-window                        PASS  168 samples, 0 error lines, 167.9s process wall (want >= 60, 0, >= 60)
+l4-S-util                          ----  plateau=98.0 mean=95.1 hbm_peak_mib=220 n=168 active=164
+l4-M-completed                     FAIL  rc 1  200000 steps  ns/day  (stepping s; process 2.8s)  avg_cores 1.23  energies finite 
+l4-M-platform                      FAIL  context platform  want CUDA 
+l4-M-atoms                         FAIL   want 90906
+l4-M-temperature-band              FAIL  T at the last step  K want 280..330 (a path band)
+l4-M-nve-drift                     ----   rel over 200000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+l4-M-window                        FAIL  3 samples, 0 error lines, 2.8s process wall (want >= 60, 0, >= 60)
+l4-M-util                          ----  plateau=nan mean=0.0 hbm_peak_mib=210 n=3 active=3
+mps_per_job_steps                  ----  240000 (from the solo S rate 1156.426 ns/day, sized to ~70 s of stepping per job)
+l4-mpsS-n1-all-completed           PASS  1 of 1 jobs at 240000 steps; per-job ns/day 1128.727; aggregate 1128.727; wall 74.6s; MPS clients 0
+l4-mpsS-n1-window                  PASS  75 samples, 0 error lines, 74.6s
+l4-mpsS-n1-util                    ----  plateau=98.0 mean=95.1 hbm_peak_mib=248 n=75 active=73
+l4-mpsS-n2-all-completed           PASS  2 of 2 jobs at 240000 steps; per-job ns/day 665.003 665.095; aggregate 1330.098; wall 126.2s; MPS clients 0
+l4-mpsS-n2-window                  PASS  127 samples, 0 error lines, 126.2s
+l4-mpsS-n2-util                    ----  plateau=100.0 mean=98.4 hbm_peak_mib=461 n=127 active=125
+l4-mpsS-n3-all-completed           PASS  3 of 3 jobs at 240000 steps; per-job ns/day 465.291 465.223 465.394; aggregate 1395.908; wall 179.8s; MPS clients 0
+l4-mpsS-n3-window                  PASS  180 samples, 0 error lines, 179.8s
+l4-mpsS-n3-util                    ----  plateau=100.0 mean=98.9 hbm_peak_mib=674 n=180 active=178
+l4-mpsS-n4-all-completed           PASS  4 of 4 jobs at 240000 steps; per-job ns/day 353.279 353.102 353.009 353.142; aggregate 1412.532; wall 236.6s; MPS clients 0
+l4-mpsS-n4-window                  PASS  237 samples, 0 error lines, 236.6s
+l4-mpsS-n4-util                    ----  plateau=100.0 mean=99.2 hbm_peak_mib=909 n=237 active=235
+sp-JAC-control-tol                 PASS  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot 1.876e-04 (must exceed 1e-5)
+sp-JAC-cuda-vs-cpu                 PASS  CUDA mixed -305870.1414587223 vs CPU -305870.3562536839 kJ/mol: 7.022e-07 want < 1e-5 (same binary)
+sp-JAC-vs-reference                ----  CUDA double -305870.3758568871 (2.345e-07 from Reference), CUDA mixed 5.319e-07 from Reference, CPU 1.704e-07 from Reference
+sp-FactorIX-control-tol            FAIL  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot nan (must exceed 1e-5)
+sp-FactorIX-cuda-vs-cpu            FAIL  CUDA mixed None vs CPU None kJ/mol: nan want < 1e-5 (same binary)
+sp-FactorIX-vs-reference           ----  CUDA double None (nan from Reference), CUDA mixed nan from Reference, CPU nan from Reference
+--- testInstallation ---
+
+OpenMM Version: 8.6.1
+Git Revision: b399af4725573963b46d6c1083fdcf7a37615857
+
+There are 3 Platforms available:
+
+1 Reference - Successfully computed forces
+2 CPU - Successfully computed forces
+3 CUDA - Successfully computed forces
+
+Median difference in forces between platforms:
+
+Reference vs. CPU: 6.30486e-06
+Reference vs. CUDA: 6.73639e-06
+CPU vs. CUDA: 7.38005e-07
+
+All differences are within tolerance.

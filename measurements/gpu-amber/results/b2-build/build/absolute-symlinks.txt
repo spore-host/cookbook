@@ -1,0 +1,3 @@
+/amber/pmemd26/bin/amber.python -> /amber/pmemd26/PYTHON_EXECUTABLE-NOTFOUND
+/amber/pmemd26/bin/pmemd.cuda -> /amber/pmemd26/bin/pmemd.cuda_SPFP
+/amber/pmemd26/bin/pmemd.cuda.MPI -> /amber/pmemd26/bin/pmemd.cuda_SPFP.MPI

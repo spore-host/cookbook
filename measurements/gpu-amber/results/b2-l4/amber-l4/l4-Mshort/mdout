@@ -1,0 +1,566 @@
+
+          -------------------------------------------------------
+          Amber 26 PMEMD                              2026
+          -------------------------------------------------------
+
+| PMEMD implementation of SANDER, Release 26
+
+|  Compiled date/time: Sun Apr 19 15:01:55 2026
+| Run on 12/20/2026 at 03:48:33
+
+|   Executable path: pmemd.cuda_SPFP
+| Working directory: /tmp/out/amber-l4/l4-Mshort
+|          Hostname: fe876f33a831
+
+| WARNING: Stack usage limited by a hard resource limit of   10485760 bytes!
+|          If segment violations occur, get your sysadmin to increase the limit.
+  [-O]verwriting output
+
+File Assignments:
+|   MDIN: mdin                                                                  
+|  MDOUT: mdout                                                                 
+| INPCRD: /var/tmp/suite/PME/Coordinates/FactorIX.inpcrd                        
+|   PARM: /var/tmp/suite/PME/Topologies/FactorIX.prmtop                         
+| RESTRT: restrt                                                                
+|   REFC: refc                                                                  
+|  MDVEL: mdvel                                                                 
+|   MDEN: mden                                                                  
+|  MDCRD: mdcrd                                                                 
+| MDINFO: mdinfo                                                                
+|  MDFRC: mdfrc                                                                 
+
+
+ Here is the input file:
+
+ Production MD NVE (note, this has bad energy conservation)                    
+ &cntrl                                                                        
+   ntx=5, irest=1,                                                             
+   ntc=2, ntf=2, tol=0.000001,                                                 
+   nstlim=60000,                                                               
+   ntpr=2500, ntwx=0,                                                          
+   ntwr=60000,                                                                 
+   dt=0.004, cut=9.,                                                           
+   ntt=0, ntb=1, ntp=0,                                                        
+   ioutfm=1,                                                                   
+ &end                                                                          
+
+
+Note: ig = -1. Setting random seed to   895772 based on wallclock time in 
+      microseconds.
+| irandom = 1, using AMBER's internal random number generator (default).
+ 
+|--------------------- INFORMATION ----------------------
+| GPU (CUDA) Version of PMEMD in use: NVIDIA GPU IN USE.
+|                    Version 18.0.0
+| 
+|                      03/25/2018
+| 
+| Implementation by:
+|                    Ross C. Walker     (SDSC)
+|                    Scott Le Grand     (nVIDIA)
+| 
+| Version 18 performance extensions by:
+|                    David Cerutti     (Rutgers)
+| 
+| Precision model in use:
+|      [SPFP] - Single Precision Forces, 64-bit Fixed Point
+|               Accumulation. (Default)
+| 
+|--------------------------------------------------------
+ 
+|----------------- CITATION INFORMATION -----------------
+|
+|    When publishing work that utilized the CUDA version
+|    of AMBER, please cite the following in addition to
+|    the regular AMBER citations:
+|
+|  - Romelia Salomon-Ferrer; Andreas W. Goetz; Duncan
+|    Poole; Scott Le Grand; Ross C. Walker "Routine
+|    microsecond molecular dynamics simulations with
+|    AMBER - Part II: Particle Mesh Ewald", J. Chem.
+|    Theory Comput., 2013, 9 (9), pp3878-3888,
+|    DOI: 10.1021/ct400314y.
+|
+|  - Andreas W. Goetz; Mark J. Williamson; Dong Xu;
+|    Duncan Poole; Scott Le Grand; Ross C. Walker
+|    "Routine microsecond molecular dynamics simulations
+|    with AMBER - Part I: Generalized Born", J. Chem.
+|    Theory Comput., 2012, 8 (5), pp1542-1555.
+|
+|  - Scott Le Grand; Andreas W. Goetz; Ross C. Walker
+|    "SPFP: Speed without compromise - a mixed precision
+|    model for GPU accelerated molecular dynamics
+|    simulations.", Comp. Phys. Comm., 2013, 184
+|    pp374-380, DOI: 10.1016/j.cpc.2012.09.022
+|
+|--------------------------------------------------------
+ 
+|------------------- GPU DEVICE INFO --------------------
+|
+|            CUDA_VISIBLE_DEVICES: not set
+|   CUDA Capable Devices Detected:      1
+|           CUDA Device ID in use:      0
+|                CUDA Device Name: NVIDIA L4
+|     CUDA Device Global Mem Size:  22614 MB
+| CUDA Device Num Multiprocessors:     58
+|           CUDA Device Core Freq:   2.04 GHz
+|
+|--------------------------------------------------------
+ 
+ 
+| Conditional Compilation Defines Used:
+| PUBFFT
+| BINTRAJ
+| CUDA
+| EMIL
+
+| Largest sphere to fit in unit cell has radius =    39.339
+
+| New format PARM file being parsed.
+| Version =    1.000 Date = 07/26/18 Time = 15:02:36
+
+| Note: 1-4 EEL scale factors were NOT found in the topology file.
+|       Using default value of 1.2.
+
+| Note: 1-4 VDW scale factors were NOT found in the topology file.
+|       Using default value of 2.0.
+| Duplicated  874 dihedrals
+
+| Duplicated 4435 dihedrals
+
+--------------------------------------------------------------------------------
+   1.  RESOURCE   USE: 
+--------------------------------------------------------------------------------
+
+ getting new box info from bottom of inpcrd
+ NATOM  =   90906 NTYPES =      19 NBONH =   87891 MBONA  =    3077
+ NTHETH =    6433 MTHETA =    4178 NPHIH =   11305 MPHIA  =    5519
+ NHPARM =       0 NPARM  =       0 NNB   =  145596 NRES   =   28750
+ NBONA  =    3077 NTHETA =    4178 NPHIA =    5519 NUMBND =      46
+ NUMANG =     100 NPTRA  =      54 NATYP =      31 NPHB   =       1
+ IFBOX  =       1 NMXRS  =      24 IFCAP =       0 NEXTRA =       0
+ NCOPY  =       0
+
+| Coordinate Index Table dimensions:    28   16   15
+| Direct force subcell size =     5.0745    5.2086    5.2452
+
+     BOX TYPE: RECTILINEAR
+
+--------------------------------------------------------------------------------
+   2.  CONTROL  DATA  FOR  THE  RUN
+--------------------------------------------------------------------------------
+
+| Converted old-style topology                                                  
+
+General flags:
+     imin    =       0, nmropt  =       0
+
+Nature and format of input:
+     ntx     =       5, irest   =       1, ntrx    =       1
+
+Nature and format of output:
+     ntxo    =       2, ntpr    =    2500, ntrx    =       1, ntwr    =   60000
+     iwrap   =       0, ntwx    =       0, ntwv    =       0, ntwe    =       0
+     ioutfm  =       1, ntwprt  =       0, idecomp =       0, rbornstat=      0
+
+Potential function:
+     ntf     =       2, ntb     =       1, igb     =       0, nsnb    =      25
+     ipol    =       0, gbsa    =       0, iesp    =       0
+     dielc   =   1.00000, cut     =   9.00000, intdiel =   1.00000
+
+Frozen or restrained atoms:
+     ibelly  =       0, ntr     =       0
+
+Molecular dynamics:
+     nstlim  =     60000, nscm    =      1000, nrespa  =         1
+     t       =   0.00000, dt      =   0.00400, vlimit  =  -1.00000
+
+SHAKE:
+     ntc     =       2, jfastw  =       0
+     tol     =   0.00000
+
+| Intermolecular bonds treatment:
+|     no_intermolecular_bonds =       1
+
+| Energy averages sample interval:
+|     ene_avg_sampling =    2500
+
+Ewald parameters:
+     verbose =       0, ew_type =       0, nbflag  =       1, use_pme =       1
+     vdwmeth =       1, eedmeth =       1, netfrc  =       1
+     Box X =  142.086   Box Y =   83.337   Box Z =   78.678
+     Alpha =   90.000   Beta  =   90.000   Gamma =   90.000
+     NFFT1 =  144       NFFT2 =   84       NFFT3 =   80
+     Cutoff=    9.000   Tol   =0.100E-04
+     Ewald Coefficient =  0.30768
+     Interpolation order =    4
+
+--------------------------------------------------------------------------------
+   3.  ATOMIC COORDINATES AND VELOCITIES
+--------------------------------------------------------------------------------
+
+factor IX (ACTIVATED PROTEIN)                                                   
+ begin time read from input coords =  2542.675 ps
+
+ 
+ Number of triangulated 3-point waters found:    28358
+
+     Sum of charges from parm topology file =   0.00031225
+     Forcing neutrality...
+
+| Dynamic Memory, Types Used:
+| Reals             2955107
+| Integers          3150032
+
+| Nonbonded Pairs Initial Allocation:    20726568
+
+| GPU memory information (estimate):
+| KB of GPU memory in use:    265217
+| KB of CPU memory in use:    133505
+
+--------------------------------------------------------------------------------
+   4.  RESULTS
+--------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000240     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     2500   TIME(PS) =    2552.675  TEMP(K) =   300.56  PRESS =     0.0
+ Etot   =   -221435.2596  EKtot   =     55195.6680  EPtot      =   -276630.9276
+ BOND   =      1283.4789  ANGLE   =      3386.9596  DIHED      =     11310.3956
+ 1-4 NB =      1322.6612  1-4 EEL =     15100.5573  VDWAALS    =     36040.4050
+ EELEC  =   -345075.3852  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     5000   TIME(PS) =    2562.675  TEMP(K) =   302.44  PRESS =     0.0
+ Etot   =   -221439.6527  EKtot   =     55539.6484  EPtot      =   -276979.3012
+ BOND   =      1325.6869  ANGLE   =      3256.1035  DIHED      =     11148.4794
+ 1-4 NB =      1228.2352  1-4 EEL =     15078.4846  VDWAALS    =     35841.7022
+ EELEC  =   -344857.9931  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     7500   TIME(PS) =    2572.675  TEMP(K) =   302.52  PRESS =     0.0
+ Etot   =   -221443.2337  EKtot   =     55555.0234  EPtot      =   -276998.2571
+ BOND   =      1157.0923  ANGLE   =      3196.8623  DIHED      =     11209.2680
+ 1-4 NB =      1258.5023  1-4 EEL =     15125.7732  VDWAALS    =     35902.6468
+ EELEC  =   -344848.4019  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    10000   TIME(PS) =    2582.675  TEMP(K) =   300.49  PRESS =     0.0
+ Etot   =   -221416.5682  EKtot   =     55182.5859  EPtot      =   -276599.1541
+ BOND   =      1233.8713  ANGLE   =      3138.1157  DIHED      =     11170.7540
+ 1-4 NB =      1235.0216  1-4 EEL =     15153.7627  VDWAALS    =     35659.3672
+ EELEC  =   -344190.0467  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    12500   TIME(PS) =    2592.675  TEMP(K) =   301.34  PRESS =     0.0
+ Etot   =   -221443.2698  EKtot   =     55338.7148  EPtot      =   -276781.9847
+ BOND   =      1222.2671  ANGLE   =      3145.0275  DIHED      =     11155.5587
+ 1-4 NB =      1236.5876  1-4 EEL =     15089.4886  VDWAALS    =     35644.7434
+ EELEC  =   -344275.6575  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    15000   TIME(PS) =    2602.675  TEMP(K) =   300.58  PRESS =     0.0
+ Etot   =   -221435.9654  EKtot   =     55199.5312  EPtot      =   -276635.4967
+ BOND   =      1216.9149  ANGLE   =      3131.8284  DIHED      =     11180.8841
+ 1-4 NB =      1255.8048  1-4 EEL =     15104.3729  VDWAALS    =     35464.6582
+ EELEC  =   -343989.9599  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    17500   TIME(PS) =    2612.675  TEMP(K) =   301.04  PRESS =     0.0
+ Etot   =   -221431.8719  EKtot   =     55283.9336  EPtot      =   -276715.8055
+ BOND   =      1226.7441  ANGLE   =      3135.8042  DIHED      =     11152.4100
+ 1-4 NB =      1258.7230  1-4 EEL =     15120.9697  VDWAALS    =     36207.1297
+ EELEC  =   -344817.5863  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    20000   TIME(PS) =    2622.675  TEMP(K) =   302.02  PRESS =     0.0
+ Etot   =   -221442.7377  EKtot   =     55463.0625  EPtot      =   -276905.8002
+ BOND   =      1297.6813  ANGLE   =      3178.7315  DIHED      =     11109.3770
+ 1-4 NB =      1212.7570  1-4 EEL =     15085.0857  VDWAALS    =     36183.0652
+ EELEC  =   -344972.4979  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    22500   TIME(PS) =    2632.675  TEMP(K) =   301.00  PRESS =     0.0
+ Etot   =   -221427.2198  EKtot   =     55275.6953  EPtot      =   -276702.9151
+ BOND   =      1248.2122  ANGLE   =      3138.6729  DIHED      =     11189.4346
+ 1-4 NB =      1231.5233  1-4 EEL =     15077.6059  VDWAALS    =     35702.8293
+ EELEC  =   -344291.1932  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    25000   TIME(PS) =    2642.675  TEMP(K) =   302.17  PRESS =     0.0
+ Etot   =   -221422.8736  EKtot   =     55490.5469  EPtot      =   -276913.4205
+ BOND   =      1203.5302  ANGLE   =      3083.9028  DIHED      =     11126.0091
+ 1-4 NB =      1227.1092  1-4 EEL =     15081.7259  VDWAALS    =     35777.1110
+ EELEC  =   -344412.8087  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    27500   TIME(PS) =    2652.675  TEMP(K) =   301.45  PRESS =     0.0
+ Etot   =   -221436.9845  EKtot   =     55357.7734  EPtot      =   -276794.7579
+ BOND   =      1206.5640  ANGLE   =      3139.7988  DIHED      =     11147.8236
+ 1-4 NB =      1228.5876  1-4 EEL =     15094.1593  VDWAALS    =     35829.1549
+ EELEC  =   -344440.8461  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    30000   TIME(PS) =    2662.675  TEMP(K) =   301.67  PRESS =     0.0
+ Etot   =   -221438.5160  EKtot   =     55398.8008  EPtot      =   -276837.3168
+ BOND   =      1193.5752  ANGLE   =      3190.7234  DIHED      =     11117.2499
+ 1-4 NB =      1242.1360  1-4 EEL =     15038.0718  VDWAALS    =     35698.7621
+ EELEC  =   -344317.8352  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    32500   TIME(PS) =    2672.675  TEMP(K) =   300.79  PRESS =     0.0
+ Etot   =   -221439.8145  EKtot   =     55237.0508  EPtot      =   -276676.8653
+ BOND   =      1183.0449  ANGLE   =      3149.8682  DIHED      =     11128.5285
+ 1-4 NB =      1246.9329  1-4 EEL =     15112.3421  VDWAALS    =     36308.6660
+ EELEC  =   -344806.2479  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    35000   TIME(PS) =    2682.675  TEMP(K) =   300.99  PRESS =     0.0
+ Etot   =   -221432.0797  EKtot   =     55273.9883  EPtot      =   -276706.0680
+ BOND   =      1275.4861  ANGLE   =      3055.4393  DIHED      =     11145.6991
+ 1-4 NB =      1251.5787  1-4 EEL =     15131.2597  VDWAALS    =     36128.2452
+ EELEC  =   -344693.7761  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    37500   TIME(PS) =    2692.675  TEMP(K) =   302.25  PRESS =     0.0
+ Etot   =   -221436.9535  EKtot   =     55504.7148  EPtot      =   -276941.6683
+ BOND   =      1164.3952  ANGLE   =      3162.0279  DIHED      =     11091.8665
+ 1-4 NB =      1240.4971  1-4 EEL =     15034.9210  VDWAALS    =     35509.8307
+ EELEC  =   -344145.2067  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    40000   TIME(PS) =    2702.675  TEMP(K) =   300.81  PRESS =     0.0
+ Etot   =   -221418.2234  EKtot   =     55240.9805  EPtot      =   -276659.2039
+ BOND   =      1248.1709  ANGLE   =      3054.8996  DIHED      =     11077.7293
+ 1-4 NB =      1233.1693  1-4 EEL =     15097.3266  VDWAALS    =     35640.1793
+ EELEC  =   -344010.6789  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    42500   TIME(PS) =    2712.675  TEMP(K) =   299.84  PRESS =     0.0
+ Etot   =   -221424.5202  EKtot   =     55062.1094  EPtot      =   -276486.6296
+ BOND   =      1238.3639  ANGLE   =      3209.4100  DIHED      =     11081.2134
+ 1-4 NB =      1237.6141  1-4 EEL =     15165.8713  VDWAALS    =     36036.4054
+ EELEC  =   -344455.5076  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    45000   TIME(PS) =    2722.675  TEMP(K) =   300.46  PRESS =     0.0
+ Etot   =   -221428.9060  EKtot   =     55175.9258  EPtot      =   -276604.8317
+ BOND   =      1244.3176  ANGLE   =      3110.0802  DIHED      =     11097.6975
+ 1-4 NB =      1234.4982  1-4 EEL =     15189.9995  VDWAALS    =     36032.7790
+ EELEC  =   -344514.2037  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    47500   TIME(PS) =    2732.675  TEMP(K) =   301.03  PRESS =     0.0
+ Etot   =   -221433.9423  EKtot   =     55280.3984  EPtot      =   -276714.3407
+ BOND   =      1249.0871  ANGLE   =      3115.2152  DIHED      =     11113.8713
+ 1-4 NB =      1233.5905  1-4 EEL =     15137.9988  VDWAALS    =     35601.6556
+ EELEC  =   -344165.7591  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    50000   TIME(PS) =    2742.675  TEMP(K) =   300.57  PRESS =     0.0
+ Etot   =   -221434.4246  EKtot   =     55197.6484  EPtot      =   -276632.0731
+ BOND   =      1254.9113  ANGLE   =      3183.7883  DIHED      =     11127.6061
+ 1-4 NB =      1236.6980  1-4 EEL =     15012.8805  VDWAALS    =     35691.1198
+ EELEC  =   -344139.0771  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    52500   TIME(PS) =    2752.675  TEMP(K) =   302.29  PRESS =     0.0
+ Etot   =   -221449.2748  EKtot   =     55512.5039  EPtot      =   -276961.7787
+ BOND   =      1280.7051  ANGLE   =      3149.6284  DIHED      =     11129.5744
+ 1-4 NB =      1236.5640  1-4 EEL =     15131.9040  VDWAALS    =     35662.7388
+ EELEC  =   -344552.8934  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    55000   TIME(PS) =    2762.675  TEMP(K) =   301.36  PRESS =     0.0
+ Etot   =   -221444.6439  EKtot   =     55342.4062  EPtot      =   -276787.0501
+ BOND   =      1245.1545  ANGLE   =      3079.0370  DIHED      =     11114.2510
+ 1-4 NB =      1205.5945  1-4 EEL =     15078.7240  VDWAALS    =     36259.9712
+ EELEC  =   -344769.7823  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    57500   TIME(PS) =    2772.675  TEMP(K) =   302.50  PRESS =     0.0
+ Etot   =   -221456.6285  EKtot   =     55550.5195  EPtot      =   -277007.1480
+ BOND   =      1229.1855  ANGLE   =      3105.4936  DIHED      =     11107.5492
+ 1-4 NB =      1234.9342  1-4 EEL =     15107.3435  VDWAALS    =     36264.9412
+ EELEC  =   -345056.5952  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    60000   TIME(PS) =    2782.675  TEMP(K) =   302.12  PRESS =     0.0
+ Etot   =   -221439.7878  EKtot   =     55482.0039  EPtot      =   -276921.7917
+ BOND   =      1236.0919  ANGLE   =      3048.1688  DIHED      =     11105.2232
+ 1-4 NB =      1218.9340  1-4 EEL =     15124.4068  VDWAALS    =     35826.6057
+ EELEC  =   -344481.2221  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+
+      A V E R A G E S   O V E R      24 S T E P S
+
+
+ NSTEP =    60000   TIME(PS) =    2782.675  TEMP(K) =   301.35  PRESS =     0.0
+ Etot   =   -221435.5563  EKtot   =     55339.2181  EPtot      =   -276774.7744
+ BOND   =      1236.0222  ANGLE   =      3147.7328  DIHED      =     11139.1022
+ 1-4 NB =      1239.5106  1-4 EEL =     15103.1265  VDWAALS    =     35871.4464
+ EELEC  =   -344511.7151  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+
+
+      R M S  F L U C T U A T I O N S
+
+
+ NSTEP =    60000   TIME(PS) =    2782.675  TEMP(K) =     0.77  PRESS =     0.0
+ Etot   =         9.2140  EKtot   =       140.5915  EPtot      =       146.3837
+ BOND   =        39.3769  ANGLE   =        70.7857  DIHED      =        48.5323
+ 1-4 NB =        21.4492  1-4 EEL =        39.9189  VDWAALS    =       251.8468
+ EELEC  =       324.1916  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+|E(PBS) =        17.9394
+ ------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+   5.  TIMINGS
+--------------------------------------------------------------------------------
+
+|  NonSetup CPU Time in Major Routines:
+|
+|     Routine           Sec        %
+|     ------------------------------
+|     Nonbond           7.78   10.54
+|     Bond              0.00    0.00
+|     Angle             0.00    0.00
+|     Dihedral          0.00    0.00
+|     Shake             0.32    0.43
+|     RunMD            65.49   88.75
+|     Other             0.20    0.27
+|     ------------------------------
+|     Total            73.78
+
+|  PME Nonbond Pairlist CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     Set Up Cit           0.00    0.00
+|     Build List           0.00    0.00
+|     ---------------------------------
+|     Total                0.00    0.00
+
+|  PME Direct Force CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     NonBonded Calc       0.00    0.00
+|     Exclude Masked       0.00    0.00
+|     Other                0.13    0.17
+|     ---------------------------------
+|     Total                0.13    0.17
+
+|  PME Reciprocal Force CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     1D bspline           0.00    0.00
+|     Grid Charges         0.00    0.00
+|     Scalar Sum           0.00    0.00
+|     Gradient Sum         0.00    0.00
+|     FFT                  0.00    0.00
+|     ---------------------------------
+|     Total                0.00    0.00
+
+|  Final Performance Info:
+|     -----------------------------------------------------
+|     Average timings for last    7500 steps:
+|     Elapsed(s) =       9.21 Per Step(ms) =       1.23
+|         ns/day =     281.52   seconds/ns =     306.91
+|
+|     Average timings for all steps:
+|     Elapsed(s) =      73.77 Per Step(ms) =       1.23
+|         ns/day =     281.08   seconds/ns =     307.39
+|     -----------------------------------------------------
+
+|  Setup CPU time:            0.66 seconds
+|  NonSetup CPU time:        73.78 seconds
+|  Total CPU time:           74.44 seconds     0.02 hours
+
+|  Setup wall time:           1    seconds
+|  NonSetup wall time:       73    seconds
+|  Total wall time:          74    seconds     0.02 hours

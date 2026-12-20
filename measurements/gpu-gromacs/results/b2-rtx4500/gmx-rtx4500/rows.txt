@@ -1,0 +1,2 @@
+rtx4500-S size=S steps=1250000 N=1 ntomp=8 ns_day=1578.424 wall_s=142.9 avg_cores=7.65 rc=0 plateau=83.0 mean=79.1 hbm_peak_mib=291 n=143 active=138
+rtx4500-M size=M steps=400000 N=1 ntomp=8 ns_day=279.124 wall_s=260.1 avg_cores=7.65 rc=0 plateau=54.0 mean=51.8 hbm_peak_mib=323 n=261 active=255

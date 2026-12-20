@@ -1,0 +1,549 @@
+
+Initial FFT Slab Distribution Based on Workload Estimate:
+
+  FFT slabs assigned to    2 tasks
+  Maximum of   32 xy slabs per task
+  Maximum of   32 zx slabs per task
+  Count of FFT xy slabs assigned to each task:
+       0   0   0   0   0   0   0  32   0   0   0   0   0   0   0  32
+  Count of FFT xz slabs assigned to each task:
+       0   0   0   0   0   0   0  32   0   0   0   0   0   0   0  32
+
+First FFT Slab Distribution Based on Actual Workload:
+
+  FFT slabs assigned to    3 tasks
+  Maximum of   22 xy slabs per task
+  Maximum of   22 zx slabs per task
+  Count of FFT xy slabs assigned to each task:
+       0   0   0   0   0  21   0   0   0   0  21   0   0   0   0  22
+  Count of FFT xz slabs assigned to each task:
+       0   0   0   0   0  22   0   0   0   0  21   0   0   0   0  21
+
+Image Distribution at run step     285:
+
+  Count of images assigned to each task:
+         1680     1511     1665     1858     1908      169     1925     1882
+         1882     1841      271     1819     1742     1721     1630       54
+
+Atom Distribution No.     4 at run step    2545:
+
+  Count of atoms assigned to each task:
+         1656     1512     1658     1840     1885      192     1941     1872
+         1905     1860      306     1816     1740     1718     1609       48
+
+Atom Distribution No.     5 at run step    5060:
+
+  Count of atoms assigned to each task:
+         1643     1533     1695     1809     1866      183     1911     1899
+         1902     1875      258     1826     1702     1599     1676      181
+
+Atom Distribution No.     6 at run step    7589:
+
+  Count of atoms assigned to each task:
+         1679     1514     1707     1815     1875      171     1929     1932
+         1854     1863      240     1800     1654     1667     1678      180
+
+Atom Distribution No.     7 at run step   10091:
+
+  Count of atoms assigned to each task:
+         1689     1488     1677     1801     1872      192     1938     1881
+         1932     1899      249     1804     1708     1592     1683      153
+
+Atom Distribution No.     8 at run step   12608:
+
+  Count of atoms assigned to each task:
+         1697     1491     1734     1831     1869      174     1905     1875
+         1866     1860      255     1812     1702     1609     1699      179
+
+Atom Distribution No.     9 at run step   15117:
+
+  Count of atoms assigned to each task:
+         1649     1479     1669     1830     1890      174     1911     1899
+         1905     1881      231     1801     1688     1666     1704      181
+
+Atom Distribution No.    10 at run step   17631:
+
+  Count of atoms assigned to each task:
+         1716     1514     1671     1830     1893      183     1896     1914
+         1860     1884      234     1763     1687     1681     1669      163
+
+Atom Distribution No.    11 at run step   20160:
+
+  Count of atoms assigned to each task:
+         1694     1511     1756     1897     1878      183     1914     1890
+         1890     1839      237     1791     1672     1595     1638      173
+
+Atom Distribution No.    12 at run step   22671:
+
+  Count of atoms assigned to each task:
+         1660     1541     1689     1887     1899      186     1905     1890
+         1890     1836      237     1775     1695     1624     1684      160
+
+Atom Distribution No.    13 at run step   25180:
+
+  Count of atoms assigned to each task:
+         1671     1560     1736     1892     1887      150     1905     1884
+         1896     1851      213     1788     1657     1623     1699      146
+
+Atom Distribution No.    14 at run step   27707:
+
+  Count of atoms assigned to each task:
+         1635     1546     1763     1868     1866      186     1890     1899
+         1869     1845      234     1798     1701     1628     1662      168
+
+Atom Distribution No.    15 at run step   30219:
+
+  Count of atoms assigned to each task:
+         1674     1565     1771     1839     1902      192     1866     1908
+         1836     1863      231     1730     1725     1631     1663      162
+
+Atom Distribution No.    16 at run step   32739:
+
+  Count of atoms assigned to each task:
+         1656     1562     1721     1913     1842      180     1932     1881
+         1893     1848      231     1797     1661     1652     1618      171
+
+Atom Distribution No.    17 at run step   35249:
+
+  Count of atoms assigned to each task:
+         1663     1527     1758     1851     1905      192     1905     1899
+         1908     1872      222     1763     1669     1611     1658      155
+
+Atom Distribution No.    18 at run step   37764:
+
+  Count of atoms assigned to each task:
+         1591     1554     1770     1859     1881      177     1896     1929
+         1923     1860      225     1794     1686     1609     1647      157
+
+Atom Distribution No.    19 at run step   40279:
+
+  Count of atoms assigned to each task:
+         1649     1532     1719     1848     1890      189     1902     1926
+         1923     1836      240     1776     1687     1615     1656      170
+
+Atom Distribution No.    20 at run step   42795:
+
+  Count of atoms assigned to each task:
+         1651     1536     1722     1818     1879      165     1920     1893
+         1932     1851      228     1820     1732     1601     1671      139
+
+Atom Distribution No.    21 at run step   45338:
+
+  Count of atoms assigned to each task:
+         1664     1556     1726     1848     1869      186     1944     1857
+         1932     1875      234     1796     1709     1576     1634      152
+
+Atom Distribution No.    22 at run step   47851:
+
+  Count of atoms assigned to each task:
+         1646     1546     1739     1861     1857      171     1887     1899
+         1869     1869      228     1804     1713     1596     1701      172
+
+Atom Distribution No.    23 at run step   50373:
+
+  Count of atoms assigned to each task:
+         1657     1554     1682     1840     1896      180     1941     1908
+         1869     1860      234     1866     1639     1634     1653      145
+
+Atom Distribution No.    24 at run step   52874:
+
+  Count of atoms assigned to each task:
+         1673     1587     1717     1876     1950      156     1911     1956
+         1728     1905      222     1779     1659     1621     1660      158
+
+Atom Distribution No.    25 at run step   55371:
+
+  Count of atoms assigned to each task:
+         1673     1580     1751     1867     1866      201     1905     1905
+         1872     1855      228     1797     1647     1590     1657      164
+
+Atom Distribution No.    26 at run step   57898:
+
+  Count of atoms assigned to each task:
+         1660     1567     1761     1840     1920      177     1881     1887
+         1908     1902      225     1769     1609     1607     1677      168
+
+Atom Distribution No.    27 at run step   60416:
+
+  Count of atoms assigned to each task:
+         1661     1600     1740     1837     1908      150     1926     1893
+         1884     1854      240     1808     1610     1613     1683      151
+
+Atom Distribution No.    28 at run step   62948:
+
+  Count of atoms assigned to each task:
+         1701     1576     1728     1860     1929      162     1935     1872
+         1854     1884      237     1789     1617     1587     1653      174
+
+Atom Distribution No.    29 at run step   65483:
+
+  Count of atoms assigned to each task:
+         1648     1569     1737     1850     1893      186     1893     1881
+         1902     1914      225     1778     1626     1616     1690      150
+
+Atom Distribution No.    30 at run step   67993:
+
+  Count of atoms assigned to each task:
+         1666     1586     1689     1846     1893      165     1896     1899
+         1875     1890      240     1801     1693     1594     1663      162
+
+Atom Distribution No.    31 at run step   70535:
+
+  Count of atoms assigned to each task:
+         1666     1570     1738     1795     1848      171     1881     1956
+         1869     1848      246     1866     1676     1592     1669      167
+
+Atom Distribution No.    32 at run step   73016:
+
+  Count of atoms assigned to each task:
+         1655     1600     1744     1802     1911      171     1893     1911
+         1872     1861      228     1775     1666     1617     1700      152
+
+Atom Distribution No.    33 at run step   75531:
+
+  Count of atoms assigned to each task:
+         1686     1589     1713     1881     1836      174     1863     1923
+         1878     1842      240     1773     1725     1598     1688      149
+
+Atom Distribution No.    34 at run step   78057:
+
+  Count of atoms assigned to each task:
+         1683     1564     1699     1862     1878      162     1908     1899
+         1854     1924      237     1769     1690     1593     1669      167
+
+Atom Distribution No.    35 at run step   80585:
+
+  Count of atoms assigned to each task:
+         1710     1560     1754     1853     1902      156     1914     1881
+         1896     1855      252     1806     1589     1573     1701      156
+
+Atom Distribution No.    36 at run step   83097:
+
+  Count of atoms assigned to each task:
+         1688     1557     1716     1826     1884      168     1884     1863
+         1935     1873      231     1779     1694     1601     1693      166
+
+Atom Distribution No.    37 at run step   85599:
+
+  Count of atoms assigned to each task:
+         1652     1590     1740     1843     1875      174     1935     1896
+         1878     1875      240     1751     1675     1616     1649      169
+
+Atom Distribution No.    38 at run step   88116:
+
+  Count of atoms assigned to each task:
+         1687     1550     1701     1852     1878      186     1887     1920
+         1872     1860      234     1786     1700     1590     1681      174
+
+Atom Distribution No.    39 at run step   90624:
+
+  Count of atoms assigned to each task:
+         1672     1567     1689     1865     1890      177     1908     1908
+         1875     1875      252     1780     1660     1599     1664      177
+
+Atom Distribution No.    40 at run step   93133:
+
+  Count of atoms assigned to each task:
+         1660     1550     1658     1851     1848      186     1896     1917
+         1911     1902      225     1804     1710     1592     1693      155
+
+Atom Distribution No.    41 at run step   95635:
+
+  Count of atoms assigned to each task:
+         1673     1552     1729     1837     1884      177     1911     1872
+         1866     1869      234     1767     1691     1622     1710      164
+
+Atom Distribution No.    42 at run step   98141:
+
+  Count of atoms assigned to each task:
+         1661     1585     1704     1824     1857      180     1908     1878
+         1890     1878      243     1781     1680     1634     1692      163
+
+Atom Distribution No.    43 at run step  100656:
+
+  Count of atoms assigned to each task:
+         1685     1529     1713     1867     1869      195     1899     1872
+         1878     1884      237     1789     1686     1601     1690      164
+
+Atom Distribution No.    44 at run step  103176:
+
+  Count of atoms assigned to each task:
+         1656     1555     1715     1907     1902      180     1872     1875
+         1890     1860      225     1759     1704     1601     1692      165
+
+Atom Distribution No.    45 at run step  105684:
+
+  Count of atoms assigned to each task:
+         1674     1556     1722     1816     1887      180     1899     1869
+         1902     1872      249     1797     1694     1585     1696      160
+
+Atom Distribution No.    46 at run step  108217:
+
+  Count of atoms assigned to each task:
+         1682     1552     1772     1852     1860      183     1866     1887
+         1881     1887      237     1803     1636     1635     1680      145
+
+Atom Distribution No.    47 at run step  110741:
+
+  Count of atoms assigned to each task:
+         1651     1573     1740     1859     1875      186     1884     1911
+         1887     1854      240     1777     1692     1613     1657      159
+
+Atom Distribution No.    48 at run step  113238:
+
+  Count of atoms assigned to each task:
+         1647     1579     1712     1846     1869      192     1893     1917
+         1881     1875      246     1762     1676     1632     1671      160
+
+Atom Distribution No.    49 at run step  115759:
+
+  Count of atoms assigned to each task:
+         1687     1569     1687     1833     1893      174     1884     1896
+         1899     1854      222     1801     1679     1678     1634      168
+
+Atom Distribution No.    50 at run step  118272:
+
+  Count of atoms assigned to each task:
+         1652     1556     1696     1849     1872      177     1893     1908
+         1914     1848      234     1759     1657     1670     1712      161
+
+Atom Distribution No.    51 at run step  120763:
+
+  Count of atoms assigned to each task:
+         1648     1526     1745     1855     1902      195     1905     1860
+         1860     1857      246     1764     1688     1671     1669      167
+
+Atom Distribution No.    52 at run step  123262:
+
+  Count of atoms assigned to each task:
+         1667     1529     1712     1825     1896      168     1902     1926
+         1893     1866      243     1778     1687     1621     1691      154
+
+Atom Distribution No.    53 at run step  125790:
+
+  Count of atoms assigned to each task:
+         1644     1576     1771     1820     1878      171     1908     1851
+         1872     1869      234     1800     1693     1630     1685      156
+
+Atom Distribution No.    54 at run step  128299:
+
+  Count of atoms assigned to each task:
+         1676     1579     1750     1839     1866      183     1920     1887
+         1890     1884      228     1758     1688     1573     1692      145
+
+Atom Distribution No.    55 at run step  130815:
+
+  Count of atoms assigned to each task:
+         1647     1568     1745     1852     1890      159     1944     1872
+         1905     1912      225     1793     1626     1599     1668      153
+
+Atom Distribution No.    56 at run step  133325:
+
+  Count of atoms assigned to each task:
+         1699     1551     1766     1856     1869      180     1890     1911
+         1905     1867      225     1739     1678     1591     1681      150
+
+Atom Distribution No.    57 at run step  135846:
+
+  Count of atoms assigned to each task:
+         1647     1542     1735     1893     1875      165     1908     1881
+         1902     1872      243     1777     1670     1604     1695      149
+
+Atom Distribution No.    58 at run step  138351:
+
+  Count of atoms assigned to each task:
+         1644     1572     1718     1867     1914      189     1881     1881
+         1884     1891      231     1763     1673     1621     1668      161
+
+Atom Distribution No.    59 at run step  140870:
+
+  Count of atoms assigned to each task:
+         1689     1583     1696     1864     1860      192     1908     1872
+         1902     1878      228     1777     1670     1608     1679      152
+
+Atom Distribution No.    60 at run step  143392:
+
+  Count of atoms assigned to each task:
+         1663     1590     1770     1860     1887      177     1911     1866
+         1884     1880      245     1775     1629     1610     1697      114
+
+Atom Distribution No.    61 at run step  145914:
+
+  Count of atoms assigned to each task:
+         1712     1619     1748     1855     1833      204     1884     1875
+         1896     1864      230     1759     1601     1605     1710      163
+
+Atom Distribution No.    62 at run step  148427:
+
+  Count of atoms assigned to each task:
+         1704     1605     1753     1859     1881      201     1869     1875
+         1896     1845      231     1744     1628     1601     1711      155
+
+Atom Distribution No.    63 at run step  150929:
+
+  Count of atoms assigned to each task:
+         1685     1540     1765     1878     1890      183     1884     1905
+         1899     1836      240     1778     1687     1566     1665      157
+
+Atom Distribution No.    64 at run step  153457:
+
+  Count of atoms assigned to each task:
+         1674     1580     1764     1856     1839      189     1869     1899
+         1914     1845      228     1776     1693     1579     1704      149
+
+Atom Distribution No.    65 at run step  155948:
+
+  Count of atoms assigned to each task:
+         1670     1611     1742     1913     1893      192     1896     1884
+         1881     1848      218     1767     1646     1548     1705      144
+
+Atom Distribution No.    66 at run step  158456:
+
+  Count of atoms assigned to each task:
+         1657     1563     1741     1857     1878      186     1893     1887
+         1875     1872      240     1801     1666     1596     1690      156
+
+Atom Distribution No.    67 at run step  160987:
+
+  Count of atoms assigned to each task:
+         1665     1579     1762     1874     1833      201     1920     1866
+         1872     1871      228     1766     1673     1615     1693      140
+
+Atom Distribution No.    68 at run step  163503:
+
+  Count of atoms assigned to each task:
+         1657     1572     1715     1859     1899      183     1923     1884
+         1884     1839      225     1805     1665     1609     1670      169
+
+Atom Distribution No.    69 at run step  166013:
+
+  Count of atoms assigned to each task:
+         1672     1567     1769     1854     1890      171     1908     1866
+         1884     1815      231     1835     1660     1592     1695      149
+
+Atom Distribution No.    70 at run step  168536:
+
+  Count of atoms assigned to each task:
+         1652     1568     1717     1893     1908      180     1905     1887
+         1872     1841      237     1771     1693     1625     1650      159
+
+Atom Distribution No.    71 at run step  171065:
+
+  Count of atoms assigned to each task:
+         1662     1558     1761     1828     1902      174     1923     1866
+         1911     1863      231     1768     1666     1610     1672      163
+
+Atom Distribution No.    72 at run step  173584:
+
+  Count of atoms assigned to each task:
+         1666     1547     1745     1876     1833      171     1920     1908
+         1875     1881      219     1777     1685     1620     1674      161
+
+Atom Distribution No.    73 at run step  176087:
+
+  Count of atoms assigned to each task:
+         1646     1553     1729     1853     1887      183     1944     1881
+         1893     1860      234     1742     1696     1643     1650      164
+
+Atom Distribution No.    74 at run step  178613:
+
+  Count of atoms assigned to each task:
+         1651     1554     1775     1841     1917      195     1899     1893
+         1878     1881      246     1755     1686     1620     1664      103
+
+Atom Distribution No.    75 at run step  181133:
+
+  Count of atoms assigned to each task:
+         1668     1566     1724     1854     1857      195     1908     1872
+         1872     1863      234     1812     1683     1615     1683      152
+
+Atom Distribution No.    76 at run step  183645:
+
+  Count of atoms assigned to each task:
+         1664     1576     1694     1797     1869      189     1914     1923
+         1884     1899      228     1781     1684     1655     1646      155
+
+Atom Distribution No.    77 at run step  186184:
+
+  Count of atoms assigned to each task:
+         1671     1573     1674     1860     1881      177     1902     1908
+         1887     1854      240     1783     1671     1632     1694      151
+
+Atom Distribution No.    78 at run step  188709:
+
+  Count of atoms assigned to each task:
+         1621     1570     1650     1865     1842      195     1899     1926
+         1875     1896      237     1798     1716     1645     1660      163
+
+Major Routine Parallel Profiling - NonSetup CPU Seconds:
+
+           D                                                              
+           a                                                              
+           t                                                              
+           a                              D                               
+           D         N                    i                               
+           i         o                    h                               
+           s         n             A      e      S      R      O         T
+   T       t         B      B      n      d      h      u      t         o
+   a       r         o      o      g      r      a      n      h         t
+   s       i         n      n      l      a      k      M      e         a
+   k       b         d      d      e      l      e      D      r         l
+------------------------------------------------------------------------------
+   0    63.7     654.5    0.5    4.9   25.7    6.1   11.6    0.1     767.2
+   1    73.4     633.6    0.7    7.1   36.6    5.9    9.6    0.1     767.1
+   2    56.1     672.9    0.4    3.1   15.7    6.4   12.4    0.1     767.3
+   3    49.1     694.3    0.2    0.8    3.5    6.7   12.5    0.1     767.3
+   4    55.5     692.0    0.1    0.1    0.2    6.7   12.6    0.1     767.3
+   5   176.0     587.8    0.1    0.1    0.1    0.8    2.2    0.1     767.2
+   6    52.2     694.8    0.1    0.1    0.1    6.8   13.0    0.1     767.2
+   7    53.9     693.8    0.1    0.1    0.1    6.7   12.3    0.1     767.2
+   8    50.6     696.3    0.1    0.1    0.1    6.8   12.9    0.1     767.0
+   9    50.2     695.6    0.1    0.2    0.4    6.7   13.7    0.1     767.1
+  10   168.5     593.9    0.1    0.1    0.1    1.0    2.8    0.1     766.8
+  11    62.2     676.3    0.3    1.7    8.0    6.4   12.1    0.1     767.1
+  12    62.9     656.2    0.6    4.8   24.6    6.2   11.6    0.1     767.1
+  13    73.9     639.0    0.7    5.8   30.2    6.0   11.2    0.1     767.0
+  14    63.5     654.9    0.6    4.8   25.2    6.3   11.8    0.1     767.2
+  15   164.0     591.8    0.3    1.4    6.6    0.9    1.9    0.1     767.2
+------------------------------------------------------------------------------
+ avg    79.7     658.0    0.3    2.2   11.1    5.4   10.3    0.1     767.1
+         0.0
+ min    49.1     587.8    0.1    0.1    0.1    0.8    1.9    0.1     766.8
+         0.0
+ max   176.0     696.3    0.7    7.1   36.6    6.8   13.7    0.1     767.3
+         0.0
+ std    43.8      37.9    0.2    2.4   12.6    2.2    3.9    0.0       0.1
+         0.0
+------------------------------------------------------------------------------
+
+PME NonBond Parallel Profiling - NonSetup CPU Seconds:
+
+                     D                           
+           P         i         R                 
+           a         r         e      L          
+           i         e         c      o          
+           r         c         i      a         T
+   T       l         t         p      d         o
+   a       i         F         F      B         t
+   s       s         r         r      a         a
+   k       t         c         c      l         l
+-------------------------------------------------
+   0   126.3     527.7       0.0    0.2     654.3
+   1   121.1     512.2       0.0    0.1     633.3
+   2   133.6     539.0       0.0    0.1     672.7
+   3   136.4     557.5       0.0    0.1     694.0
+   4   135.1     556.6       0.0    0.1     691.8
+   5    28.8      93.3     465.4    0.1     587.6
+   6   137.6     557.0       0.0    0.1     694.6
+   7   137.7     555.7       0.0    0.1     693.6
+   8   138.1     557.8       0.0    0.2     696.1
+   9   136.6     558.6       0.0    0.1     695.4
+  10    31.9     107.4     454.3    0.1     593.7
+  11   131.5     544.4       0.0    0.1     676.1
+  12   126.8     529.1       0.0    0.1     655.9
+  13   122.2     516.5       0.0    0.1     638.8
+  14   125.1     529.5       0.0    0.1     654.6
+  15    27.5      95.5     468.5    0.2     591.6
+-------------------------------------------------
+ avg   112.3     458.6      86.8    0.1     657.8
+-------------------------------------------------

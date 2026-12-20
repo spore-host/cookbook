@@ -1,0 +1,1 @@
+GPU 0: NVIDIA RTX PRO 4500 Blackwell Server Edition (UUID: GPU-e524305e-0094-6677-a748-5a96f26816bd)

@@ -19871,6 +19871,186 @@
      "kind": "reported",
      "observed": "g5b (A10G) missing-libs: libgfortran.so.5; g6 (L4) libemil.so: cannot open shared object file; g6d (L4) No space left on device, root volume 75G/75G",
      "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "make rc 0; cuobjdump lists native cubins for sm_89 (L4, L40S), sm_90 (H100) and sm_120 (Blackwell) in every CUDA binary",
+     "claim": "The rebuild worked first time, carries native code for every card in the plan",
+     "id": "b2-build",
+     "kind": "native-arch",
+     "observed": "make rc=0 in 1206 s; 37 cubins each for sm_70, 75, 80, 86, 89, 90, 100, 120 and no PTX in pmemd.cuda_SPFP, _DPFP, _SPFP.MPI, _DPFP.MPI",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "ldd: no 'not found' for pmemd, pmemd.MPI, pmemd.cuda_SPFP/_DPFP and their .MPI in the pinned runtime image",
+     "claim": "`ldd` finds every library for all six binaries in it",
+     "id": "b2-runtime-image-ldd",
+     "kind": "sentinel",
+     "observed": "missing [] for all six (results/b2-build/build/runtime-check.txt)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "dpkg -i of the staged .debs exits 0",
+     "claim": "The suite task ran two passes and its `debs_offline_install` check failed on `python3` alone",
+     "id": "b2-debs-offline",
+     "kind": "sentinel",
+     "observed": "suite task, 2 passes: rc 1 (python3 pre-depends on python3-minimal); every timing task, 3 passes: rc 0",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "the runner's own rule: possible FAILURE <= ignorable and 0 program errors, at each test's own dacdif tolerance",
+     "claim": "DPFP, which it calls the testing mode, passes only if every failure is one the tests mark as ignorable and nothing errors.",
+     "id": "b2-suite-dpfp",
+     "kind": "reference",
+     "observed": "325 comparisons passed, 8 possible FAILURE (8 ignorable), 0 program errors; 323.0 s on an L4",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "the runner's own rule: possible FAILURE <= passed and 0 program errors",
+     "claim": "SPFP passes if failures do not outnumber passes and nothing errors",
+     "id": "b2-suite-spfp",
+     "kind": "reference",
+     "observed": "199 comparisons passed, 134 possible FAILURE (14 ignorable), 0 program errors; 235.5 s on an L4",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "—",
+     "claim": "The 120 SPFP failures that are not ignorable are all in features the timed runs do not use",
+     "id": "b2-suite-spfp-timed-features",
+     "kind": "reported",
+     "observed": "TI (about 85), virtual sites (14), GaMD/aMD, TIP4P-Ew/TIP5P NPT, middle scheme, GB, NMR restraints, constant pH/redox, one CHARMM minimisation; jac/Run.jac, every dhfr/Run.dhfr* and the 4096-water PME tests pass",
+     "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "restart files == 1 and no mdcrd (ntwx=0, ntwr=nstlim)",
+     "claim": "The I/O guard is asserted on every run: exactly one restart file, no trajectory.",
+     "id": "b2-io-guard",
+     "kind": "sentinel",
+     "observed": "1 and 0 on every timed run, both cards and the CPU leg",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "mdout: CUDA Capable Devices Detected: 1, and the device name",
+     "claim": "`CUDA Capable Devices Detected: 1` and `CUDA Device Name: NVIDIA L4` in each mdout",
+     "id": "b2-offload",
+     "kind": "offload",
+     "observed": "every GPU run, L4, L40S and RTX PRO 4500 Blackwell Server Edition",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": ">= 60 samples, 0 NVML errors, >= 60 s per configuration",
+     "claim": "the window",
+     "id": "b2-window",
+     "kind": "sentinel",
+     "observed": "every GPU run; the shortest 75 samples over 74.7 s",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "mean TEMP(K) 280-330",
+     "claim": "the 280–330 K band (a path band)",
+     "id": "b2-temperature",
+     "kind": "band",
+     "observed": "295.44-301.74 K",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "last NSTEP 550000 (JAC) and 200000 (FactorIX) on every card row",
+     "claim": "JAC runs 550,000 steps (2.2 ns) and FactorIX 200,000 (0.8 ns), the same on every card",
+     "id": "b2-card-same-work",
+     "kind": "sentinel",
+     "observed": "550000 and 200000 on the L4, the L40S and the RTX PRO 4500",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "every job of every rung reaches NSTEP 190000",
+     "claim": "Per-job `nstlim` 190,000",
+     "id": "b2-mps-same-work",
+     "kind": "sentinel",
+     "observed": "1 of 1, 2 of 2, 3 of 3, 4 of 4",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "|dE|/|E| < 1e-5, pmemd.cuda_SPFP vs pmemd.MPI from the same tree, same box, same grid",
+     "claim": "SPFP vs CPU < 1e-5",
+     "id": "b2-sp-spfp-vs-cpu",
+     "kind": "band",
+     "observed": "JAC 1.020e-06 (L4, L40S, RTX PRO 4500); FactorIX 1.793e-06 at the builds' own grids (L4), 1.403e-06 with 144x96x80 pinned (L40S, RTX PRO 4500)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "|dE|/|E| < 1e-8",
+     "claim": "DPFP vs CPU < 1e-8",
+     "id": "b2-sp-dpfp-vs-cpu",
+     "kind": "band",
+     "observed": "JAC 0 (L4, L40S, RTX PRO 4500); FactorIX 0 with 144x96x80 pinned (L40S, RTX PRO 4500), but 3.902e-07 at the builds' own grids on the L4 (pmemd.cuda 144x84x80, pmemd.MPI 144x90x80)",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "each control must move the CPU's EPtot by more than 1e-5",
+     "claim": "Two pre-registered controls **failed to exceed** the 1e-5 bound",
+     "id": "b2-sp-controls",
+     "kind": "band",
+     "observed": "order 4 -> 5: 5.429e-07 (JAC), 4.845e-07 (FactorIX); 0.75x grid: 8.536e-06, 9.239e-06; cut 9 -> 8 A: 3.179e-03, 2.908e-03",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "every printed term equal",
+     "claim": "`pmemd.MPI` at order 5 reproduces the committed `sander` single point of openmm-mdanalysis-real on JAC in every printed digit of all seven terms",
+     "id": "b2-xcode-sander",
+     "kind": "cross-code",
+     "observed": "BOND 458.7319, ANGLE 1240.8415, DIHED 1009.5200, VDWAALS 9072.6691, EEL -91601.9738, 1-4 VDW 551.7171, 1-4 EEL 6697.6910 on both",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "< 1e-6 rel per bonded term",
+     "claim": "Against OpenMM's Reference platform on the same bytes, the bonded terms agree within the plan's 1e-6",
+     "id": "b2-xcode-openmm-bonded",
+     "kind": "cross-code",
+     "observed": "JAC bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07; FactorIX bond 5.65e-09, angle 7.18e-09",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "—",
+     "claim": "The 36-second cold start does not reproduce.",
+     "id": "b2-cold-start",
+     "kind": "reported",
+     "observed": "first CUDA process 3 s to first GPU activity (Amber's own 7 s), the next 1 s (4 s), with CUDA_CACHE_DISABLE=1 1 s (4 s); 2.8 GB of binaries and libraries read in 0.59 s",
+     "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "c8a JAC NSTEP 190000 and FactorIX 60000, as the L4's MPS N = 1 rung and its FactorIX comparator",
+     "claim": "at the L4's step counts for the same system, so each pair is the same work",
+     "id": "b2-accelerator-same-work",
+     "kind": "sentinel",
+     "observed": "190000 and 60000 on both boxes",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "mdout: Running AMBER/MPI version on 16 MPI task(s), as launched",
+     "claim": "Running AMBER/MPI version on 16 MPI tasks",
+     "id": "b2-cpu-rank-count",
+     "kind": "rank-count",
+     "observed": "16 on both c8a runs",
+     "outcome": "pass"
     }
    ],
    "dataset": [
@@ -19878,6 +20058,12 @@
      "id": "tleap TIP3P water box, 18,310 atoms: inputs/amber/sys.prmtop + sys.rst7",
      "tier": "built",
      "unpinned": "built with tleap and not committed; the README prints both sha256 (sys.prmtop 1be2c133..., sys.rst7 6579ae10...), but no manifest file pins them"
+    },
+    {
+     "id": "Amber20 benchmark suite (ambermd.org), JAC and FactorIX: inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+     "note": "74,935,770 B, staged on AWS in October by openmm-mdanalysis-real; B2's re-fetch could not reach ambermd.org:443, so that copy is the only one",
+     "pins": "measurements/openmm-mdanalysis-real/inputs.sha256",
+     "tier": "versioned-release"
     }
    ],
    "owners": [],
@@ -20025,10 +20211,1145 @@
      "results": "results/g6",
      "run_outcome": "failed",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.063,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.995,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 326,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 91.4,
+      "util_peak_pct": 92.0,
+      "util_plateau_pct": 92.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-S.csv"
+     },
+     "id": "b2-l4-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 891.53,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0263,
+     "usd_per_unit": 0.02632,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.92,
+      "hbm": 0.014
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 213.8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 0.98,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 3.073,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.936,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 409,
+      "mem_mib": 32623,
+      "model": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 76.2,
+      "util_peak_pct": 82.0,
+      "util_plateau_pct": 82.0,
+      "util_series": "results/b2-rtx4500/amber-rtx4500/util-rtx4500-S.csv"
+     },
+     "id": "b2-rtx4500-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-rtx4500/amber-rtx4500/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1294.68,
+     "usd_hr": 2.52,
+     "usd_per_result": 0.0467,
+     "usd_per_unit": 0.04671,
+     "util": {
+      "cpu": 0.122,
+      "gpu": 0.82,
+      "hbm": 0.013
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 156.1,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 0.99,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.519,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.982,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 603,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 87.4,
+      "util_peak_pct": 89.0,
+      "util_plateau_pct": 89.0,
+      "util_series": "results/b2-l40s/amber-l40s/util-l40s-S.csv"
+     },
+     "id": "b2-l40s-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l40s/amber-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1163.28,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0463,
+     "usd_per_unit": 0.04626,
+     "util": {
+      "cpu": 0.124,
+      "gpu": 0.89,
+      "hbm": 0.013
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 166.2,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.018,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.992,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 532,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 95.2,
+      "util_peak_pct": 96.0,
+      "util_plateau_pct": 96.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-M.csv"
+     },
+     "id": "b2-l4-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 282.54,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.083,
+     "usd_per_unit": 0.08304,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.96,
+      "hbm": 0.023
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 245.7,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.864,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.992,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 615,
+      "mem_mib": 32623,
+      "model": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 86.8,
+      "util_peak_pct": 89.0,
+      "util_plateau_pct": 88.0,
+      "util_series": "results/b2-rtx4500/amber-rtx4500/util-rtx4500-M.csv"
+     },
+     "id": "b2-rtx4500-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g7.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-rtx4500/amber-rtx4500/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 532.77,
+     "usd_hr": 2.52,
+     "usd_per_result": 0.1135,
+     "usd_per_unit": 0.1135,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.88,
+      "hbm": 0.019
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 130.8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.437,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.983,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 809,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 90.3,
+      "util_peak_pct": 92.0,
+      "util_plateau_pct": 92.0,
+      "util_series": "results/b2-l40s/amber-l40s/util-l40s-M.csv"
+     },
+     "id": "b2-l40s-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l40s/amber-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 604.41,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.089,
+     "usd_per_unit": 0.08903,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.92,
+      "hbm": 0.018
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 115.4,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.018,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.987,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 532,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 94.1,
+      "util_peak_pct": 96.0,
+      "util_plateau_pct": 96.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-Mshort.csv"
+     },
+     "id": "b2-l4-mshort",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-accelerator-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 60000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 281.08,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0835,
+     "usd_per_unit": 0.08347,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.96,
+      "hbm": 0.023
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 74.7,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.063,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.987,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 356,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 1,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 90.6,
+      "util_peak_pct": 92.0,
+      "util_plateau_pct": 92.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-mpsS-n1.csv"
+     },
+     "id": "b2-l4-mpss-n1",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-mps-l4-s",
+      "b2-accelerator-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 190000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 874.8,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0268,
+     "usd_per_unit": 0.02682,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.92,
+      "hbm": 0.015
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 75.6,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 2.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 2,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.992,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 677,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 2,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 99.1,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-mpsS-n2.csv"
+     },
+     "id": "b2-l4-mpss-n2",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 190000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1088.91,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0215,
+     "usd_per_unit": 0.02155,
+     "util": {
+      "cpu": 0.25,
+      "gpu": 1.0,
+      "hbm": 0.029
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 121.3,
+     "workers": 2
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 2.97,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 3,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.994,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 998,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 3,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 99.4,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-mpsS-n3.csv"
+     },
+     "id": "b2-l4-mpss-n3",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 190000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1159.52,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0202,
+     "usd_per_unit": 0.02023,
+     "util": {
+      "cpu": 0.371,
+      "gpu": 1.0,
+      "hbm": 0.043
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 172.2,
+     "workers": 3
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 4.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 4,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.996,
+      "count": 1,
+      "cuda": "12.8",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 1318,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 4,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 99.6,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/amber-l4/util-l4-mpsS-n4.csv"
+     },
+     "id": "b2-l4-mpss-n4",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/amber-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 190000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1157.14,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0203,
+     "usd_per_unit": 0.02028,
+     "util": {
+      "cpu": 0.5,
+      "gpu": 1.0,
+      "hbm": 0.057
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 227.9,
+     "workers": 4
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 15.99,
+     "binding": "cpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.863,
+     "generation": 8,
+     "id": "b2-c8a-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-accelerator-s"
+     ],
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 16,
+     "region": "us-west-2",
+     "results": "results/b2-c8a/amber-c8a/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 190000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 85.56,
+     "usd_hr": 0.8622,
+     "usd_per_result": 0.2419,
+     "usd_per_unit": 0.2419,
+     "util": {
+      "cpu": 0.999
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 767.9,
+     "workers": 16
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 15.99,
+     "binding": "cpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.863,
+     "generation": 8,
+     "id": "b2-c8a-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-accelerator-m"
+     ],
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 16,
+     "region": "us-west-2",
+     "results": "results/b2-c8a/amber-c8a/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 60000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 19.33,
+     "usd_hr": 0.8622,
+     "usd_per_result": 1.071,
+     "usd_per_unit": 1.071,
+     "util": {
+      "cpu": 0.999
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1073.4,
+     "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc01",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-01-suite",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T03:03:29Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ac0ae3",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task suite; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc02",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-02-suite",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "instance": "g6.4xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T03:03:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 8a1afb",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task suite; AZ unpinned",
+     "vcpus": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc03",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-03-suite-us-west-2a",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T03:06:19Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 7d7e15",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task suite; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc04",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-04-suite-us-west-2b",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T03:06:28Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 718db8",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task suite; placement.availability_zone = us-west-2b",
+     "vcpus": 8
     }
    ],
    "schema": 2,
-   "status": "pass",
+   "series": [
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.0263,
+        "id": "b2-l4-s",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 891.53,
+        "wall_s": 213.8
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.0463,
+        "id": "b2-l40s-s",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 1163.28,
+        "wall_s": 166.2
+       },
+       {
+        "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "compute_usd": 0.0467,
+        "id": "b2-rtx4500-s",
+        "instance": "g7.2xlarge",
+        "n": 1,
+        "throughput": 1294.68,
+        "wall_s": 156.1
+       }
+      ]
+     },
+     "equal_work": "b2-card-same-work",
+     "held": [
+      "image",
+      "size",
+      "layout",
+      "workers"
+     ],
+     "id": "b2-card-s",
+     "note": "B2: the suite's JAC by its own mdin.GPU, 550,000 steps (4 fs), pmemd.cuda_SPFP, one per card"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.083,
+        "id": "b2-l4-m",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 282.54,
+        "wall_s": 245.7
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.089,
+        "id": "b2-l40s-m",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 604.41,
+        "wall_s": 115.4
+       },
+       {
+        "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "compute_usd": 0.1135,
+        "id": "b2-rtx4500-m",
+        "instance": "g7.2xlarge",
+        "n": 1,
+        "throughput": 532.77,
+        "wall_s": 130.8
+       }
+      ]
+     },
+     "equal_work": "b2-card-same-work",
+     "held": [
+      "image",
+      "size",
+      "layout",
+      "workers"
+     ],
+     "id": "b2-card-m",
+     "note": "B2: FactorIX by its own mdin.GPU, 200,000 steps, pmemd.cuda_SPFP"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "concurrent",
+     "curve": {
+      "cost_knee": {
+       "at": 3,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "compute_usd": 0.0268,
+        "efficiency": 1.0,
+        "id": "b2-l4-mpss-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 874.8,
+        "wall_s": 75.6
+       },
+       {
+        "axis": 2,
+        "compute_usd": 0.0215,
+        "efficiency": 0.622,
+        "id": "b2-l4-mpss-n2",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.245,
+        "throughput": 1088.91,
+        "wall_s": 121.3
+       },
+       {
+        "axis": 3,
+        "compute_usd": 0.0202,
+        "efficiency": 0.442,
+        "id": "b2-l4-mpss-n3",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.325,
+        "throughput": 1159.52,
+        "wall_s": 172.2
+       },
+       {
+        "axis": 4,
+        "compute_usd": 0.0203,
+        "efficiency": 0.331,
+        "id": "b2-l4-mpss-n4",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.323,
+        "throughput": 1157.14,
+        "wall_s": 227.9
+       }
+      ]
+     },
+     "equal_work": "b2-mps-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2-mps-l4-s",
+     "note": "B2, one L4: 874.80, 1088.91, 1159.52, 1157.14 aggregate ns/day at N = 1..4 (190,000 steps per job): +24.5%, +6.5%, flat, from a 92% plateau",
+     "verdict": {
+      "at": 3,
+      "on": "throughput",
+      "shape": "knee",
+      "through": 4
+     }
+    },
+    {
+     "attribution": "same-version-other-build",
+     "attribution_note": "pmemd.cuda_SPFP on the L4 and pmemd.MPI (16 ranks) on c8a.4xlarge, both from the one B2 build tree and run in the same pinned runtime image; the CPU code path is double precision",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.4xlarge",
+        "compute_usd": 0.2419,
+        "id": "b2-c8a-s",
+        "instance": "c8a.4xlarge",
+        "n": 1,
+        "throughput": 85.56,
+        "wall_s": 767.9
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "compute_usd": 0.0268,
+        "id": "b2-l4-mpss-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 874.8,
+        "wall_s": 75.6
+       }
+      ]
+     },
+     "equal_work": "b2-accelerator-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b2-accelerator-s",
+     "note": "B2: JAC at 190,000 steps, the L4's MPS N = 1 rung against the CPU leg"
+    },
+    {
+     "attribution": "same-version-other-build",
+     "attribution_note": "pmemd.cuda_SPFP and pmemd.MPI from the same build tree; pmemd.cuda picks a 144x84x80 PME grid for FactorIX where pmemd.MPI picks 144x90x80, so the two legs also differ in that",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.4xlarge",
+        "compute_usd": 1.071,
+        "id": "b2-c8a-m",
+        "instance": "c8a.4xlarge",
+        "n": 1,
+        "throughput": 19.33,
+        "wall_s": 1073.4
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "compute_usd": 0.0835,
+        "id": "b2-l4-mshort",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 281.08,
+        "wall_s": 74.7
+       }
+      ]
+     },
+     "equal_work": "b2-accelerator-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b2-accelerator-m",
+     "note": "B2: FactorIX at 60,000 steps, sized to ~70 s on the L4"
+    }
+   ],
+   "status": "fail-reported",
    "throughput_is_result": true,
    "throughput_unit": "ns/day",
    "timing": {
@@ -20265,6 +21586,123 @@
      "kind": "band",
      "observed": "GPU -178902.3125, CPU -178904.578125 kJ/mol: 1.266e-5. All of it in Coulomb (SR), -3.32545e+05 vs -3.32547e+05; the tprs differ only in the LD seed, so B2 re-runs it on the staged tpr",
      "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "|dE|/|E| < 1e-5 on the step-0 potential, both mixed precision, the staged spc21087.tpr (d29eee7c...) on both halves",
+     "claim": "GPU vs C1's CPU | \\|ΔE\\|/\\|E\\| < 1e-5, the plan's bound, unchanged",
+     "id": "b2-step0-staged-tpr",
+     "kind": "band",
+     "observed": "GPU -178902.328125, C1 CPU -178904.578125 kJ/mol: 1.258e-05 (B1, on the rebuilt tpr: 1.266e-5)",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "> 1e-5",
+     "claim": "fourier-spacing 0.12 → 0.16 moves the GPU's Epot by more than 1e-5",
+     "id": "b2-step0-control",
+     "kind": "band",
+     "observed": "7.930e-05",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "—",
+     "claim": "So the gap is in the short-range kernels, the GPU's 8×4 against the CPU's AVX2_256, and in neither PME, the seed, the host nor the Ewald-correction variant.",
+     "id": "b2-step0-diagnostics",
+     "kind": "reported",
+     "observed": "a second GPU call 6.99e-7 from the first; the same binary CPU-only on the GPU box at 16 threads bit-identical to C1 (0), at 8 threads 1.485e-6; PME on the CPU 1.100e-5, tabulated Ewald 1.328e-5, analytical 1.127e-5 from C1; Coul. recip. 5132.3496 vs 5132.3491, Coulomb (SR) -332544.59 vs -332546.66 kJ/mol",
+     "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "md.log: '1 GPU selected', 'PP:0,PME:0', 'PME tasks will do all aspects on the GPU'; S also 'update and constrain coordinates on the GPU'",
+     "claim": "md.log quotes the offload lines on every card row",
+     "id": "b2-offload-quoted",
+     "kind": "offload",
+     "observed": "all present on the L4, the L40S and the RTX PRO 4500; M runs the update on the CPU (-update cpu)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "the M run completes under -nb gpu -pme gpu -update gpu",
+     "claim": "benchMEM cannot update on the GPU.",
+     "id": "b2-benchmem-update-gpu",
+     "kind": "sentinel",
+     "observed": "Update task can not run on the GPU ... The number of coupled constraints is higher than supported in the GPU LINCS code (results/b2-l4/gmx-l4/l4-M.out); the script's fallback grepped md.log, not stderr, so every M row of b2-l4 failed; b2-l4M re-ran M with -update cpu",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": ">= 60 samples, 0 NVML error lines, >= 60 s, per configuration",
+     "claim": "the window rule B1 missed (≥ 60 samples, 0 NVML errors, ≥ 60 s of tool wall)",
+     "id": "b2-window",
+     "kind": "sentinel",
+     "observed": "every completed GPU row: the shortest is the L4's M MPS N = 1, 87 samples over 86.6 s, 0 errors",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "S: 1,250,001 steps and 21,087 atoms out; M: 400,001 steps and 81,743 atoms out, on every card row",
+     "claim": "Both card-series step counts are fixed for every card",
+     "id": "b2-card-same-work",
+     "kind": "sentinel",
+     "observed": "1250001 / 21087 and 400001 / 81743 on the L4, the L40S and the RTX PRO 4500",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "S rungs 320,001 steps per job, M rungs 70,001, every job",
+     "claim": "every MPS rung's N jobs completed equal steps",
+     "id": "b2-mps-same-work",
+     "kind": "sentinel",
+     "observed": "all N of N jobs in every rung (N = 1 to 4, S and M)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "c8a S 320,001 and M 70,001 steps, 21,087 and 81,743 atoms out, as the L4's N = 1 rungs",
+     "claim": "at the L4 MPS series' N = 1 step counts, so each pair is the same work",
+     "id": "b2-accelerator-same-work",
+     "kind": "sentinel",
+     "observed": "320001 / 21087 and 70001 / 81743",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "mean T 280-330 K",
+     "claim": "the 280–330 K band (a path band)",
+     "id": "b2-temperature",
+     "kind": "band",
+     "observed": "300.0 K on every completed row (e.g. RTX PRO 4500 S 3.00014e+02, M 2.99989e+02)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "conda-meta holds gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0 on the GPU and CPU boxes",
+     "claim": "the same conda-meta build",
+     "id": "b2-c8a-same-build",
+     "kind": "pin",
+     "observed": "gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json on every box; no /dev/nvidia* on c8a",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "—",
+     "claim": "The step-0 potential of benchMEM on the GPU (update on the CPU) and CPU-only, same binary and box",
+     "id": "b2-step0-m",
+     "kind": "reported",
+     "observed": "3.591e-06 on the L4 (-1287814.625 vs -1287819.25 kJ/mol), 2.718e-06 on the L40S, 6.503e-06 on the RTX PRO 4500",
+     "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "nvidia-smi driver_version a version number; gmx -version 'CUDA runtime'",
+     "claim": "the driver and the CUDA runtime, each under its own label",
+     "id": "b2-driver",
+     "kind": "sentinel",
+     "observed": "620.70.10; CUDA runtime 12.90; driver CUDA ceiling 13.5 ('CUDA UMD Version'), on every GPU row",
+     "outcome": "pass"
     }
    ],
    "dataset": [
@@ -20278,6 +21716,12 @@
      "note": "gmx solvate -cs spc216 -box 6 6 6 + grompp of September's .mdp at nsteps = 200000; the fs016 tpr adds fourier-spacing = 0.16, the step-0 control",
      "pins": "results/b1-c0-container/tpr.sha256",
      "tier": "built"
+    },
+    {
+     "id": "benchmem.tpr (mpinat), the gromacs recipe's pin: inputs/gromacs/benchmem.tpr",
+     "note": "81,743 atoms; B2's M size, run at 400,000 steps (-nsteps) on every card",
+     "pins": "measurements/gromacs-real/datasets.sha256",
+     "tier": "versioned-release"
     }
    ],
    "owners": [],
@@ -21485,6 +22929,1725 @@
      "wall_basis": "date +%s.%N around mdrun (-nb cpu -pme cpu -update cpu -resethway)",
      "wall_s": 158.2,
      "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.8,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.003,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.979,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 218,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 87.8,
+      "util_peak_pct": 91.0,
+      "util_plateau_pct": 90.0,
+      "util_series": "results/b2-l4/gmx-l4/util-l4-S.csv"
+     },
+     "id": "b2-l4-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 771.426,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0304,
+     "usd_per_unit": 0.03041,
+     "util": {
+      "cpu": 0.975,
+      "gpu": 0.9,
+      "hbm": 0.009
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 282.8,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.65,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.636,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.965,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 291,
+      "mem_mib": 32623,
+      "model": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 79.1,
+      "util_peak_pct": 86.0,
+      "util_plateau_pct": 83.0,
+      "util_series": "results/b2-rtx4500/gmx-rtx4500/util-rtx4500-S.csv"
+     },
+     "id": "b2-rtx4500-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-rtx4500/gmx-rtx4500/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 1578.424,
+     "usd_hr": 2.52,
+     "usd_per_result": 0.0383,
+     "usd_per_unit": 0.03832,
+     "util": {
+      "cpu": 0.956,
+      "gpu": 0.83,
+      "hbm": 0.009
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 142.9,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.72,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.323,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.975,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 461,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 79.0,
+      "util_peak_pct": 84.0,
+      "util_plateau_pct": 83.0,
+      "util_series": "results/b2-l40s/gmx-l40s/util-l40s-S.csv"
+     },
+     "id": "b2-l40s-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l40s/gmx-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 1417.639,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.038,
+     "usd_per_unit": 0.03796,
+     "util": {
+      "cpu": 0.965,
+      "gpu": 0.83,
+      "hbm": 0.01
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 159.3,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.77,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.007,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.982,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 250,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 53.6,
+      "util_peak_pct": 58.0,
+      "util_plateau_pct": 55.0,
+      "util_series": "results/b2-l4M/gmx-l4M/util-l4M-M.csv"
+     },
+     "id": "b2-l4-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4M/gmx-l4M/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 161.495,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.1453,
+     "usd_per_unit": 0.1453,
+     "util": {
+      "cpu": 0.971,
+      "gpu": 0.55,
+      "hbm": 0.011
+     },
+     "variant": "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 440.6,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.65,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.636,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.977,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 323,
+      "mem_mib": 32623,
+      "model": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 51.8,
+      "util_peak_pct": 56.0,
+      "util_plateau_pct": 54.0,
+      "util_series": "results/b2-rtx4500/gmx-rtx4500/util-rtx4500-M.csv"
+     },
+     "id": "b2-rtx4500-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g7.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-rtx4500/gmx-rtx4500/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 279.124,
+     "usd_hr": 2.52,
+     "usd_per_result": 0.2167,
+     "usd_per_unit": 0.2167,
+     "util": {
+      "cpu": 0.956,
+      "gpu": 0.54,
+      "hbm": 0.01
+     },
+     "variant": "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 260.1,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.64,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.348,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.985,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 495,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 43.3,
+      "util_peak_pct": 49.0,
+      "util_plateau_pct": 45.0,
+      "util_series": "results/b2-l40s/gmx-l40s/util-l40s-M.csv"
+     },
+     "id": "b2-l40s-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l40s/gmx-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 181.019,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.2973,
+     "usd_per_unit": 0.2973,
+     "util": {
+      "cpu": 0.955,
+      "gpu": 0.45,
+      "hbm": 0.011
+     },
+     "variant": "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 402.8,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.6,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.029,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.948,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 246,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 1,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 85.6,
+      "util_peak_pct": 92.0,
+      "util_plateau_pct": 91.0,
+      "util_series": "results/b2-l4/gmx-l4/util-l4-mpsS-n1.csv"
+     },
+     "id": "b2-l4-mpss-n1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s",
+      "b2-accelerator-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 760.23,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0309,
+     "usd_per_unit": 0.03086,
+     "util": {
+      "cpu": 0.95,
+      "gpu": 0.91,
+      "hbm": 0.011
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 76.8,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.75,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 2,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.987,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.97,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 457,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 2,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 94.3,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 99.0,
+      "util_series": "results/b2-l4/gmx-l4/util-l4-mpsS-n2.csv"
+     },
+     "id": "b2-l4-mpss-n2",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 4,
+     "throughput": 866.631,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0271,
+     "usd_per_unit": 0.02707,
+     "util": {
+      "cpu": 0.969,
+      "gpu": 0.99,
+      "hbm": 0.02
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 132.8,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 5.89,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 3,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.98,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 668,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 3,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 97.2,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/gmx-l4/util-l4-mpsS-n3.csv"
+     },
+     "id": "b2-l4-mpss-n3",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 2,
+     "throughput": 851.262,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0276,
+     "usd_per_unit": 0.02756,
+     "util": {
+      "cpu": 0.736,
+      "gpu": 1.0,
+      "hbm": 0.029
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 200.1,
+     "workers": 6
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 6.91,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 4,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.988,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 878,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 4,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 98.3,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/gmx-l4/util-l4-mpsS-n4.csv"
+     },
+     "id": "b2-l4-mpss-n4",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 2,
+     "throughput": 701.621,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0334,
+     "usd_per_unit": 0.03344,
+     "util": {
+      "cpu": 0.864,
+      "gpu": 1.0,
+      "hbm": 0.038
+     },
+     "variant": "MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 321.4,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.06,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.108,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.931,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 278,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 1,
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 47.1,
+      "util_peak_pct": 58.0,
+      "util_plateau_pct": 55.0,
+      "util_series": "results/b2-l4M/gmx-l4M/util-l4M-mpsM-n1.csv"
+     },
+     "id": "b2-l4-mpsm-n1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-m",
+      "b2-accelerator-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4M/gmx-l4M/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 8,
+     "throughput": 161.832,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.145,
+     "usd_per_unit": 0.145,
+     "util": {
+      "cpu": 0.882,
+      "gpu": 0.55,
+      "hbm": 0.012
+     },
+     "variant": "MPS on; -update cpu",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 86.6,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.48,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 2,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.046,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.957,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 521,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 2,
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 58.0,
+      "util_peak_pct": 79.0,
+      "util_plateau_pct": 63.0,
+      "util_series": "results/b2-l4M/gmx-l4M/util-l4M-mpsM-n2.csv"
+     },
+     "id": "b2-l4-mpsm-n2",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4M/gmx-l4M/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 4,
+     "throughput": 187.314,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.1253,
+     "usd_per_unit": 0.1253,
+     "util": {
+      "cpu": 0.935,
+      "gpu": 0.63,
+      "hbm": 0.023
+     },
+     "variant": "MPS on; -update cpu",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 139.8,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 5.6,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 3,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.397,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.966,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 760,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 3,
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 61.3,
+      "util_peak_pct": 75.0,
+      "util_plateau_pct": 65.0,
+      "util_series": "results/b2-l4M/gmx-l4M/util-l4M-mpsM-n3.csv"
+     },
+     "id": "b2-l4-mpsm-n3",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4M/gmx-l4M/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 2,
+     "throughput": 198.102,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.1184,
+     "usd_per_unit": 0.1184,
+     "util": {
+      "cpu": 0.7,
+      "gpu": 0.65,
+      "hbm": 0.033
+     },
+     "variant": "MPS on; -update cpu",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 204.2,
+     "workers": 6
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.7,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 4,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.015,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.967,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 1002,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 4,
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 70.6,
+      "util_peak_pct": 87.0,
+      "util_plateau_pct": 75.0,
+      "util_series": "results/b2-l4M/gmx-l4M/util-l4M-mpsM-n4.csv"
+     },
+     "id": "b2-l4-mpsm-n4",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-m"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4M/gmx-l4M/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 2,
+     "throughput": 210.68,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.1114,
+     "usd_per_unit": 0.1114,
+     "util": {
+      "cpu": 0.963,
+      "gpu": 0.75,
+      "hbm": 0.044
+     },
+     "variant": "MPS on; -update cpu",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 243.2,
+     "workers": 8
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 15.87,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.869,
+     "generation": 8,
+     "id": "b2-c8a-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-accelerator-s"
+     ],
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-c8a/gmx-c8a/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 16,
+     "throughput": 243.583,
+     "usd_hr": 0.8622,
+     "usd_per_result": 0.0849,
+     "usd_per_unit": 0.08495,
+     "util": {
+      "cpu": 0.992
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 228.8,
+     "workers": 16
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 15.73,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.877,
+     "generation": 8,
+     "id": "b2-c8a-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-accelerator-m"
+     ],
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-c8a/gmx-c8a/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 16,
+     "throughput": 66.672,
+     "usd_hr": 0.8622,
+     "usd_per_result": 0.3104,
+     "usd_per_unit": 0.3104,
+     "util": {
+      "cpu": 0.983
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 184.5,
+     "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-l4-m-update-gpu",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "mdrun refused: 'Update task can not run on the GPU ... The number of coupled constraints is higher than supported in the GPU LINCS code' (l4-M.out). The four M MPS rungs of the same task failed with it (10,000-step jobs, no rate to size from); b2-l4M re-ran M with -update cpu",
+     "purpose": "diagnostic",
+     "region": "us-west-2",
+     "results": "results/b2-l4/gmx-l4/smoke-check.txt",
+     "run_outcome": "failed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "0.178.0",
+     "variant": "-nb gpu -pme gpu -update gpu",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc01",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-01-gpu-gromacs-b2-step0",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T02:27Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ccdc43",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task gpu-gromacs-b2-step0; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc02",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-02-l40s-g6e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:00:19Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ac74e5",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc03",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-03-l40s-g6e.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:00:26Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 88b022",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc04",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-04-l40s-g6e.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:00:37Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 08280f",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc05",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-05-l40s-g6e.2xlarge-us-west-2c",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:00:47Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ce67e0",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s; placement.availability_zone = us-west-2c",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc06",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-06-l40s-g6e.2xlarge-us-west-2d",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:00:58Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 97b712",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s; placement.availability_zone = us-west-2d",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc07",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-07-rtx6000-g7e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:20:21Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: c7124a",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc08",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-08-rtx6000-g7e.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:20:30Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 6914cb",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc09",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-09-rtx6000-g7e.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:20:38Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 1b7678",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc10",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-10-rtx6000-g7e.2xlarge-us-west-2c",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:20:46Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: a8020c",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000; placement.availability_zone = us-west-2c",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc11",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-11-rtx6000-g7e.2xlarge-us-west-2d",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T05:20:58Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d9aeb4",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000; placement.availability_zone = us-west-2d",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc12",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-12-l40s-r2-g6e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:37:31Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 5d0709",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s-r2; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc13",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-13-l40s-r2-g6e.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:37:43Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: bb5a52",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s-r2; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc14",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-14-l40s-r2-g6e.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:37:55Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 33068d",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task l40s-r2; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc15",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-15-rtx6000-r2-g7e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:59:32Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d0cdc7",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000-r2; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc16",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-16-rtx6000-r2-g7e.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:59:42Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 702bbe",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000-r2; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc17",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-17-rtx6000-r2-g7e.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T06:59:51Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: def204",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000-r2; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc18",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-18-rtx6000-r2-g7e.2xlarge-us-west-2c",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:00:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 1dd385",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000-r2; placement.availability_zone = us-west-2c",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc19",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2-nocap-19-rtx6000-r2-g7e.2xlarge-us-west-2d",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:00:13Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: aa291f",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task rtx6000-r2; placement.availability_zone = us-west-2d",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc20",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-20-g6f-g6f.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:00:52Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 0695ee",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc21",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-21-g6f-g6f.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:01:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: f9c22f",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc22",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-22-g6f-g6f.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:01:09Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 9741f7",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc23",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-23-g6f-g6f.2xlarge-us-west-2c",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:01:21Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: b5c455",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f; placement.availability_zone = us-west-2c",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc24",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-24-g6f-g6f.2xlarge-us-west-2d",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:01:32Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 2c9e1a",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f; placement.availability_zone = us-west-2d",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc25",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-25-g6f-r2-g6f.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:06:30Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 1ec988",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f-r2; AZ unpinned",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc26",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-26-g6f-r2-g6f.2xlarge-us-west-2a",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:06:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 9f6063",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f-r2; placement.availability_zone = us-west-2a",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc27",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-27-g6f-r2-g6f.2xlarge-us-west-2b",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:06:47Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 851d0a",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f-r2; placement.availability_zone = us-west-2b",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc28",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-28-g6f-r2-g6f.2xlarge-us-west-2c",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:06:55Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 5275df",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f-r2; placement.availability_zone = us-west-2c",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc29",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-29-g6f-r2-g6f.2xlarge-us-west-2d",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T07:07:05Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ec54b5",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task g6f-r2; placement.availability_zone = us-west-2d",
+     "vcpus": 8
     }
    ],
    "schema": 2,
@@ -21871,6 +25034,315 @@
       "shape": "flat",
       "through": 2
      }
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.0304,
+        "id": "b2-l4-s",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 771.426,
+        "wall_s": 282.8
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.038,
+        "id": "b2-l40s-s",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 1417.639,
+        "wall_s": 159.3
+       },
+       {
+        "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "compute_usd": 0.0383,
+        "id": "b2-rtx4500-s",
+        "instance": "g7.2xlarge",
+        "n": 1,
+        "throughput": 1578.424,
+        "wall_s": 142.9
+       }
+      ]
+     },
+     "equal_work": "b2-card-same-work",
+     "held": [
+      "image",
+      "size",
+      "layout",
+      "workers"
+     ],
+     "id": "b2-card-s",
+     "note": "B2: the 21,087-atom box at 1,250,000 steps, 1 rank x 8 threads, full offload, on each .2xlarge (8 vCPU) card: L4, L40S, RTX PRO 4500. The RTX PRO 6000 was refused in every us-west-2 zone, twice"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.1453,
+        "id": "b2-l4-m",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 161.495,
+        "wall_s": 440.6
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.2973,
+        "id": "b2-l40s-m",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 181.019,
+        "wall_s": 402.8
+       },
+       {
+        "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "compute_usd": 0.2167,
+        "id": "b2-rtx4500-m",
+        "instance": "g7.2xlarge",
+        "n": 1,
+        "throughput": 279.124,
+        "wall_s": 260.1
+       }
+      ]
+     },
+     "equal_work": "b2-card-same-work",
+     "held": [
+      "image",
+      "size",
+      "layout",
+      "workers"
+     ],
+     "id": "b2-card-m",
+     "note": "B2: benchMEM (81,743 atoms) at 400,000 steps with -update cpu (its coupled constraints exceed GPU LINCS), 1 x 8 threads"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "concurrent",
+     "curve": {
+      "cost_knee": {
+       "at": 2,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "compute_usd": 0.0309,
+        "efficiency": 1.0,
+        "id": "b2-l4-mpss-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 760.23,
+        "wall_s": 76.8
+       },
+       {
+        "axis": 2,
+        "compute_usd": 0.0271,
+        "efficiency": 0.57,
+        "id": "b2-l4-mpss-n2",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.14,
+        "throughput": 866.631,
+        "wall_s": 132.8
+       },
+       {
+        "axis": 3,
+        "compute_usd": 0.0276,
+        "efficiency": 0.373,
+        "id": "b2-l4-mpss-n3",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.12,
+        "throughput": 851.262,
+        "wall_s": 200.1
+       },
+       {
+        "axis": 4,
+        "compute_usd": 0.0334,
+        "efficiency": 0.231,
+        "id": "b2-l4-mpss-n4",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 0.923,
+        "throughput": 701.621,
+        "wall_s": 321.4
+       }
+      ]
+     },
+     "equal_work": "b2-mps-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2-mps-l4-s",
+     "note": "B2, one L4 on g6.2xlarge: 760.230, 866.631, 851.262, 701.621 aggregate ns/day at N = 1..4, 320,000 steps per job, 8/N threads (2 at N = 3)",
+     "verdict": {
+      "at": 2,
+      "on": "throughput",
+      "shape": "knee",
+      "through": 4
+     }
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "concurrent",
+     "curve": {
+      "cost_knee": {
+       "at": 4,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "compute_usd": 0.145,
+        "efficiency": 1.0,
+        "id": "b2-l4-mpsm-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 161.832,
+        "wall_s": 86.6
+       },
+       {
+        "axis": 2,
+        "compute_usd": 0.1253,
+        "efficiency": 0.579,
+        "id": "b2-l4-mpsm-n2",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.157,
+        "throughput": 187.314,
+        "wall_s": 139.8
+       },
+       {
+        "axis": 3,
+        "compute_usd": 0.1184,
+        "efficiency": 0.408,
+        "id": "b2-l4-mpsm-n3",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.224,
+        "throughput": 198.102,
+        "wall_s": 204.2
+       },
+       {
+        "axis": 4,
+        "compute_usd": 0.1114,
+        "efficiency": 0.325,
+        "id": "b2-l4-mpsm-n4",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.302,
+        "throughput": 210.68,
+        "wall_s": 243.2
+       }
+      ]
+     },
+     "equal_work": "b2-mps-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2-mps-l4-m",
+     "note": "B2, benchMEM with -update cpu on one L4: 161.832, 187.314, 198.102, 210.680 aggregate ns/day at N = 1..4, 70,000 steps per job; not flat by N = 4",
+     "verdict": {
+      "on": "throughput",
+      "shape": "no-knee",
+      "through": 4
+     }
+    },
+    {
+     "attribution": "same-binary",
+     "attribution_note": "one CUDA lock installed offline into one micromamba digest on both boxes (b2-c8a-same-build); the CPU leg runs it with no GPU present",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.4xlarge",
+        "compute_usd": 0.0849,
+        "id": "b2-c8a-s",
+        "instance": "c8a.4xlarge",
+        "n": 1,
+        "throughput": 243.583,
+        "wall_s": 228.8
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "compute_usd": 0.0309,
+        "id": "b2-l4-mpss-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 760.23,
+        "wall_s": 76.8
+       }
+      ]
+     },
+     "equal_work": "b2-accelerator-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b2-accelerator-s",
+     "note": "B2: c8a.4xlarge at 1 x 16 threads against the L4's MPS N = 1 rung (g6.2xlarge, 1 x 8), both 320,000 steps: 3.12x. Box for box, not per core"
+    },
+    {
+     "attribution": "same-binary",
+     "attribution_note": "one CUDA lock installed offline into one micromamba digest on both boxes (b2-c8a-same-build)",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.4xlarge",
+        "compute_usd": 0.3104,
+        "id": "b2-c8a-m",
+        "instance": "c8a.4xlarge",
+        "n": 1,
+        "throughput": 66.672,
+        "wall_s": 184.5
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "compute_usd": 0.145,
+        "id": "b2-l4-mpsm-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 161.832,
+        "wall_s": 86.6
+       }
+      ]
+     },
+     "equal_work": "b2-accelerator-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b2-accelerator-m",
+     "note": "B2: benchMEM at 70,000 steps, c8a.4xlarge CPU-only against the L4 (-update cpu): 2.43x"
     }
    ],
    "status": "fail-reported",
@@ -21897,6 +25369,11 @@
      "note": "task run --dry-run omits --gpus all without resources.gpus; reproduced on 0.178.0 for a pinned g6.2xlarge, so every B1 GPU spec sets resources.gpus = 1",
      "ref": "spawn#1756",
      "role": "cited"
+    },
+    {
+     "note": "task run has no zone fallback. B2: unpinned requests were refused where a pinned zone then placed, three times (the suite's g6.2xlarge in us-west-2c, OpenMM's and the first GROMACS L4 task's in us-west-2a/2d after an unpinned refusal); every B2 task got one unpinned try and then one per zone",
+     "ref": "spawn#1757",
+     "role": "cited"
     }
    ],
    "workload": {
@@ -21917,6 +25394,114 @@
      "kind": "pin",
      "observed": "lib/plugins/libOpenMMCUDA.so 3266024",
      "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "testInstallation: CUDA computes forces and 'All differences are within tolerance'",
+     "claim": "OpenMM's own cross-platform check",
+     "id": "b2-testinstallation",
+     "kind": "reference",
+     "observed": "pass on the L4 (Reference vs CPU 6.30486e-06, Reference vs CUDA 6.73639e-06, CPU vs CUDA 7.38005e-07) the L40S (CPU vs CUDA 7.36978e-07) and the RTX PRO 4500 (CPU vs CUDA 7.70169e-07)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "drift < 1e-5 over 20 ps at Precision=mixed (the CPU recipe's bound)",
+     "claim": "the recipe's argon NVE on CUDA",
+     "id": "b2-argon-nve",
+     "kind": "conservation",
+     "observed": "6.42e-07 (L4, L40S), 6.66e-07 (RTX PRO 4500); single 1.29e-06 and 8.61e-06 on the L4 and the RTX PRO 4500, reported",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "1,728 atoms, 100 frames, OpenMM's box, 3.820 A spacing",
+     "claim": "the recipe's MDAnalysis read-back",
+     "id": "b2-argon-readback",
+     "kind": "identity",
+     "observed": "1728, 100, 45.840 A, 3.820 A on all three cards",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "context.getPlatform().getName() == CUDA",
+     "claim": "the context's platform is `CUDA`",
+     "id": "b2-platform-cuda",
+     "kind": "offload",
+     "observed": "CUDA, DeviceName NVIDIA L4 / NVIDIA L40S / NVIDIA RTX PRO 4500 Blackwell Server Edition, Precision mixed",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "< 1e-5 rel, the same binary on one box",
+     "claim": "CUDA (mixed) vs the CPU platform, JAC's potential at the restart geometry, < 1e-5",
+     "id": "b2-sp-cuda-vs-cpu",
+     "kind": "band",
+     "observed": "7.022e-07 (L4), 7.025e-07 (L40S), 7.513e-07 (RTX PRO 4500)",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "> 1e-5",
+     "claim": "CUDA at `ewaldErrorTolerance` 5e-3 instead of 5e-4 must move the energy past 1e-5",
+     "id": "b2-sp-control",
+     "kind": "band",
+     "observed": "1.876e-04",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "< 1e-6 rel per bonded term",
+     "claim": "OpenMM's Reference platform against Amber's `pmemd.MPI` on the same bytes, < 1e-6 (the plan's bound)",
+     "id": "b2-xcode-bonded",
+     "kind": "cross-code",
+     "observed": "JAC bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "a Context builds from FactorIX.prmtop",
+     "claim": "OpenMM refuses the suite's topology",
+     "id": "b2-factorix-loads",
+     "kind": "sentinel",
+     "observed": "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 torsions with periodicity -3 or -1",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "OpenMM's torsion energy with |n| == pmemd.MPI's DIHED, < 1e-6 rel",
+     "claim": "But the cross-code check fails",
+     "id": "b2-factorix-abs-repair",
+     "kind": "cross-code",
+     "observed": "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01",
+     "outcome": "fail"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": ">= 60 samples, 0 NVML errors, >= 60 s",
+     "claim": "≥ 60 s window",
+     "id": "b2-window",
+     "kind": "sentinel",
+     "observed": "every GPU run; the shortest 75 samples over 74.6 s",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "280-330 K",
+     "claim": "280–330 K at the last step (a path band)",
+     "id": "b2-temperature",
+     "kind": "band",
+     "observed": "293.86-296.68 K on JAC, the CPU leg 295.79 K",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "550,000 steps on every card row; 240,000 per job in every MPS rung and on the CPU leg",
+     "claim": "JAC runs 550,000 steps (2.2 ns) on every card.",
+     "id": "b2-same-work",
+     "kind": "sentinel",
+     "observed": "550000 on the L4, the L40S and the RTX PRO 4500; all N of N jobs at 240000, and the CPU leg at 240000",
+     "outcome": "pass"
     }
    ],
    "dataset": [
@@ -21924,6 +25509,12 @@
      "id": "12^3 argon fluid built in Python from OpenMM primitives (recipes/openmm-mdanalysis)",
      "tier": "built",
      "unpinned": "built in-task from OpenMM primitives; nothing is staged, pinned by the lock rather than a hash (as in the recipe)"
+    },
+    {
+     "id": "Amber20 benchmark suite (ambermd.org), JAC and FactorIX: inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+     "note": "the same bytes Amber runs in gpu-amber; staged on AWS in October by openmm-mdanalysis-real",
+     "pins": "measurements/openmm-mdanalysis-real/inputs.sha256",
+     "tier": "versioned-release"
     }
    ],
    "owners": [],
@@ -21976,14 +25567,828 @@
      "spawn_version": "0.178.0",
      "variant": "fallback (i): host command, docker run --privileged --gpus all; resources.instance_type = g6.4xlarge; AZ unpinned; root probe as --user 0:0 (b1_c2_host.sh 668ca624...)",
      "vcpus": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.998,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.976,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 220,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 95.1,
+      "util_peak_pct": 98.0,
+      "util_plateau_pct": 98.0,
+      "util_series": "results/b2-l4/omm-l4/util-l4-S.csv"
+     },
+     "id": "b2-l4-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/omm-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1156.426,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0203,
+     "usd_per_unit": 0.02029,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.98,
+      "hbm": 0.01
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 167.9,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.625,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.963,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 291,
+      "mem_mib": 32623,
+      "model": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 4500 Blackwell Server Edition; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 92.3,
+      "util_peak_pct": 96.0,
+      "util_plateau_pct": 96.0,
+      "util_series": "results/b2-rtx4500/omm-rtx4500/util-rtx4500-S.csv"
+     },
+     "id": "b2-rtx4500-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-rtx4500/omm-rtx4500/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1822.956,
+     "usd_hr": 2.52,
+     "usd_per_result": 0.0332,
+     "usd_per_unit": 0.03318,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.96,
+      "hbm": 0.009
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 107.9,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.01,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.336,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.965,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 463,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 92.5,
+      "util_peak_pct": 97.0,
+      "util_plateau_pct": 96.0,
+      "util_series": "results/b2-l40s/omm-l40s/util-l40s-S.csv"
+     },
+     "id": "b2-l40s-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l40s/omm-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1720.085,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0313,
+     "usd_per_unit": 0.03128,
+     "util": {
+      "cpu": 0.126,
+      "gpu": 0.96,
+      "hbm": 0.01
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 114.2,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.01,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.998,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.973,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 248,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 1,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 95.1,
+      "util_peak_pct": 98.0,
+      "util_plateau_pct": 98.0,
+      "util_series": "results/b2-l4/omm-l4/util-l4-mpsS-n1.csv"
+     },
+     "id": "b2-l4-mps-s-n1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s",
+      "b2-accelerator-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/omm-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 240000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1128.727,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0208,
+     "usd_per_unit": 0.02079,
+     "util": {
+      "cpu": 0.126,
+      "gpu": 0.98,
+      "hbm": 0.011
+     },
+     "variant": "MPS on; jobs released together by a file barrier",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 74.6,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 2.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 2,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.984,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 461,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 2,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 98.4,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/omm-l4/util-l4-mpsS-n2.csv"
+     },
+     "id": "b2-l4-mps-s-n2",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/omm-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 240000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1330.098,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0176,
+     "usd_per_unit": 0.01764,
+     "util": {
+      "cpu": 0.25,
+      "gpu": 1.0,
+      "hbm": 0.02
+     },
+     "variant": "MPS on; jobs released together by a file barrier",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 126.2,
+     "workers": 2
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 3.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 3,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.989,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 674,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 3,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 98.9,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/omm-l4/util-l4-mpsS-n3.csv"
+     },
+     "id": "b2-l4-mps-s-n3",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/omm-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 240000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1395.908,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0168,
+     "usd_per_unit": 0.01681,
+     "util": {
+      "cpu": 0.375,
+      "gpu": 1.0,
+      "hbm": 0.029
+     },
+     "variant": "MPS on; jobs released together by a file barrier",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 179.8,
+     "workers": 3
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 4.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 4,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.992,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 909,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "mps_clients": 4,
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 99.2,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4/omm-l4/util-l4-mpsS-n4.csv"
+     },
+     "id": "b2-l4-mps-s-n4",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-mps-l4-s"
+     ],
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4/omm-l4/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 240000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 1412.532,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0166,
+     "usd_per_unit": 0.01661,
+     "util": {
+      "cpu": 0.5,
+      "gpu": 1.0,
+      "hbm": 0.039
+     },
+     "variant": "MPS on; jobs released together by a file barrier",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 236.6,
+     "workers": 4
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.974,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 364,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 95.6,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4m2/omm-l4m2/util-l4m2-M.csv"
+     },
+     "id": "b2-l4-m-abs-repair",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "note": "not the same force field as Amber's: OpenMM's torsion energy 3393.0193 vs pmemd.MPI's DIHED 11202.7843 kcal/mol (b2-factorix-abs-repair fails)",
+     "price_source": "spawn",
+     "purpose": "diagnostic",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4m2/omm-l4m2/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 307.12,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0764,
+     "usd_per_unit": 0.07639,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 1.0,
+      "hbm": 0.016
+     },
+     "variant": "FactorIX with its 1,555 negative torsion periodicities given their absolute value",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 230.3,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 1.01,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 0.978,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.964,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 274,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 95.2,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b2-l4m2/omm-l4m2/util-l4m2-Mshort.csv"
+     },
+     "id": "b2-l4-mshort-abs-repair",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 1,
+     "note": "not the same force field as Amber's: OpenMM's torsion energy 3393.0193 vs pmemd.MPI's DIHED 11202.7843 kcal/mol (b2-factorix-abs-repair fails)",
+     "price_source": "spawn",
+     "purpose": "diagnostic",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-l4m2/omm-l4m2/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 70000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 1,
+     "throughput": 303.841,
+     "usd_hr": 0.9776,
+     "usd_per_result": 0.0772,
+     "usd_per_unit": 0.07722,
+     "util": {
+      "cpu": 0.126,
+      "gpu": 1.0,
+      "hbm": 0.012
+     },
+     "variant": "FactorIX with its 1,555 negative torsion periodicities given their absolute value",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 82.2,
+     "workers": 1
+    },
+    {
+     "arch": "amd",
+     "avg_cores": 11.96,
+     "binding": "cpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.153,
+     "generation": 8,
+     "id": "b2-c8a-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-accelerator-s"
+     ],
+     "instance": "c8a.4xlarge",
+     "launch": "task",
+     "n": 1,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2-c8a/omm-c8a/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 240000
+     },
+     "spawn_version": "0.178.0",
+     "threads_per_rank": 16,
+     "throughput": 50.623,
+     "usd_hr": 0.8622,
+     "usd_per_result": 0.4088,
+     "usd_per_unit": 0.4088,
+     "util": {
+      "cpu": 0.748
+     },
+     "vcpus": 16,
+     "vendor": "AMD",
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1639.0,
+     "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "nc01",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2-nocap-01-omm-l4-g6.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6.2xlarge",
+     "launch": "task",
+     "n": 0,
+     "note": "refused at 2026-12-20T03:20:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 468775",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/b2-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "0.178.0",
+     "variant": "B2 task omm-l4; AZ unpinned",
+     "vcpus": 8
     }
    ],
    "schema": 2,
-   "status": "pass",
+   "series": [
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.0203,
+        "id": "b2-l4-s",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 1156.426,
+        "wall_s": 167.9
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.0313,
+        "id": "b2-l40s-s",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 1720.085,
+        "wall_s": 114.2
+       },
+       {
+        "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "compute_usd": 0.0332,
+        "id": "b2-rtx4500-s",
+        "instance": "g7.2xlarge",
+        "n": 1,
+        "throughput": 1822.956,
+        "wall_s": 107.9
+       }
+      ]
+     },
+     "equal_work": "b2-same-work",
+     "held": [
+      "image",
+      "size",
+      "layout",
+      "workers"
+     ],
+     "id": "b2-card-s",
+     "note": "B2: the Amber20 suite's JAC by openmm-mdanalysis-real's production protocol, 550,000 steps (4 fs), CUDA mixed precision"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "concurrent",
+     "curve": {
+      "cost_knee": {
+       "at": 4,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "compute_usd": 0.0208,
+        "efficiency": 1.0,
+        "id": "b2-l4-mps-s-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 1128.727,
+        "wall_s": 74.6
+       },
+       {
+        "axis": 2,
+        "compute_usd": 0.0176,
+        "efficiency": 0.589,
+        "id": "b2-l4-mps-s-n2",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.178,
+        "throughput": 1330.098,
+        "wall_s": 126.2
+       },
+       {
+        "axis": 3,
+        "compute_usd": 0.0168,
+        "efficiency": 0.412,
+        "id": "b2-l4-mps-s-n3",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.237,
+        "throughput": 1395.908,
+        "wall_s": 179.8
+       },
+       {
+        "axis": 4,
+        "compute_usd": 0.0166,
+        "efficiency": 0.313,
+        "id": "b2-l4-mps-s-n4",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "speedup": 1.251,
+        "throughput": 1412.532,
+        "wall_s": 236.6
+       }
+      ]
+     },
+     "equal_work": "b2-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2-mps-l4-s",
+     "note": "B2, one L4: 1128.727, 1330.098, 1395.908, 1412.532 aggregate ns/day at N = 1..4 (240,000 steps per job): +17.8%, +4.9%, +1.2%, from a 98% plateau",
+     "verdict": {
+      "at": 2,
+      "on": "throughput",
+      "shape": "knee",
+      "through": 4
+     }
+    },
+    {
+     "attribution": "same-binary",
+     "attribution_note": "one comp-chem lock installed offline into one micromamba digest on both boxes; the CPU platform on c8a.4xlarge (16 threads) against the CUDA platform on the L4",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.4xlarge",
+        "compute_usd": 0.4088,
+        "id": "b2-c8a-s",
+        "instance": "c8a.4xlarge",
+        "n": 1,
+        "throughput": 50.623,
+        "wall_s": 1639.0
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "compute_usd": 0.0208,
+        "id": "b2-l4-mps-s-n1",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 1128.727,
+        "wall_s": 74.6
+       }
+      ]
+     },
+     "equal_work": "b2-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b2-accelerator-s",
+     "note": "B2: JAC at 240,000 steps"
+    }
+   ],
+   "status": "fail-reported",
    "throughput_is_result": true,
    "throughput_unit": "ns/day",
    "unpinned": [
     "12^3 argon fluid built in Python from OpenMM primitives (recipes/openmm-mdanalysis)"
+   ],
+   "upstream": [
+    {
+     "note": "task run GPU containers lose the GPU; every B2 task is the host-command fallback that runs docker run --privileged --gpus all itself",
+     "ref": "spawn#1758",
+     "role": "cited"
+    }
    ],
    "workload": {
     "note": "recipes/openmm-mdanalysis's system, built in Python; the throughput window steps it in 5,000-step chunks for >= 60 s",
@@ -78788,6 +83193,15 @@
    "symptom": "status: OK and 32.04 ns/day, GPU util mean 5.7% (max 14%); or, on a longer run, 'No space left on device' with the root volume at 75G/75G"
   },
   {
+   "blames": "the network",
+   "cause": "not established; openmm-mdanalysis-real fetched the same URL on AWS in October",
+   "fix": "read the copy staged in October, by its pin",
+   "id": "ambermd-org-unreachable",
+   "owner": "measurements/gpu-amber",
+   "scope": "platform",
+   "symptom": "curl: (7) Failed to connect to ambermd.org:443 after 111 ms: Could not connect to server (from a c7a.8xlarge in us-west-2, 2026-12-20)"
+  },
+  {
    "blames": "FFTW's SIMD dispatch (an earlier draft of the page)",
    "cause": "OpenBLAS 0.3.34 is DYNAMIC_ARCH and re-selects kernels from the host CPU at load time (liblapack.so.3 -> libopenblasp-r0.3.34.so); the corename predicts the grouping",
    "fix": "check openblas_get_corename(); set OPENBLAS_CORETYPE when an exact trajectory is the point (cost 0.4% here)",
@@ -79145,6 +83559,15 @@
    "symptom": "FAIL: only 20423 of 20431 queries map to a UniRef50 cluster"
   },
   {
+   "blames": "the .debs",
+   "cause": "dpkg -i takes the files in name order, so a package whose Pre-Depends sorts after it is refused on that pass",
+   "fix": "run dpkg -i over the set three times (b2_amber.sh)",
+   "id": "dpkg-offline-pre-depends",
+   "owner": "measurements/gpu-amber",
+   "scope": "method",
+   "symptom": "dpkg: pre-dependency problem - not installing gawk / python3-minimal / python3 (dpkg -i of staged .debs)"
+  },
+  {
    "blames": "nothing: the check that reads the driver version still passes",
    "cause": "driver 620's banner reads 'NVIDIA-SMI 620.70.10  KMD Version: 620.70.10  CUDA UMD Version: 13.5'; 'CUDA Version:' no longer appears",
    "fix": "match 'CUDA UMD Version' as well, or read the ceiling from libcuda's cuDriverGetVersion (GROMACS prints it as 'CUDA driver: 13.50')",
@@ -79329,6 +83752,15 @@
    "symptom": "4 → 16 speedup 3.27× (81.7%) on right-sized boxes against 2.71× (67.8%) on the same box"
   },
   {
+   "blames": "nothing: both runs pass every check",
+   "cause": "GROMACS still runs part of each step on the CPU (avg_cores 7.80); g6.2xlarge's 8 vCPU are 4 cores with 2 hyperthreads each, g6.4xlarge's 16 are 8 cores",
+   "fix": "hold the host's vCPU count across a card ladder (every B2 card is a .2xlarge) and say which host a GPU rate is for",
+   "id": "gpu-rate-depends-on-host-size",
+   "owner": "measurements/gpu-gromacs",
+   "scope": "method",
+   "symptom": "the same L4, binary, tpr and 8 threads run 771.426 ns/day on g6.2xlarge and 925.497 on g6.4xlarge"
+  },
+  {
    "cause": "chunked transfer with no Content-Length from UCI",
    "fix": "fetch.py resumes with Range; completeness proved by an end-to-end gzip read (CRC-32 and length trailer) and the row count",
    "id": "gradient-boosting-uci-chunked-fetch-drops",
@@ -79344,6 +83776,16 @@
    "owner": "measurements/gpu-gromacs",
    "scope": "image",
    "symptom": "nothing provides __glibc >=2.38 needed by lammps-2025.07.22-cuda129_py311_h0dab30e_mpi_openmpi_7 (the md env solved for linux-64 with gromacs=*=mpi_openmpi_cuda*)"
+  },
+  {
+   "blames": "the user's -update gpu flag, which is the right reading here",
+   "cause": "benchMEM's constraint topology exceeds the GPU LINCS limit; mdrun writes the refusal to stderr, not md.log, so a fallback that reads md.log never fires",
+   "cost": "one failed M run and four failed M MPS rungs on an L4, then a 24-minute rerun ($0.3897)",
+   "fix": "read mdrun's stderr for the refusal and rerun with -update cpu, nonbonded and PME still on the GPU (b2_gmx.sh)",
+   "id": "gromacs-update-gpu-message-on-stderr",
+   "owner": "measurements/gpu-gromacs",
+   "scope": "method",
+   "symptom": "Update task can not run on the GPU, because the following condition(s) were not satisfied: The number of coupled constraints is higher than supported in the GPU LINCS code."
   },
   {
    "cause": "the GDAC's daily files are rebuilt whenever a float's delayed-mode QC arrives; every 2023 file had been rewritten within the 30 days before staging",
@@ -80088,6 +84530,15 @@
    "symptom": "cross-chip CL spread 4e-6 instead of 7e-10; Intel and AMD disagree though they run one binary"
   },
   {
+   "blames": "the force, as if the periodicity were a user input",
+   "cause": "FactorIX.prmtop carries 1,555 torsions with periodicity -3 or -1; pmemd reads the file, OpenMM refuses it, and giving each its absolute value is not Amber's reading (OpenMM's torsion energy 3393.0193 vs pmemd's DIHED 11202.7843 kcal/mol)",
+   "fix": "none found: FactorIX is not an OpenMM size; a topology OpenMM and Amber read alike is the un-deferral condition",
+   "id": "openmm-amber-negative-torsion-periodicity",
+   "owner": "measurements/gpu-openmm",
+   "scope": "tool",
+   "symptom": "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive (AmberPrmtopFile on the Amber20 suite's FactorIX.prmtop, at Context creation, every platform)"
+  },
+  {
    "cause": "Amber's charges carry 18.2223² = 332.0522 kcal Å/mol e²; OpenMM uses 1/4πε₀ = 332.0637, 3.46e-5 larger on any system",
    "fix": "divide out the Coulomb-constant ratio; the residual (1.2–1.3e-6) is PME",
    "id": "openmm-mdanalysis-coulomb-constant",
@@ -80416,6 +84867,16 @@
    "owner": "measurements/plumed-real",
    "scope": "data",
    "symptom": "every one of the 16,000 .out files records the same Langevin seed ig = 71277; for 5,596 of 8,000 sequences R2 and R3 are byte-identical"
+  },
+  {
+   "blames": "double precision on the GPU",
+   "cause": "pmemd.cuda picks a 144x84x80 PME grid where pmemd.MPI picks 144x90x80, and neither accepts the other's: pmemd.cuda 'nfft2 must be a multiple of 4 with prime factors of only 2,3,5,7'; pmemd.MPI on 84 (a factor of 7) aborts with no message in mdout",
+   "cost": "two extra single-point blocks on two L4 landings",
+   "fix": "pin a grid both accept (144x96x80) for a GPU-vs-CPU comparison: DPFP then agrees to 0",
+   "id": "pmemd-gpu-and-cpu-grids-differ",
+   "owner": "measurements/gpu-amber",
+   "scope": "tool",
+   "symptom": "DPFP vs pmemd.MPI on FactorIX 3.902e-07 at each binary's default (the whole difference in EEL)"
   },
   {
    "blames": "a cross-chip numerical difference",
@@ -81879,12 +86340,27 @@
    ]
   },
   {
+   "ref": "spawn#1757",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "task run has no zone fallback. B2: unpinned requests were refused where a pinned zone then placed, three times (the suite's g6.2xlarge in us-west-2c, OpenMM's and the first GROMACS L4 task's in us-west-2a/2d after an unpinned refusal); every B2 task got one unpinned try and then one per zone",
+     "role": "cited"
+    }
+   ]
+  },
+  {
    "ref": "spawn#1758",
    "uses": [
     {
      "measurement": "measurements/gpu-gromacs",
      "note": "task run GPU containers lose the GPU: no privileged or CDI option. The fallback's probes answer its open question: visible at container start, gone one second after the host's first systemd reload, for uid 1000 and root",
      "role": "filed"
+    },
+    {
+     "measurement": "measurements/gpu-openmm",
+     "note": "task run GPU containers lose the GPU; every B2 task is the host-command fallback that runs docker run --privileged --gpus all itself",
+     "role": "cited"
     }
    ]
   },

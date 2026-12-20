@@ -1,0 +1,39 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-c8a
+Command line:
+  gmx_mpi mdrun -s /tmp/benchMEM.tpr -deffnm c8a-M -nsteps 70000 -ntomp 16 -nb cpu -pme cpu -update cpu -resethway
+
+Compiled SIMD is AVX2_256, but AVX_512 might be faster (see log).
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file /tmp/benchMEM.tpr, VERSION 4.6.3-dev-20130701-6e3ae9e (single precision)
+Note: file tpx version 83, software tpx version 138
+
+Overriding nsteps with value passed on the command line: 70000 steps, 140 ps
+Changing nstlist from 10 to 80, rlist from 1 to 1.109
+
+
+Update groups can not be used for this system because there are three or more consecutively coupled constraints
+
+Using 1 MPI process
+Using 16 OpenMP threads 
+
+starting mdrun 'Great Red Oystrich Makes All Chemists Sane'
+70000 steps,    140.0 ps.
+
+step 35000: resetting all time and cycle counters
+
+Writing final coordinates.
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     1451.454       90.716     1600.0
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:       66.672        0.360        2.592           31.539 
+
+GROMACS reminds you: "Energy is a very subtle concept. It is very, very difficult to get right." (Richard Feynman)
+

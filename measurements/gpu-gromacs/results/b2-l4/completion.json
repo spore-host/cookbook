@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-gromacs-b2-l4-20261219200443",
+  "run_id": "6ffe3aed-c64e-4def-aa2a-f72112cf6098",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T04:05:33Z",
+  "ended_at": "2026-12-20T04:32:31Z",
+  "cost_estimate": 0.439377,
+  "instance_type": "g6.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-gromacs-b2-l4-20261219200443/command.log"],
+  "retry_class": "app_error"
+}

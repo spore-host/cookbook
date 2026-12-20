@@ -1,0 +1,17 @@
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L40S  46068 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+l40s-S-completed                   PASS  rc 0 steps 1250001 want 1250001  ns/day 1417.639  wall 159.3s avg_cores 7.72
+l40s-S-atoms                       PASS  out 21087 want 21087
+l40s-S-temperature-band            PASS  mean T 3.00017e+02 K want 280..330 (a path band)
+l40s-S-offload                     PASS  4 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the gpu
+l40s-S-window                      PASS  160 samples, 0 error lines, 159.3s (want >= 60, 0, >= 60)
+l40s-S-util                        ----  plateau=83.0 mean=79.0 hbm_peak_mib=461 n=160 active=156
+l40s-M-completed                   PASS  rc 0 steps 400001 want 400001  ns/day 181.019  wall 402.8s avg_cores 7.64
+l40s-M-atoms                       PASS  out 81743 want 81743
+l40s-M-temperature-band            PASS  mean T 2.99981e+02 K want 280..330 (a path band)
+l40s-M-offload                     PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+l40s-M-window                      PASS  403 samples, 0 error lines, 402.8s (want >= 60, 0, >= 60)
+l40s-M-util                        ----  plateau=45.0 mean=43.3 hbm_peak_mib=495 n=403 active=397
+step0_M_gpu_vs_cpu                 ----  benchMEM Epot(step 0) GPU -1287815.750000000000 CPU -1287819.250000000000 kJ/mol: |dE|/|E| 2.718e-06 (same binary, this box; reported, no control)

@@ -1,0 +1,82 @@
+{
+ "system": "JAC",
+ "cuda_mixed": {
+  "epot_kj": -305870.14147888776,
+  "s": 2.0364639520000765,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_double": {
+  "epot_kj": -305870.37585688755,
+  "s": 2.536560206000104,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu": {
+  "epot_kj": -305870.3563757542,
+  "s": 0.11550285999987864,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "reference": {
+  "epot_kj": -305870.30414167105,
+  "s": 1.0408609400001296,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  },
+  "by_force_kj": {
+   "HarmonicBondForce": 1919.3342976978734,
+   "HarmonicAngleForce": 5191.680814813224,
+   "PeriodicTorsionForce": 4223.832483567274,
+   "NonbondedForce": -317205.1517377494,
+   "CMMotionRemover": 0.0
+  }
+ },
+ "cuda_mixed_tol5e-3": {
+  "epot_kj": -305927.53327933094,
+  "s": 0.8709706279998954,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu_tol5e-3": {
+  "epot_kj": -305927.3978801108,
+  "s": 0.11206615899982353,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

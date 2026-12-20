@@ -1,0 +1,66 @@
+docker.io/nvidia/cuda@sha256:4b9ed5fa8361736996499f64ecebf25d4ec37ff56e4d11323ccde10aa36e0c43: Pulling from nvidia/cuda
+5a7813e071bf: Pulling fs layer
+a102f36d092c: Pulling fs layer
+05ec76e31584: Pulling fs layer
+398182656c47: Pulling fs layer
+73389fbd088f: Pulling fs layer
+cbb9175a9bc5: Pulling fs layer
+3d6ab8c799cd: Pulling fs layer
+7209097bfb98: Pulling fs layer
+545a3ada5b6b: Pulling fs layer
+abf026459f52: Pulling fs layer
+93e2721b7ddd: Pulling fs layer
+398182656c47: Waiting
+73389fbd088f: Waiting
+cbb9175a9bc5: Waiting
+3d6ab8c799cd: Waiting
+545a3ada5b6b: Waiting
+7209097bfb98: Waiting
+abf026459f52: Waiting
+93e2721b7ddd: Waiting
+a102f36d092c: Verifying Checksum
+a102f36d092c: Download complete
+5a7813e071bf: Verifying Checksum
+5a7813e071bf: Download complete
+05ec76e31584: Verifying Checksum
+05ec76e31584: Download complete
+398182656c47: Download complete
+73389fbd088f: Download complete
+3d6ab8c799cd: Verifying Checksum
+3d6ab8c799cd: Download complete
+7209097bfb98: Verifying Checksum
+7209097bfb98: Download complete
+545a3ada5b6b: Verifying Checksum
+545a3ada5b6b: Download complete
+5a7813e071bf: Pull complete
+a102f36d092c: Pull complete
+93e2721b7ddd: Verifying Checksum
+93e2721b7ddd: Download complete
+05ec76e31584: Pull complete
+398182656c47: Pull complete
+73389fbd088f: Pull complete
+cbb9175a9bc5: Verifying Checksum
+cbb9175a9bc5: Download complete
+abf026459f52: Download complete
+cbb9175a9bc5: Pull complete
+3d6ab8c799cd: Pull complete
+7209097bfb98: Pull complete
+545a3ada5b6b: Pull complete
+abf026459f52: Pull complete
+93e2721b7ddd: Pull complete
+Digest: sha256:4b9ed5fa8361736996499f64ecebf25d4ec37ff56e4d11323ccde10aa36e0c43
+Status: Downloaded newer image for nvidia/cuda@sha256:4b9ed5fa8361736996499f64ecebf25d4ec37ff56e4d11323ccde10aa36e0c43
+docker.io/nvidia/cuda@sha256:4b9ed5fa8361736996499f64ecebf25d4ec37ff56e4d11323ccde10aa36e0c43
+docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e: Pulling from nvidia/cuda
+5a7813e071bf: Already exists
+a102f36d092c: Already exists
+05ec76e31584: Already exists
+398182656c47: Already exists
+73389fbd088f: Already exists
+cbb9175a9bc5: Already exists
+3d6ab8c799cd: Already exists
+7209097bfb98: Already exists
+545a3ada5b6b: Already exists
+Digest: sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+Status: Downloaded newer image for nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e

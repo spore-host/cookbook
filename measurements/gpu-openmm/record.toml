@@ -57,3 +57,436 @@ bound = "lib/plugins/libOpenMMCUDA.so in info/paths.json of openmm-8.6.1-py313h8
 observed = "lib/plugins/libOpenMMCUDA.so 3266024"
 outcome = "pass"
 across_chips = "n/a"
+
+# --- December 2026, B2 (#125): the comp-chem twin's CUDA platform, same binary as the CPU leg -------------
+# UTC dates. Prices are the on-demand rates spawn printed (results/billed-windows.txt). $/ns, plateau and HBM
+# peak are derived, never authored.
+[[series]]
+id = "b2-card-s"
+axis = "gpu_model"
+held = ["image", "size", "layout", "workers"]
+equal_work = "b2-same-work"
+attribution = "same-binary"
+note = "B2: the Amber20 suite's JAC by openmm-mdanalysis-real's production protocol, 550,000 steps (4 fs), CUDA mixed precision"
+
+[[series]]
+id = "b2-mps-l4-s"
+axis = "concurrent"
+held = ["image", "instance", "size"]
+equal_work = "b2-same-work"
+attribution = "same-binary"
+verdict = { shape = "knee", at = 2, through = 4, on = "throughput" }
+note = "B2, one L4: 1128.727, 1330.098, 1395.908, 1412.532 aggregate ns/day at N = 1..4 (240,000 steps per job): +17.8%, +4.9%, +1.2%, from a 98% plateau"
+
+[[series]]
+id = "b2-accelerator-s"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b2-same-work"
+attribution = "same-binary"
+attribution_note = "one comp-chem lock installed offline into one micromamba digest on both boxes; the CPU platform on c8a.4xlarge (16 threads) against the CUDA platform on the L4"
+note = "B2: JAC at 240,000 steps"
+
+[[dataset]]
+id = "Amber20 benchmark suite (ambermd.org), JAC and FactorIX: inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz"
+tier = "versioned-release"
+pins = "measurements/openmm-mdanalysis-real/inputs.sha256"
+note = "the same bytes Amber runs in gpu-amber; staged on AWS in October by openmm-mdanalysis-real"
+
+[[run]]
+id = "b2-l4-s"
+in = ["b2-card-s"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 167.9
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1156.426
+results = "results/b2-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4/omm-l4/util-l4-S.csv" }
+
+[[run]]
+id = "b2-rtx4500-s"
+in = ["b2-card-s"]
+instance = "g7.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 107.9
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 2.52
+price_source = "spawn"
+throughput = 1822.956
+results = "results/b2-rtx4500/omm-rtx4500/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_mib = 32623, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 4500 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2-rtx4500/omm-rtx4500/util-rtx4500-S.csv" }
+
+[[run]]
+id = "b2-l40s-s"
+in = ["b2-card-s"]
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 114.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.01
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 1720.085
+results = "results/b2-l40s/omm-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)", util_series = "results/b2-l40s/omm-l40s/util-l40s-S.csv" }
+
+[[run]]
+id = "b2-l4-mps-s-n1"
+in = ["b2-mps-l4-s", "b2-accelerator-s"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 240000 }
+variant = "MPS on; jobs released together by a file barrier"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 74.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.01
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1128.727
+results = "results/b2-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4/omm-l4/util-l4-mpsS-n1.csv", mps_clients = 1 }
+
+[[run]]
+id = "b2-l4-mps-s-n2"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 240000 }
+variant = "MPS on; jobs released together by a file barrier"
+concurrent = 2
+workers = 2
+ranks = 1
+threads_per_rank = 1
+wall_s = 126.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 2.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1330.098
+results = "results/b2-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4/omm-l4/util-l4-mpsS-n2.csv", mps_clients = 2 }
+
+[[run]]
+id = "b2-l4-mps-s-n3"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 240000 }
+variant = "MPS on; jobs released together by a file barrier"
+concurrent = 3
+workers = 3
+ranks = 1
+threads_per_rank = 1
+wall_s = 179.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 3.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1395.908
+results = "results/b2-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4/omm-l4/util-l4-mpsS-n3.csv", mps_clients = 3 }
+
+[[run]]
+id = "b2-l4-mps-s-n4"
+in = ["b2-mps-l4-s"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 240000 }
+variant = "MPS on; jobs released together by a file barrier"
+concurrent = 4
+workers = 4
+ranks = 1
+threads_per_rank = 1
+wall_s = 236.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 4.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 1412.532
+results = "results/b2-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4/omm-l4/util-l4-mpsS-n4.csv", mps_clients = 4 }
+
+[[run]]
+id = "b2-l4-m-abs-repair"
+instance = "g6.2xlarge"
+purpose = "diagnostic"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 200000 }
+variant = "FactorIX with its 1,555 negative torsion periodicities given their absolute value"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 230.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 307.120
+results = "results/b2-l4m2/omm-l4m2/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4m2/omm-l4m2/util-l4m2-M.csv" }
+note = "not the same force field as Amber's: OpenMM's torsion energy 3393.0193 vs pmemd.MPI's DIHED 11202.7843 kcal/mol (b2-factorix-abs-repair fails)"
+
+[[run]]
+id = "b2-l4-mshort-abs-repair"
+instance = "g6.2xlarge"
+purpose = "diagnostic"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 90906, steps = 70000 }
+variant = "FactorIX with its 1,555 negative torsion periodicities given their absolute value"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 82.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.01
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 303.841
+results = "results/b2-l4m2/omm-l4m2/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2-l4m2/omm-l4m2/util-l4m2-Mshort.csv" }
+note = "not the same force field as Amber's: OpenMM's torsion energy 3393.0193 vs pmemd.MPI's DIHED 11202.7843 kcal/mol (b2-factorix-abs-repair fails)"
+
+[[run]]
+id = "b2-c8a-s"
+in = ["b2-accelerator-s"]
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+size = { atoms = 23558, steps = 240000 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 1639.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 11.96
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 50.623
+results = "results/b2-c8a/omm-c8a/smoke-check.txt"
+
+[[run]]
+id = "b2-nocap-01-omm-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.178.0"
+run_outcome = "no-capacity"
+attempt = "nc01"
+variant = "B2 task omm-l4; AZ unpinned"
+results = "results/b2-no-capacity.txt"
+note = "refused at 2026-12-20T03:20:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 468775"
+
+
+[[check]]
+id = "b2-testinstallation"
+claim = "OpenMM's own cross-platform check"
+kind = "reference"
+bound = "testInstallation: CUDA computes forces and 'All differences are within tolerance'"
+observed = "pass on the L4 (Reference vs CPU 6.30486e-06, Reference vs CUDA 6.73639e-06, CPU vs CUDA 7.38005e-07) the L40S (CPU vs CUDA 7.36978e-07) and the RTX PRO 4500 (CPU vs CUDA 7.70169e-07)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-argon-nve"
+claim = "the recipe's argon NVE on CUDA"
+kind = "conservation"
+bound = "drift < 1e-5 over 20 ps at Precision=mixed (the CPU recipe's bound)"
+observed = "6.42e-07 (L4, L40S), 6.66e-07 (RTX PRO 4500); single 1.29e-06 and 8.61e-06 on the L4 and the RTX PRO 4500, reported"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-argon-readback"
+claim = "the recipe's MDAnalysis read-back"
+kind = "identity"
+bound = "1,728 atoms, 100 frames, OpenMM's box, 3.820 A spacing"
+observed = "1728, 100, 45.840 A, 3.820 A on all three cards"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-platform-cuda"
+claim = "the context's platform is `CUDA`"
+kind = "offload"
+bound = "context.getPlatform().getName() == CUDA"
+observed = "CUDA, DeviceName NVIDIA L4 / NVIDIA L40S / NVIDIA RTX PRO 4500 Blackwell Server Edition, Precision mixed"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-sp-cuda-vs-cpu"
+claim = "CUDA (mixed) vs the CPU platform, JAC's potential at the restart geometry, < 1e-5"
+kind = "band"
+bound = "< 1e-5 rel, the same binary on one box"
+observed = "7.022e-07 (L4), 7.025e-07 (L40S), 7.513e-07 (RTX PRO 4500)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-sp-control"
+claim = "CUDA at `ewaldErrorTolerance` 5e-3 instead of 5e-4 must move the energy past 1e-5"
+kind = "band"
+bound = "> 1e-5"
+observed = "1.876e-04"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-xcode-bonded"
+claim = "OpenMM's Reference platform against Amber's `pmemd.MPI` on the same bytes, < 1e-6 (the plan's bound)"
+kind = "cross-code"
+bound = "< 1e-6 rel per bonded term"
+observed = "JAC bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-factorix-loads"
+claim = "OpenMM refuses the suite's topology"
+kind = "sentinel"
+bound = "a Context builds from FactorIX.prmtop"
+observed = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 torsions with periodicity -3 or -1"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-factorix-abs-repair"
+claim = "But the cross-code check fails"
+kind = "cross-code"
+bound = "OpenMM's torsion energy with |n| == pmemd.MPI's DIHED, < 1e-6 rel"
+observed = "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-window"
+claim = "≥ 60 s window"
+kind = "sentinel"
+bound = ">= 60 samples, 0 NVML errors, >= 60 s"
+observed = "every GPU run; the shortest 75 samples over 74.6 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-temperature"
+claim = "280–330 K at the last step (a path band)"
+kind = "band"
+bound = "280-330 K"
+observed = "293.86-296.68 K on JAC, the CPU leg 295.79 K"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2-same-work"
+claim = "JAC runs 550,000 steps (2.2 ns) on every card."
+kind = "sentinel"
+bound = "550,000 steps on every card row; 240,000 per job in every MPS rung and on the CPU leg"
+observed = "550000 on the L4, the L40S and the RTX PRO 4500; all N of N jobs at 240000, and the CPU leg at 240000"
+outcome = "pass"
+across_chips = "n/a"
+
+[[upstream]]
+ref = "spawn#1758"
+role = "cited"
+note = "task run GPU containers lose the GPU; every B2 task is the host-command fallback that runs docker run --privileged --gpus all itself"
+
+[[trap]]
+id = "openmm-amber-negative-torsion-periodicity"
+scope = "tool"
+symptom = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive (AmberPrmtopFile on the Amber20 suite's FactorIX.prmtop, at Context creation, every platform)"
+blames = "the force, as if the periodicity were a user input"
+cause = "FactorIX.prmtop carries 1,555 torsions with periodicity -3 or -1; pmemd reads the file, OpenMM refuses it, and giving each its absolute value is not Amber's reading (OpenMM's torsion energy 3393.0193 vs pmemd's DIHED 11202.7843 kcal/mol)"
+fix = "none found: FactorIX is not an OpenMM size; a topology OpenMM and Amber read alike is the un-deferral condition"

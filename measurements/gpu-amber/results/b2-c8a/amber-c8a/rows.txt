@@ -1,0 +1,2 @@
+c8a-S size=S nstlim=190000 N=1 ns_day=85.56 wall_s=767.9 avg_cores=15.99 rc=0 T=295.44 
+c8a-M size=M nstlim=60000 N=1 ns_day=19.33 wall_s=1073.4 avg_cores=15.99 rc=0 T=301.50 

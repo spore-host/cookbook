@@ -1,0 +1,39 @@
+{
+ "system": "FactorIX",
+ "steps": 70000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA L4",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 90906,
+ "n_constraints": 87891,
+ "setup_s": 2.0429054999999607,
+ "wall_s": 79.62055522600008,
+ "ns_per_day": 303.84113664281637,
+ "etot_start_kj": -959355.8843734848,
+ "etot_end_kj": -959084.1732675915,
+ "drift_rel": 0.0002832224311322099,
+ "temperature_end_k": 299.7914527067192,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "zero_periodicity_torsions": {
+  "n": 1555,
+  "n_negative": 1555,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [
+   -3,
+   -1
+  ],
+  "max_abs_k_kj": 14.644
+ }
+}

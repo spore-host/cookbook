@@ -1,0 +1,2 @@
+rtx4500-S size=S nstlim=550000 N=1 ns_day=1294.68 wall_s=156.1 avg_cores=0.98 rc=0 T=295.60 plateau=82.0 mean=76.2 hbm_peak_mib=409 n=157 active=147
+rtx4500-M size=M nstlim=200000 N=1 ns_day=532.77 wall_s=130.8 avg_cores=1.00 rc=0 T=301.74 plateau=88.0 mean=86.8 hbm_peak_mib=615 n=131 active=130

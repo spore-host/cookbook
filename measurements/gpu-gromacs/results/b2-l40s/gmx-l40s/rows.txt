@@ -1,0 +1,2 @@
+l40s-S size=S steps=1250000 N=1 ntomp=8 ns_day=1417.639 wall_s=159.3 avg_cores=7.72 rc=0 plateau=83.0 mean=79.0 hbm_peak_mib=461 n=160 active=156
+l40s-M size=M steps=400000 N=1 ntomp=8 ns_day=181.019 wall_s=402.8 avg_cores=7.64 rc=0 plateau=45.0 mean=43.3 hbm_peak_mib=495 n=403 active=397

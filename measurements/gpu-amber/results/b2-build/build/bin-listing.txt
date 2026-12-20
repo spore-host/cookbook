@@ -1,0 +1,26 @@
+total 903444
+drwxr-xr-x. 2 root root     16384 Dec 20 02:56 .
+drwxr-xr-x. 8 root root     16384 Dec 20 02:56 ..
+lrwxrwxrwx. 1 root root        41 Dec 20 02:56 amber.python -> /amber/pmemd26/PYTHON_EXECUTABLE-NOTFOUND
+-rwxr-xr-x. 1 root root     25824 Dec 20 02:36 elsize
+-rwxr-xr-x. 1 root root     43264 Dec 20 02:37 gwh
+-rwxr-xr-x. 1 root root      7962 Dec 20 02:36 nc-config
+-rwxr-xr-x. 1 root root     50936 Dec 20 02:37 nccopy
+-rwxr-xr-x. 1 root root     93776 Dec 20 02:37 ncdump
+-rwxr-xr-x. 1 root root    264824 Dec 20 02:37 ncgen
+-rwxr-xr-x. 1 root root    112312 Dec 20 02:37 ncgen3
+-rwxr-xr-x. 1 root root      3449 Feb 22  2026 nf-config
+-rwxr-xr-x. 1 root root    597216 Dec 20 02:36 pcmresp
+-rwxr-xr-x. 1 root root   4188320 Dec 20 02:39 pmemd
+-rwxr-xr-x. 1 root root   5214912 Dec 20 02:40 pmemd.MPI
+lrwxrwxrwx. 1 root root        34 Dec 20 02:56 pmemd.cuda -> /amber/pmemd26/bin/pmemd.cuda_SPFP
+lrwxrwxrwx. 1 root root        38 Dec 20 02:56 pmemd.cuda.MPI -> /amber/pmemd26/bin/pmemd.cuda_SPFP.MPI
+-rwxr-xr-x. 1 root root 222569264 Dec 20 02:56 pmemd.cuda_DPFP
+-rwxr-xr-x. 1 root root 223708104 Dec 20 02:54 pmemd.cuda_DPFP.MPI
+-rwxr-xr-x. 1 root root 230296424 Dec 20 02:48 pmemd.cuda_SPFP
+-rwxr-xr-x. 1 root root 231427008 Dec 20 02:48 pmemd.cuda_SPFP.MPI
+-rwxr-xr-x. 1 root root   4291888 Dec 20 02:39 pmemd.decomp
+-rwxr-xr-x. 1 root root     97648 Dec 20 02:36 resp
+-rwxr-xr-x. 1 root root      1771 Feb 22  2026 sgldinfo.sh
+-rwxr-xr-x. 1 root root      2375 Feb 22  2026 sgldwt.sh
+-rwxr-xr-x. 1 root root    316240 Dec 20 02:36 tinker_to_amber

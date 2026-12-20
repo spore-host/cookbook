@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-openmm-b2-c8a-20261219220820",
+  "run_id": "bf763ecb-0718-4822-8427-d4f303693299",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T06:08:38Z",
+  "ended_at": "2026-12-20T06:36:49Z",
+  "cost_estimate": 0.404976,
+  "instance_type": "c8a.4xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-openmm-b2-c8a-20261219220820/command.log"],
+  "retry_class": ""
+}

@@ -3,6 +3,10 @@
 > **On an 18,310-atom TIP3P box, a 250,000-step run held 91% GPU utilisation on an L4 (544.62
 > ns/day) and 88% on an L40S (768.51), using 386 MB of 23,034 and 653 MB of 46,068.** The first
 > run on a fresh instance spends 36 s before the GPU does anything. The second starts in 1 s.
+>
+> **December (B2, #125): Amber 26 rebuilt with MPI and CUDA passes its own CUDA test suite by its
+> own rules, runs the Amber20 suite's JAC at 891.53 ns/day on an L4 ($0.0263/ns) and 1294.68 on an
+> RTX PRO 4500 ($0.0467/ns), packs 33% more onto one L4 from a 92% plateau, and starts cold in 3 s.**
 
 Amber 26 `pmemd.cuda_SPFP`, built from Scott's licensed source in `nvidia/cuda:12.8.1-devel` and
 run natively on the Deep Learning Base OSS Nvidia Driver AMI (Amazon Linux 2023), through `spawn
@@ -65,3 +69,187 @@ artifact the firm-up run then measured (Amber's own wall is 16 s of 65.7).
 licensed source. Scripts: `amber_measure.sh` (container runs), `amber_measure_native.sh` (`g6n*`),
 `amber_firm.sh` (firm-up). Artifacts copied verbatim from
 `s3://cookbook-942542972736-us-west-2/{runs,inputs}/amber/`.
+
+## December 2026, B2 (#125): Amber 26 rebuilt with MPI and CUDA, its own test suite, then the timings
+
+**The rebuild worked first time, carries native code for every card in the plan, and passes Amber's
+own CUDA test suite by the suite's own rules.** It also settles the September cold start: the
+binary has a native `sm_89` cubin and no PTX at all, so a JIT cannot have been the 36 s.
+2026-12-20 (UTC), spawn 0.178.0, us-west-2, on-demand.
+
+### The build — [`b2-amber-build.task.json`](b2-amber-build.task.json), `results/b2-build/`
+
+A host-command task on `c7a.8xlarge` (nvcc needs no GPU), [`b2_amber_build.sh`](b2_amber_build.sh)
+and [`b2_amber_build_in.sh`](b2_amber_build_in.sh). The source is the same licensed `pmemd26`
+tarball as September (sha256 `0478ccce…`, private bucket). It is built as root in the pinned
+`nvidia/cuda:12.8.1-devel-ubuntu24.04` (`linux/amd64` `sha256:4b9ed5fa…`), because Amber 26's cmake
+requires CUDA `>= 7.5` and `< 12.9` and the 20261215 DLAMI ships only CUDA 13.2–13.5.
+
+| | |
+|---|---|
+| configuration | `-DMPI=TRUE -DCUDA=TRUE -DINSTALL_TESTS=TRUE -DPMEMD_ONLY=TRUE -DCOMPILER=GNU`, the rest as September ([`cmake-summary.txt`](results/b2-build/build/cmake-summary.txt)) |
+| toolchain | nvcc 12.8.93, gcc and gfortran 13.3.0, cmake 3.28.3, Open MPI 4.1.6 from Ubuntu 24.04 ([`toolchain.txt`](results/b2-build/build/toolchain.txt)) |
+| CPU flags | `-O3 -march=x86-64 -mtune=generic`: portable, so the tree built on Zen 4 runs on the g6 hosts' Zen 3 and on c8a ([`build-flags.txt`](results/b2-build/build/build-flags.txt)) |
+| compile | `make -j32 install`, rc 0, 1,206 s; the task's EC2 window was 1,650 s, **$0.7527** |
+| native code | `cuobjdump`: 37 cubins each for `sm_70, 75, 80, 86, 89, 90, 100, 120`, and **no PTX**, in all four CUDA binaries ([`cubins.txt`](results/b2-build/build/cubins.txt)) |
+| tree | 2.4 GB with its `test/`, 674,597,134 B tarred, sha256 `521cc71a…`, private bucket only. `libgfortran.so.5` and `libquadmath.so.0` are copied into its `lib/` |
+| runtime image | the pinned `nvidia/cuda:12.8.1-runtime-ubuntu24.04` (`sha256:828c4d87…`). `ldd` finds every library for all six binaries in it ([`runtime-check.txt`](results/b2-build/build/runtime-check.txt)). The .debs it lacks (Open MPI, tcsh, make, gawk, python3, …) were downloaded *in that image* and staged with their sha256 ([`debs.sha256`](results/b2-build/build/debs.sha256)), so every run installs them offline |
+
+Every run mounts the tree at `/amber/pmemd26`, the path it was built for, so its absolute RPATH and
+its absolute `pmemd.cuda -> /amber/pmemd26/bin/pmemd.cuda_SPFP` symlink resolve. pmemd links Amber's
+own bundled BLAS and LAPACK, not OpenBLAS.
+
+Two things went wrong, both reported:
+
+- **The offline install of the .debs needs more than one pass.** `dpkg -i *.deb` takes the files in
+  name order, so a package whose `Pre-Depends` sorts after it is refused: `gawk` (on `libmpfr6`) and
+  `python3-minimal` on the first pass, `python3` (on `python3-minimal`) on the second. The suite task
+  ran two passes and its `debs_offline_install` check **failed** on `python3` alone; the `python3`
+  binary, gawk and csh were all present, so the suite ran. The timing tasks run three passes.
+- **ambermd.org could not be reached** from the build box (`curl: (7) Failed to connect to
+  ambermd.org:443`), so the task did not re-stage the Amber20 benchmark suite. Every B2 run reads the
+  copy [openmm-mdanalysis-real](../openmm-mdanalysis-real/README.md) staged on AWS in October, by its
+  pin (`7fee3a02…`, 74,935,770 B). That copy is now the only one this project can reach.
+
+### Amber's own CUDA test suite on an L4 — [`b2-suite.task.json`](b2-suite.task.json), `results/b2-suite/`
+
+Run the way the tree ships it ([`b2_amber_suite.sh`](b2_amber_suite.sh)): from `$AMBERHOME/test`,
+`test_amber_cuda_serial.sh <PREC_MODEL>` with `PMEMDHOME` set, which runs `make -k test.cuda.serial2`.
+Each of the 230 `Run.*` scripts under `test/cuda` diffs its output against a saved `GPU_<PREC>` file
+with `dacdif`, at that test's own tolerance, and the runner counts the passes, the "possible FAILURE"
+lines and the program errors. **The bound is the runner's own pass rule**, read from the script:
+DPFP, which it calls the testing mode, passes only if every failure is one the tests mark as ignorable
+and nothing errors. SPFP passes if failures do not outnumber passes and nothing errors, because, the
+runner says, SPFP is more sensitive (it quotes about 230 passes and 90 failures as typical on sm7).
+
+| precision | comparisons passed | possible FAILURE (ignorable) | program errors | the runner's rule | wall |
+|---|---|---|---|---|---|
+| **DPFP** | 325 | 8 (8) | 0 | **pass** | 323.0 s |
+| **SPFP** | 199 | 134 (14) | 0 | **pass** | 235.5 s |
+
+`g6.2xlarge`, us-west-2c, driver 620.70.10. The logs and diffs are licensed output and stay in the
+private bucket. [`suite-SPFP-outcomes.txt`](results/b2-suite/amber-suite/suite-SPFP-outcomes.txt)
+lists every comparison by name.
+
+**The 120 SPFP failures that are not ignorable are all in features the timed runs do not use**, so
+the Amber timing rows go ahead: thermodynamic integration (`gti` and its lambda tests, about 85 of them), virtual sites (14),
+GaMD and aMD, TIP4P-Ew and TIP5P water under NPT, the middle-scheme integrator, Generalized Born,
+NMR restraints on GB, constant pH and redox, and one CHARMM minimisation. The timed runs are PME, NVE,
+TIP3P, SHAKE and the default integrator, and the suite's tests of exactly that pass in SPFP:
+`jac/Run.jac`, every `dhfr/Run.dhfr*` variant, and the 4,096-water PME boxes, NVE included. DPFP
+passes everything it does not mark ignorable.
+
+### The first Amber run on an L4 — [`b2-l4.task.json`](b2-l4.task.json), `results/b2-l4/amber-l4/`
+
+[`b2_amber.sh`](b2_amber.sh), in the pinned runtime image, on `g6.2xlarge` (us-west-2a). Workload:
+the suite's JAC (DHFR, 23,558 atoms, the S size) and FactorIX (90,906 atoms, M), each by its own
+`mdin.GPU` (NVE, 4 fs on the suite's hydrogen-mass-repartitioned topologies, SHAKE, 9 Å, PME) with
+three edits: `nstlim` for the window, `ntwx=0`, and `ntwr=nstlim`. The I/O guard is asserted on every
+run: exactly one restart file, no trajectory. JAC runs 550,000 steps (2.2 ns) and FactorIX 200,000
+(0.8 ns), the same on every card, sized for ≥ 60 s on the fastest one.
+
+| run | ns/day | plateau | HBM peak | window | mean T |
+|---|---|---|---|---|---|
+| JAC, 550,000 steps | **891.53** | 92% | 326 MiB | 213.8 s | 295.49 K |
+| FactorIX, 200,000 steps | **282.54** | 96% | 532 MiB | 245.7 s | 301.44 K |
+| FactorIX, 60,000 steps (the CPU leg's comparator) | 281.08 | 96% | 532 MiB | 74.7 s | 301.35 K |
+
+Every check held: NSTEP reached, one restart and no trajectory, `CUDA Capable Devices Detected: 1`
+and `CUDA Device Name: NVIDIA L4` in each mdout, the 280–330 K band (a path band), and the window.
+
+**The 36-second cold start does not reproduce.** The task's first CUDA process was a 10,000-step JAC
+run. It reached the GPU in 3 s against 1 s for the next run, and 1 s with `CUDA_CACHE_DISABLE=1`.
+Amber's own wall times were 7, 4 and 4 s. With native cubins and no PTX, a JIT could not have been
+the 36 s, and this route reads the tree from tmpfs and the CUDA libraries from a freshly pulled image
+(2.8 GB read in 0.59 s), which takes away the lazily restored DLAMI root disk that September read them
+from. Which of the two was the cause is still not separated; what is measured is that this route does
+not pay it.
+
+### MPS on the L4: Amber gains 33% at N = 3, from a 92% plateau
+
+Per-job `nstlim` 190,000, sized from the solo rate to about 70 s, one CPU core per job:
+
+| N | per-job ns/day | aggregate ns/day | plateau | HBM peak |
+|---|---|---|---|---|
+| 1 | 874.80 | 874.80 | 92% | 356 MiB |
+| 2 | 544.74, 544.17 | 1088.91 | 100% | 677 MiB |
+| 3 | 392.76, 383.76, 383.00 | **1159.52** | 100% | 998 MiB |
+| 4 | 289.00 to 289.52 | 1157.14 | 100% | 1,318 MiB |
+
+The plan's prediction was little gain from a 91% plateau. **It is wrong:** a second job adds 24.5%, a
+third 6.5% more, and the fourth nothing. `utilization.gpu` is the fraction of time a kernel is
+running, not the fraction of the card in use, so a 92% plateau is not saturation. The MPS server
+started and served every job (`NEW CLIENT` once per job in each `control.log`).
+
+### The GPU-reproduces-CPU fixed point: single points on the same bytes — `*/sp-terms.txt`
+
+The single point is [openmm-mdanalysis-real](../openmm-mdanalysis-real/README.md)'s `sp.in` (one-step
+minimisation of the restart geometry, `ntc=1, ntf=2`, 9 Å, `vdwmeth=0`), on `pmemd.cuda_SPFP`,
+`pmemd.cuda_DPFP` and `pmemd.MPI` from the same tree, on the same box. The plan's bounds:
+SPFP vs CPU < 1e-5, DPFP vs CPU < 1e-8, on the sum of the printed terms.
+
+**The first try compared two methods.** At each binary's defaults, JAC agrees (SPFP 1.020e-06; DPFP
+**0** — every printed digit), but FactorIX's DPFP **failed**, 3.902e-07 from the CPU. Its cause is in
+the mdouts: pmemd.cuda chose a 144×84×80 PME grid where pmemd.MPI chose 144×90×80, and the whole
+difference is in `EEL`. Pinning one grid needed two more L4 runs, because the two builds accept
+different grids: pmemd.cuda refuses 90 (`nfft2 must be a multiple of 4 with prime factors of only
+2,3,5,7`) and pmemd.MPI dies **with no message** on 84, which has a factor of 7
+(`results/b2-l4sp/`, `results/b2-l4sp2/`). 144×96×80 suits both, and the RTX PRO 4500 task ran it:
+
+| system | SPFP vs pmemd.MPI | DPFP vs pmemd.MPI | where |
+|---|---|---|---|
+| JAC (64³ on all three) | 1.020e-06 | 0 | L4, RTX PRO 4500 |
+| FactorIX at the builds' own grids | 1.793e-06 | **FAIL: 3.902e-07** (a grid difference) | L4 |
+| FactorIX, 144×96×80 pinned | **1.403e-06** | **0** | RTX PRO 4500 |
+
+The grid-matched FactorIX point was not re-run on the L4, so the L4's DPFP check stays failed with its
+cause shown. **SPFP gives the same single point on both cards**, in every printed digit of every term,
+for JAC and for FactorIX at the default grid, as SPFP's fixed-point accumulation is meant to make it
+(an integer sum does not depend on the order the card adds it in). pmemd.cuda prints `WARNING: pmemd cuda supports order = 4 only, set order = 4` for an
+`order=5` input and runs at 4, so the order-5 point is CPU-only.
+
+**The controls.** Two pre-registered controls **failed to exceed** the 1e-5 bound, which shows PME is
+accurate, not that the bound sees nothing: interpolation order 4 → 5 moved the CPU's EPtot by
+5.429e-07 (JAC) and 4.845e-07 (FactorIX), and a grid coarsened to 0.75× moved it 8.536e-06 and
+9.239e-06. A cutoff of 8 Å instead of 9, added after those, moves it 3.179e-03 and 2.908e-03, so the
+bound does detect a change of method.
+
+**Cross-code.** `pmemd.MPI` at order 5 reproduces the committed `sander` single point of
+openmm-mdanalysis-real on JAC in **every printed digit of all seven terms** (BOND 458.7319 … EEL
+−91601.9738, 1-4 EEL 6697.6910). Against OpenMM's Reference platform on the same bytes, the bonded
+terms agree within the plan's 1e-6: bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07 on JAC, and bond
+5.65e-09, angle 7.18e-09 on FactorIX. OpenMM cannot load FactorIX's torsions as Amber reads them
+([gpu-openmm](../gpu-openmm/README.md)), so there is no FactorIX torsion comparison.
+
+### The card ladder: L4, L40S, RTX PRO 4500 — `results/b2-l40s/`, `results/b2-rtx4500/`
+
+In the combined card tasks ([`b2-l40s.task.json`](../gpu-gromacs/b2-l40s.task.json),
+[`b2-rtx4500.task.json`](../gpu-gromacs/b2-rtx4500.task.json)), each a `.2xlarge`. Every check held, as
+on the L4, including the grid-pinned single points (SPFP 1.403e-06, DPFP 0 on FactorIX on both cards).
+
+| card | instance | JAC ns/day | plateau | $/ns | FactorIX ns/day | plateau | $/ns | HBM JAC / FactorIX |
+|---|---|---|---|---|---|---|---|---|
+| L4 | `g6.2xlarge` | 891.53 | 92% | **0.0263** | 282.54 | 96% | **0.0830** | 326 / 532 MiB |
+| L40S | `g6e.2xlarge` | 1163.28 | 89% | 0.0463 | **604.41** | 92% | 0.0890 | 603 / 809 MiB |
+| RTX PRO 4500 | `g7.2xlarge` | **1294.68** | 82% | 0.0467 | 532.77 | 88% | 0.1135 | 409 / 615 MiB |
+
+On JAC the bigger cards are 1.30× and 1.45× faster and 76–78% dearer per ns. On FactorIX, four times
+the atoms, the L40S is 2.14× the L4 and only 7% dearer per ns, and the RTX PRO 4500 1.89× and 37%
+dearer: the larger system closes most of the gap, and the L4 is still the cheaper nanosecond. The RTX
+PRO 6000 and the quarter-L4 `g6f` were refused in every us-west-2 zone, twice each
+([gpu-gromacs](../gpu-gromacs/README.md)).
+
+### The CPU leg: pmemd.MPI from the same tree — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
+
+`c8a.4xlarge`, 16 MPI ranks, the same runtime image, mdins and step counts as the L4's comparators
+(JAC 190,000 steps, the MPS N = 1 rung; FactorIX 60,000). The rank count Amber reports, `Running
+AMBER/MPI version on 16 MPI task`, is asserted on both runs, as are NSTEP, the I/O guard and the band.
+
+| system | c8a.4xlarge ns/day | $/ns | L4 ns/day (same steps) | $/ns | L4 multiple |
+|---|---|---|---|---|---|
+| JAC, 190,000 steps | 85.56 | 0.2419 | 874.80 | 0.0268 | **10.22×** |
+| FactorIX, 60,000 steps | 19.33 | 1.0705 | 281.08 | 0.0835 | **14.54×** |
+
+The two legs are the same version but not the same code path: pmemd.MPI computes in double precision
+and picks its own PME grid, so this is `same-version-other-build`. Its single points equal pmemd.MPI's on the GPU hosts in every printed digit, on three different CPUs
+(EPYC 7R13 under the L4, Xeon 6975P-C under the RTX PRO 4500, EPYC 9R45 here).

@@ -1,0 +1,28 @@
+{
+ "system": "JAC",
+ "steps": 240000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA L4",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 23558,
+ "n_constraints": 22290,
+ "setup_s": 0.9686021960000062,
+ "wall_s": 178.28859394300002,
+ "ns_per_day": 465.2232549801683,
+ "etot_start_kj": -244639.3520381993,
+ "etot_end_kj": -244709.56958850077,
+ "drift_rel": 0.00028702475589668686,
+ "temperature_end_k": 294.9417613742703,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4"
+}
