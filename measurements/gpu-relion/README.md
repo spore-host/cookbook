@@ -207,10 +207,14 @@ Reported (a path): 15 iterations against the depositors' 16. Both resolutions eq
 masked, 3.793783 Å unmasked), and the B-factor is −31.50038. The corrected FSC differs by at most 0.0229
 (at 2.508 Å), and the map-to-map FSC is ≥ 0.706 to Nyquist.
 
-| leg | instance | refine wall | $/hr | compute $/result | speed-up | per-refinement cost |
-|---|---|---|---|---|---|---|
-| 1×L4, 3 × 6 | `g6.4xlarge` | 234.3 s | 1.3232 | **0.0861** | 1 | 1 |
-| 4×L4, 5 × 6 | `g6.12xlarge` | **109.8 s** | 4.6016 | 0.1404 | 2.13× | 1.63× |
+| leg | instance | refine wall | billed (EC2) | $/hr | compute $/result | billed $/result | speed-up | per-refinement cost |
+|---|---|---|---|---|---|---|---|---|
+| 1×L4, 3 × 6 | `g6.4xlarge` | 234.3 s | 554 s | 1.3232 | **0.0861** | **0.2036** | 1 | 1 |
+| 4×L4, 5 × 6 | `g6.12xlarge` | **109.8 s** | 560 s | 4.6016 | 0.1404 | 0.7158 | 2.13× | 1.63× |
+
+The 4×L4 billed window holds 228 s ($0.29) of the runner's minimum-uptime hold. Its leg finished at
+252 s of uptime, and the hold exists only because lagotto relaunches a job it has not yet seen running
+([gpu-gromacs](../gpu-gromacs/README.md#the-cpu-canaries--resultsw0--all-on-c7ilarge-00297)).
 
 **Four cards buy 2.13×, not 4×, and cost 63% more per refinement.** The layouts differ by design (two
 followers on one card against one per card), so this is the shape a user would choose, not a
@@ -233,5 +237,5 @@ cards are idle in more than half the samples. Four cards spent 1.92× the energy
 ### Spend — [`billed-windows.txt`](results/billed-windows.txt)
 
 **$0.7452 of the $7 ceiling**, both CPU tasks by their EC2 windows (389 s each at $3.4486/hr).
-The ten refusals launched nothing. The watches have a ceiling of $6.25. The 1×L4 landing cost $0.2036
-(554 s at $1.3232/hr).
+The ten refusals launched nothing. **The watches spent $0.9194 of their $6.25**: 1×L4 $0.2036 (554 s
+at $1.3232/hr) and 4×L4 $0.7158 (560 s at $4.6016/hr). B3's total is $1.6646.

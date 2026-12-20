@@ -312,17 +312,20 @@ ranks = 5
 threads_per_rank = 6
 bind = "--bind-to none"
 wall_s = 109.8
+billed_s = 560
 billed_basis = "ec2"
+ec2_s = 560
 usd_hr = 4.6016
 price_source = "spawn"
 compute_usd = 0.1404
+billed_usd = 0.7158
 peak_gib = 11.13
 peak_kind = "cgroup-memory.peak"
 avg_cores = 13.33
 tmpfs_peak_gib = 2.93
 phase_s = { acquire = 6057.0, boot = 33, stage_in = 8.2, pull = 13, tool = 109.8, stage_out = 1.2, source = "results/b3-l4x4/launch-phases.txt" }
 gpu = { model = "NVIDIA L4", count = 4, mem_mib = 23034, driver = "620.70.10", cuda = "12.3", runtime = "docker-privileged", offload = ["expectation"], offload_evidence = "run.out: 'Follower f will distribute threads over devices f-1' for followers 1-4 and 24 'Thread t on follower f mapped to device d' lines = 4 followers x 6 threads over devices 0-3; Precision: BASE=double, CUDA-ACC=single", util_series = "results/b3-l4x4/l4x4/util-l4x4.csv" }
-note = "the depositors' shape, landed after 20 refusals (1 h 41 min) in us-west-2c. 2.13x faster than 1xL4 (234.3 s) at 1.63x its compute $/result; 2.42x faster than the same digest CPU-only on c8a.16xlarge at 0.55x its compute $/result. tach (DCGM 4.8, the whole container, 140.4 s, 4 GPUs): sm_active mean 0.087-0.088 per card (0.198-0.203 over busy samples), sm_occupancy 0.022, dram_active 0.011, fp32_active 0.007-0.008, tensor_active 0.000; busy_fraction 0.42-0.43; fb_used peak 21,480 MiB per card; sample_coverage 1, no gaps; 22,870 J (counter, 4 cards), so $0.1795 and 22,870 J per refinement; verdict underutilized (starved, idle in 58% of samples)"
+note = "the depositors' shape, landed after 20 refusals (1 h 41 min) in us-west-2c. 2.13x faster than 1xL4 (234.3 s) at 1.63x its compute $/result; 2.42x faster than the same digest CPU-only on c8a.16xlarge at 0.55x its compute $/result. tach (DCGM 4.8, the whole container, 140.4 s, 4 GPUs): sm_active mean 0.087-0.088 per card (0.198-0.203 over busy samples), sm_occupancy 0.022, dram_active 0.011, fp32_active 0.007-0.008, tensor_active 0.000; busy_fraction 0.42-0.43; fb_used peak 21,480 MiB per card; sample_coverage 1, no gaps; 22,870 J (counter, 4 cards), so $0.1795 and 22,870 J per refinement; verdict underutilized (starved, idle in 58% of samples). The billed window holds 228 s of the runner's minimum-uptime hold ($0.29)"
 
 # checks: the README's same-digest CPU-only table (relion-real's check.py, unchanged), then the reported path rows
 [[check]]

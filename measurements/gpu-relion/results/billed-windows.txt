@@ -9,3 +9,5 @@ gpu-relion-b3-c8a-20261220081021	i-06b857338e577f493	3.4486	2026-12-20T08:10:42Z
 # The window includes the runner's hold to 480 s of uptime (gpu-gromacs/watch_run.sh) and spored's terminate tick.
 # leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
 b3-l4x1	w-52a44148	g6.4xlarge	i-0a7d4779584a2f671	us-west-2c	1.323200	2026-12-20T20:18:10Z	2026-12-20T20:27:24Z	554	0.2036
+b3-l4x4	w-55342c10	g6.12xlarge	i-0dd8a1962db48abef	us-west-2c	4.601600	2026-12-20T21:58:23Z	2026-12-20T22:07:43Z	560	0.7158
+# watch legs total: $0.9194 (b3-l4x1 0.2036 + b3-l4x4 0.7158) of the $6.25 ceiling; with the CPU tasks, B3 has spent $1.6646
