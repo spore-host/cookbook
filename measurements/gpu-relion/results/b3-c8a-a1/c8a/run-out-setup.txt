@@ -1,0 +1,3 @@
+Precision: BASE=double, CUDA-ACC=single 
+ + Number of MPI processes                 = 9
+ + Number of threads per MPI process       = 8

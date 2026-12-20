@@ -1,0 +1,392 @@
+# measurements/gpu-relion/record.toml -- B3 (#125), schema 2. relion-real's Refine3D/job019 in NGC's RELION
+# image (5.0.0 tag, which reports 5.0-beta-3-commit-6331fe). Only the same-digest CPU leg ran; both GPU legs
+# are dated no-capacity rows. UTC dates. Prices are the on-demand rates spawn printed at launch; billed is the
+# spawn window, as in relion-real (results/billed-windows.txt). No gpu table: nothing ran on a GPU.
+schema = 2
+result_unit = "one complete gold-standard 3D auto-refinement (RELION 5.0 tutorial Refine3D/job019, 4,452 particles) run to convergence and post-processed"
+
+[workload]
+size = { particles = 4452, box = 256 }
+note = "relion-real's Refine3D/job019, its staged inputs read in place: D2 beta-galactosidase at 1.2445 A/px, auto-refinement to convergence, then relion_postprocess with the depositors' mask and MTF"
+
+[timing]
+wall = "relion_refine_mpi, date +%s.%N around mpirun (refine_wall_s)"
+billed_basis = "spawn-task"
+
+[[not_swept]]
+axis = "gpu_count"
+reason = "1×L4 (g6.4xlarge) and 4×L4 (g6.12xlarge) were refused in every us-west-2 zone on 2026-12-20, so there is no 1×L4-against-4×L4 scaling here"
+
+[[not_swept]]
+axis = "accelerator"
+reason = "no GPU leg was placed, so the same-digest CPU leg has no GPU row to pair with"
+
+[[dataset]]
+id = "MRC-LMB relion50_tutorial_precalculated_results.tar.gz (11,326,844,944 B, 2023-10-26; 24-movie subset of EMPIAR-10204), relion-real's staged prefix"
+tier = "versioned-release"
+pins = "../relion-real/inputs.sha256"
+note = "the 40 files relion-real extracted and pinned, re-checked in-task; also holds the depositors' own output for this job, the reference"
+
+[[run]]
+id = "b3-c8a"
+attempt = "a2"
+instance = "c8a.16xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+build = "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm86 build run CPU-only: entrypoint nventry bypassed, binary 693c9b4e..."
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+results = "results/b3-c8a/"
+host = "results/b3-c8a/host.txt"
+workers = 72
+ranks = 9
+threads_per_rank = 8
+bind = "--bind-to none"
+wall_s = 266.0
+billed_s = 340
+ec2_s = 389
+usd_hr = 3.4486
+price_source = "spawn"
+compute_usd = 0.2548
+billed_usd = 0.3257
+peak_gib = 20.24
+peak_kind = "cgroup-memory.peak"
+avg_cores = 47.36
+tmpfs_peak_gib = 2.79
+phase_s = { boot = 16, stage_in = 3.2, docker = 39, pull = 7, tool = 266.0, stage_out = 0.5, source = "results/b3-c8a/command-phases.txt" }
+note = "the same NGC digest as the GPU legs, no --gpu; relion-real's 9 x 8 AMD layout. 1.44x faster than relion-real's bioconda 5.1.0 c8a row (384 s), 15 iterations against 16: other version, other build"
+
+[[run]]
+id = "b3-c8a-a1"
+attempt = "a1"
+purpose = "diagnostic"
+instance = "c8a.16xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+build = "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm86 build run CPU-only: entrypoint nventry bypassed, binary 693c9b4e..."
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+results = "results/b3-c8a-a1/"
+host = "results/b3-c8a-a1/host.txt"
+workers = 72
+ranks = 9
+threads_per_rank = 8
+bind = "--bind-to none"
+wall_s = 259.2
+billed_s = 338
+ec2_s = 389
+usd_hr = 3.4486
+price_source = "spawn"
+billed_usd = 0.3238
+variant = "first canary: the host could not write its smoke check (Permission denied on a root-created /tmp/out/c8a)"
+note = "the refinement completed (14 iterations, 3.153109 A, B -31.08073) but relion-real's check.py never ran, so nothing here is a verdict; kept as the run-to-run evidence (run_data.star 38e0530a... against a2's 2357617e...)"
+
+[[run]]
+id = "b3-nocap-01-l4x1"
+attempt = "nc01"
+instance = "g6.4xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "1xL4, 3 ranks x 6 threads, --gpu 0:0; AZ unpinned"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:17:02Z: InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b3-nocap-02-l4x1-2a"
+attempt = "nc02"
+instance = "g6.4xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "1xL4, 3 ranks x 6 threads, --gpu 0:0; AZ us-west-2a"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:17:14Z: InsufficientInstanceCapacity in us-west-2a, naming us-west-2b, us-west-2c, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-03-l4x1-2b"
+attempt = "nc03"
+instance = "g6.4xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "1xL4, 3 ranks x 6 threads, --gpu 0:0; AZ us-west-2b"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:17:25Z: InsufficientInstanceCapacity in us-west-2b, naming us-west-2a, us-west-2c, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-04-l4x1-2c"
+attempt = "nc04"
+instance = "g6.4xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "1xL4, 3 ranks x 6 threads, --gpu 0:0; AZ us-west-2c"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:17:34Z: InsufficientInstanceCapacity in us-west-2c, naming us-west-2a, us-west-2b, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-05-l4x1-2d"
+attempt = "nc05"
+instance = "g6.4xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "1xL4, 3 ranks x 6 threads, --gpu 0:0; AZ us-west-2d"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:17:44Z: InsufficientInstanceCapacity in us-west-2d, naming us-west-2a, us-west-2b, us-west-2c as available"
+
+[[run]]
+id = "b3-nocap-06-l4x4"
+attempt = "nc06"
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ unpinned"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:18:21Z: InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b3-nocap-07-l4x4-2a"
+attempt = "nc07"
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2a"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:18:31Z: InsufficientInstanceCapacity in us-west-2a, naming us-west-2b, us-west-2c, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-08-l4x4-2b"
+attempt = "nc08"
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2b"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:18:40Z: InsufficientInstanceCapacity in us-west-2b, naming us-west-2a, us-west-2c, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-09-l4x4-2c"
+attempt = "nc09"
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2c"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:18:50Z: InsufficientInstanceCapacity in us-west-2c, naming us-west-2a, us-west-2b, us-west-2d as available"
+
+[[run]]
+id = "b3-nocap-10-l4x4-2d"
+attempt = "nc10"
+instance = "g6.12xlarge"
+image = "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+variant = "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2d"
+results = "results/b3-no-capacity.txt"
+note = "refused at 2026-12-20T08:19:01Z: InsufficientInstanceCapacity in us-west-2d, naming us-west-2a, us-west-2b, us-west-2c as available"
+
+# checks: the README's same-digest CPU-only table (relion-real's check.py, unchanged), then the reported path rows
+[[check]]
+id = "b3-mpi-layout"
+claim = "MPI layout, from RELION's own `run.out`"
+kind = "rank-count"
+bound = "exactly the ranks × threads launched"
+observed = "9 × 8"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-converged"
+claim = "converged, and RELION marked the job successful"
+kind = "sentinel"
+bound = "`Refinement has converged, stopping now` + `RELION_JOB_EXIT_SUCCESS`"
+observed = "both"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-particles-conserved"
+claim = "every particle in, every particle out"
+kind = "conservation"
+bound = "4,452 = 4,452, same image names"
+observed = "4,452"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-halfset-split"
+claim = "**half-set split equals the depositors', particle for particle**"
+kind = "reference"
+bound = "4,452 of 4,452, seed 1697716706"
+observed = "4,452 (2,220 / 2,232)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-postprocess-control"
+claim = "**control: their half-maps through this build's `relion_postprocess`**"
+kind = "reference"
+bound = "129 shells × 8 columns, max|diff| ≤ 1e-6; resolution and B-factor equal"
+observed = "0.000e+00, 3.153109 Å, −31.39202"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-our-resolution"
+claim = "our map, post-processed the same way"
+kind = "band"
+bound = "> Nyquist (2.489 Å) and ≤ 4.0 Å"
+observed = "3.153109 Å"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-cpu-only"
+claim = "a CPU-only run of the CUDA build"
+kind = "sentinel"
+bound = "no `/dev/nvidia0` in the container; no device-mapping line in `run.out`"
+observed = "none; 0"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-inputs-pinned"
+claim = "the staged inputs"
+kind = "pin"
+bound = "relion-real's 40 pins"
+observed = "40 of 40"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-smoke-check-ran"
+claim = "The first canary's smoke check never ran"
+kind = "sentinel"
+bound = "check.txt and smoke-check.txt written in-task"
+observed = "Permission denied on both; the task still reported state: completed, exit_code: 0"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b3-run-to-run"
+claim = "Run to run, the NGC build's 9 × 8 refinement is a path"
+kind = "reported"
+observed = "14 iterations against 15, auto B-factor −31.08073 against −32.17095, run_data.star 38e0530a… and 2357617e…; both 3.153109 Å"
+outcome = "reported"
+across_chips = "path"
+across_chips_evidence = "two runs of one binary on one instance type and zone; relion-real's bioconda x86 build at 9 × 8 reproduced byte for byte"
+
+[[check]]
+id = "b3-fsc-vs-depositors"
+claim = "corrected gold-standard FSC against theirs"
+kind = "reported"
+observed = "max|diff| 0.0277, at 2.508 Å; map-to-map FSC against their final map ≥ 0.681 to Nyquist"
+outcome = "reported"
+
+[[check]]
+id = "b3-nventry-cpu"
+claim = "The entrypoint refuses a box without a GPU, and the error blames GPU passthrough"
+kind = "reported"
+observed = "nvml init failed: NVML Not Initialized; Please double check that GPU passthrough is enabled"
+outcome = "reported"
+
+[[cross_code]]
+with = "published:relion50_tutorial_precalculated_results-Refine3D-job019"
+same_bytes = true
+metric = "half-set split particle for particle; their half-maps through this build's relion_postprocess vs their PostProcess FSC table, resolution and B-factor"
+tolerance_basis = "the split is drawn from the recorded seed before any floating point, and post-processing is deterministic arithmetic over fixed maps, so 1e-6 on the FSC table is a format-level bound (relion-real's)"
+check = "b3-postprocess-control"
+
+[[trap]]
+id = "ngc-nventry-refuses-cpu-only"
+scope = "image"
+symptom = "level=fatal msg=\"Please double check that GPU passthrough is enabled: `--nv` (Singularity), `--gpus all` (Docker)\" (after: Failed to verify GPU driver: ... nvml init failed: NVML Not Initialized)"
+blames = "GPU passthrough, as if the run needed a GPU"
+cause = "the NGC image's entrypoint, nventry -build=gpu_native, picks a per-sm build from the GPU it finds and exits when NVML has no driver to read; the binaries themselves run CPU-only without libcuda"
+fix = "docker run --entrypoint /usr/bin/env, with /usr/local/relion/sm86/bin first on PATH and /usr/local/relion/sm86/lib first on LD_LIBRARY_PATH"
+
+[[trap]]
+id = "ngc-relion-500-tag-is-beta3"
+scope = "image"
+symptom = "nvcr.io/hpc/relion:5.0.0's run.out prints RELION version: 5.0-beta-3-commit-6331fe"
+blames = "nothing: the tag reads as the 5.0 release"
+cause = "NGC's 5.0.0 tag carries a 5.0 beta build, neither the release nor the depositors' 5.0-alpha-2-commit-f424a5"
+fix = "read the version from run.out, never from the tag; treat it as other-version against both the depositors and bioconda's 5.1.0"
+
+[[trap]]
+id = "root-container-host-check-eacces-false-green"
+scope = "method"
+symptom = "Permission denied on /tmp/out/<tag>/check.txt and smoke-check.txt, and the task reports state: completed, exit_code: 0"
+cause = "the container ran as root and created the shared output dir, so the host user could not write into it; the template's last line, ! grep -qh '^status: FAIL' over a glob that matched nothing, exits 0"
+fix = "sudo chown -R the output dir to the host user after the container exits, and pass only on grep -qx 'status: OK' of the leg's own smoke check"
+cost = "$0.3726: a completed refinement whose checks never ran"
+
+[[upstream]]
+ref = "spawn#1758"
+role = "workaround"
+note = "task run GPU containers lose the GPU at a systemd reload; every B3 task is the host-command template that runs docker run --privileged itself"
+
+[[upstream]]
+ref = "spawn#1757"
+role = "cited"
+note = "task run has no zone fallback, so the one pass over the zones is done by hand"

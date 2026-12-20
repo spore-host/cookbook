@@ -1,0 +1,2 @@
+level=error msg="Failed to verify GPU driver: Failed to detect host CUDA driver version: nvml init failed: NVML Not Initialized, unable to determine error!"
+level=fatal msg="Please double check that GPU passthrough is enabled: `--nv` (Singularity), `--gpus all` (Docker)"

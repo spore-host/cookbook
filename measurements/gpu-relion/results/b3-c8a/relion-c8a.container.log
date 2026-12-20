@@ -1,0 +1,11 @@
+b3_relion start 2026-12-20T08:11:44Z tag=c8a mode=cpu np=9 nt=8 gpu='' build='/usr/local/relion/sm86'
+refine start 2026-12-20T08:11:46Z
+refine end 2026-12-20T08:16:12Z rc=0
+refine_exit	0
+refine_wall_s	266.0
+avg_cores	47.36
+peak_mem_current_gib	18.43
+tmpfs_peak_gib	2.79
+cgroup_peak_gib	20.24
+ Auto-refine: Iteration= 15
+b3_relion end 2026-12-20T08:16:22Z

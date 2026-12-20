@@ -1,0 +1,10 @@
+refine_exit	0
+refine_wall_s	266.0
+avg_cores	47.36
+peak_mem_current_gib	18.43
+tmpfs_peak_gib	2.79
+cgroup_peak_gib	20.24
+ Auto-refine: Iteration= 15
+postprocess_ours_exit	0
+postprocess_control_exit	0
+cross_fsc_exit	0

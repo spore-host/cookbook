@@ -13,7 +13,7 @@ last_verified: 2026-12-19
 
 `relion_postprocess` turns two unfiltered half-maps and a solvent mask from a real RELION 5 refinement into a sharpened map plus a resolution estimate — and reproduces, value for value, the output the depositors themselves got.
 
-> **What this covers.** `relion_postprocess`: masked gold-standard FSC, phase randomization, Rosenthal–Henderson weighting, automatic B-factor sharpening. The recipe itself does not refine; a complete CPU 3D auto-refinement is [measured](../../measurements/relion-real/README.md) below — but refinement and classification are where cryo-EM's compute goes, and GPU is their normal platform (Round Two).
+> **What this covers.** `relion_postprocess`: masked gold-standard FSC, phase randomization, Rosenthal–Henderson weighting, automatic B-factor sharpening. The recipe itself does not refine; a complete CPU 3D auto-refinement is [measured](../../measurements/relion-real/README.md) below — but refinement and classification are where cryo-EM's compute goes, and GPU is their normal platform: the [GPU round](../../measurements/gpu-relion/README.md) has so far run only its same-binary CPU leg, because no L4 box could be placed.
 
 ## Run it
 
@@ -45,7 +45,7 @@ Deterministic (FFTs, a shell-wise correlation, a straight-line fit — no sampli
 | Intel | `c8i.16xlarge` | 648 s | 2.9987 | 0.611 |
 | AMD | `c8a.16xlarge` | 384 s | 3.4486 | 0.450 |
 
-**On CPU, take Graviton4: 36% cheaper billed than Intel and 13% than AMD**, though AMD is 1.16× faster; all three reach the depositors' own 3.153 Å. Leave `--cpu` off: the x86 build's vectorised kernels were *slower* (751 s), and the arm64 build has none. It is a path: with a fixed `--random_seed`, Intel and AMD at 9 × 8 and Graviton4 at 3 ranks × 1 thread reproduce byte for byte (and match each other), but Graviton4 at 9 ranks did not — check two runs' `run_data.star` before relying on reproducibility.
+**On CPU, take Graviton4: 36% cheaper billed than Intel and 13% than AMD**, though AMD is 1.16× faster; all three reach the depositors' own 3.153 Å. Leave `--cpu` off: the x86 build's vectorised kernels were *slower* (751 s), and the arm64 build has none. It is a path: with a fixed `--random_seed`, Intel and AMD at 9 × 8 and Graviton4 at 3 ranks × 1 thread reproduce byte for byte (and match each other), but Graviton4 at 9 ranks did not — check two runs' `run_data.star` before relying on reproducibility. NGC's CUDA image (`5.0.0`, which reports 5.0-beta-3) refines CPU-only on `c8a.16xlarge` in 266 s, $0.326 billed ([measured](../../measurements/gpu-relion/README.md)). That is cheaper than any bioconda row, but it is another version and build, its arm64 entry is unmeasured, and at 9 × 8 it does not repeat from run to run. Its entrypoint refuses a box without a GPU and blames "GPU passthrough"; `--entrypoint /usr/bin/env` gets past it.
 
 ## Shape, size, cost
 

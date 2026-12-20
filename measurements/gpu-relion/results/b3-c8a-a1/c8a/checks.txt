@@ -1,0 +1,11 @@
+build_selected                       ----  /usr/local/relion/sm86 (the entrypoint bypassed), binary dir /usr/local/relion/sm86/bin
+binary_found                         PASS  relion_refine_mpi -> /usr/local/relion/sm86/bin/relion_refine_mpi (/usr/local/relion/sm86/bin/relion_refine_mpi)
+libs_resolve                         PASS  ldd relion_refine_mpi: every library found
+binary_sha256                        ----  693c9b4e29bfae46d860e70f75e98ca9f916f4e77a70d21d7bc1efc88e422860
+cuda_runtime                         ----  /usr/local/cuda-12.3/targets/x86_64-linux/lib/libcudart.so.12.3.101 (the runtime the binary loads; not the driver's ceiling)
+no_gpu_on_box                        PASS  no /dev/nvidia0 in the container (a CPU-only run of the CUDA build)
+inputs_pinned                        PASS  40 of 40 staged files match relion-real's pins
+cpu_kernels_in_build                 ----  no; used: no (relion-real's default path)
+refine_exit                          PASS  rc=0 (124 = stopped at R_TIMEOUT 960 s; 99 = never started)
+precision_line                       ----  Precision: BASE=double, CUDA-ACC=single 
+cpu_no_device_mapping                PASS  0 device-mapping lines in run.out (the CPU path names none)
