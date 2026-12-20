@@ -1,0 +1,54 @@
+x86 env twin: 280 packages installed offline in 20s
+status: FAIL: step0_gpu_vs_c1_cpu
+task: B2 step 1, GROMACS 2026.3 CUDA step-0 fixed point on the staged spc21087.tpr, GPU vs C1's CPU
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.90
+--- checks ---
+tpr_is_the_staged_one              PASS  d29eee7cc9bee43e... (want d29eee7c..., the tpr C1 read)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+cuda_runtime_used                  ----  CUDA runtime 12.90 (gmx -version); CUDA driver (as GROMACS reads it) 13.50
+step0_gpu_parsed                   PASS  GPU Epot(step 0) -178902.328125000000 (fs 0.12)  -178916.515625000000 (fs 0.16) kJ/mol
+step0_control_exceeds_bound        PASS  GPU fs 0.12 vs 0.16 |dE|/|E| 7.930e-05  must exceed 1e-5
+step0_gpu_vs_c1_cpu                FAIL  GPU -178902.328125000000 vs C1 CPU -178904.578125: |dE|/|E| 1.258e-05  want < 1e-5 (the plan's bound, unchanged)
+step0_gpu_repeat                   ----  -178902.453125000000  (6.987e-07 from the first GPU call)
+step0_cpu_this_box_16t             ----  -178904.578125000000  (0.000e+00 from C1's c8a value; same binary, same threads, other host)
+step0_cpu_this_box_8t              ----  -178904.843750000000  (1.485e-06 from 16 threads: reduction order alone)
+step0_gpu_pme_on_cpu               ----  -178902.609375000000  (1.100e-05 from C1)
+step0_gpu_tab_ewald                ----  -178902.203125000000  (1.328e-05 from C1)
+step0_gpu_ana_ewald                ----  -178902.562500000000  (1.127e-05 from C1)
+--- per-term step-0 energies, kJ/mol (gmx energy -dp) ---
+term                              gpu             gpu-repeat                  cpu16                   cpu8             gpu-pmecpu           gpu-tabewald           gpu-anaewald              gpu-fs016
+LJ_SR             148509.921875000000    148509.859375000000    148509.734375000000    148509.734375000000    148509.906250000000    148510.015625000000    148509.875000000000    148509.796875000000
+Coulomb_SR       -332544.593750000000   -332544.656250000000   -332546.656250000000   -332546.906250000000   -332544.843750000000   -332544.562500000000   -332544.781250000000   -332544.562500000000
+Coul_recip          5132.349609375000      5132.349609375000      5132.349121093750      5132.330078125000      5132.329589843750      5132.351074218750      5132.350097656250      5118.255859375000
+Potential        -178902.328125000000   -178902.453125000000   -178904.578125000000   -178904.843750000000   -178902.609375000000   -178902.203125000000   -178902.562500000000   -178916.515625000000
+C1 (c8a.4xlarge, 16 threads, the staged tpr): Potential -178904.578125
+--- md.log lines ---
+1 GPU selected for this run.
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+Initialized non-bonded Coulomb Ewald tables, spacing: 9.33e-04 size: 1073
+Using GPU 8x4 nonbonded short-range kernels
+Updating coordinates on the GPU.
+ NxN Ewald Elec. + LJ [V&F]              20.156608        2156.757    98.8
+--- gpu-tabewald
+  gmx_mpi mdrun -s spc21087.tpr -deffnm s0-gpu-tabewald -nsteps 0 -ntomp 8 -nb gpu -pme gpu -update gpu
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   ewald-geometry                 = 3d
+   wall-ewald-zfac                = 3
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+--- gpu-anaewald
+  gmx_mpi mdrun -s spc21087.tpr -deffnm s0-gpu-anaewald -nsteps 0 -ntomp 8 -nb gpu -pme gpu -update gpu
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   ewald-geometry                 = 3d
+   wall-ewald-zfac                = 3
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05

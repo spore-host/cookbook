@@ -1,0 +1,21 @@
+{
+ "system": "FactorIX",
+ "cuda_mixed": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ },
+ "cuda_double": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ },
+ "cpu": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ },
+ "reference": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ },
+ "cuda_mixed_tol5e-3": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ },
+ "cpu_tol5e-3": {
+  "error": "PeriodicTorsionForce: periodicity must be positive"
+ }
+}

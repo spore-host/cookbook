@@ -1,0 +1,54 @@
+{
+  "task_id": "gpu-amber-b2-build",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B2 (#125): a host command (no spec.container), so each pinned image runs under docker run --privileged\n# --gpus all (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n9629671a728b3586cabdf38ae31bfa859917fe3c6e45546274c537c7be7c22e9  /tmp/b2_amber_build.sh\\ne647c23d3535a3ccd1ec396ea74781e7ce1fbcf7b22e39c62e270fa5718219a1  /tmp/b2_amber_build_in.sh\\n5817ccbe0cff68fd5e0959e114b1c762b7f58584f0ed3b65def9d07a07a97b63  /tmp/b2_amber_runtime_check.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\n. /tmp/b2_amber_build.sh\nhost_end\nexit $RC_BUILD\n"
+  ],
+  "resources": {
+    "instance_type": "c7a.8xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 150
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_amber_build.sh",
+      "destination": "/tmp/b2_amber_build.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_amber_build_in.sh",
+      "destination": "/tmp/b2_amber_build_in.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_amber_runtime_check.sh",
+      "destination": "/tmp/b2_amber_runtime_check.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/amber/pmemd26.tar.bz2",
+      "destination": "/tmp/pmemd26.tar.bz2"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-amber/b2-build/"
+    },
+    {
+      "source": "/tmp/private/",
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/"
+    },
+    {
+      "source": "/tmp/stage/",
+      "destination": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "2h",
+    "on_complete": "terminate",
+    "cost_limit": 2.0
+  }
+}

@@ -1,0 +1,10 @@
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+c8a-S-completed                    PASS  rc 0 steps 320001 want 320001  ns/day 243.583  wall 228.8s avg_cores 15.87
+c8a-S-atoms                        PASS  out 21087 want 21087
+c8a-S-temperature-band             PASS  mean T 2.99978e+02 K want 280..330 (a path band)
+c8a-M-completed                    PASS  rc 0 steps 70001 want 70001  ns/day 66.672  wall 184.5s avg_cores 15.73
+c8a-M-atoms                        PASS  out 81743 want 81743
+c8a-M-temperature-band             PASS  mean T 2.99989e+02 K want 280..330 (a path band)

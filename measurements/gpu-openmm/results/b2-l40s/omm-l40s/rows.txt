@@ -1,0 +1,1 @@
+l40s-S size=S steps=550000 N=1 ns_day=1720.085 step_wall_s=110.5 wall_s=114.2 avg_cores=1.01 rc=0 T=294.01 plateau=96.0 mean=92.5 hbm_peak_mib=463 n=115 active=111

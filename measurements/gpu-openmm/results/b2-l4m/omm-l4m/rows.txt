@@ -1,0 +1,1 @@
+l4m-M size=M steps=200000 N=1 ns_day= step_wall_s= wall_s=3.1 avg_cores=1.18 rc=1 T= plateau=nan mean=0.0 hbm_peak_mib=212 n=4 active=4

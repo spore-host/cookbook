@@ -1,0 +1,7 @@
+| GPU (CUDA) Version of PMEMD in use: NVIDIA GPU IN USE.
+|                    Version 18.0.0
+| Version 18 performance extensions by:
+|   CUDA Capable Devices Detected:      1
+|                CUDA Device Name: NVIDIA L4
+|     CUDA Device Global Mem Size:  22614 MB
+| Version =    1.000 Date = 03/10/14 Time = 11:56:38

@@ -1,0 +1,1 @@
+c8a-S size=S steps=240000 N=1 ns_day=50.623 step_wall_s=1638.5 wall_s=1639.0 avg_cores=11.96 rc=0 T=295.79 

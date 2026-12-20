@@ -1,0 +1,36 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-c8a
+Command line:
+  gmx_mpi mdrun -s /tmp/spc21087.tpr -deffnm c8a-S -nsteps 320000 -ntomp 16 -nb cpu -pme cpu -update cpu -resethway
+
+Compiled SIMD is AVX2_256, but AVX_512 might be faster (see log).
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file /tmp/spc21087.tpr, VERSION 2026.3-conda_forge (single precision)
+
+Overriding nsteps with value passed on the command line: 320000 steps, 640 ps
+Changing nstlist from 10 to 50, rlist from 1 to 1.116
+
+
+Using 1 MPI process
+Using 16 OpenMP threads 
+
+starting mdrun 'water in water'
+320000 steps,    640.0 ps.
+
+step 160000: resetting all time and cycle counters
+
+Writing final coordinates.
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     1816.099      113.506     1600.0
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:      243.583        0.099        0.709           29.725 
+
+GROMACS reminds you: "Before we work on artificial intelligence why don't we do something about natural stupidity?" (Steve Polyak)
+

@@ -1,0 +1,2 @@
+l40s-S size=S nstlim=550000 N=1 ns_day=1163.28 wall_s=166.2 avg_cores=0.99 rc=0 T=295.68 plateau=89.0 mean=87.4 hbm_peak_mib=603 n=167 active=164
+l40s-M size=M nstlim=200000 N=1 ns_day=604.41 wall_s=115.4 avg_cores=1.00 rc=0 T=301.27 plateau=92.0 mean=90.3 hbm_peak_mib=809 n=116 active=114

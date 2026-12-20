@@ -1,0 +1,6 @@
+1 GPU selected for this run.
+  PP:0,PME:0
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Updating coordinates on the GPU.

@@ -1,0 +1,21 @@
+x86 env twin: 228 packages installed offline in 4s
+status: PASS
+task: B2 OpenMM 8.6.1 comp-chem twin, c8a (CPU), runs [S:240000] mps S [] argon 0 testInstallation 0 sp 1
+memory_peak_bytes: 3234177024 (container-wide)
+--- rows ---
+c8a-S size=S steps=240000 N=1 ns_day=50.623 step_wall_s=1638.5 wall_s=1639.0 avg_cores=11.96 rc=0 T=295.79 
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+c8a-S-completed                    PASS  rc 0  240000 steps  ns/day 50.623 (stepping 1638.5s; process 1639.0s)  avg_cores 11.96  energies finite True
+c8a-S-platform                     PASS  context platform CPU want CPU Threads 16
+c8a-S-atoms                        PASS  23558 want 23558
+c8a-S-temperature-band             PASS  T at the last step 295.79 K want 280..330 (a path band)
+c8a-S-nve-drift                    ----  4.898e-05 rel over 240000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+c8a-S-zero-periodicity             ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+sp-JAC-cpu-vs-reference            ----  CPU -305870.35625368444 Reference -305870.30414167105 kJ/mol: 1.704e-07
+xcode-JAC-bond                     PASS  OpenMM Reference 458.7319 vs pmemd.MPI 458.7319 kcal/mol: 1.46e-08 want < 1e-6
+xcode-JAC-angle                    PASS  OpenMM Reference 1240.8415 vs pmemd.MPI 1240.8415 kcal/mol: 4.08e-09 want < 1e-6
+xcode-JAC-periodictorsion          PASS  OpenMM Reference 1009.5202 vs pmemd.MPI 1009.5200 kcal/mol: 1.90e-07 want < 1e-6
+sp-JAC-torsion-repair              ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}

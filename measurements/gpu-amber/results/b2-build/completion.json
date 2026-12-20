@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-amber-b2-build-20261219183206",
+  "run_id": "a51c3b3b-5ec4-4cd3-b0f5-e860069bea0e",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T02:32:36Z",
+  "ended_at": "2026-12-20T02:58:46Z",
+  "cost_estimate": 0.716199,
+  "instance_type": "c7a.8xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-amber-b2-build-20261219183206/command.log"],
+  "retry_class": ""
+}

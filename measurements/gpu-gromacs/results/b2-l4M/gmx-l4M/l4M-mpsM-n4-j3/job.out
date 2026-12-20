@@ -1,0 +1,51 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-l4M/l4M-mpsM-n4-j3
+Command line:
+  gmx_mpi mdrun -s /tmp/benchMEM.tpr -deffnm job -nsteps 70000 -ntomp 2 -nb gpu -pme gpu -update cpu -resethway
+
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file /tmp/benchMEM.tpr, VERSION 4.6.3-dev-20130701-6e3ae9e (single precision)
+Note: file tpx version 83, software tpx version 138
+
+Overriding nsteps with value passed on the command line: 70000 steps, 140 ps
+Changing nstlist from 10 to 100, rlist from 1 to 1.133
+
+
+Update groups can not be used for this system because there are three or more consecutively coupled constraints
+
+GPU-aware MPI was not detected, will not use direct GPU communication. Check the GROMACS install guide for recommendations for GPU-aware support. If you are certain about GPU-aware support in your MPI library, you can force its use by setting the GMX_FORCE_GPU_AWARE_MPI environment variable.
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the CPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI process
+Using 2 OpenMP threads 
+
+
+NOTE: The number of threads is not equal to the number of (logical) cpus
+      and the -pin option is set to auto: will not pin threads to cpus.
+      This can lead to significant performance degradation.
+      Consider using -pin on (and -pinoffset in case you run multiple jobs).
+starting mdrun 'Great Red Oystrich Makes All Chemists Sane'
+70000 steps,    140.0 ps.
+
+step 35000: resetting all time and cycle counters
+
+Writing final coordinates.
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      228.726      114.365      200.0
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:       52.885        0.454        3.267           25.017 
+
+GROMACS reminds you: "There's no way you can rely on an experiment" (Gerrit Groenhof)
+

@@ -1,0 +1,3 @@
+# B2 (#125): acquisitions spawn task run refused, verbatim (UTC). Each task got one unpinned try; on a refusal, one try pinned to each us-west-2 zone (spawn#1757: task run has no zone fallback of its own). The SDK retries the 500 three times inside each try. No loop beyond that pass; a refusal cost $0.
+2026-12-20T03:20:00Z  omm-l4-g6.2xlarge  g6.2xlarge  us-west-2  AZ unpinned  InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 46877573-8208-4b00-b919-651954ecd13c, api error InsufficientInstanceCapacity: Insufficient capacity.
+# the combined card tasks (L40S, RTX PRO 6000, g6f) are in ../gpu-gromacs/results/b2-no-capacity.txt

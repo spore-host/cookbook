@@ -1,0 +1,6 @@
+l4-S size=S steps=550000 N=1 ns_day=1156.426 step_wall_s=164.4 wall_s=167.9 avg_cores=1.00 rc=0 T=295.45 plateau=98.0 mean=95.1 hbm_peak_mib=220 n=168 active=164
+l4-M size=M steps=200000 N=1 ns_day= step_wall_s= wall_s=2.8 avg_cores=1.23 rc=1 T= plateau=nan mean=0.0 hbm_peak_mib=210 n=3 active=3
+l4-mpsS-n1 size=S steps=240000 N=1 per_job=[ 1128.727 ] ns_day=1128.727 wall_s=74.6 avg_cores=1.01 mps_clients=0 plateau=98.0 mean=95.1 hbm_peak_mib=248 n=75 active=73
+l4-mpsS-n2 size=S steps=240000 N=2 per_job=[ 665.003 665.095 ] ns_day=1330.098 wall_s=126.2 avg_cores=2.00 mps_clients=0 plateau=100.0 mean=98.4 hbm_peak_mib=461 n=127 active=125
+l4-mpsS-n3 size=S steps=240000 N=3 per_job=[ 465.291 465.223 465.394 ] ns_day=1395.908 wall_s=179.8 avg_cores=3.00 mps_clients=0 plateau=100.0 mean=98.9 hbm_peak_mib=674 n=180 active=178
+l4-mpsS-n4 size=S steps=240000 N=4 per_job=[ 353.279 353.102 353.009 353.142 ] ns_day=1412.532 wall_s=236.6 avg_cores=4.00 mps_clients=0 plateau=100.0 mean=99.2 hbm_peak_mib=909 n=237 active=235

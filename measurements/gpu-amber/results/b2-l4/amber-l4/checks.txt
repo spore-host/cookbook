@@ -1,0 +1,48 @@
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+preread_libs                       ----  2.8G read in 0.59 s (tree on tmpfs, libs in the pulled image)
+jit-cold                           ----  rc 0 wall 6.5s; seconds to first GPU activity 3; Amber's own | Total wall time: 7 seconds 0.00 hours
+jit-warm                           ----  rc 0 wall 4.5s; seconds to first GPU activity 1; Amber's own | Total wall time: 4 seconds 0.00 hours
+jit-warm-nocache                   ----  rc 0 wall 4.6s; seconds to first GPU activity 1; Amber's own | Total wall time: 4 seconds 0.00 hours
+l4-S-completed                     PASS  rc 0 last NSTEP 550000 want 550000  ns/day 891.53  wall 213.8s avg_cores 1.00
+l4-S-io-guard                      PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-S-temperature-band              PASS  mean TEMP(K) 295.49 want 280..330 (a path band)
+l4-S-offload                       PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-S-window                        PASS  214 samples, 0 error lines, 213.8s (want >= 60, 0, >= 60)
+l4-S-util                          ----  plateau=92.0 mean=91.4 hbm_peak_mib=326 n=214 active=213
+l4-M-completed                     PASS  rc 0 last NSTEP 200000 want 200000  ns/day 282.54  wall 245.7s avg_cores 1.00
+l4-M-io-guard                      PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-M-temperature-band              PASS  mean TEMP(K) 301.44 want 280..330 (a path band)
+l4-M-offload                       PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-M-window                        PASS  246 samples, 0 error lines, 245.7s (want >= 60, 0, >= 60)
+l4-M-util                          ----  plateau=96.0 mean=95.2 hbm_peak_mib=532 n=246 active=244
+m_short_nstlim                     ----  60000 (from the M rate 282.54 ns/day, ~70 s)
+l4-Mshort-completed                PASS  rc 0 last NSTEP 60000 want 60000  ns/day 281.08  wall 74.7s avg_cores 1.00
+l4-Mshort-io-guard                 PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-Mshort-temperature-band         PASS  mean TEMP(K) 301.35 want 280..330 (a path band)
+l4-Mshort-offload                  PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-Mshort-window                   PASS  75 samples, 0 error lines, 74.7s (want >= 60, 0, >= 60)
+l4-Mshort-util                     ----  plateau=96.0 mean=94.1 hbm_peak_mib=532 n=75 active=74
+mps_per_job_nstlim                 ----  190000 (from the solo S rate 891.53 ns/day, sized to ~70 s per job at 4 fs)
+l4-mpsS-n1-all-completed           PASS  1 of 1 jobs at NSTEP 190000; per-job ns/day 874.80; aggregate 874.80; wall 75.6s; MPS clients 1
+l4-mpsS-n1-window                  PASS  76 samples, 0 error lines, 75.6s
+l4-mpsS-n1-util                    ----  plateau=92.0 mean=90.6 hbm_peak_mib=356 n=76 active=75
+l4-mpsS-n2-all-completed           PASS  2 of 2 jobs at NSTEP 190000; per-job ns/day 544.74 544.17; aggregate 1088.91; wall 121.3s; MPS clients 2
+l4-mpsS-n2-window                  PASS  122 samples, 0 error lines, 121.3s
+l4-mpsS-n2-util                    ----  plateau=100.0 mean=99.1 hbm_peak_mib=677 n=122 active=121
+l4-mpsS-n3-all-completed           PASS  3 of 3 jobs at NSTEP 190000; per-job ns/day 392.76 383.76 383.00; aggregate 1159.52; wall 172.2s; MPS clients 3
+l4-mpsS-n3-window                  PASS  173 samples, 0 error lines, 172.2s
+l4-mpsS-n3-util                    ----  plateau=100.0 mean=99.4 hbm_peak_mib=998 n=173 active=172
+l4-mpsS-n4-all-completed           PASS  4 of 4 jobs at NSTEP 190000; per-job ns/day 289.00 289.52 289.30 289.32; aggregate 1157.14; wall 227.9s; MPS clients 4
+l4-mpsS-n4-window                  PASS  228 samples, 0 error lines, 227.9s
+l4-mpsS-n4-util                    ----  plateau=100.0 mean=99.6 hbm_peak_mib=1318 n=228 active=227
+sp-JAC-control-order4-vs-5         FAIL  CPU EPtot order 4 -72570.7638, order 5 -72570.8032: 5.429e-07 must exceed 1e-5 to show the SPFP bound can see a PME change
+sp-JAC-spfp-vs-cpu                 PASS  SPFP -72570.6898 vs pmemd.MPI -72570.7638 kcal/mol: 1.020e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-JAC-dpfp-vs-cpu                 PASS  DPFP -72570.7638 vs pmemd.MPI -72570.7638 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.020e-06 away
+sp-FactorIX-control-order4-vs-5    FAIL  CPU EPtot order 4 -278037.5772, order 5 -278037.7119: 4.845e-07 must exceed 1e-5 to show the SPFP bound can see a PME change
+sp-FactorIX-spfp-vs-cpu            PASS  SPFP -278037.0786 vs pmemd.MPI -278037.5772 kcal/mol: 1.793e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-FactorIX-dpfp-vs-cpu            FAIL  DPFP -278037.4687 vs pmemd.MPI -278037.5772 kcal/mol: 3.902e-07 want < 1e-8 (double); control: SPFP is 1.793e-06 away

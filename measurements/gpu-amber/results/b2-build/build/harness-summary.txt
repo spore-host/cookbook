@@ -1,0 +1,6 @@
+test dir present: /amber/pmemd26/test
+Run.* scripts under test/: 819
+Run.* under test/cuda: 230
+saved *.GPU_SPFP files: 381  *.GPU_DPFP: 381
+shebangs:      49 #!/bin/bash     670 #!/bin/csh     100 #!/bin/sh 
+top-level harness files: 00TEST-CONDITIONS CMakeLists.txt Makefile README checkStackSize.sh dacdif ndiff.awk nightly_test numprocs numprocs.awk program_error.sh run-scripts.txt run-shebangs.txt test_amber_clean.sh test_amber_cuda_parallel.sh test_amber_cuda_serial.sh test_amber_hip_parallel.sh test_amber_hip_serial.sh test_amber_mic2.sh test_amber_mic_offload.sh test_amber_parallel.sh test_amber_serial.sh test_check.sh update 

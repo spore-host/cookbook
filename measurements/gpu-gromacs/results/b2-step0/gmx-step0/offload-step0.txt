@@ -1,0 +1,29 @@
+1 GPU selected for this run.
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+Initialized non-bonded Coulomb Ewald tables, spacing: 9.33e-04 size: 1073
+Using GPU 8x4 nonbonded short-range kernels
+Updating coordinates on the GPU.
+ NxN Ewald Elec. + LJ [V&F]              20.156608        2156.757    98.8
+--- gpu-tabewald
+  gmx_mpi mdrun -s spc21087.tpr -deffnm s0-gpu-tabewald -nsteps 0 -ntomp 8 -nb gpu -pme gpu -update gpu
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   ewald-geometry                 = 3d
+   wall-ewald-zfac                = 3
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+--- gpu-anaewald
+  gmx_mpi mdrun -s spc21087.tpr -deffnm s0-gpu-anaewald -nsteps 0 -ntomp 8 -nb gpu -pme gpu -update gpu
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   ewald-geometry                 = 3d
+   wall-ewald-zfac                = 3
+A smooth particle mesh Ewald method
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05

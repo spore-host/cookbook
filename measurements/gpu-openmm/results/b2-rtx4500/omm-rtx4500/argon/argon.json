@@ -1,0 +1,42 @@
+{
+ "mixed": {
+  "n_atoms": 1728,
+  "drift_rel": 6.664378958009155e-07,
+  "box_a": 45.839999999999996,
+  "nn_a": 3.8200000000000003,
+  "n_frames_expected": 100,
+  "platform": "CUDA",
+  "properties": {
+   "DeviceIndex": "0",
+   "DeviceName": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+   "UseBlockingSync": "false",
+   "Precision": "mixed",
+   "UseCpuPme": "false",
+   "CudaCompiler": "",
+   "TempDirectory": "/tmp",
+   "CudaHostCompiler": "",
+   "DisablePmeStream": "false",
+   "DeterministicForces": "false"
+  }
+ },
+ "single": {
+  "n_atoms": 1728,
+  "drift_rel": 8.610644822387547e-06,
+  "box_a": 45.839999999999996,
+  "nn_a": 3.8200000000000003,
+  "n_frames_expected": 100,
+  "platform": "CUDA",
+  "properties": {
+   "DeviceIndex": "0",
+   "DeviceName": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+   "UseBlockingSync": "false",
+   "Precision": "single",
+   "UseCpuPme": "false",
+   "CudaCompiler": "",
+   "TempDirectory": "/tmp",
+   "CudaHostCompiler": "",
+   "DisablePmeStream": "false",
+   "DeterministicForces": "false"
+  }
+ }
+}

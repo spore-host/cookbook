@@ -1,0 +1,9 @@
+spawn: [2026-12-20T02:32:36.268Z] wrapper start
+spawn: S3 transfer client crt target 15Gb/s
+spawn: [2026-12-20T02:32:36.496Z] stage-in start
+spawn: [2026-12-20T02:32:39.583Z] stage-in done rc=0
+spawn: [2026-12-20T02:32:39.699Z] command start
+curl: (7) Failed to connect to ambermd.org:443 after 111 ms: Could not connect to server
+spawn: [2026-12-20T02:58:46.332Z] command exit rc=0
+spawn: [2026-12-20T02:58:46.488Z] stage-out start
+spawn: [2026-12-20T02:58:49.690Z] stage-out done rc=0

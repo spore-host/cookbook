@@ -1,0 +1,28 @@
+{
+ "system": "JAC",
+ "steps": 240000,
+ "platform": "CPU",
+ "properties": {
+  "Threads": "16",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 23558,
+ "n_constraints": 22290,
+ "setup_s": 0.44439460699999955,
+ "wall_s": 1638.461401004,
+ "ns_per_day": 50.62310283853766,
+ "etot_start_kj": -244639.57560623423,
+ "etot_end_kj": -244627.59206248532,
+ "drift_rel": 4.8984485520027046e-05,
+ "temperature_end_k": 295.78573335060213,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

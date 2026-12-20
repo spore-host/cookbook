@@ -1,0 +1,18 @@
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+sp-JAC-control-coarse-grid         FAIL  CPU EPtot at the pinned grid -72570.7638, at 0.75x the grid -72570.1443: 8.536e-06 must exceed 1e-5 to show the SPFP bound can see a PME change
+sp-JAC-control-cut8                PASS  CPU EPtot at cut 9 A -72570.7638, at cut 8 A -72340.0875: 3.179e-03 must exceed 1e-5
+sp-JAC-o5-cpu                      ----  order 5 on pmemd.MPI: SUM -72570.8032 (compare sander's committed single point term by term)
+sp-JAC-spfp-vs-cpu                 PASS  grid pinned: SPFP -72570.6898 vs pmemd.MPI -72570.7638 kcal/mol: 1.020e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-JAC-dpfp-vs-cpu                 PASS  grid pinned: DPFP -72570.7638 vs pmemd.MPI -72570.7638 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.020e-06 away
+sp-JAC-default-grids               ----  o4 at each binary's own grid: SPFP 1.020e-06, DPFP 0.000e+00 from pmemd.MPI (reported: a grid difference is a method difference)
+sp-FactorIX-control-coarse-grid    FAIL  CPU EPtot at the pinned grid 0.0000, at 0.75x the grid -278034.9741: nan must exceed 1e-5 to show the SPFP bound can see a PME change
+sp-FactorIX-control-cut8           FAIL  CPU EPtot at cut 9 A 0.0000, at cut 8 A 0.0000: nan must exceed 1e-5
+sp-FactorIX-o5-cpu                 ----  order 5 on pmemd.MPI: SUM -278037.7119 (compare sander's committed single point term by term)
+sp-FactorIX-spfp-vs-cpu            FAIL  grid pinned: SPFP -278037.0786 vs pmemd.MPI 0.0000 kcal/mol: nan want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-FactorIX-dpfp-vs-cpu            FAIL  grid pinned: DPFP -278037.4687 vs pmemd.MPI 0.0000 kcal/mol: nan want < 1e-8 (double); control: SPFP is nan away
+sp-FactorIX-default-grids          ----  o4 at each binary's own grid: SPFP 1.793e-06, DPFP 3.902e-07 from pmemd.MPI (reported: a grid difference is a method difference)

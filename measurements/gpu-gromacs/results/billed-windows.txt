@@ -3,3 +3,16 @@ task_id	instance	instance_id	usd_hr	spawn_started_at	spawn_ended_at	spawn_window
 gpu-gromacs-b1-c0	g6.2xlarge	i-0fb28d9142904f535	0.977600	2026-12-19T00:50:23Z	2026-12-19T00:52:30Z	127	0.0345	2026-12-19T00:49:33Z	2026-12-19T00:53:35Z	242	0.0657	921ea351-896b-4b02-9d67-6811f2902e89	27133e44-50cb-3eb2-b6e4-7530de9eba8b
 gpu-gromacs-b1-c1	c8a.4xlarge	i-0510149d3af282a82	0.862200	2026-12-19T00:59:05Z	2026-12-19T01:03:23Z	258	0.0618	2026-12-19T00:58:50Z	2026-12-19T01:04:19Z	329	0.0788	e71b931d-a60e-4a63-80a9-fc60f480e540	da93cbb8-21b2-3da5-82ee-c77ea7eece7f
 gpu-gromacs-b1-c0-privileged	g6.4xlarge	i-0b250ad76af0bbea6	1.323200	2026-12-19T19:05:20Z	2026-12-19T19:08:36Z	196	0.0720	2026-12-19T19:04:34Z	2026-12-19T19:09:32Z	298	0.1095	6610063b-90c4-418d-b4c6-49ea8ea775b1	cbd7254e-47df-3230-a333-94370266e609
+
+# --- B2
+# B2 (#125) billed windows per task. ec2 = CloudTrail RunInstances -> TerminateInstances (us-west-2), the window a bill is made of;
+# usd = window x the on-demand $/hr spawn printed at launch, compute only. A combined card task served three codes; its window is listed
+# in each code's dir and counted once in the batch total. No no-capacity attempt launched anything; each cost $0.
+task_id	codes	instance	instance_id	usd_hr	ec2_run_at	ec2_terminate_at	ec2_window_s	ec2_window_usd
+gpu-gromacs-b2-step0-20261219182811	gmx	g6.4xlarge	i-05e05e54de91cf73d	1.3232	2026-12-20T02:28:29Z	2026-12-20T02:32:29Z	240	0.0882
+gpu-gromacs-b2-l4-20261219200443	gmx,omm,amber	g6.2xlarge	i-0c37ba912f5e461c5	0.9776	2026-12-20T04:04:49Z	2026-12-20T04:33:45Z	1736	0.4714
+gpu-gromacs-b2-l4M-20261219203604	gmx,amber	g6.2xlarge	i-0976e055a26838ff6	0.9776	2026-12-20T04:36:10Z	2026-12-20T05:00:05Z	1435	0.3897
+gpu-b2-rtx4500-20261219210127	gmx,amber,omm	g7.2xlarge	i-06bcfcea8731cc1cd	2.5200	2026-12-20T05:01:33Z	2026-12-20T05:20:30Z	1137	0.7959
+gpu-gromacs-b2-c8a-20261219212145	gmx	c8a.4xlarge	i-085924e2ab65e9080	0.8622	2026-12-20T05:21:51Z	2026-12-20T05:31:19Z	568	0.1360
+gpu-b2-l40s-20261219223755	gmx,amber,omm	g6e.2xlarge	i-0c454d722535e8416	2.2421	2026-12-20T06:38:04Z	2026-12-20T06:59:04Z	1260	0.7847
+# batch total over every B2 task: $5.2057

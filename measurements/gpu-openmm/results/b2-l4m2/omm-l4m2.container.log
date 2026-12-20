@@ -1,0 +1,44 @@
+x86 env twin: 228 packages installed offline in 8s
+status: FAIL: sp
+task: B2 OpenMM 8.6.1 comp-chem twin, l4m2 (CUDA), runs [M:200000] mps S [] argon 0 testInstallation 0 sp 1
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  hbm_total_mib: 23034  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13 cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050 
+memory_peak_bytes: 3795947520 (container-wide)
+--- rows ---
+l4m2-M size=M steps=200000 N=1 ns_day=307.120 step_wall_s=225.1 wall_s=230.3 avg_cores=1.00 rc=0 T=303.04 plateau=100.0 mean=95.6 hbm_peak_mib=364 n=231 active=225
+l4m2-Mshort size=M steps=70000 N=1 ns_day=303.841 step_wall_s=79.6 wall_s=82.2 avg_cores=1.01 rc=0 T=299.79 plateau=100.0 mean=95.2 hbm_peak_mib=274 n=83 active=80
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+cuda_versions                      ----  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13;cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050;
+l4m2-M-completed                   PASS  rc 0  200000 steps  ns/day 307.120 (stepping 225.1s; process 230.3s)  avg_cores 1.00  energies finite True
+l4m2-M-platform                    PASS  context platform CUDA want CUDA 
+l4m2-M-atoms                       PASS  90906 want 90906
+l4m2-M-temperature-band            PASS  T at the last step 303.04 K want 280..330 (a path band)
+l4m2-M-nve-drift                   ----  4.533e-04 rel over 200000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+l4m2-M-zero-periodicity            ----  {'n': 1555, 'n_negative': 1555, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [-3, -1], 'max_abs_k_kj': 14.644} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+l4m2-M-window                      PASS  231 samples, 0 error lines, 230.3s process wall (want >= 60, 0, >= 60)
+l4m2-M-util                        ----  plateau=100.0 mean=95.6 hbm_peak_mib=364 n=231 active=225
+m_short_steps                      ----  70000 (from the M rate 307.120 ns/day, ~70 s)
+l4m2-Mshort-completed              PASS  rc 0  70000 steps  ns/day 303.841 (stepping 79.6s; process 82.2s)  avg_cores 1.01  energies finite True
+l4m2-Mshort-platform               PASS  context platform CUDA want CUDA 
+l4m2-Mshort-atoms                  PASS  90906 want 90906
+l4m2-Mshort-temperature-band       PASS  T at the last step 299.79 K want 280..330 (a path band)
+l4m2-Mshort-nve-drift              ----  2.832e-04 rel over 70000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+l4m2-Mshort-zero-periodicity       ----  {'n': 1555, 'n_negative': 1555, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [-3, -1], 'max_abs_k_kj': 14.644} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+l4m2-Mshort-window                 PASS  83 samples, 0 error lines, 82.2s process wall (want >= 60, 0, >= 60)
+l4m2-Mshort-util                   ----  plateau=100.0 mean=95.2 hbm_peak_mib=274 n=83 active=80
+sp-JAC-control-tol                 PASS  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot 1.876e-04 (must exceed 1e-5)
+sp-JAC-cuda-vs-cpu                 PASS  CUDA mixed -305870.14147888776 vs CPU -305870.3563757542 kJ/mol: 7.026e-07 want < 1e-5 (same binary)
+sp-JAC-vs-reference                ----  CUDA double -305870.37585688755 (2.345e-07 from Reference), CUDA mixed 5.318e-07 from Reference, CPU 1.708e-07 from Reference
+xcode-JAC-bond                     PASS  OpenMM Reference 458.7319 vs pmemd.MPI 458.7319 kcal/mol: 1.46e-08 want < 1e-6
+xcode-JAC-angle                    PASS  OpenMM Reference 1240.8415 vs pmemd.MPI 1240.8415 kcal/mol: 4.08e-09 want < 1e-6
+xcode-JAC-periodictorsion          PASS  OpenMM Reference 1009.5202 vs pmemd.MPI 1009.5200 kcal/mol: 1.90e-07 want < 1e-6
+sp-JAC-torsion-repair              ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}
+sp-FactorIX-control-tol            PASS  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot 6.870e-05 (must exceed 1e-5)
+sp-FactorIX-cuda-vs-cpu            PASS  CUDA mixed -1203849.804798277 vs CPU -1203850.9993967568 kJ/mol: 9.923e-07 want < 1e-5 (same binary)
+sp-FactorIX-vs-reference           ----  CUDA double -1203850.5332537051 (1.132e-07 from Reference), CUDA mixed 7.183e-07 from Reference, CPU 2.740e-07 from Reference
+xcode-FactorIX-bond                PASS  OpenMM Reference 1107.1363 vs pmemd.MPI 1107.1363 kcal/mol: 5.65e-09 want < 1e-6
+xcode-FactorIX-angle               PASS  OpenMM Reference 2925.2468 vs pmemd.MPI 2925.2468 kcal/mol: 7.18e-09 want < 1e-6
+xcode-FactorIX-periodictorsion     FAIL  OpenMM Reference 3393.0193 vs pmemd.MPI 11202.7843 kcal/mol: 6.97e-01 want < 1e-6
+sp-FactorIX-torsion-repair         ----  {'n': 1555, 'n_negative': 1555, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [-3, -1], 'max_abs_k_kj': 14.644}

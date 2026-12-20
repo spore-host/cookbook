@@ -1,0 +1,36 @@
+{
+ "system": "JAC",
+ "steps": 550000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 23558,
+ "n_constraints": 22290,
+ "setup_s": 2.995052396999995,
+ "wall_s": 104.27023196899995,
+ "ns_per_day": 1822.9555685318865,
+ "etot_start_kj": -244639.35601700225,
+ "etot_end_kj": -244867.02852689716,
+ "drift_rel": 0.0009306454758615657,
+ "temperature_end_k": 293.8648312896265,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

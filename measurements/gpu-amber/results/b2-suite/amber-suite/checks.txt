@@ -1,0 +1,8 @@
+debs_offline_install               FAIL  dpkg -i x2 (pre-depends) rc 1; python3 /usr/bin/python3 csh /usr/bin/csh gawk /usr/bin/gawk
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+suite-SPFP-runner-rule             PASS  199 comparisons passed, 134 possible FAILURE (14 ignored), 0 program errors; runner rc 0; its own rule: failures <= passes and no errors; wall 235.5s
+suite-SPFP-tests                   ----  PASS=131 FAIL-ignored=11 FAIL=50 (Run.* scripts by worst outcome are in suite-SPFP-outcomes.txt)
+suite-SPFP-util                    ----  plateau=4.0 mean=12.8 hbm_peak_mib=1140 n=235 active=207
+suite-DPFP-runner-rule             PASS  325 comparisons passed, 8 possible FAILURE (8 ignored), 0 program errors; runner rc 0; its own rule: failures <= ignored and no errors; wall 323.0s
+suite-DPFP-tests                   ----  PASS=176 FAIL-ignored=7 (Run.* scripts by worst outcome are in suite-DPFP-outcomes.txt)
+suite-DPFP-util                    ----  plateau=7.0 mean=35.1 hbm_peak_mib=1812 n=323 active=310

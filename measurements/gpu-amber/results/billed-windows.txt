@@ -1,0 +1,14 @@
+# B2 (#125) billed windows per task. ec2 = CloudTrail RunInstances -> TerminateInstances (us-west-2), the window a bill is made of;
+# usd = window x the on-demand $/hr spawn printed at launch, compute only. A combined card task served three codes; its window is listed
+# in each code's dir and counted once in the batch total. No no-capacity attempt launched anything; each cost $0.
+task_id	codes	instance	instance_id	usd_hr	ec2_run_at	ec2_terminate_at	ec2_window_s	ec2_window_usd
+gpu-amber-b2-build-20261219183206	amber	c7a.8xlarge	i-061246d2e7f5d4906	1.6422	2026-12-20T02:32:19Z	2026-12-20T02:59:49Z	1650	0.7527
+gpu-amber-b2-suite-20261219190628	amber	g6.2xlarge	i-029c5bb55cd567817	0.9776	2026-12-20T03:06:33Z	2026-12-20T03:19:28Z	775	0.2105
+gpu-amber-b2-l4-20261219193751	amber,omm	g6.2xlarge	i-09734594ed2839546	0.9776	2026-12-20T03:37:57Z	2026-12-20T04:01:57Z	1440	0.3910
+gpu-gromacs-b2-l4-20261219200443	gmx,omm,amber	g6.2xlarge	i-0c37ba912f5e461c5	0.9776	2026-12-20T04:04:49Z	2026-12-20T04:33:45Z	1736	0.4714
+gpu-gromacs-b2-l4M-20261219203604	gmx,amber	g6.2xlarge	i-0976e055a26838ff6	0.9776	2026-12-20T04:36:10Z	2026-12-20T05:00:05Z	1435	0.3897
+gpu-b2-rtx4500-20261219210127	gmx,amber,omm	g7.2xlarge	i-06bcfcea8731cc1cd	2.5200	2026-12-20T05:01:33Z	2026-12-20T05:20:30Z	1137	0.7959
+gpu-amber-b2-c8a-20261219213053	amber	c8a.4xlarge	i-023f822300ed93aaa	0.8622	2026-12-20T05:30:59Z	2026-12-20T05:32:27Z	88	0.0211
+gpu-amber-b2-c8a-20261219213447	amber	c8a.4xlarge	i-01cf0d57d65f94e4e	0.8622	2026-12-20T05:34:54Z	2026-12-20T06:08:22Z	2008	0.4809
+gpu-b2-l40s-20261219223755	gmx,amber,omm	g6e.2xlarge	i-0c454d722535e8416	2.2421	2026-12-20T06:38:04Z	2026-12-20T06:59:04Z	1260	0.7847
+# batch total over every B2 task: $5.2057

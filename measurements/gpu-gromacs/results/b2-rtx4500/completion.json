@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-b2-rtx4500-20261219210127",
+  "run_id": "bec01760-ac78-407f-a33b-4e4d64990f39",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T05:02:18Z",
+  "ended_at": "2026-12-20T05:19:28Z",
+  "cost_estimate": 0.721000,
+  "instance_type": "g7.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-b2-rtx4500-20261219210127/command.log"],
+  "retry_class": "app_error"
+}

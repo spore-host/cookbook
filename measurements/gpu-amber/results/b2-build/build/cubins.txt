@@ -1,0 +1,8 @@
+pmemd.cuda_SPFP: elf      37 sm_100      37 sm_120      37 sm_70      37 sm_75      37 sm_80      37 sm_86      37 sm_89      37 sm_90 
+pmemd.cuda_SPFP: ptx 
+pmemd.cuda_DPFP: elf      37 sm_100      37 sm_120      37 sm_70      37 sm_75      37 sm_80      37 sm_86      37 sm_89      37 sm_90 
+pmemd.cuda_DPFP: ptx 
+pmemd.cuda_SPFP.MPI: elf      37 sm_100      37 sm_120      37 sm_70      37 sm_75      37 sm_80      37 sm_86      37 sm_89      37 sm_90 
+pmemd.cuda_SPFP.MPI: ptx 
+pmemd.cuda_DPFP.MPI: elf      37 sm_100      37 sm_120      37 sm_70      37 sm_75      37 sm_80      37 sm_86      37 sm_89      37 sm_90 
+pmemd.cuda_DPFP.MPI: ptx 

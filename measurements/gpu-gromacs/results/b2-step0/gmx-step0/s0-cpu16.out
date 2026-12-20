@@ -1,0 +1,37 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-step0
+Command line:
+  gmx_mpi mdrun -s spc21087.tpr -deffnm s0-cpu16 -nsteps 0 -ntomp 16 -nb cpu -pme cpu -update cpu
+
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file spc21087.tpr, VERSION 2026.3-conda_forge (single precision)
+
+Overriding nsteps with value passed on the command line: 0 steps, 0 ps
+Changing nstlist from 10 to 50, rlist from 1 to 1.116
+
+
+GPU-aware MPI was not detected, will not use direct GPU communication. Check the GROMACS install guide for recommendations for GPU-aware support. If you are certain about GPU-aware support in your MPI library, you can force its use by setting the GMX_FORCE_GPU_AWARE_MPI environment variable.
+
+Using 1 MPI process
+Using 16 OpenMP threads 
+
+starting mdrun 'water in water'
+0 steps,      0.0 ps.
+
+NOTE: 17 % of the run time was spent in domain decomposition,
+      36 % of the run time was spent in pair search,
+      you might want to increase nstlist (this has no effect on accuracy)
+
+               Core t (s)   Wall t (s)        (%)
+       Time:        0.137        0.009     1591.2
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:       20.076        1.195        8.607            2.450 
+
+GROMACS reminds you: "Live for Liposuction" (Robbie Williams)
+

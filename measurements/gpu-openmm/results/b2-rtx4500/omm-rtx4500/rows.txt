@@ -1,0 +1,1 @@
+rtx4500-S size=S steps=550000 N=1 ns_day=1822.956 step_wall_s=104.3 wall_s=107.9 avg_cores=1.00 rc=0 T=293.86 plateau=96.0 mean=92.3 hbm_peak_mib=291 n=108 active=104

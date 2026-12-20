@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-gromacs-b2-c8a-20261219212145",
+  "run_id": "e0a711d6-f2ad-4fc7-8f37-ffd80f911077",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T05:22:05Z",
+  "ended_at": "2026-12-20T05:30:37Z",
+  "cost_estimate": 0.122618,
+  "instance_type": "c8a.4xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-gromacs-b2-c8a-20261219212145/command.log"],
+  "retry_class": ""
+}

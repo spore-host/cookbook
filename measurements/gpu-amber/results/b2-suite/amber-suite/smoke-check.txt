@@ -1,0 +1,56 @@
+status: FAIL: debs_offline_install
+task: B2 Amber 26 own CUDA test suite (test_amber_cuda_serial.sh), the rebuilt tree, NVIDIA L4
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime: 12.8 (pinned runtime image)
+--- checks ---
+debs_offline_install               FAIL  dpkg -i x2 (pre-depends) rc 1; python3 /usr/bin/python3 csh /usr/bin/csh gawk /usr/bin/gawk
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+suite-SPFP-runner-rule             PASS  199 comparisons passed, 134 possible FAILURE (14 ignored), 0 program errors; runner rc 0; its own rule: failures <= passes and no errors; wall 235.5s
+suite-SPFP-tests                   ----  PASS=131 FAIL-ignored=11 FAIL=50 (Run.* scripts by worst outcome are in suite-SPFP-outcomes.txt)
+suite-SPFP-util                    ----  plateau=4.0 mean=12.8 hbm_peak_mib=1140 n=235 active=207
+suite-DPFP-runner-rule             PASS  325 comparisons passed, 8 possible FAILURE (8 ignored), 0 program errors; runner rc 0; its own rule: failures <= ignored and no errors; wall 323.0s
+suite-DPFP-tests                   ----  PASS=176 FAIL-ignored=7 (Run.* scripts by worst outcome are in suite-DPFP-outcomes.txt)
+suite-DPFP-util                    ----  plateau=7.0 mean=35.1 hbm_peak_mib=1812 n=323 active=310
+--- SPFP: the runner's own summary ---
+
+199 file comparisons passed
+134 file comparisons failed (14 of which can be ignored)
+0 tests experienced errors
+Test log file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-08-53.log
+Test diffs file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-08-53.diff
+--- SPFP: failing test directories ---
+      4 ..
+      1 4096wat
+      1 4096wat_oct
+      1 RAMD
+      2 amd
+      3 chamber
+      1 cnste
+      1 cnstph
+      1 cnstphe
+      1 dhfr
+      2 gamd
+      2 gb_ala3
+      1 gbsa_xfin
+     21 gti
+      1 kmmd
+      1 mcwat
+      2 nmropt
+      1 sgld
+      1 tip4pew
+      2 tip5p
+     10 virtual_sites
+--- DPFP: the runner's own summary ---
+
+325 file comparisons passed
+8 file comparisons failed (8 of which can be ignored)
+0 tests experienced errors
+Test log file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-12-49.log
+Test diffs file saved as /amber/pmemd26/logs/test_amber_cuda_serial/2026-12-20_03-12-49.diff
+--- DPFP: failing test directories ---
+      1 4096wat
+      1 4096wat_oct
+      1 RAMD
+      1 gb_ala3
+      1 gti
+      1 mcwat
+      1 sgld

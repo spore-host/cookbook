@@ -1,0 +1,25 @@
+status: PASS
+task: B2 GROMACS 2026.3 CUDA lock, rtx4500 (gpu), runs [S:1250000 M:400000] mps S [] x , M [] x , ntomp 8
+gpu: NVIDIA RTX PRO 4500 Blackwell Server Edition  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.90  hbm_total_mib: 32623
+memory_peak_bytes: 11210510336 (container-wide)
+--- rows ---
+rtx4500-S size=S steps=1250000 N=1 ntomp=8 ns_day=1578.424 wall_s=142.9 avg_cores=7.65 rc=0 plateau=83.0 mean=79.1 hbm_peak_mib=291 n=143 active=138
+rtx4500-M size=M steps=400000 N=1 ntomp=8 ns_day=279.124 wall_s=260.1 avg_cores=7.65 rc=0 plateau=54.0 mean=51.8 hbm_peak_mib=323 n=261 active=255
+--- checks ---
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA RTX PRO 4500 Blackwell Server Edition  32623 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+rtx4500-S-completed                PASS  rc 0 steps 1250001 want 1250001  ns/day 1578.424  wall 142.9s avg_cores 7.65
+rtx4500-S-atoms                    PASS  out 21087 want 21087
+rtx4500-S-temperature-band         PASS  mean T 3.00014e+02 K want 280..330 (a path band)
+rtx4500-S-offload                  PASS  4 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the gpu
+rtx4500-S-window                   PASS  143 samples, 0 error lines, 142.9s (want >= 60, 0, >= 60)
+rtx4500-S-util                     ----  plateau=83.0 mean=79.1 hbm_peak_mib=291 n=143 active=138
+rtx4500-M-completed                PASS  rc 0 steps 400001 want 400001  ns/day 279.124  wall 260.1s avg_cores 7.65
+rtx4500-M-atoms                    PASS  out 81743 want 81743
+rtx4500-M-temperature-band         PASS  mean T 2.99989e+02 K want 280..330 (a path band)
+rtx4500-M-offload                  PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+rtx4500-M-window                   PASS  261 samples, 0 error lines, 260.1s (want >= 60, 0, >= 60)
+rtx4500-M-util                     ----  plateau=54.0 mean=51.8 hbm_peak_mib=323 n=261 active=255
+step0_M_gpu_vs_cpu                 ----  benchMEM Epot(step 0) GPU -1287811.000000000000 CPU -1287819.375000000000 kJ/mol: |dE|/|E| 6.503e-06 (same binary, this box; reported, no control)
