@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 327.5s, exit 0, g6.4xlarge
+GPU 0 (329 samples)
+  sm_active      mean 0.8021     p50 0.826      p95 0.8356     max 0.841
+  sm_occupancy   mean 0.304796   p50 0.314      p95 0.319      max 0.32
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0508693  p50 0.052      p95 0.054      max 0.055
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  power_w        mean 70.3639    p50 71.407     p95 73.2098    max 74.965
+  sm_clock_mhz   mean 1989.21    p50 1995       p95 2034       max 2040
+  fb_used_mib    mean 1025.27    p50 1046       p95 1048       max 1050
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 91.9544    p50 94         p95 95         max 97
+  gpu_temp_c     mean 77.6626    p50 80         p95 83         max 84
+energy: 23046.9 J (counter)
+verdict (heuristic): FP64 need unknown on this GPU; oversized memory
+  - SMs active 0.82 but no measured pipe accounts for it (all below 0.10): this GPU's counters do not show FP64 work, so FP64 need cannot be judged here. Check the code's precision before choosing hardware.
+  - Peak memory 1.0 GiB of 22.5 GiB (5%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/lmp-l4-timed.csv.summary.json

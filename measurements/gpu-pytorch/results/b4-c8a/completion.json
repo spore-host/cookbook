@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-pytorch-b4-c8a-20261220212308",
+  "run_id": "38c8ccae-772b-4c48-a2e0-0d4a012c7176",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T21:23:27Z",
+  "ended_at": "2026-12-20T21:28:36Z",
+  "cost_estimate": 0.074002,
+  "instance_type": "c8a.4xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-pytorch-b4-c8a-20261220212308/command.log"],
+  "retry_class": ""
+}

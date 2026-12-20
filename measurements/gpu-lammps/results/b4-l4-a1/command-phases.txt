@@ -1,0 +1,10 @@
+spawn: [2026-12-20T19:48:22.427Z] wrapper start
+spawn: S3 transfer client crt target 15Gb/s
+spawn: [2026-12-20T19:48:22.867Z] stage-in start
+spawn: [2026-12-20T19:48:30.306Z] stage-in done rc=0
+spawn: [2026-12-20T19:48:30.501Z] command start
+status: FAIL: binary_loads kokkos_canary
+leg lmp-l4: no status: PASS
+spawn: [2026-12-20T19:49:57.436Z] command exit rc=1
+spawn: [2026-12-20T19:49:57.579Z] stage-out start
+spawn: [2026-12-20T19:49:57.935Z] stage-out done rc=0

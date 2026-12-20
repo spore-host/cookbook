@@ -1,0 +1,58 @@
+{
+  "task_id": "gpu-lammps-b4-c8atwin",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B4 (#125): a host command (no spec.container), so each pinned image runs under docker run --privileged\n# --gpus all (b2_host.sh, the B2 template; spawn#1758). Scripts are checked against their pins first.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n16dc10665153211b1955f63e047b0ffc26641ba5259fdfd9d2f62b00171ae7a0  /tmp/b4_lmp.sh\\n5f568456e1ed2c9d3c840619b1965538e1915c9dbe5e2b0e1e28b6310474de25  /tmp/b4_lmp_check.py\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\npull \"$MM_IMG\"\nrun_in lmp-c8atwin \"$MM_IMG\" 0 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b4_lmp.sh' -v /tmp/xenv-twin-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-twin.lock:/tmp/xenv.lock:ro -e L_TAG=\"c8atwin\" -e L_MODE=\"cpu\" -e L_NP=\"16\" -e L_STEPS=\"7000\" -e L_WANT_BUILD=\"lammps-2025.07.22-cpu_py314_h0d75907_mpi_openmpi_6\"\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt\n# pass only on each leg's own status: PASS (B3, #125); a missing smoke check fails, a glob that matches nothing must not pass\nfor leg in lmp-c8atwin; do grep -qx 'status: PASS' /tmp/out/$leg/smoke-check.txt || { echo \"leg $leg: no status: PASS\"; exit 1; }; done\n"
+  ],
+  "resources": {
+    "instance_type": "c8a.4xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 60
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_lmp.sh",
+      "destination": "/tmp/b4_lmp.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_lmp_check.py",
+      "destination": "/tmp/b4_lmp_check.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/lammps/data.rhodo",
+      "destination": "/tmp/data.rhodo"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e/pkgs/",
+      "destination": "/tmp/xenv-twin-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e/md-f7ed8789d24e.linux-64.lock",
+      "destination": "/tmp/xenv-twin.lock"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-lammps/b4-c8atwin/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "90m",
+    "on_complete": "terminate",
+    "cost_limit": 0.45
+  }
+}

@@ -1,0 +1,1 @@
+GPU 0: NVIDIA L4 (UUID: GPU-95940d75-fedf-1ddd-cdda-d8a4d1ce7caf)

@@ -1,0 +1,16 @@
+x86 env twin: 252 packages installed offline in 29s
+status: FAIL: binary_loads
+task: B4 LAMMPS 2025.07.22 cuda129 lock, c8a (cpu), CPU ranks 1, timed steps 7000
+memory_peak_bytes: 8782200832 (container-wide)
+--- invocations ---
+--- rows ---
+--- checks ---
+data_pinned                        PASS  data.rhodo 9b14e259... (the lammps recipe's pin)
+same_build                         PASS  lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json want lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json
+cudart_in_env                      ----  cuda-cudart-12.9.79-h5888daf_0.json (added to the lock by --add cuda-cudart; not a lammps dependency)
+binary_loads                       FAIL  lmp -h rc 127:  lmp: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory
+kokkos_build                       ----  
+cuda_libs_linked                   ----  libcuda.so.1 libcudart.so.12  2 not found
+cuda_runtime                       ----  cudaRuntimeGetVersion 12090 cuDriverGetVersion unavailable (OSError)  -> 12.9
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+skipped                            ----  lmp does not load, so no LAMMPS run was attempted

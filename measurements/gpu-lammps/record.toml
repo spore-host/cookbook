@@ -1,0 +1,566 @@
+# measurements/gpu-lammps/record.toml -- B4 (#125), schema 2. LAMMPS 22 Jul 2025 (conda-forge 2025.07.22 cuda129,
+# KOKKOS on CUDA) on the recipe's 128,000-atom rhodopsin. Only the L4 placed; the L40S and RTX PRO 6000 are dated
+# no-capacity rows. The same binary cannot load on a GPU-less box (libcuda.so.1), so the CPU leg is the recipe's
+# CPU twin: same version, other build. UTC dates. Prices are the on-demand rates spawn printed at launch; EC2 windows
+# from CloudTrail (results/billed-windows.txt). $/ns and the plateau are derived, never authored. tach (DCGM) readings
+# are in each GPU row's note; they are additional to the 1 Hz nvidia-smi util_series.
+schema = 2
+result_unit = "one simulated nanosecond of the lammps recipe's rhodopsin (bench/in.rhodo replicated 2x2x1 to 128,000 atoms; CHARMM, PPPM 1e-4, SHAKE, NPT 300 K, 2 fs)"
+throughput_unit = "ns/day"
+throughput_is_result = true
+
+[workload]
+size = { atoms = 128000, steps = 7000 }
+note = "the recipe's deck verbatim except run 1000 -> run 7000 (the timed run); the 7,000 steps come from the L4's own 1000-step rate x 300 s"
+
+[timing]
+wall = "date +%s.%N around the lmp process of the timed run (its window); throughput is LAMMPS' own Performance line"
+
+[[series]]
+id = "b4-accelerator"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b4-same-work"
+attribution = "same-version-other-build"
+attribution_note = "the cuda129 binary does not load without the NVIDIA driver (libcuda.so.1), so the CPU leg is the recipe's CPU twin, the same LAMMPS version and feedstock build number (6) from the CPU build; KOKKOS on 1 GPU and 1 rank against 16 MPI ranks of the plain styles"
+note = "B4: 7,000 steps of the recipe's deck on both boxes; the L4 is 0.88x the 16 Zen 5 cores"
+
+[[not_swept]]
+axis = "gpu_model"
+reason = "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has a row"
+
+[[dataset]]
+id = "lammps/lammps patch_22Jul2025 bench/data.rhodo (the lammps recipe's staged copy, inputs/lammps/data.rhodo)"
+tier = "versioned-release"
+pins = "inputs.sha256"
+note = "32,000 atoms, replicated 2x2x1 to 128,000 in the deck; its sha256 is re-checked in-task"
+
+[[run]]
+id = "b4-l4-timed"
+in = ["b4-accelerator"]
+purpose = "primary"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a3"
+variant = "lmp -k on g 1 -sf kk -pk kokkos newton on neigh half; resources.instance_type g6.4xlarge (g6.2xlarge refused)"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 327.8
+avg_cores = 1.00
+ec2_s = 658
+usd_hr = 1.3232
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 3.790
+results = "results/b4-l4/lmp-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l4/lmp-l4/util-timed.csv" }
+note = "KOKKOS warns: running kernels compiled for compute capability 5.0 on device with compute capability 8.9; PPPM's FFT is KISS (no cuFFT). Loop: Pair 74.09%, Kspace 14.15%, Neigh 4.93%. tach 0.1.2 (hpc): verdict 'FP64 need unknown on this GPU; oversized memory', findings fp64_unmeasured and memory_headroom; busy_fraction 0.973; sm_active 0.802, sm_occupancy 0.305, dram_active 0.051, fp32 0, tensor 0, fp64_active unsupported on the L4; fb_used peak 1050 MiB; sample_coverage 1, no sampling gaps; 23,046.949 J; per ns $8.597 and 1,646,211 J over its window"
+
+[[run]]
+id = "b4-l4-recipe"
+purpose = "diagnostic"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a3"
+variant = "the recipe's deck verbatim, 1000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half"
+size = { atoms = 128000, steps = 1000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 52.9
+avg_cores = 0.97
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 3.859
+results = "results/b4-l4/lmp-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l4/lmp-l4/util-rec.csv" }
+note = "the recipe's own checks on the GPU (128,000 atoms, 1000 steps, 1 rank as launched, 299.8249 K); it sizes the timed run. tach: busy_fraction 0.852, sm_active 0.692, 3,301.482 J; its work was not annotated (a file-name slip, fixed after this run)"
+
+[[run]]
+id = "b4-c8a-twin-timed"
+in = ["b4-accelerator"]
+purpose = "primary"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cpu_py314_h0d75907_mpi_openmpi_6, the recipe CPU twin envs-x86_64/md-f7ed8789d24e.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+workers = 16
+ranks = 16
+threads_per_rank = 1
+bind = "--bind-to none --oversubscribe"
+wall_s = 283.8
+avg_cores = 15.92
+ec2_s = 448
+usd_hr = 0.8622
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 4.296
+results = "results/b4-c8a-twin/lmp-c8atwin/smoke-check.txt"
+host = "results/b4-c8a-twin/host.txt"
+note = "the recipe's checks held (16 MPI tasks, 128,000 atoms, 1000 steps, 299.9369 K; timed run 299.4265 K). Loop: Pair 69.92%, Neigh 14.86%, Kspace 7.99%"
+
+[[run]]
+id = "b4-l4-a1"
+attempt = "a1"
+purpose = "diagnostic"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "failed"
+variant = "the lock before --add cuda-cudart; b4_lmp.sh e7ff832f (as-run-pins.txt)"
+results = "results/b4-l4-a1/lmp-l4/smoke-check.txt"
+host = "results/b4-l4-a1/host.txt"
+note = "lmp: error while loading shared libraries: libcudart.so.12: cannot open shared object file. The package links libcudart.so.12 and libcuda.so.1 but declares no cuda-cudart run dependency; no LAMMPS run started and the GPU was not used. Predates tach"
+
+[[run]]
+id = "b4-l4-a2"
+attempt = "a2"
+purpose = "diagnostic"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "failed"
+variant = "cuda-cudart added; the canary deck with atom_modify map hash; -k on g 1 -sf kk; b4_lmp.sh f7f5d772 (as-run-pins.txt)"
+results = "results/b4-l4-a2/lmp-l4/smoke-check.txt"
+host = "results/b4-l4-a2/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; then cudaDeviceSynchronize() error( cudaErrorIllegalAddress) in AtomKokkos::map_set_device" }
+note = "KOKKOS started, warned 'running kernels compiled for compute capability 5.0 on device with compute capability 8.9', ran 130.2 s, then aborted in Verlet setup with cudaErrorIllegalAddress in AtomKokkos::map_set_device (rc 134)"
+
+[[run]]
+id = "b4-l4diag"
+attempt = "diag"
+purpose = "diagnostic"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "completed"
+variant = "b4_lmp_diag.sh: four KOKKOS runs, reported, none asserted"
+results = "results/b4-l4diag/lmp-l4diag/smoke-check.txt"
+host = "results/b4-l4diag/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair"], offload_evidence = "bench/in.lj under KOKKOS: Loop time of 0.209971 on 1 procs for 100 steps with 32000 atoms" }
+note = "bench/in.lj ran (rc 0); the recipe deck and map array stopped at 'ERROR: Dihedral_style charmm/kk requires half neighbor list'; map hash with CUDA_LAUNCH_BLOCKING=1 hit the same illegal address in map_set_device. tach windows all starved, coverage 1"
+
+[[run]]
+id = "b4-c8a-a1"
+attempt = "a1"
+purpose = "diagnostic"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added); then the CPU twin"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "killed-cost-limit"
+variant = "two legs: the cuda129 binary CPU-only, then the CPU twin; b4_lmp.sh f288ada7, whose rank count read nproc after OMP_NUM_THREADS=1"
+results = "results/b4-c8a/lmp-c8a/smoke-check.txt"
+host = "results/b4-c8a/host.txt"
+ec2_s = 1879
+note = "the same-binary test: lmp: error while loading shared libraries: libcuda.so.1: cannot open shared object file. The twin then ran on one rank (0.337 ns/day, 516.6 s for the recipe's 1000 steps), and the cost limit stopped the timed run at $0.45; its single-rank checks held"
+
+[[run]]
+id = "b4-nocap-01-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc01"
+variant = "B4 task gpu-lammps-b4-l4; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T19:46:15Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: c72f76db-d84e-4998-bd6c-5f34c7c9eac6, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-02-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc02"
+variant = "B4 task gpu-lammps-b4-l4; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T19:54:06Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: a1142d84-4a74-48c2-9546-e57c29661209, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-03-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc03"
+variant = "B4 task gpu-b4-l40s; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:18Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 4ab5ae2e-5bae-4dda-a2ca-a5a535d7bad7, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-04-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc04"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2a"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:33Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 97e83399-da13-4aba-b8d0-e31b5b291d74, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2a). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-05-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc05"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2b"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:43Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d7120d2d-e23a-434e-b9e9-f6ae992569f0, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2b). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-06-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc06"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2c"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:53Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 01d77c83-714c-43c1-8b9b-d79c62f364e0, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2c). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d."
+
+[[run]]
+id = "b4-nocap-07-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc07"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2d"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:38:03Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ccf8c58d-b0b9-4e82-befb-570a09a1f648, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
+
+[[run]]
+id = "b4-nocap-08-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc08"
+variant = "B4 task gpu-b4-rtx6000; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 45b7fe33-3daa-43aa-9751-b87827e49138, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-09-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc09"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2a"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:15Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 70d8baa6-6f36-473b-b567-6408e1def402, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2a). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-10-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc10"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2b"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:30Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 3b356515-87b8-4082-bedb-b2fe4d3dba19, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2b). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-11-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc11"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2c"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 219aa6ec-d99d-412f-a3c3-ec28611a00c8, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2c). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d."
+
+[[run]]
+id = "b4-nocap-12-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc12"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2d"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:50Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 63b7e294-c468-4c06-b937-a57658fde7ae, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
+
+[[check]]
+id = "b4-build"
+claim = "the build"
+kind = "pin"
+bound = "the lock's lammps cuda129 build, `lmp -h` loads"
+observed = "cuda129_py314_h1d14a1a_mpi_openmpi_6; KOKKOS package API: CUDA Serial, precision: double"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-offload"
+claim = "offload"
+kind = "offload"
+bound = "LAMMPS' own log: KOKKOS mode enabled, will use up to 1 GPU(s) per node, pair lj/charmm/coul/long/kk with kokkos_device lists"
+observed = "all three"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-upstream-reference"
+claim = "upstream's committed reference"
+kind = "reference"
+bound = "step 0 of the 32,000-atom system on the GPU, every term within 1e-4 of bench/log.15Jul25.rhodo.fixed.g++.1; PPPM grid = 25 32 32, G = 0.24883488"
+observed = "2.89e-05; both PPPM parameters (also on the CPU twin: 2.89e-05)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-gpu-vs-cpu-same-binary"
+claim = "GPU vs CPU, same binary"
+kind = "band"
+bound = "< 1e-8 relative, every term, the recipe's 128,000 atoms at step 0 (double precision)"
+observed = "1.204e-12 (E_vdwl)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-control-pppm"
+claim = "its control"
+kind = "band"
+bound = "> 1e-8: the CPU styles at PPPM accuracy 1e-5 instead of 1e-4"
+observed = "2.240e-01 (E_coul)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-gpu-vs-cpu-twin"
+claim = "GPU vs the CPU twin"
+kind = "band"
+bound = "< 1e-8: the 32,000-atom system at step 0 vs lammps-real's AMD values (the CPU build, 10 decimals); and the 128,000 atoms vs the c8a twin run"
+observed = "6.531e-13; 2.690e-12"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-recipe-deck"
+claim = "the recipe's deck"
+kind = "sentinel"
+bound = "128,000 atoms, 1000 steps, ranks as launched, final T 280-330 K (a path band)"
+observed = "L4: 128000, 1000, 1, 299.8249 K; c8a twin: 128000, 1000, 16, 299.9369 K"
+outcome = "pass"
+across_chips = "path"
+across_chips_evidence = "final T 299.8249 K on the L4, 299.9369 K on the c8a twin; a band, never asserted equal"
+
+[[check]]
+id = "b4-same-work"
+claim = "timed run"
+kind = "sentinel"
+bound = "the same deck at 7,000 steps; >= 60 s window, 0 NVML errors on the GPU"
+observed = "7000 steps on the L4 (328 samples over 327.8 s) and on the c8a twin"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-rank-count-twin"
+claim = "16 MPI tasks from LAMMPS' own count"
+kind = "rank-count"
+bound = "== 16 launched"
+observed = "16"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-same-binary-cpu-only"
+claim = "The same binary does not run without a GPU."
+kind = "sentinel"
+bound = "the cuda129 lmp loads on a GPU-less c8a.4xlarge"
+observed = "lmp: error while loading shared libraries: libcuda.so.1: cannot open shared object file"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-kokkos-canary-a2"
+claim = "a2"
+kind = "sentinel"
+bound = "KOKKOS run 0 of the 32,000-atom system completes on the L4"
+observed = "cudaErrorIllegalAddress in AtomKokkos::map_set_device, with the canary's atom_modify map hash; passes on a3 without it and with -pk kokkos newton on neigh half"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-binary-loads-a1"
+claim = "a1"
+kind = "sentinel"
+bound = "lmp loads from the solved lock"
+observed = "error while loading shared libraries: libcudart.so.12: cannot open shared object file"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-tach-canary"
+claim = "every GPU box first ran the maintainer's canary"
+kind = "reported"
+bound = "—"
+observed = "L4: 31 rows, dcp true, sample_coverage 1; unsupported_fields fp64_active, tensor_imma_active, tensor_hmma_active"
+outcome = "pass"
+across_chips = "n/a"
+
+[[trap]]
+id = "lammps-cuda129-missing-cudart"
+scope = "image"
+symptom = "lmp: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory"
+blames = "the environment's library path"
+cause = "conda-forge lammps 2025.07.22 cuda129 links libcudart.so.12 and libcuda.so.1 but its meta.yaml has no cuda-cudart-dev in host:, so nothing run-exports cuda-cudart and a solved env lacks it"
+fix = "add cuda-cudart to the lock (lock_env_x86.py --add cuda-cudart): 12.9.79 and cuda-cudart_linux-64, nothing else changed"
+cost = "one g6.4xlarge task, 177 s, $0.0651"
+
+[[trap]]
+id = "lammps-kokkos-charmm-needs-half-list"
+scope = "tool"
+symptom = "ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77)"
+blames = "the dihedral style"
+cause = "KOKKOS on a GPU defaults to full neighbour lists (neigh full, newton off); the CHARMM dihedral's 1-4 terms need a half list"
+fix = "-pk kokkos newton on neigh half, the package's documented half-list form"
+
+[[trap]]
+id = "lammps-kokkos-map-hash-illegal-address"
+scope = "tool"
+symptom = "cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered, in AtomKokkos::map_set_device during Verlet setup"
+blames = "the CUDA device or the driver"
+cause = "atom_modify map hash under KOKKOS on the L4, in a build whose KOKKOS kernels are compute_50 PTX; the default map runs. Whether the hash map or the old-architecture code is at fault is not established"
+fix = "leave atom_modify map at its default"
+cost = "one g6.4xlarge task, 299 s, $0.1099"
+
+[[trap]]
+id = "nproc-reads-omp-num-threads"
+scope = "method"
+symptom = "an MPI run launched with mpiexec -n $(nproc) runs on one rank (LAMMPS: with 1 MPI tasks)"
+blames = "nothing: the rank-count check passes, against the one rank launched"
+cause = "GNU nproc honours OMP_NUM_THREADS, which the script had exported as 1 before reading it"
+fix = "read the CPU count before the export, with getconf _NPROCESSORS_ONLN, or set the rank count explicitly"
+cost = "one c8a.4xlarge task killed at its $0.45 cost limit"
+
+[[upstream]]
+ref = "spawn#1758"
+role = "workaround"
+note = "task run's GPU containers lose the GPU; every B4 GPU task is the host-command template that runs docker run --privileged --gpus all"
+
+[[upstream]]
+ref = "scttfrdmn/tach#76"
+role = "cited"
+note = "DCGM 4.8 is not yet validated by tach; the DLAMI ships 4.8.0, so each GPU box ran the maintainer's canary first"

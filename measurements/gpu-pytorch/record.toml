@@ -1,0 +1,643 @@
+# measurements/gpu-pytorch/record.toml -- B4 (#125), schema 2. PyTorch 2.14.1 cuda129_generic (the recipe's version)
+# training a fixed 86,628,864-parameter decoder, batch doubled until it runs out of memory; the recipe's identities on
+# the card; the same binary CPU-only on c8a. Only the L4 placed; the L40S and RTX PRO 6000 are dated no-capacity rows.
+# UTC dates. Prices are the on-demand rates spawn printed at launch; EC2 windows from CloudTrail (results/billed-
+# windows.txt). $/Mtok and the plateau are derived, never authored. tach (DCGM) readings are in each GPU row's note;
+# they are additional to the 1 Hz nvidia-smi util_series.
+schema = 2
+result_unit = "one million training tokens of b4_ladder.py's fixed decoder (86,628,864 parameters, sequence 1024, bf16 autocast, AdamW)"
+throughput_unit = "Mtok/hr"
+throughput_is_result = true
+
+[workload]
+size = { parameters = 86628864, seq = 1024 }
+note = "12 pre-LN blocks, d_model 768, vocabulary 1024; each sequence follows a planted successor permutation; one process per batch size, >= 65 s of timed steps after 3 warm-up steps"
+
+[timing]
+wall = "date +%s.%N around the rung's process (start-up, model build, warm-up and the timed steps); throughput is the timed steps' tokens over their own time"
+
+[[series]]
+id = "b4-batch-l4"
+axis = "size"
+size_key = "batch"
+held = ["image", "instance"]
+equal_work = "none: each rung is a different batch size, timed for >= 65 s; every rung trains the same model (b4-same-model)"
+attribution = "same-binary"
+verdict = { shape = "wall", at = 32, through = 64, on = "throughput" }
+note = "B4, one L4: 160.849, 162.737, 163.335 Mtok/hr at batch 8, 16, 32 (flat at a 100% plateau); batch 64 out of memory"
+
+[[series]]
+id = "b4-accelerator-b8"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b4-same-model"
+attribution = "same-binary"
+attribution_note = "one lock installed offline into one micromamba digest on both boxes; CUDA with bf16 autocast on the L4 against the binary's CPU path with bf16 autocast at 16 threads on c8a.4xlarge"
+note = "B4: batch 8 on both, 37.7x"
+
+[[not_swept]]
+axis = "gpu_model"
+reason = "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has rows"
+
+[[dataset]]
+id = "none: b4_ladder.py's planted successor permutation and the recipe's identities, synthesised from fixed seeds"
+tier = "built"
+unpinned = "nothing is staged; the data is generated in-task from the seeds in b4_ladder.py (20261220) and b4_torch.py (20261016), which the task pins by sha256"
+
+[[run]]
+id = "b4-l4-b8"
+in = ["b4-batch-l4", "b4-accelerator-b8"]
+purpose = "primary"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a1"
+variant = "resources.instance_type g6.4xlarge (g6.2xlarge refused)"
+size = { parameters = 86628864, batch = 8 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 69.6
+avg_cores = 1.00
+ec2_s = 480
+usd_hr = 1.3232
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 160.849
+results = "results/b4-l4/torch-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b8.csv" }
+note = "tach 0.1.2 (triage): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.868, sm_occupancy 0.439, dram_active 0.634, fp32 0.019, tensor 0.366 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 4830 MiB; sample_coverage 1, no sampling gaps; 4,846.035 J; per Mtok $0.00877 and 1,666 J over the whole rung process"
+
+[[run]]
+id = "b4-l4-b16"
+in = ["b4-batch-l4"]
+purpose = "primary"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a1"
+variant = "resources.instance_type g6.4xlarge (g6.2xlarge refused)"
+size = { parameters = 86628864, batch = 16 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 70.0
+avg_cores = 1.00
+ec2_s = 480
+usd_hr = 1.3232
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 162.737
+results = "results/b4-l4/torch-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 7004 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b16.csv" }
+note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.89); no bottleneck flagged', findings none; busy_fraction 0.944; sm_active 0.889, sm_occupancy 0.443, dram_active 0.655, fp32 0.020, tensor 0.395 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 7656 MiB; sample_coverage 1, no sampling gaps; 4,881.037 J; per Mtok $0.00865 and 1,655 J over the whole rung process"
+
+[[run]]
+id = "b4-l4-b32"
+in = ["b4-batch-l4"]
+purpose = "primary"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a1"
+variant = "resources.instance_type g6.4xlarge (g6.2xlarge refused)"
+size = { parameters = 86628864, batch = 32 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 71.6
+avg_cores = 1.00
+ec2_s = 480
+usd_hr = 1.3232
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 163.335
+results = "results/b4-l4/torch-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b32.csv" }
+note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.90); no bottleneck flagged', findings none; busy_fraction 0.945; sm_active 0.903, sm_occupancy 0.434, dram_active 0.637, fp32 0.021, tensor 0.428 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 13330 MiB; sample_coverage 1, no sampling gaps; 5,008.378 J; per Mtok $0.00881 and 1,680 J over the whole rung process"
+
+[[run]]
+id = "b4-l4-b64"
+in = ["b4-batch-l4"]
+purpose = "primary"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+attempt = "a1"
+variant = "resources.instance_type g6.4xlarge (g6.2xlarge refused)"
+run_outcome = "failed"
+size = { parameters = 86628864, batch = 64 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+usd_hr = 1.3232
+price_source = "spawn"
+results = "results/b4-l4/torch-l4/smoke-check.txt"
+host = "results/b4-l4/host.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free (torch.cuda.max_memory_allocated 22259 MiB)", util_series = "results/b4-l4/torch-l4/util-b64.csv" }
+note = "the wall: out of memory at batch 64 in its first steps, recorded and not retried. tach: starved over its 4.5 s, fb_used peak 22546 MiB"
+
+[[run]]
+id = "b4-c8a-b8"
+in = ["b4-accelerator-b8"]
+purpose = "primary"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { parameters = 86628864, batch = 8 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 147.4
+avg_cores = 15.79
+ec2_s = 388
+usd_hr = 0.8622
+price_source = "spawn"
+data_path = "stage-crt"
+throughput = 4.268
+results = "results/b4-c8a/torch-c8a/smoke-check.txt"
+host = "results/b4-c8a/host.txt"
+note = "the same cuda129 binary with no GPU on the box (torch.cuda.is_available False): CPU path AVX512, OpenBLAS Cooperlake; 120 s of timed steps (18 steps), loss 6.8008 -> 4.3795"
+
+[[run]]
+id = "b4-nocap-01-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc01"
+variant = "B4 task gpu-pytorch-b4-l4; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:25:09Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: a5354302-4176-4c29-bfd0-6bbdc6091889, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-02-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc02"
+variant = "B4 task gpu-pytorch-b4-l4id; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:36:23Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: e5b138b2-2ad3-4efa-baec-7914b5ccc589, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-03-g6.4xlarge"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc03"
+variant = "B4 task gpu-pytorch-b4-l4id; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:37:17Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 2c2ed451-462c-4f9f-8924-432cfd3c2535, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-04-g6.4xlarge"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc04"
+variant = "B4 task gpu-pytorch-b4-l4id; placement.availability_zone us-west-2a"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:38:07Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: e4b8d0f4-6ecb-4f0a-9189-9e7a04a36e0b, api error InsufficientInstanceCapacity: We currently do not have sufficient g6.4xlarge capacity in the Availability Zone you requested (us-west-2a). Our system will be working on provisioning additional capacity. You can currently get g6.4xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-05-g6.4xlarge"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc05"
+variant = "B4 task gpu-pytorch-b4-l4id; placement.availability_zone us-west-2b"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:38:42Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 1854cd7d-0b83-48bf-8e43-6c888d0297b5, api error InsufficientInstanceCapacity: We currently do not have sufficient g6.4xlarge capacity in the Availability Zone you requested (us-west-2b). Our system will be working on provisioning additional capacity. You can currently get g6.4xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-06-g6.4xlarge"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc06"
+variant = "B4 task gpu-pytorch-b4-l4id; placement.availability_zone us-west-2c"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:39:17Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 618022bf-8c07-40e7-9ca9-a1d1ea9971e1, api error InsufficientInstanceCapacity: We currently do not have sufficient g6.4xlarge capacity in the Availability Zone you requested (us-west-2c). Our system will be working on provisioning additional capacity. You can currently get g6.4xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d."
+
+[[run]]
+id = "b4-nocap-07-g6.4xlarge"
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc07"
+variant = "B4 task gpu-pytorch-b4-l4id; placement.availability_zone us-west-2d"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T20:39:52Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 3109d0ec-83fe-4dcf-ad99-4fa47f82f404, api error InsufficientInstanceCapacity: We currently do not have sufficient g6.4xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g6.4xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
+
+[[run]]
+id = "b4-nocap-08-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc08"
+variant = "B4 task gpu-b4-l40s; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:18Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 4ab5ae2e-5bae-4dda-a2ca-a5a535d7bad7, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-09-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc09"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2a"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:33Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 97e83399-da13-4aba-b8d0-e31b5b291d74, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2a). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-10-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc10"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2b"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:43Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d7120d2d-e23a-434e-b9e9-f6ae992569f0, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2b). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-11-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc11"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2c"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:37:53Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 01d77c83-714c-43c1-8b9b-d79c62f364e0, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2c). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d."
+
+[[run]]
+id = "b4-nocap-12-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc12"
+variant = "B4 task gpu-b4-l40s; placement.availability_zone us-west-2d"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:38:03Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ccf8c58d-b0b9-4e82-befb-570a09a1f648, api error InsufficientInstanceCapacity: We currently do not have sufficient g6e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g6e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
+
+[[run]]
+id = "b4-nocap-13-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc13"
+variant = "B4 task gpu-b4-rtx6000; AZ unpinned"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 45b7fe33-3daa-43aa-9751-b87827e49138, api error InsufficientInstanceCapacity: Insufficient capacity."
+
+[[run]]
+id = "b4-nocap-14-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc14"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2a"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:15Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 70d8baa6-6f36-473b-b567-6408e1def402, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2a). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-15-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc15"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2b"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:30Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 3b356515-87b8-4082-bedb-b2fe4d3dba19, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2b). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2c, us-west-2d."
+
+[[run]]
+id = "b4-nocap-16-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc16"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2c"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 219aa6ec-d99d-412f-a3c3-ec28611a00c8, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2c). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2d."
+
+[[run]]
+id = "b4-nocap-17-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "nc17"
+variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2d"
+results = "results/no-capacity.txt"
+note = "refused at 2026-12-20T21:39:50Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 63b7e294-c468-4c06-b937-a57658fde7ae, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
+
+[[check]]
+id = "b4-build"
+claim = "The build is conda-forge `pytorch-2.14.1-cuda129_generic_py314_h176d184_200`"
+kind = "pin"
+bound = "the lock's pytorch cuda129_generic build; torch.version.cuda 12.9"
+observed = "pytorch-2.14.1-cuda129_generic_py314_h176d184_200 and libtorch cuda129_generic_hca2a637_200 on every box; 12.9"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-autograd"
+claim = "gradcheck + gradgradcheck, 7 cases; a 0.1%-wrong backward rejected"
+kind = "identity"
+bound = "all True; the wrong backward rejected"
+observed = "7 of 7; rejected (L4 and c8a)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-closed-forms"
+claim = "closed-form gradient, Hessian, `nn.LSTMCell`"
+kind = "identity"
+bound = "< 1e-13, < 1e-14, < 1e-14"
+observed = "0, 0, 2.220e-16"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-linalg"
+claim = "solve backward error; eigh; cholesky; lstsq (`gels`, the only CUDA driver)"
+kind = "identity"
+bound = "< 1e-14, < 1e-13, < 1e-14, < 1e-13"
+observed = "2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-svd"
+claim = "svd: ‖USVᵀ−A‖/‖A‖, ‖UᵀU−I‖"
+kind = "identity"
+bound = "< 1e-13 (the recipe's bound)"
+observed = "failed both times: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; reported: gesvd 4.652e-15, gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-logistic-xcode"
+claim = "logistic MLE vs statsmodels and sklearn; score equation"
+kind = "cross-code"
+bound = "< 1e-6; < 1e-7"
+observed = "3.545e-09; 5.090e-10 (L4 and c8a)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-logistic-gpu-vs-cpu"
+claim = "logistic: the card's optimum vs the same binary's CPU optimum"
+kind = "band"
+bound = "< 1e-6 (a convex fixed point)"
+observed = "5.551e-17"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-ols-mlp"
+claim = "OLS by LBFGS vs lstsq; MLP held-out MSE / σ²; the linear control"
+kind = "band"
+bound = "< 1e-8; 0.8-1.5; > 3"
+observed = "3.822e-10; 1.1830; 17.43"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-determinism"
+claim = "same seed, deterministic algorithms, twice on the card"
+kind = "identity"
+bound = "bit-identical; a different seed differs by > 1e-3"
+observed = "identical; a different seed differs by 1.396"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-offload"
+claim = "offload: the device torch used; kernels in torch.profiler's list"
+kind = "offload"
+bound = "torch.cuda.get_device_name == the nvidia-smi card; CUDA kernels profiled"
+observed = "NVIDIA L4, sm_89; 10 CUDA kernels incl. cutlass_80_tensorop_d884gemm, getrf, pytorch_flash::flash_fwd_kernel"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-cpu-only"
+claim = "The CUDA build runs on a GPU-less `c8a.4xlarge`."
+kind = "identity"
+bound = "every identity of the recipe at the recipe's bounds on the binary's CPU path"
+observed = "pass: SVD reconstruction 2.808e-15, logistic 3.545e-09, held-out MSE 1.1830, seeded training bit-identical, 1 thread == 16"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-same-model"
+claim = "Every rung used the same 86,628,864 parameters"
+kind = "sentinel"
+bound = "parameters == 86628864 on every rung and box"
+observed = "86628864 at batch 8, 16, 32 on the L4 and batch 8 on c8a"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-trains"
+claim = "Each rung's loss fell"
+kind = "sentinel"
+bound = "finite, and the last 10% of steps below the first 5 steps' mean"
+observed = "6.8 -> 0.0036, 0.024, 0.0118 on the L4; 6.8008 -> 4.3795 on c8a"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-window"
+claim = "Each rung is its own process and its own ≥ 60 s window"
+kind = "sentinel"
+bound = ">= 60 samples, 0 NVML errors, >= 60 s per GPU rung"
+observed = "70, 70 and 72 samples over 69.6, 70.0 and 71.6 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b4-tach-canary"
+claim = "On the L4 the canary gave 31 rows"
+kind = "reported"
+bound = "—"
+observed = "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported"
+outcome = "pass"
+across_chips = "n/a"
+
+[[trap]]
+id = "cusolver-default-svd-gesvdj"
+scope = "tool"
+symptom = "svd: ||U S V' - A|| / ||A|| = 1.010e-13, bound 1e-13 (torch.linalg.svd on CUDA, 200 x 200, cond 1e3), then ||U'U - I|| = 1.559e-13 on a second run"
+blames = "the GPU's arithmetic"
+cause = "torch.linalg.svd on CUDA with driver=None takes cuSOLVER's Jacobi gesvdj path here (the same residual, 9.270e-14), whose tolerance-based convergence reconstructs ~20-50x less accurately than LAPACK's gesvd on the CPU (2.8e-15), and not identically run to run"
+fix = "pass driver='gesvd' (4.652e-15) or driver='gesvda' (1.965e-15) where reconstruction accuracy matters; the recipe's bound stays"
+
+[[trap]]
+id = "identities-stop-at-first-failure"
+scope = "method"
+symptom = "one FAIL line, then nothing: the logistic fixed point, determinism and kernel evidence never ran"
+blames = "the device, for checks that did not run"
+cause = "the recipe's identities.py exits at its first failure; on the L4 the SVD miss hid every check after it"
+fix = "b4_torch.py records each failure and goes on, and still exits 1; only the build, device and architecture claims stop it"
+cost = "one g6.2xlarge rerun, 297 s, $0.0807"
+
+[[upstream]]
+ref = "spawn#1758"
+role = "workaround"
+note = "task run's GPU containers lose the GPU; every B4 GPU task is the host-command template that runs docker run --privileged --gpus all"
+
+[[upstream]]
+ref = "scttfrdmn/tach#76"
+role = "cited"
+note = "DCGM 4.8 is not yet validated by tach; the DLAMI ships 4.8.0, so each GPU box ran the maintainer's canary first"

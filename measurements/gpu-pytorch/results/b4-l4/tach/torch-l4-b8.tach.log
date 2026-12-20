@@ -1,0 +1,19 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── triage profile, 69.4s, exit 0, g6.4xlarge
+GPU 0 (71 samples)
+  sm_active      mean 0.86838    p50 0.93       p95 0.932      max 0.932
+  sm_occupancy   mean 0.438648   p50 0.468      p95 0.4785     max 0.48
+  tensor_active  mean 0.366085   p50 0.391      p95 0.402      max 0.404
+  dram_active    mean 0.634254   p50 0.676      p95 0.6885     max 0.692
+  fp32_active    mean 0.0191408  p50 0.02       p95 0.021      max 0.021
+  power_w        mean 69.0241    p50 71.743     p95 72.691     max 73.107
+  sm_clock_mhz   mean 1180.99    p50 1110       p95 2040       max 2040
+  fb_used_mib    mean 4497.97    p50 4830       p95 4830       max 4830
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 94.2113    p50 100        p95 100        max 100
+  gpu_temp_c     mean 51.493     p50 52         p95 57         max 58
+energy: 4846.0 J (counter)
+verdict (heuristic): oversized memory
+  - Peak memory 4.7 GiB of 22.5 GiB (21%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/torch-l4-b8.csv.summary.json

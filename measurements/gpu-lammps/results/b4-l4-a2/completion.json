@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-lammps-b4-l4-20261220195835",
+  "run_id": "96c7c2ce-bcf4-46b3-b469-c74b44dd5dd3",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T19:59:29Z",
+  "ended_at": "2026-12-20T20:02:55Z",
+  "cost_estimate": 0.075716,
+  "instance_type": "g6.4xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-lammps-b4-l4-20261220195835/command.log"],
+  "retry_class": "app_error"
+}

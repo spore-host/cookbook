@@ -1,0 +1,3 @@
+liblammps_cuda_release_strings none (liblammps.so)
+libcudart_in_env none (static)
+cuDriverGetVersion 13050

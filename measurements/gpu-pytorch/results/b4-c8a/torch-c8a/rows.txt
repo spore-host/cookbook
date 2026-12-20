@@ -1,0 +1,1 @@
+b8 batch=8 status=ok tokens_per_s=1185.6 mtok_per_hr=4.268 steps=18 loss_first5=6.8008 loss_last=4.3795 wall_s=147.4 avg_cores=15.79 alloc_mib=NA reserved_mib=NA 

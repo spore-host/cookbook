@@ -1,0 +1,249 @@
+{
+  "tach_version": "0.1.2",
+  "label": "torch-l4-b64",
+  "profile": "triage",
+  "command": [
+    "bash",
+    "-c",
+    "until [ -e '/tmp/tach-mark/torch-l4-b64.end' ]; do sleep 0.2; done"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-20T20:32:44Z",
+  "wall_seconds": 4.459015026,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "g6.4xlarge",
+  "hostname": "gpu-pytorch-b4-l4-20261220202559",
+  "csv": "/tmp/out/tach/torch-l4-b64.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 6,
+      "fields": {
+        "dram_active": {
+          "n": 6,
+          "missing": 0,
+          "mean": 0.05933333333333333,
+          "p50": 0.023,
+          "p95": 0.20850000000000002,
+          "min": 0,
+          "max": 0.262
+        },
+        "fb_total_mib": {
+          "n": 6,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 6,
+          "missing": 0,
+          "mean": 3853.6666666666665,
+          "p50": 1,
+          "p95": 17053,
+          "min": 0,
+          "max": 22546
+        },
+        "fp32_active": {
+          "n": 6,
+          "missing": 0,
+          "mean": 0.0014999999999999998,
+          "p50": 0,
+          "p95": 0.006749999999999999,
+          "min": 0,
+          "max": 0.009
+        },
+        "gpu_temp_c": {
+          "n": 6,
+          "missing": 0,
+          "mean": 64,
+          "p50": 64,
+          "p95": 64.75,
+          "min": 63,
+          "max": 65
+        },
+        "gpu_util_pct": {
+          "n": 6,
+          "missing": 0,
+          "mean": 16.666666666666668,
+          "p50": 0,
+          "p95": 75,
+          "min": 0,
+          "max": 100
+        },
+        "power_w": {
+          "n": 6,
+          "missing": 0,
+          "mean": 42.428,
+          "p50": 41.166,
+          "p95": 50.314750000000004,
+          "min": 37.864,
+          "max": 52.854
+        },
+        "sm_active": {
+          "n": 6,
+          "missing": 0,
+          "mean": 0.046000000000000006,
+          "p50": 0,
+          "p95": 0.20700000000000002,
+          "min": 0,
+          "max": 0.276
+        },
+        "sm_clock_mhz": {
+          "n": 6,
+          "missing": 0,
+          "mean": 2020,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 1920,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 6,
+          "missing": 0,
+          "mean": 0.023000000000000003,
+          "p50": 0,
+          "p95": 0.10350000000000001,
+          "min": 0,
+          "max": 0.138
+        },
+        "tensor_active": {
+          "n": 6,
+          "missing": 0,
+          "mean": 0.021666666666666667,
+          "p50": 0,
+          "p95": 0.0975,
+          "min": 0,
+          "max": 0.13
+        }
+      },
+      "busy_fraction": 0.16666666666666666,
+      "busy_fields": {
+        "dram_active": {
+          "n": 1,
+          "missing": 0,
+          "mean": 0.262,
+          "p50": 0.262,
+          "p95": 0.262,
+          "min": 0.262,
+          "max": 0.262
+        },
+        "fb_total_mib": {
+          "n": 1,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 1,
+          "missing": 0,
+          "mean": 22546,
+          "p50": 22546,
+          "p95": 22546,
+          "min": 22546,
+          "max": 22546
+        },
+        "fp32_active": {
+          "n": 1,
+          "missing": 0,
+          "mean": 0.009,
+          "p50": 0.009,
+          "p95": 0.009,
+          "min": 0.009,
+          "max": 0.009
+        },
+        "gpu_temp_c": {
+          "n": 1,
+          "missing": 0,
+          "mean": 65,
+          "p50": 65,
+          "p95": 65,
+          "min": 65,
+          "max": 65
+        },
+        "gpu_util_pct": {
+          "n": 1,
+          "missing": 0,
+          "mean": 100,
+          "p50": 100,
+          "p95": 100,
+          "min": 100,
+          "max": 100
+        },
+        "power_w": {
+          "n": 1,
+          "missing": 0,
+          "mean": 52.854,
+          "p50": 52.854,
+          "p95": 52.854,
+          "min": 52.854,
+          "max": 52.854
+        },
+        "sm_active": {
+          "n": 1,
+          "missing": 0,
+          "mean": 0.276,
+          "p50": 0.276,
+          "p95": 0.276,
+          "min": 0.276,
+          "max": 0.276
+        },
+        "sm_clock_mhz": {
+          "n": 1,
+          "missing": 0,
+          "mean": 1920,
+          "p50": 1920,
+          "p95": 1920,
+          "min": 1920,
+          "max": 1920
+        },
+        "sm_occupancy": {
+          "n": 1,
+          "missing": 0,
+          "mean": 0.138,
+          "p50": 0.138,
+          "p95": 0.138,
+          "min": 0.138,
+          "max": 0.138
+        },
+        "tensor_active": {
+          "n": 1,
+          "missing": 0,
+          "mean": 0.13,
+          "p50": 0.13,
+          "p95": 0.13,
+          "min": 0.13,
+          "max": 0.13
+        }
+      }
+    }
+  ],
+  "energy_joules": 192.411,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 4,
+  "sample_coverage": 1,
+  "unsupported_fields": [
+    "fp64_active",
+    "tensor_imma_active",
+    "tensor_hmma_active"
+  ],
+  "price_per_hour": 1.3232,
+  "findings": [
+    {
+      "code": "starved",
+      "text": "SM active averaged 0.05: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 83% of samples; the other findings describe the rest."
+    }
+  ],
+  "verdict": "underutilized",
+  "notes": [
+    "unsupported on this GPU, not recorded: fp64_active, tensor_imma_active, tensor_hmma_active"
+  ]
+}

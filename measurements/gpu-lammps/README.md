@@ -1,0 +1,151 @@
+# LAMMPS on GPUs: conda-forge's KOKKOS CUDA build of the recipe's 22 Jul 2025 release
+
+> **On the recipe's 128,000-atom rhodopsin, one L4 runs LAMMPS' KOKKOS CUDA build at 3.790 ns/day,
+> slower than the same version's CPU build on 16 Zen 5 cores (4.296), and at $8.38 per ns against
+> $4.82.** The GPU reproduces the CPU's step-0 energies to 1.204e-12 in every term and upstream's
+> committed reference to 2.89e-05. It ran only after `cuda-cudart` was added to the env and KOKKOS was
+> given half neighbour lists, and its KOKKOS kernels are compiled for compute capability 5.0.
+
+## December 2026, B4 (#125)
+
+The build is conda-forge `lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6`, the recipe's
+version and MPI flavour with KOKKOS on CUDA (`KOKKOS package API: CUDA Serial`, double precision,
+Kokkos 4.6.2). It is installed offline from its own lock,
+[`md-f7ed8789d24e-cuda129-lammps`](../../envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock):
+252 packages, 188 identical to the recipe's CPU twin, LAMMPS the same version and feedstock build
+number (6). It cannot share the GROMACS CUDA lock ([gpu-gromacs](../gpu-gromacs/README.md) B1). Every
+GPU task is a host command on the B2 template ([`b2_host.sh`](../gpu-gromacs/b2_host.sh); spawn#1758)
+that runs the pinned micromamba image under `docker run --privileged --gpus all`. The workload is
+[`b4_lmp.sh`](b4_lmp.sh), with its step-0 checks in [`b4_lmp_check.py`](b4_lmp_check.py). It uses the
+[lammps recipe](../../recipes/lammps/README.md)'s deck, verbatim. 2026-12-20 (UTC), spawn 0.179.0,
+us-west-2, on-demand, DLAMI `ami-08fbb02d44c187ac9`, driver 620.70.10.
+
+### Getting KOKKOS to run: three attempts and a diagnostic on the L4
+
+| attempt | what happened | evidence |
+|---|---|---|
+| a1 | `lmp` does not load: `error while loading shared libraries: libcudart.so.12: cannot open shared object file` | `results/b4-l4-a1/` |
+| a2 | `cuda-cudart` 12.9.79 added to the lock (`lock_env_x86.py --add`). KOKKOS starts, warns `running kernels compiled for compute capability 5.0 on device with compute capability 8.9`, JITs for 130 s, then aborts in Verlet setup: `cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered`, in `AtomKokkos::map_set_device` | `results/b4-l4-a2/` |
+| diag | [`b4_lmp_diag.sh`](b4_lmp_diag.sh), four KOKKOS runs on the same card. `bench/in.lj` runs (100 steps, 0.21 s). The recipe's deck without the canary's `atom_modify map hash` stops at input: `ERROR: Dihedral_style charmm/kk requires half neighbor list`. The same with `map array`. With `map hash` and `CUDA_LAUNCH_BLOCKING=1`, the same illegal address in `map_set_device` | `results/b4-l4diag/` |
+| a3 | `-pk kokkos newton on neigh half` (the package's documented half-list form) and no `atom_modify map` line: **pass** | `results/b4-l4/` |
+
+So KOKKOS runs on the L4 despite the build's compute-capability-5.0 code. What stopped it was the
+package's missing run dependency, a deck setting that KOKKOS on the GPU rejects (`map hash`), and the
+GPU's default full neighbour list, which `dihedral_style charmm/kk` refuses. The first JIT costs 43.3 s
+of the canary's process (5.5 s warm, with the cache kept across the task's invocations).
+
+**Root causes, read from the package (not filed):**
+
+- **The CUDA runtime is linked but not declared.** `liblammps.so.0` links `libcudart.so.12` and
+  `libcuda.so.1`. The feedstock's `meta.yaml` has no `cuda-cudart-dev` in `host:`, so nothing
+  run-exports `cuda-cudart`, and a solved env cannot load the binary.
+- **KOKKOS is compiled for one old architecture.** `Kokkos_OPT_ARGS=-DKokkos_ARCH_MAXWELL50=ON` for
+  CUDA 12 (`meta.yaml`), so every current card runs `compute_50` PTX through the driver's JIT.
+- **No cuFFT.** `WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal
+  performance`: PPPM's FFTs run in KOKKOS' KISS FFT.
+- `atom_modify map hash` under KOKKOS on the GPU aborts as above. That may be the compute-capability-5.0
+  code or LAMMPS itself; this run cannot tell which.
+
+### The checks on the L4 — `results/b4-l4/`
+
+`g6.4xlarge` (the same L4; `g6.2xlarge` was refused), us-west-2c. KOKKOS on 1 GPU, 1 MPI rank:
+
+| check | assertion | observed |
+|---|---|---|
+| the build | the lock's lammps cuda129 build, `lmp -h` loads | `cuda129_py314_h1d14a1a_mpi_openmpi_6`; `KOKKOS package API: CUDA Serial`, `precision: double` |
+| offload | LAMMPS' own log: `KOKKOS mode … enabled`, `will use up to 1 GPU(s) per node`, `pair lj/charmm/coul/long/kk` with `kokkos_device` lists | all three |
+| **upstream's committed reference** | step 0 of the 32,000-atom system on the GPU, every term within 1e-4 of `bench/log.15Jul25.rhodo.fixed.g++.1`; PPPM `grid = 25 32 32`, `G = 0.24883488` ([lammps-real](../lammps-real/README.md)'s identity) | 2.89e-05; both PPPM parameters |
+| **GPU vs CPU, same binary** | the recipe's 128,000 atoms at step 0, KOKKOS on the GPU vs the binary's plain CPU styles on the same box, every term, < 1e-8 relative (the plan's bound: double precision) | **1.204e-12** (`E_vdwl`) |
+| its control | the CPU styles at PPPM accuracy 1e-5 instead of 1e-4 must move some term past 1e-8 | 2.240e-01 (`E_coul`) |
+| GPU vs the CPU twin | the 32,000-atom system at step 0 vs lammps-real's AMD values (the CPU build, 10 decimals), < 1e-8 | 6.531e-13 |
+| the recipe's deck | 128,000 atoms, 1000 steps, ranks as launched (1), final T 280–330 K (a path band) | 128000, 1000, 1, 299.8249 K |
+| timed run | the same deck at 7,000 steps; ≥ 60 s window, 0 NVML errors | 7000 steps, 328 samples over 327.8 s |
+
+The CPU reference on this box ran on **one** rank, not the box's 16: GNU `nproc` honours
+`OMP_NUM_THREADS`, which the script had already set to 1. A fixed point does not depend on the rank
+count, and the c8a run below has 16 ranks. `pair_modify table 0` is reported: it moves `Press` by
+2.287e-05 on the CPU, and the GPU agrees with the CPU at table 0 to 1.513e-12.
+
+### The card ladder: only the L4 placed
+
+| card | instance | ns/day | plateau | HBM peak | $/hr | $/ns |
+|---|---|---|---|---|---|---|
+| L4 | `g6.4xlarge` | 3.790 | 94% | 1,050 MiB (5% of 23,034) | 1.3232 | 8.379 |
+| L40S | `g6e.2xlarge` | refused: one unpinned try and one per zone, 21:37–21:38Z | | | 2.2421 | |
+| RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z | | | 3.3631 | |
+
+The L40S and RTX PRO 6000 tasks carried both codes
+([`b4-l40s.task.json`](../gpu-pytorch/b4-l40s.task.json), [`b4-rtx6000.task.json`](../gpu-pytorch/b4-rtx6000.task.json)),
+at the L4's 7,000 steps, so that they can go to a lagotto watch unchanged. The timed run spends 74% of
+its loop in `Pair`, 14% in `Kspace` and 5% in `Neigh`, on one host core (avg_cores 1.00). The 7,000 steps
+come from the L4's own 1000-step rate (3.859 ns/day × 300 s, rounded up), so a card up to 5.4× faster
+still has a window over 60 s. The $/ns uses the rate spawn printed for `g6.4xlarge`.
+
+### CPU legs on `c8a.4xlarge` — `results/b4-c8a/`, `results/b4-c8a-twin/`
+
+**The same binary does not run without a GPU.** On `c8a.4xlarge`: `lmp: error while loading shared
+libraries: libcuda.so.1: cannot open shared object file`. `libcuda.so.1` is the NVIDIA driver's
+library, which the DLAMI provides and a CPU box does not, so the CPU leg is the recipe's CPU twin
+(`md-f7ed8789d24e`, `cpu_py314_h0d75907_mpi_openmpi_6`): **same version, other build**.
+
+| box | build | ranks | ns/day (7,000 steps) | $/hr | $/ns |
+|---|---|---|---|---|---|
+| L4, `g6.4xlarge` | cuda129, KOKKOS | 1 + 1 GPU | 3.790 | 1.3232 | 8.379 |
+| `c8a.4xlarge` | the CPU twin | 16 | **4.296** | 0.8622 | **4.817** |
+
+**On this workload the L4 is 0.88× the same version on 16 Zen 5 cores, at 1.74× the cost per ns.**
+For scale, the recipe's Graviton4 `c8g.4xlarge` runs 3.656 ns/day at 16 ranks. The twin's run held
+every recipe check: 16 MPI tasks from LAMMPS' own count, 128,000 atoms, 1000 steps and a final
+299.9369 K. It also held upstream's reference (2.89e-05) and agreed with lammps-real's values to
+1.414e-13. **Against the GPU, 128,000 atoms at step 0, every term agrees to 2.690e-12**, computed from the
+two committed `s0-values.tsv`. That is the same-version-other-build fixed point.
+
+The first c8a task ran the twin on one rank (the `nproc` bug above). Its 1000-step deck took 516.6 s,
+and the cost limit stopped the task at $0.45. Its CUDA-binary leg is the load failure quoted above, and
+its single-rank checks are kept in `results/b4-c8a/`.
+
+### tach (DCGM) — `results/*/tach/`, `results/*/tach-canary/`
+
+[tach](https://github.com/scttfrdmn/tach) v0.1.2 (release binary, sha256 `3f620de4…`, attestation
+verified) ran on the host around each timed window ([`b4_host.sh`](../gpu-pytorch/b4_host.sh)). The
+container marks the window's start and end, and the host wraps a wait on those marks. One docker run
+carries several configurations, so tach wraps each configuration rather than the whole docker run. The
+DLAMI ships DCGM 4.8.0, which tach has not validated (tach#76), so every GPU box first ran the
+maintainer's canary: `dcgmi --version`,
+`dcgmi profile -l -i 0`, a raw 5-sample `dcgmi dmon` and `tach --profile hpc -- sleep 30`. On the L4 it
+gave 31 rows, `dcp: true` and `sample_coverage` 1. `unsupported_fields` listed `fp64_active`,
+`tensor_imma_active` and `tensor_hmma_active`, and the raw dmon with those fields answered `Error
+setting watches. Result: -6: Feature not supported`.
+
+| window | verdict, findings | busy_fraction | sm_active | sm_occupancy | dram_active | fp32 / fp64 / tensor | fb_used peak | coverage, gaps | energy | per ns |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L4 timed, 7,000 steps | `FP64 need unknown on this GPU; oversized memory`; `fp64_unmeasured`, `memory_headroom` | 0.973 | 0.802 | 0.305 | 0.051 | 0 / unsupported / 0 | 1,050 MiB | 1, none | 23,046.949 J | $8.597, 1,646,211 J |
+| L4 recipe deck, 1000 steps | the same | 0.852 | 0.692 | 0.263 | 0.047 | 0 / unsupported / 0 | 1,044 MiB | 1, none | 3,301.482 J | — |
+
+The SMs are busy (0.80) with no FP32 or tensor activity and almost no DRAM traffic. That is a
+double-precision code on an FP64-poor card. The L4 cannot count FP64 work, so tach says `fp64_unmeasured` rather than `fp64_required`. tach's per-ns figure
+($8.597) times the whole tool window. The table's $8.379 uses LAMMPS' own loop time. The diagnostic's
+four short windows read `starved`, as JIT-then-stop runs should. a2 died before its first window. The 1000-step
+window was not annotated with its work: the script wrote it under the wrong name, which was fixed for
+the card runs.
+
+### Acquisition and spend
+
+| task | spec | outcome | EC2 window | $ |
+|---|---|---|---|---|
+| a1, `g6.4xlarge` | [`b4-l4.task.json`](b4-l4.task.json), with the lock before `--add cuda-cudart` | failed: `libcudart.so.12` | 177 s | 0.0651 |
+| a2, `g6.4xlarge` | the same, cudart added, the canary's `map hash` deck | failed: illegal address | 299 s | 0.1099 |
+| diag, `g6.4xlarge` | [`b4-l4diag.task.json`](b4-l4diag.task.json) | diagnostic | 360 s | 0.1323 |
+| a3, `g6.4xlarge` | [`b4-l4.task.json`](b4-l4.task.json) | **pass** | 658 s | 0.2419 |
+| c8a a1 | [`b4-c8a.task.json`](b4-c8a.task.json) | killed at its cost limit (one-rank twin) | 1,879 s | 0.4500 |
+| c8a twin | [`b4-c8a-twin.task.json`](b4-c8a-twin.task.json) | **pass** | 448 s | 0.1073 |
+| L4 on `g6.2xlarge`; L40S, RTX PRO 6000 | `b4-l4.task.json`; the two card tasks | no capacity: 2 placements; 10 | — | 0 |
+
+LAMMPS' share is **$1.1065**. All of B4, both codes, cost $1.4565 of its $7.20 ceiling. a1 and a2 ran
+earlier versions of `b4_lmp.sh`. Their pins are in each one's `as-run-pins.txt`. a1 predates tach and
+never reached the GPU. Each pass's outputs are in the bucket: 67 objects for a3 and 36 for the twin,
+listed in each `bucket-listing.txt`. The first c8a task also staged `data.rhodo` out again through the
+deck's symlink. Later runs remove the link.
+
+The windows are in [`billed-windows.txt`](results/billed-windows.txt) and the refusals in
+[`no-capacity.txt`](results/no-capacity.txt).

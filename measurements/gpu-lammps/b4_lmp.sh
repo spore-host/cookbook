@@ -10,9 +10,11 @@ D=/tmp/out/lmp-$L_TAG; mkdir -p "$D"; cd "$D" || exit 1
 : > "$D/checks.txt"; : > "$D/rows.txt"
 # KOKKOS here is compiled for one architecture (the feedstock sets Kokkos_ARCH_MAXWELL50 for CUDA 12), so a
 # newer card runs it by PTX JIT: keep the JIT cache across this task's invocations, and measure cold vs warm.
+# the rank count first: GNU nproc honours OMP_NUM_THREADS, so read after the export below it says 1 (that ran the
+# first L4 task's CPU reference on one rank, and the first c8a task's CPU twin serially, into its cost limit)
+NP=${L_NP:-$(getconf _NPROCESSORS_ONLN)}
 export CUDA_CACHE_PATH=/tmp/nvcache-$L_TAG CUDA_CACHE_MAXSIZE=4294967296 OMP_NUM_THREADS=1 OMPI_MCA_btl_sm_backing_directory=/tmp
 LMP=lmp
-NP=${L_NP:-$(nproc)}
 M1="mpiexec -n 1 --bind-to none"
 MN="mpiexec -n $NP --oversubscribe --bind-to none"
 # KOKKOS on the GPU defaults to full neighbour lists, and `dihedral_style charmm/kk` refuses them ("ERROR:
@@ -222,6 +224,7 @@ if [ $SKIP = 0 ]; then
   rate_row timed "$L_MODE" "$RK" timed.log
 fi
 [ "$L_MODE" = gpu ] && nvidia-smi -L > gpus-end.txt 2>&1
+rm -f data.rhodo   # the symlink to the staged input (a directory output would stage its 6 MB target out again)
 {
   echo "status: $([ -z "$FAILS" ] && echo PASS || echo "FAIL:$FAILS")"
   echo "task: B4 LAMMPS 2025.07.22 cuda129 lock, $L_TAG ($L_MODE), CPU ranks $NP, timed steps $L_STEPS"
