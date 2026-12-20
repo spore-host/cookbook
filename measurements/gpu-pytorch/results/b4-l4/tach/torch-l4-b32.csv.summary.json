@@ -1,0 +1,251 @@
+{
+  "tach_version": "0.1.2",
+  "label": "torch-l4-b32",
+  "profile": "triage",
+  "command": [
+    "bash",
+    "-c",
+    "until [ -e '/tmp/tach-mark/torch-l4-b32.end' ]; do sleep 0.2; done"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-20T20:31:32Z",
+  "wall_seconds": 71.436809678,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "g6.4xlarge",
+  "hostname": "gpu-pytorch-b4-l4-20261220202559",
+  "csv": "/tmp/out/tach/torch-l4-b32.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 73,
+      "fields": {
+        "dram_active": {
+          "n": 73,
+          "missing": 0,
+          "mean": 0.6369589041095888,
+          "p50": 0.676,
+          "p95": 0.687,
+          "min": 0,
+          "max": 0.688
+        },
+        "fb_total_mib": {
+          "n": 73,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 73,
+          "missing": 0,
+          "mean": 12406.657534246575,
+          "p50": 13330,
+          "p95": 13330,
+          "min": 0,
+          "max": 13330
+        },
+        "fp32_active": {
+          "n": 73,
+          "missing": 0,
+          "mean": 0.021054794520547947,
+          "p50": 0.022,
+          "p95": 0.024,
+          "min": 0,
+          "max": 0.025
+        },
+        "gpu_temp_c": {
+          "n": 73,
+          "missing": 0,
+          "mean": 65.27397260273973,
+          "p50": 66,
+          "p95": 67,
+          "min": 61,
+          "max": 67
+        },
+        "gpu_util_pct": {
+          "n": 73,
+          "missing": 0,
+          "mean": 93.13698630136986,
+          "p50": 100,
+          "p95": 100,
+          "min": 0,
+          "max": 100
+        },
+        "power_w": {
+          "n": 73,
+          "missing": 0,
+          "mean": 69.15268493150683,
+          "p50": 71.324,
+          "p95": 72.63640000000001,
+          "min": 36.633,
+          "max": 73.035
+        },
+        "sm_active": {
+          "n": 73,
+          "missing": 0,
+          "mean": 0.9025205479452055,
+          "p50": 0.96,
+          "p95": 0.964,
+          "min": 0,
+          "max": 0.965
+        },
+        "sm_clock_mhz": {
+          "n": 73,
+          "missing": 0,
+          "mean": 1044.6575342465753,
+          "p50": 945,
+          "p95": 2040,
+          "min": 810,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 73,
+          "missing": 0,
+          "mean": 0.43424657534246586,
+          "p50": 0.458,
+          "p95": 0.474,
+          "min": 0,
+          "max": 0.475
+        },
+        "tensor_active": {
+          "n": 73,
+          "missing": 0,
+          "mean": 0.42768493150684933,
+          "p50": 0.458,
+          "p95": 0.467,
+          "min": 0,
+          "max": 0.47
+        }
+      },
+      "busy_fraction": 0.9452054794520548,
+      "busy_fields": {
+        "dram_active": {
+          "n": 69,
+          "missing": 0,
+          "mean": 0.6738550724637679,
+          "p50": 0.677,
+          "p95": 0.687,
+          "min": 0.5,
+          "max": 0.688
+        },
+        "fb_total_mib": {
+          "n": 69,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 69,
+          "missing": 0,
+          "mean": 13117.536231884058,
+          "p50": 13330,
+          "p95": 13330,
+          "min": 0,
+          "max": 13330
+        },
+        "fp32_active": {
+          "n": 69,
+          "missing": 0,
+          "mean": 0.022275362318840582,
+          "p50": 0.022,
+          "p95": 0.024,
+          "min": 0.012,
+          "max": 0.025
+        },
+        "gpu_temp_c": {
+          "n": 69,
+          "missing": 0,
+          "mean": 65.47826086956522,
+          "p50": 66,
+          "p95": 67,
+          "min": 63,
+          "max": 67
+        },
+        "gpu_util_pct": {
+          "n": 69,
+          "missing": 0,
+          "mean": 98.53623188405797,
+          "p50": 100,
+          "p95": 100,
+          "min": 0,
+          "max": 100
+        },
+        "power_w": {
+          "n": 69,
+          "missing": 0,
+          "mean": 70.92894202898549,
+          "p50": 71.492,
+          "p95": 72.6446,
+          "min": 52.549,
+          "max": 73.035
+        },
+        "sm_active": {
+          "n": 69,
+          "missing": 0,
+          "mean": 0.9548405797101449,
+          "p50": 0.96,
+          "p95": 0.964,
+          "min": 0.56,
+          "max": 0.965
+        },
+        "sm_clock_mhz": {
+          "n": 69,
+          "missing": 0,
+          "mean": 986.9565217391304,
+          "p50": 945,
+          "p95": 1155,
+          "min": 810,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 69,
+          "missing": 0,
+          "mean": 0.45942028985507255,
+          "p50": 0.459,
+          "p95": 0.474,
+          "min": 0.289,
+          "max": 0.475
+        },
+        "tensor_active": {
+          "n": 69,
+          "missing": 0,
+          "mean": 0.4524782608695652,
+          "p50": 0.459,
+          "p95": 0.467,
+          "min": 0.241,
+          "max": 0.47
+        }
+      }
+    }
+  ],
+  "energy_joules": 5008.378,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 71,
+  "sample_coverage": 1,
+  "unsupported_fields": [
+    "fp64_active",
+    "tensor_imma_active",
+    "tensor_hmma_active"
+  ],
+  "work": 2.981888,
+  "unit": "Mtok",
+  "price_per_hour": 1.3232,
+  "per_unit": {
+    "seconds": 23.95690571812221,
+    "joules": 1679.5996362036399,
+    "dollars": 0.008805493790616474
+  },
+  "findings": null,
+  "verdict": "busy (SM active 0.90); no bottleneck flagged",
+  "notes": [
+    "unsupported on this GPU, not recorded: fp64_active, tensor_imma_active, tensor_hmma_active"
+  ]
+}

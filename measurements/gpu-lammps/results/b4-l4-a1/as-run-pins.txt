@@ -1,0 +1,6 @@
+# gpu-lammps-b4-l4-20261220194731: the sha256 of every script this task checked before it ran (from its command), instance g6.4xlarge, cost_limit 0.6
+99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh
+749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh
+15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh
+e7ff832f1e94291111d0135effd4523cb70008523d17937f4effe981da5c45c5  /tmp/b4_lmp.sh
+5f568456e1ed2c9d3c840619b1965538e1915c9dbe5e2b0e1e28b6310474de25  /tmp/b4_lmp_check.py

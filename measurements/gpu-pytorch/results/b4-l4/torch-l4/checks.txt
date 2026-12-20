@@ -1,0 +1,30 @@
+same_build                         PASS  libtorch-2.14.1-cuda129_generic_hca2a637_200.json pytorch-2.14.1-cuda129_generic_py314_h176d184_200.json want pytorch-2.14.1-cuda129_generic_py314_h176d184_200
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+identities                         FAIL  rc 1, 7.7s; FAIL: svd: ||U S V' - A|| / ||A|| = 1.010e-13, bound 1e-13
+id:autograd_cases_passing          ----  7 of 7
+id:logistic:_torch_vs_statsmodels  ----  
+id:logistic:_cuda_optimum_vs       ----  
+id:determinism:_same_seed          ----  
+id:torch.version.cuda              ----  12.9
+id:device_name                     ----  NVIDIA L4
+id:arch_list                       ----  sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 compute_120
+id:lstsq_driver                    ----  
+offload                            FAIL  torch.cuda.get_device_name 'NVIDIA L4' (nvidia-smi 'NVIDIA L4'); torch.version.cuda 12.9;  CUDA kernels profiled, top: 
+ident-util                         ----  plateau=nan mean=14.4 hbm_peak_mib=494 n=8 active=1
+b8-completed                       PASS  rc 0 status ok; 355 timed steps, 44680.2 tokens/s (160.849 Mtok/hr); wall 69.6s avg_cores 1.00
+b8-same-model                      PASS  parameters 86628864 want 86628864 (every rung, every card)
+b8-trains                          PASS  loss first 5 steps 6.8009, last 10% 0.0036 (ln V = 6.9315), finite True
+b8-window                          PASS  70 samples, 0 error lines, 69.6s (want >= 60, 0, >= 60)
+b8-util                            ----  plateau=100.0 mean=92.9 hbm_peak_mib=4830 n=70 active=65; torch max_memory_allocated 4299 MiB, reserved 4534 MiB
+b16-completed                      PASS  rc 0 status ok; 180 timed steps, 45204.8 tokens/s (162.737 Mtok/hr); wall 70.0s avg_cores 1.00
+b16-same-model                     PASS  parameters 86628864 want 86628864 (every rung, every card)
+b16-trains                         PASS  loss first 5 steps 6.7001, last 10% 0.024 (ln V = 6.9315), finite True
+b16-window                         PASS  70 samples, 0 error lines, 70.0s (want >= 60, 0, >= 60)
+b16-util                           ----  plateau=100.0 mean=94.3 hbm_peak_mib=7656 n=70 active=66; torch max_memory_allocated 7004 MiB, reserved 7360 MiB
+b32-completed                      PASS  rc 0 status ok; 91 timed steps, 45370.9 tokens/s (163.335 Mtok/hr); wall 71.6s avg_cores 1.00
+b32-same-model                     PASS  parameters 86628864 want 86628864 (every rung, every card)
+b32-trains                         PASS  loss first 5 steps 6.597, last 10% 0.0118 (ln V = 6.9315), finite True
+b32-window                         PASS  72 samples, 0 error lines, 71.6s (want >= 60, 0, >= 60)
+b32-util                           ----  plateau=100.0 mean=95.0 hbm_peak_mib=13330 n=72 active=68; torch max_memory_allocated 12447 MiB, reserved 13034 MiB
+b64-wall                           ----  out of memory at batch 64: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free. Including non-PyTorch memory, this process | max_memory_allocated_mib 22259 (the wall: recorded, not retried)
+ladder                             ----  b8 status=ok;b16 status=ok;b32 status=ok;b64 status=oom; wall at batch 64

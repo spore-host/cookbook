@@ -1,0 +1,405 @@
+
+Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 6
+
+Usage example: lmp -var t 300 -echo screen -in in.alloy
+
+List of command-line options supported by this LAMMPS executable:
+
+-echo none/screen/log/both  : echoing of input script (-e)
+-help                       : print this help message (-h)
+-in none/filename           : read input from file or stdin (default) (-i)
+-kokkos on/off ...          : turn KOKKOS mode on or off (-k)
+-log none/filename          : where to send log output (-l)
+-mdi '<mdi flags>'          : pass flags to the MolSSI Driver Interface
+-mpicolor color             : which exe in a multi-exe mpirun cmd (-m)
+-cite                       : select citation reminder style (-c)
+-nocite                     : disable citation reminder (-nc)
+-nonbuf                     : disable screen/logfile buffering (-nb)
+-package style ...          : invoke package command (-pk)
+-partition size1 size2 ...  : assign partition sizes (-p)
+-plog basename              : basename for partition logs (-pl)
+-pscreen basename           : basename for partition screens (-ps)
+-restart2data rfile dfile ... : convert restart to data file (-r2data)
+-restart2dump rfile dgroup dstyle dfile ... 
+                            : convert restart to dump file (-r2dump)
+-restart2info rfile         : print info about restart rfile (-r2info)
+-reorder topology-specs     : processor reordering (-r)
+-screen none/filename       : where to send screen output (-sc)
+-skiprun                    : skip loops in run and minimize (-sr)
+-suffix gpu/intel/kk/opt/omp: style suffix to apply (-sf)
+-var varname value          : set index style variable (-v)
+
+OS: Linux "Debian GNU/Linux 13 (trixie)" 6.12.120-145.219.amzn2023.x86_64 x86_64
+
+Compiler: GNU C++ 14.4.0 with OpenMP 4.5
+C++ standard: C++17
+Embedded fmt library version: 10.2.0
+Embedded JSON class version: 3.12.0
+
+MPI v3.1: Open MPI v5.0.11, package: Open MPI rattler@cd3627747249 Distribution, ident: 5.0.11, repo rev: v5.0.11rc1, Sep 16, 2026
+
+Accelerator configuration:
+
+KOKKOS package API: CUDA Serial
+KOKKOS package precision: double
+Kokkos library version: 4.6.2
+OPENMP package API: OpenMP
+OPENMP package precision: double
+OpenMP standard: OpenMP 4.5
+
+FFT information:
+
+FFT precision  = double
+FFT engine  = mpiFFT
+FFT library = FFTW3 with threads
+KOKKOS FFT engine  = mpiFFT
+KOKKOS FFT library = KISS
+
+Active compile time flags:
+
+-DLAMMPS_GZIP
+-DLAMMPS_PNG
+-DLAMMPS_JPEG
+-DLAMMPS_SMALLBIG
+sizeof(smallint): 32-bit
+sizeof(imageint): 32-bit
+sizeof(tagint):   32-bit
+sizeof(bigint):   64-bit
+
+Available compression formats:
+
+Extension: .gz     Command: gzip
+Extension: .bz2    Command: bzip2
+Extension: .zst    Command: zstd
+Extension: .xz     Command: xz
+Extension: .lzma   Command: xz
+Extension: .lz4    Command: lz4
+
+
+Installed packages:
+
+ASPHERE BODY BROWNIAN CLASS2 COLLOID COLVARS CORESHELL DIPOLE ELECTRODE 
+EXTRA-COMPUTE EXTRA-DUMP EXTRA-FIX EXTRA-MOLECULE EXTRA-PAIR FEP GRANULAR H5MD 
+KIM KOKKOS KSPACE MANYBODY MC MEAM MISC ML-HDNNP ML-IAP ML-PACE ML-SNAP 
+MOLECULE NETCDF OPENMP OPT PERI PHONON PLUGIN PLUMED PYTHON REAXFF REPLICA 
+RIGID SHOCK SRD USER-M3GNET USER-MLIP VORONOI 
+
+List of individual style options included in this LAMMPS executable
+
+* Atom styles:
+
+angle           angle/kk        atomic          atomic/kk       body            
+bond            bond/kk         charge          charge/kk       dipole          
+dipole/kk       ellipsoid       full            full/kk         hybrid          
+hybrid/kk       line            molecular       molecular/kk    peri            
+sphere          sphere/kk       template        tri             
+
+* Integrate styles:
+
+respa           respa/omp       verlet          verlet/kk       verlet/split    
+
+* Minimize styles:
+
+cg              cg/kk           fire/old        fire            hftn            
+quickmin        sd              
+
+* Pair styles:
+
+mlip            adp             adp/kk          adp/omp         agni            
+agni/omp        airebo          airebo/morse    airebo/morse/omp                
+airebo/omp      atm             beck            beck/omp        body/nparticle  
+body/rounded/polygon            body/rounded/polyhedron         bop             
+born            born/coul/dsf   born/coul/dsf/cs                born/coul/long  
+born/coul/long/cs               born/coul/long/omp              born/coul/msm   
+born/coul/msm/omp               born/coul/wolf  born/coul/wolf/cs               
+born/coul/wolf/omp              born/gauss      born/omp        brownian        
+brownian/kk     brownian/omp    brownian/poly   brownian/poly/omp               
+buck            buck/coul/cut   buck/coul/cut/kk                
+buck/coul/cut/omp               buck/coul/long  buck/coul/long/cs               
+buck/coul/long/kk               buck/coul/long/omp              buck/coul/msm   
+buck/coul/msm/omp               buck/kk         buck/long/coul/long             
+buck/long/coul/long/omp         buck/mdf        buck/omp        colloid         
+colloid/omp     comb            comb3           comb/omp        cosine/squared  
+coul/ctip       coul/cut        coul/cut/global coul/cut/global/omp             
+coul/cut/kk     coul/cut/omp    coul/cut/soft   coul/cut/soft/omp               
+coul/debye      coul/debye/kk   coul/debye/omp  coul/diel       coul/diel/omp   
+coul/dsf        coul/dsf/kk     coul/dsf/omp    coul/exclude    coul/long       
+coul/long/cs    coul/long/kk    coul/long/omp   coul/long/soft  
+coul/long/soft/omp              coul/msm        coul/msm/omp    coul/slater/cut 
+coul/slater/long                coul/streitz    coul/wolf       coul/wolf/cs    
+coul/wolf/kk    coul/wolf/omp   meam/c          reax            reax/c          
+mesont/tpm      dispersion/d3   dsmc            e3b             eam             
+eam/alloy       eam/alloy/kk    eam/alloy/omp   eam/alloy/opt   eam/cd          
+eam/cd/old      eam/fs          eam/fs/kk       eam/fs/omp      eam/fs/opt      
+eam/he          eam/kk          eam/omp         eam/opt         edip            
+edip/multi      edip/omp        eim             eim/omp         extep           
+gauss           gauss/cut       gauss/cut/omp   gauss/omp       gayberne        
+gayberne/omp    grace/1l/cpu/kk grace/1l/cpu/kk/mixed           
+grace/1l/cpu/kk/mixed/device    grace/1l/cpu/kk/mixed/host      
+grace/1l/cpu/kk/fp32            grace/1l/cpu/kk/fp32/device     
+grace/1l/cpu/kk/fp32/host       grace/1l/kk     grace/1l/kk/mixed               
+grace/1l/kk/mixed/device        grace/1l/kk/mixed/host          grace/1l/kk/fp32                
+grace/1l/kk/fp32/device         grace/1l/kk/fp32/host           grace/2l/cpu/kk 
+grace/2l/cpu/kk/mixed           grace/2l/cpu/kk/mixed/device    
+grace/2l/cpu/kk/mixed/host      grace/2l/cpu/kk/fp32            
+grace/2l/cpu/kk/fp32/device     grace/2l/cpu/kk/fp32/host       grace/2l/kk     
+grace/2l/kk/mixed               grace/2l/kk/mixed/device        
+grace/2l/kk/mixed/host          grace/2l/kk/fp32                
+grace/2l/kk/fp32/device         grace/2l/kk/fp32/host           grace/3l/kk     
+grace/3l/kk/fp32                grace/3l/kk/fp32/device         grace/fs        
+grace/fs/kk     gran/hertz/history              gran/hertz/history/omp          
+gran/hooke      gran/hooke/history              gran/hooke/history/kk           
+gran/hooke/history/omp          gran/hooke/omp  granular        gw              
+gw/zbl          harmonic/cut    harmonic/cut/omp                
+hbond/dreiding/lj               hbond/dreiding/lj/angleoffset   
+hbond/dreiding/lj/angleoffset/omp               hbond/dreiding/lj/omp           
+hbond/dreiding/morse            hbond/dreiding/morse/angleoffset                
+hbond/dreiding/morse/angleoffset/omp            hbond/dreiding/morse/omp        
+hdnnp           hybrid          hybrid/omp      hybrid/kk       hybrid/molecular                
+hybrid/molecular/omp            hybrid/overlay  hybrid/overlay/omp              
+hybrid/overlay/kk               hybrid/scaled   hybrid/scaled/omp               
+kim             lcbop           lennard/mdf     line/lj         list            
+lj96/cut        lj96/cut/omp    lj/charmm/coul/charmm           
+lj/charmm/coul/charmm/implicit  lj/charmm/coul/charmm/implicit/kk               
+lj/charmm/coul/charmm/implicit/omp              lj/charmm/coul/charmm/kk        
+lj/charmm/coul/charmm/omp       lj/charmm/coul/long             
+lj/charmm/coul/long/kk          lj/charmm/coul/long/omp         
+lj/charmm/coul/long/opt         lj/charmm/coul/long/soft        
+lj/charmm/coul/long/soft/omp    lj/charmm/coul/msm              
+lj/charmm/coul/msm/omp          lj/charmmfsw/coul/charmmfsh     
+lj/charmmfsw/coul/long          lj/charmmfsw/coul/long/kk       lj/class2       
+lj/class2/coul/cut              lj/class2/coul/cut/kk           
+lj/class2/coul/cut/omp          lj/class2/coul/cut/soft         
+lj/class2/coul/long             lj/class2/coul/long/cs          
+lj/class2/coul/long/kk          lj/class2/coul/long/omp         
+lj/class2/coul/long/soft        lj/class2/kk    lj/class2/omp   lj/class2/soft  
+lj/cubic        lj/cubic/omp    lj/cut          lj/cut/coul/cut 
+lj/cut/coul/cut/kk              lj/cut/coul/cut/omp             
+lj/cut/coul/cut/soft            lj/cut/coul/cut/soft/omp        
+lj/cut/coul/debye               lj/cut/coul/debye/kk            
+lj/cut/coul/debye/omp           lj/cut/coul/dsf lj/cut/coul/dsf/kk              
+lj/cut/coul/dsf/omp             lj/cut/coul/long                
+lj/cut/coul/long/cs             lj/cut/coul/long/kk             
+lj/cut/coul/long/omp            lj/cut/coul/long/opt            
+lj/cut/coul/long/soft           lj/cut/coul/long/soft/omp       lj/cut/coul/msm 
+lj/cut/coul/msm/omp             lj/cut/coul/wolf                
+lj/cut/coul/wolf/omp            lj/cut/dipole/cut               
+lj/cut/dipole/cut/kk            lj/cut/dipole/cut/omp           
+lj/cut/dipole/long              lj/cut/kk       lj/cut/omp      lj/cut/opt      
+lj/cut/soft     lj/cut/soft/omp lj/cut/sphere   lj/cut/sphere/omp               
+lj/cut/tip4p/cut                lj/cut/tip4p/cut/omp            
+lj/cut/tip4p/long               lj/cut/tip4p/long/omp           
+lj/cut/tip4p/long/opt           lj/cut/tip4p/long/soft          
+lj/cut/tip4p/long/soft/omp      lj/expand       lj/expand/coul/long             
+lj/expand/coul/long/kk          lj/expand/kk    lj/expand/omp   lj/expand/sphere                
+lj/expand/sphere/omp            lj/gromacs      lj/gromacs/coul/gromacs         
+lj/gromacs/coul/gromacs/kk      lj/gromacs/coul/gromacs/omp     lj/gromacs/kk   
+lj/gromacs/omp  lj/long/coul/long               lj/long/coul/long/omp           
+lj/long/coul/long/opt           lj/long/dipole/long             
+lj/long/tip4p/long              lj/long/tip4p/long/omp          lj/mdf          
+lj/pirani       lj/pirani/omp   lj/relres       lj/relres/omp   lj/sf/dipole/sf 
+lj/sf/dipole/sf/omp             lj/smooth       lj/smooth/linear                
+lj/sf           lj/smooth/linear/omp            lj/sf/omp       lj/smooth/omp   
+local/density   lubricate       lubricateU      lubricateU/poly lubricate/omp   
+lubricate/poly  lubricate/poly/omp              m3gnet          m3gnet/d3       
+meam            meam/kk         meam/ms         meam/ms/kk      meam/spline     
+meam/spline/omp meam/sw/spline  mie/cut         mliap           mliap/kk        
+momb            morse           morse/kk        morse/omp       morse/opt       
+morse/smooth/linear             morse/smooth/linear/omp         morse/soft      
+nb3b/harmonic   nb3b/screened   nm/cut          nm/cut/coul/cut 
+nm/cut/coul/cut/omp             nm/cut/coul/long                
+nm/cut/coul/long/omp            nm/cut/omp      nm/cut/split    pace            
+pace/extrapolation              pace/extrapolation/kk           pace/kk         
+pedone          pedone/omp      peri/eps        peri/lps        peri/lps/omp    
+peri/pmb        peri/pmb/omp    peri/ves        polymorphic     python          
+reaxff          reaxff/kk       reaxff/omp      rebo            rebo/omp        
+rebomos         rebomos/omp     resquared       resquared/omp   snap            
+snap/kk         soft            soft/kk         soft/omp        srp             
+srp/react       sw              sw/angle/table  sw/kk           sw/mod          
+sw/mod/omp      sw/omp          table           table/kk        table/omp       
+tersoff         tersoff/kk      tersoff/mod     tersoff/mod/c   
+tersoff/mod/c/omp               tersoff/mod/kk  tersoff/mod/omp tersoff/omp     
+tersoff/table   tersoff/table/omp               tersoff/zbl     tersoff/zbl/kk  
+tersoff/zbl/omp threebody/table tip4p/cut       tip4p/cut/omp   tip4p/long      
+tip4p/long/omp  tip4p/long/soft tip4p/long/soft/omp             tracker         
+tri/lj          ufm             ufm/omp         ufm/opt         vashishta       
+vashishta/kk    vashishta/omp   vashishta/table vashishta/table/omp             
+wf/cut          ylz             yukawa          yukawa/colloid  
+yukawa/colloid/kk               yukawa/colloid/omp              yukawa/kk       
+yukawa/omp      zbl             zbl/kk          zbl/omp         zero            
+
+* Bond styles:
+
+class2          class2/kk       class2/omp      fene            fene/expand     
+fene/expand/omp fene/kk         fene/nm         fene/omp        gaussian        
+gromos          gromos/omp      harmonic        harmonic/kk     harmonic/omp    
+harmonic/restrain               harmonic/shift  harmonic/shift/cut              
+harmonic/shift/cut/omp          harmonic/shift/omp              hybrid          
+hybrid/kk       morse           morse/omp       nonlinear       nonlinear/omp   
+quartic         quartic/omp     special         table           table/omp       
+zero            
+
+* Angle styles:
+
+charmm          charmm/kk       charmm/omp      class2          class2/kk       
+class2/omp      cosine          cosine/delta    cosine/delta/omp                
+cosine/kk       cosine/omp      cosine/periodic cosine/periodic/omp             
+cosine/shift    cosine/shift/exp                cosine/shift/exp/omp            
+cosine/shift/omp                cosine/squared  cosine/squared/omp              
+cosine/squared/restricted       cosine/squared/restricted/omp   dipole          
+dipole/omp      fourier         fourier/omp     fourier/simple  
+fourier/simple/omp              gaussian        harmonic        harmonic/kk     
+harmonic/omp    hybrid          hybrid/kk       mwlc            quartic         
+quartic/omp     table           table/omp       zero            
+
+* Dihedral styles:
+
+charmm          charmm/kk       charmm/omp      charmmfsw       charmmfsw/kk    
+class2          class2/kk       class2/omp      cosine/shift/exp                
+cosine/shift/exp/omp            cosine/squared/restricted       fourier         
+fourier/omp     harmonic        harmonic/kk     harmonic/omp    helix           
+helix/omp       hybrid          hybrid/kk       multi/harmonic  
+multi/harmonic/kk               multi/harmonic/omp              nharmonic       
+nharmonic/omp   opls            opls/kk         opls/omp        quadratic       
+quadratic/omp   spherical       table           table/cut       table/omp       
+zero            
+
+* Improper styles:
+
+class2          class2/kk       class2/omp      cossq           cossq/omp       
+cvff            cvff/omp        distance        fourier         fourier/omp     
+harmonic        harmonic/kk     harmonic/omp    hybrid          hybrid/kk       
+ring            ring/omp        umbrella        umbrella/omp    zero            
+
+* KSpace styles:
+
+ewald           ewald/dipole    ewald/dipole/spin               ewald/disp      
+ewald/disp/dipole               ewald/electrode ewald/omp       zero            
+msm             msm/cg          msm/cg/omp      msm/omp         pppm            
+pppm/cg         pppm/cg/omp     pppm/dipole     pppm/dipole/spin                
+pppm/disp       pppm/disp/omp   pppm/disp/tip4p pppm/disp/tip4p/omp             
+pppm/electrode  pppm/kk         pppm/omp        pppm/stagger    pppm/tip4p      
+pppm/tip4p/omp  
+
+* Fix styles
+
+accelerate/cos  acks2/reax      acks2/reaxff    acks2/reaxff/kk acks2/reax/kk   
+adapt           adapt/fep       add/heat        addforce        addtorque       
+alchemy         append/atoms    atom/swap       ave/atom        ave/chunk       
+ave/correlate   ave/correlate/long              ave/grid        ave/histo       
+ave/histo/weight                ave/moments     ave/time        aveforce        
+balance         bond/break      bond/create     bond/create/angle               
+bond/swap       box/relax       brownian        brownian/asphere                
+brownian/sphere charge/regulation               cmap            cmap/kk         
+colvars         colvars/kk      controller      damping/cundall deform          
+deform/kk       deform/pressure deposit         ave/spatial     
+ave/spatial/sphere              lb/pc           lb/rigid/pc/sphere              
+reax/c/bonds    reax/c/species  drag            dt/reset        dt/reset/kk     
+efield          efield/kk       efield/tip4p    ehex            electrode/conp  
+electrode/conq  electrode/thermo                electron/stopping               
+electron/stopping/fit           electron/stopping/kk            enforce2d       
+enforce2d/kk    evaporate       external        ffl             filter/corotate 
+flow/gauss      freeze          freeze/kk       gcmc            gjf             
+gld             gle             gravity         gravity/kk      gravity/omp     
+grem            halt            heat            heat/flow       hmc             
+hyper/global    hyper/local     imd             indent          ipi             
+langevin        langevin/kk     lineforce       mol/swap        momentum        
+momentum/chunk  momentum/kk     move            msst            neb             
+neighbor/swap   nonaffine/displacement          nph             nph/asphere     
+nph/asphere/omp nph/body        nph/kk          nph/omp         nph/sphere      
+nph/sphere/omp  nphug           npt             npt/asphere     npt/asphere/omp 
+npt/body        npt/cauchy      npt/kk          npt/omp         npt/sphere      
+npt/sphere/omp  numdiff         numdiff/virial  nve             nve/asphere     
+nve/asphere/noforce             nve/body        nve/kk          nve/limit       
+nve/limit/kk    nve/line        nve/noforce     nve/omp         nve/sphere      
+nve/sphere/kk   nve/sphere/omp  nve/tri         nvk             nvt             
+nvt/asphere     nvt/asphere/omp nvt/body        nvt/kk          nvt/omp         
+nvt/sllod       nvt/sllod/kk    nvt/sllod/omp   nvt/sphere      nvt/sphere/omp  
+oneway          pafi            pair            phonon          pimd/langevin   
+pimd/langevin/bosonic           pimd            pimd/nvt        pimd/nvt/bosonic                
+planeforce      plumed          pour            press/berendsen press/langevin  
+print           propel/self     property/atom   property/atom/kk                
+python/invoke   python          python/move     qeq/comb        qeq/comb/omp    
+qeq/reaxff      qeq/reax        qeq/reaxff/kk   qeq/reax/kk     qeq/reaxff/omp  
+qeq/reax/omp    qeq/rel/reaxff  qtpie/reaxff    rattle          reaxff/bonds    
+reaxff/bonds/kk reaxff/species  reaxff/species/kk               recenter        
+recenter/kk     restrain        rhok            rigid           rigid/nph       
+rigid/nph/omp   rigid/nph/small rigid/npt       rigid/npt/omp   rigid/npt/small 
+rigid/nve       rigid/nve/omp   rigid/nve/small rigid/nvt       rigid/nvt/omp   
+rigid/nvt/small rigid/omp       rigid/small     rigid/small/omp set             
+setforce        setforce/kk     sgcmc           shake           shake/kk        
+smd             spring          spring/chunk    spring/rg       spring/self     
+spring/self/kk  srd             store/force     store/state     temp/berendsen  
+temp/berendsen/kk               temp/csld       temp/csvr       temp/rescale    
+temp/rescale/kk tfmc            thermal/conductivity            ti/spring       
+tmd             ttm             ttm/grid        ttm/mod         tune/kspace     
+vector          viscosity       viscous         viscous/kk      viscous/sphere  
+wall/body/polygon               wall/body/polyhedron            wall/colloid    
+wall/ees        wall/flow       wall/flow/kk    wall/gran       wall/gran/kk    
+wall/gran/region                wall/harmonic   wall/lj1043     wall/lj126      
+wall/lj93       wall/lj93/kk    wall/morse      wall/piston     wall/reflect    
+wall/reflect/kk wall/reflect/stochastic         wall/region     wall/region/ees 
+wall/region/kk  wall/srd        wall/table      widom           
+
+* Compute styles:
+
+ackland/atom    adf             aggregate/atom  angle           angle/local     
+angmom/chunk    ave/sphere/atom ave/sphere/atom/kk              basal/atom      
+body/local      bond            bond/local      born/matrix     centro/atom     
+centroid/stress/atom            chunk/atom      chunk/spread/atom               
+cluster/atom    cna/atom        cnp/atom        com             com/chunk       
+composition/atom                composition/atom/kk             contact/atom    
+coord/atom      coord/atom/kk   count/type      damage/atom     mesont          
+dihedral        dihedral/local  dilatation/atom dipole          dipole/chunk    
+dipole/tip4p    dipole/tip4p/chunk              displace/atom   efield/wolf/atom                
+entropy/atom    erotate/asphere erotate/rigid   erotate/sphere  
+erotate/sphere/atom             erotate/sphere/kk               event/displace  
+fabric          fep             fep/ta          fragment/atom   
+gaussian/grid/local             gaussian/grid/local/kk          global/atom     
+group/group     gyration        gyration/chunk  gyration/shape  
+gyration/shape/chunk            heat/flux       hexorder/atom   hma             
+improper        improper/local  inertia/chunk   ke              ke/atom         
+ke/rigid        mliap           momentum        msd             msd/chunk       
+msd/nongauss    omega/chunk     orientorder/atom                
+orientorder/atom/kk             pace            pair            pair/local      
+pe              pe/atom         plasticity/atom pressure        pressure/alchemy                
+property/atom   property/chunk  property/grid   property/local  rattlers/atom   
+rdf             reaxff/atom     reaxff/atom/kk  reduce          reduce/chunk    
+reduce/region   rigid/local     slcsa/atom      slice           sna/atom        
+sna/grid        sna/grid/kk     sna/grid/local  sna/grid/local/kk               
+snad/atom       snap            snav/atom       stress/atom     stress/cartesian                
+stress/cylinder pressure/cylinder               stress/mop      
+stress/mop/profile              stress/spherical                temp            
+temp/asphere    temp/body       temp/chunk      temp/com        temp/cs         
+temp/deform     temp/deform/kk  temp/kk         temp/partial    temp/profile    
+temp/ramp       temp/region     temp/rotate     temp/sphere     ti              
+torque/chunk    vacf            vacf/chunk      vcm/chunk       viscosity/cos   
+voronoi/atom    
+
+* Region styles:
+
+block           block/kk        cone            cylinder        ellipsoid       
+intersect       plane           prism           sphere          sphere/kk       
+union           
+
+* Dump styles:
+
+atom            cfg             custom          dcd             atom/mpiio      
+cfg/mpiio       custom/mpiio    xyz/mpiio       extxyz          grid            
+grid/vtk        h5md            image           local           movie           
+netcdf          netcdf/mpiio    xtc             xyz             yaml            
+
+* Command styles
+
+angle_write     balance         change_box      create_atoms    create_bonds    
+create_box      delete_atoms    delete_bonds    box             kim_init        
+kim_interactions                kim_param       kim_property    kim_query       
+reset_ids       reset_atom_ids  reset_mol_ids   message         server          
+dihedral_write  displace_atoms  dynamical_matrix                
+dynamical_matrix/kk             hyper           info            kim             
+minimize        neb             plugin          prd             read_data       
+read_dump       read_restart    replicate       rerun           run             
+set             tad             temper          temper/grem     temper/npt      
+third_order     third_order/kk  velocity        write_coeff     write_data      
+write_dump      write_restart   
+

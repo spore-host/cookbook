@@ -44,7 +44,7 @@ torch.optim.LBFGS([w], tolerance_grad=1e-12, line_search_fn="strong_wolfe")     
 | Intel | `c8i.4xlarge` | 2,099 | 3,280 | 0.0050 | 0.8880 |
 | AMD | `c8a.4xlarge` | **3,243** | 4,546 | **0.0037** | 0.8880 |
 
-**Train on x86 (AMD fastest and cheapest), infer on Graviton4.** The cause is one kernel in this build: on aarch64 oneDNN computes the conv weight gradient with its reference GEMM (`gemm:ref`, about 15× slower than x86's), while its SVE forward pass beats AVX-512. The run is bit-identical on a repeat within each chip, and a path across architectures: Graviton4 and x86 diverge at step 1 and finish 0.09 points apart, while Intel and AMD train bit-identically.
+**Train on x86 (AMD fastest and cheapest), infer on Graviton4.** The cause is one kernel in this build: on aarch64 oneDNN computes the conv weight gradient with its reference GEMM (`gemm:ref`, about 15× slower than x86's), while its SVE forward pass beats AVX-512. The run is bit-identical on a repeat within each chip, and a path across architectures: Graviton4 and x86 diverge at step 1 and finish 0.09 points apart, while Intel and AMD train bit-identically. **On a GPU** ([measured](../../measurements/gpu-pytorch/README.md)): the same version's CUDA build on one L4 trains an 86.6M-parameter decoder at $0.0081 per million tokens, 38× the binary's own CPU path on 16 Zen 5 cores. Every identity holds on the card except cuSOLVER's default SVD (1.010e-13 against 1e-13).
 
 ## Shape, size, cost
 
@@ -174,6 +174,6 @@ image. **A dedicated PyTorch env**: PyTorch is here only because `spatialdata` d
 `pytorch` env on aarch.science, without Scanpy and R, would be the natural ask (not filed).
 **`torch.compile`/Inductor**, quantisation and bfloat16. A real model and dataset (ResNet-20 on
 CIFAR-10) is [measured separately](../../measurements/pytorch-real/README.md). It is bit-identical
-on a repeat at 16 threads on both chips. **GPU** is Round Two.
+on a repeat at 16 threads on both chips. **GPU**: [gpu-pytorch](../../measurements/gpu-pytorch/README.md).
 
 </details>

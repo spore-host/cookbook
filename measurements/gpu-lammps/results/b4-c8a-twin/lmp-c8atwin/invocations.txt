@@ -1,0 +1,6 @@
+s0-base-cpu rc=0 wall_s=1.9
+s0-128k-cpu rc=0 wall_s=2.1
+s0-128k-cpu-pppm1e-5 rc=0 wall_s=2.0
+s0-128k-cpu-table0 rc=0 wall_s=2.1
+recipe rc=0 wall_s=41.7
+timed rc=0 wall_s=283.8

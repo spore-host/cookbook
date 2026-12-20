@@ -1,0 +1,2 @@
+recipe mode=cpu ranks=16 steps=1000 atoms=128000 ns_day=4.356 wall_s=41.7 avg_cores=15.50 neighbor_builds=113 rc=0 
+timed mode=cpu ranks=16 steps=7000 atoms=128000 ns_day=4.296 wall_s=283.8 avg_cores=15.92 neighbor_builds=812 rc=0 

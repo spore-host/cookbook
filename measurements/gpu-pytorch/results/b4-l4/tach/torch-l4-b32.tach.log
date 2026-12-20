@@ -1,0 +1,18 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── triage profile, 71.4s, exit 0, g6.4xlarge
+GPU 0 (73 samples)
+  sm_active      mean 0.902521   p50 0.96       p95 0.964      max 0.965
+  sm_occupancy   mean 0.434247   p50 0.458      p95 0.474      max 0.475
+  tensor_active  mean 0.427685   p50 0.458      p95 0.467      max 0.47
+  dram_active    mean 0.636959   p50 0.676      p95 0.687      max 0.688
+  fp32_active    mean 0.0210548  p50 0.022      p95 0.024      max 0.025
+  power_w        mean 69.1527    p50 71.324     p95 72.6364    max 73.035
+  sm_clock_mhz   mean 1044.66    p50 945        p95 2040       max 2040
+  fb_used_mib    mean 12406.7    p50 13330      p95 13330      max 13330
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 93.137     p50 100        p95 100        max 100
+  gpu_temp_c     mean 65.274     p50 66         p95 67         max 67
+energy: 5008.4 J (counter)
+verdict (heuristic): busy (SM active 0.90); no bottleneck flagged
+summary: /tmp/out/tach/torch-l4-b32.csv.summary.json

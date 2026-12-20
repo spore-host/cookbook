@@ -1,0 +1,21 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── triage profile, 32.4s, exit 0, g6.2xlarge
+GPU 0 (34 samples)
+  sm_active      mean 0.0279118  p50 0.018      p95 0.13355    max 0.307
+  sm_occupancy   mean 0.00479412 p50 0.003      p95 0.0253     max 0.051
+  tensor_active  mean 0.000382353 p50 0          p95 0          max 0.013
+  dram_active    mean 0.00114706 p50 0          p95 0.00545    max 0.025
+  fp32_active    mean 0.00205882 p50 0.001      p95 0.001      max 0.053
+  power_w        mean 36.8236    p50 36.9265    p95 38.4746    max 41.619
+  sm_clock_mhz   mean 2039.56    p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 436.412    p50 520        p95 587.2      max 730
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 10.2353    p50 13         p95 14.35      max 100
+  gpu_temp_c     mean 57.4118    p50 57         p95 58         max 59
+energy: 1194.2 J (counter)
+verdict (heuristic): underutilized; tensor cores idle; oversized memory
+  - SM active averaged 0.03: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 94% of samples; the other findings describe the rest.
+  - Tensor pipe active 0.006 while SMs were busy: for AI work this usually means FP32. Try BF16 autocast or TF32.
+  - Peak memory 0.7 GiB of 22.5 GiB (3%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/torch-l4id-ident.csv.summary.json

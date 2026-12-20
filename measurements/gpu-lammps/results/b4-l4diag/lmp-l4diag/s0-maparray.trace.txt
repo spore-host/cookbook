@@ -1,0 +1,2 @@
+6:WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110)
+90:ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77)

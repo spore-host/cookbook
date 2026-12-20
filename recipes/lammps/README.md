@@ -36,7 +36,7 @@ mpiexec -n 16 lmp_mpi -in in.rhodo -log lmp.log     # replicate 2 2 1 → 128k a
 
 **Take the newest generation** — faster and cheaper per nanosecond at every step; unlike GROMACS the ladder is fairly even (49%, 24%, 22%). The ladder predates the repin (`md@1ee941664add…`); the new digest re-ran Graviton4 only, at 3.656 ns/day.
 
-**Across chips** ([measured](../../measurements/lammps-real/README.md): 2,048,000 atoms, 64 ranks, 10 ps): Graviton4 `c8g.16xlarge` **0.845 ns/day, $72.7/ns**; Intel `c8i` 0.615, $117.3; AMD `c8a` 0.869, $95.5. Graviton4 is 38% cheaper per ns than Intel; AMD is 3% faster and 31% dearer. All three reproduce upstream's reference energies.
+**Across chips** ([measured](../../measurements/lammps-real/README.md): 2,048,000 atoms, 64 ranks, 10 ps): Graviton4 `c8g.16xlarge` **0.845 ns/day, $72.7/ns**; Intel `c8i` 0.615, $117.3; AMD `c8a` 0.869, $95.5. Graviton4 is 38% cheaper per ns than Intel; AMD is 3% faster and 31% dearer. All three reproduce upstream's reference energies. **On a GPU** ([measured](../../measurements/gpu-lammps/README.md)): conda-forge's KOKKOS CUDA build on one L4 runs this deck at 3.790 ns/day, below the CPU build on 16 Zen 5 cores (4.296) and at 1.74× its cost per ns. It needs `cuda-cudart` added to the env and `-pk kokkos newton on neigh half`.
 
 ## Make it yours
 

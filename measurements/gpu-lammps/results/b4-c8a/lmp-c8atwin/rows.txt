@@ -1,0 +1,1 @@
+recipe mode=cpu ranks=1 steps=1000 atoms=128000 ns_day=0.337 wall_s=516.6 avg_cores=1.00 neighbor_builds=114 rc=0 

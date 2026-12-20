@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-pytorch-b4-l4-20261220202559",
+  "run_id": "024774fb-0837-4079-a60e-919d3263d18d",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-20T20:26:52Z",
+  "ended_at": "2026-12-20T20:32:55Z",
+  "cost_estimate": 0.133423,
+  "instance_type": "g6.4xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-pytorch-b4-l4-20261220202559/command.log"],
+  "retry_class": "app_error"
+}

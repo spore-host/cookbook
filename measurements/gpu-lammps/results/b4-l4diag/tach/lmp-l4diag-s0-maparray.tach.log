@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 6.3s, exit 0, g6.4xlarge
+GPU 0 (8 samples)
+  sm_active      mean 0.013375   p50 0.0075     p95 0.03765    max 0.045
+  sm_occupancy   mean 0.005375   p50 0.003      p95 0.0152     max 0.018
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.020125   p50 0.0145     p95 0.0503     max 0.051
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  power_w        mean 36.6165    p50 35.955     p95 38.6822    max 38.706
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 198        p50 117        p95 463        max 470
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 21.375     p50 0          p95 59.6       max 61
+  gpu_temp_c     mean 54         p50 54         p95 54         max 54
+energy: 228.0 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.01: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware.
+  - Peak memory 0.5 GiB of 22.5 GiB (2%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/lmp-l4diag-s0-maparray.csv.summary.json

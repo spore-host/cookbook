@@ -1,0 +1,204 @@
+LAMMPS (22 Jul 2025 - Update 6)
+  using 1 OpenMP thread(s) per MPI task
+units           real
+neigh_modify    delay 5 every 1
+
+atom_style      full
+bond_style      harmonic
+angle_style     charmm
+dihedral_style  charmm
+improper_style  harmonic
+pair_style      lj/charmm/coul/long 8.0 10.0
+pair_modify     mix arithmetic
+kspace_style    pppm 1e-4
+
+read_data       data.rhodo
+Reading data file ...
+  orthogonal box = (-27.5 -38.5 -36.3646) to (27.5 38.5 36.3615)
+  2 by 4 by 2 MPI processor grid
+  reading atoms ...
+  32000 atoms
+  reading velocities ...
+  32000 velocities
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  8 = max angles/atom
+  scanning dihedrals ...
+  18 = max dihedrals/atom
+  scanning impropers ...
+  2 = max impropers/atom
+  orthogonal box = (-27.5 -38.5 -36.3646) to (27.5 38.5 36.3615)
+  2 by 4 by 2 MPI processor grid
+  reading bonds ...
+  27723 bonds
+  reading angles ...
+  40467 angles
+  reading dihedrals ...
+  56829 dihedrals
+  reading impropers ...
+  1034 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    26 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.201 seconds
+
+replicate       2 2 1
+Replication is creating a 2x2x1 = 4 times larger system...
+  orthogonal box = (-27.5 -38.5 -36.3646) to (82.5 115.5 36.3615)
+  2 by 4 by 2 MPI processor grid
+  128000 atoms
+  110892 bonds
+  161868 angles
+  227316 dihedrals
+  4136 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    26 = max # of special neighbors
+  special bonds CPU = 0.003 seconds
+  replicate CPU = 0.014 seconds
+
+fix             1 all shake 0.0001 5 0 m 1.0 a 232
+Finding SHAKE clusters ...
+    6468 = # of size 2 clusters
+   14532 = # of size 3 clusters
+    2988 = # of size 4 clusters
+   16932 = # of frozen angles
+  find clusters CPU = 0.002 seconds
+fix             2 all npt temp 300.0 300.0 100.0                 z 0.0 0.0 1000.0 mtk no pchain 0 tchain 1
+
+special_bonds   charmm
+
+thermo          100
+thermo_style    multi
+timestep        2.0
+
+run             1000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.24859251
+  grid = 48 60 36
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.03597926
+  estimated relative force accuracy = 0.00010835047
+  using double precision FFTW3
+  3d grid and FFT values/proc = 13340 6480
+Generated 2278 of 2278 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 5 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 19 26 13
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/charmm/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 49.62 | 49.72 | 50.01 Mbytes
+------------ Step              0 ----- CPU =            0 (sec) -------------
+TotEng   =   -101425.4861 KinEng   =     85779.3251 Temp     =       299.0304 
+PotEng   =   -187204.8112 E_bond   =     10151.9760 E_angle  =     43685.4968 
+E_dihed  =     20847.1460 E_impro  =       854.0463 E_vdwl   =     -9231.4537 
+E_coul   =    827053.5849 E_long   =  -1080565.6077 Press    =      -149.0357 
+Volume   =   1231980.1340
+------------ Step            100 ----- CPU =     3.956475 (sec) -------------
+TotEng   =   -101157.9093 KinEng   =     86355.6886 Temp     =       301.0396 
+PotEng   =   -187513.5979 E_bond   =     10272.0497 E_angle  =     43128.7136 
+E_dihed  =     20794.0098 E_impro  =       867.0929 E_vdwl   =     -7587.3015 
+E_coul   =    825584.3842 E_long   =  -1080572.5467 Press    =        15.1274 
+Volume   =   1232536.8015
+------------ Step            200 ----- CPU =     7.772963 (sec) -------------
+TotEng   =   -100282.3946 KinEng   =     86188.6518 Temp     =       300.4573 
+PotEng   =   -186471.0464 E_bond   =      9960.8895 E_angle  =     44300.8976 
+E_dihed  =     20886.2653 E_impro  =       933.4706 E_vdwl   =     -8683.0530 
+E_coul   =    826685.3458 E_long   =  -1080554.8622 Press    =        30.3447 
+Volume   =   1235984.2713
+------------ Step            300 ----- CPU =     11.64472 (sec) -------------
+TotEng   =   -100088.5504 KinEng   =     85864.2298 Temp     =       299.3263 
+PotEng   =   -185952.7802 E_bond   =     10274.8945 E_angle  =     43749.4064 
+E_dihed  =     20892.9397 E_impro  =       887.1262 E_vdwl   =     -8672.8323 
+E_coul   =    827408.9196 E_long   =  -1080493.2342 Press    =      -360.5904 
+Volume   =   1238762.1550
+------------ Step            400 ----- CPU =     15.92007 (sec) -------------
+TotEng   =   -101125.9225 KinEng   =     85735.8928 Temp     =       298.8789 
+PotEng   =   -186861.8153 E_bond   =     10107.7484 E_angle  =     43742.3954 
+E_dihed  =     20865.9276 E_impro  =       876.7321 E_vdwl   =     -8042.4505 
+E_coul   =    826144.1961 E_long   =  -1080556.3643 Press    =       199.9850 
+Volume   =   1239132.4306
+------------ Step            500 ----- CPU =     19.95111 (sec) -------------
+TotEng   =   -100842.5464 KinEng   =     85791.6526 Temp     =       299.0733 
+PotEng   =   -186634.1990 E_bond   =     10233.8134 E_angle  =     43502.8149 
+E_dihed  =     21065.3549 E_impro  =       889.9066 E_vdwl   =     -8546.0097 
+E_coul   =    826777.2152 E_long   =  -1080557.2943 Press    =      -152.0174 
+Volume   =   1238448.1734
+------------ Step            600 ----- CPU =     23.84999 (sec) -------------
+TotEng   =    -99756.1760 KinEng   =     86465.1897 Temp     =       301.4213 
+PotEng   =   -186221.3657 E_bond   =     10314.6903 E_angle  =     43931.7880 
+E_dihed  =     21017.1204 E_impro  =       897.8585 E_vdwl   =     -8628.7179 
+E_coul   =    826830.0703 E_long   =  -1080584.1753 Press    =       167.2370 
+Volume   =   1239294.3234
+------------ Step            700 ----- CPU =     27.77089 (sec) -------------
+TotEng   =   -100068.2575 KinEng   =     86592.3010 Temp     =       301.8644 
+PotEng   =   -186660.5585 E_bond   =      9947.8341 E_angle  =     44108.4055 
+E_dihed  =     20969.2474 E_impro  =       859.4220 E_vdwl   =     -9178.4729 
+E_coul   =    827169.4024 E_long   =  -1080536.3970 Press    =       221.0068 
+Volume   =   1240284.3054
+------------ Step            800 ----- CPU =     31.75175 (sec) -------------
+TotEng   =   -100548.3597 KinEng   =     86138.3566 Temp     =       300.2820 
+PotEng   =   -186686.7163 E_bond   =     10042.6970 E_angle  =     44120.7079 
+E_dihed  =     20982.0218 E_impro  =       863.1070 E_vdwl   =     -8572.3293 
+E_coul   =    826408.5937 E_long   =  -1080531.5145 Press    =      -173.6757 
+Volume   =   1241325.5716
+------------ Step            900 ----- CPU =     35.73832 (sec) -------------
+TotEng   =   -100496.7079 KinEng   =     85892.2238 Temp     =       299.4239 
+PotEng   =   -186388.9317 E_bond   =     10052.5278 E_angle  =     43846.8052 
+E_dihed  =     21087.9930 E_impro  =       941.6226 E_vdwl   =     -8016.7600 
+E_coul   =    826234.0987 E_long   =  -1080535.2189 Press    =       250.6187 
+Volume   =   1240433.0768
+------------ Step           1000 ----- CPU =     39.66814 (sec) -------------
+TotEng   =    -99968.9210 KinEng   =     86039.3621 Temp     =       299.9369 
+PotEng   =   -186008.2832 E_bond   =     10453.6539 E_angle  =     44187.7981 
+E_dihed  =     20931.2605 E_impro  =       878.8568 E_vdwl   =     -8480.4055 
+E_coul   =    826552.2337 E_long   =  -1080531.6807 Press    =      -302.2899 
+Volume   =   1240218.9314
+Loop time of 39.6683 on 16 procs for 1000 steps with 128000 atoms
+
+Performance: 4.356 ns/day, 5.509 hours/ns, 25.209 timesteps/s, 3.227 Matom-step/s
+98.3% CPU use with 16 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 26.833     | 27.295     | 27.977     |   6.9 | 68.81
+Bond    | 0.83458    | 0.87307    | 0.93075    |   3.6 |  2.20
+Kspace  | 3.0217     | 3.7094     | 4.1886     |  18.8 |  9.35
+Neigh   | 5.7369     | 5.7452     | 5.7544     |   0.2 | 14.48
+Comm    | 0.54942    | 0.60904    | 0.65784    |   4.5 |  1.54
+Output  | 0.00078021 | 0.00082489 | 0.0013708  |   0.0 |  0.00
+Modify  | 1.2979     | 1.311      | 1.3377     |   1.1 |  3.30
+Other   |            | 0.1244     |            |       |  0.31
+
+Nlocal:           8000 ave        8102 max        7902 min
+Histogram: 4 0 0 2 1 2 4 0 1 2
+Nghost:        22651.5 ave       22734 max       22600 min
+Histogram: 2 3 3 2 2 0 0 2 1 1
+Neighs:     2.9888e+06 ave 3.06191e+06 max 2.91851e+06 min
+Histogram: 2 1 1 0 4 3 1 2 1 1
+
+Total # of neighbors = 47820766
+Ave neighs/atom = 373.59973
+Ave special neighs/atom = 7.431875
+Neighbor list builds = 113
+Dangerous builds = 0
+Total wall time: 0:00:40

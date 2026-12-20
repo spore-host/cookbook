@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the x86_64 twin of the aarch.science env a recipe pins: same versions, linux-64 builds.
 
-    python3 scripts/lock_env_x86.py <recipe> [--repin] [--cuda VER --build NAME=GLOB ... [--drop NAME ...]]
+    python3 scripts/lock_env_x86.py <recipe> [--repin] [--cuda VER --build NAME=GLOB ... [--drop NAME ...] [--add NAME ...]]
 
 aarch.science builds ARM only, so a recipe on one of its envs has no x86 image. This solves the
 SAME environment for linux-64 from conda-forge and writes an explicit lock (URL + sha256 per
@@ -25,10 +25,14 @@ pin swap and needs re-verification on both chips.
 --cuda VER writes a CUDA variant of the same twin, for GPU runs: the solve sets
 CONDA_OVERRIDE_CUDA=VER (a CUDA build depends on the `__cuda` virtual package, which a GPU-less
 solving host does not have), each --build NAME=GLOB replaces that declared package's build
-constraint (gromacs=mpi_openmpi_cuda* where the env says mpi_openmpi*), each --drop NAME removes a
+constraint (gromacs=mpi_openmpi_cuda* where the env says mpi_openmpi*) -- or, for a package the env
+LOCKS but does not declare (pytorch arrives in single-cell through spatialdata), adds it as a spec at
+its locked version with that build -- each --drop NAME removes a
 declared package that will not co-solve with those builds (the header lists it), and the lock is
-named <env>-<lockhash>-cuda<VER without dots>-<the --build names>. Versions are pinned exactly as for
-the CPU twin, and the header lists every build that differs from it. An @EXPLICIT install never
+named <env>-<lockhash>-cuda<VER without dots>-<the --build names>. Each --add NAME adds a package the env
+neither declares nor locks, for a CUDA build that LINKS a library it does not declare (lammps cuda129 links
+libcudart.so.12 and has no cuda-cudart run dependency, so its solved env cannot load it); the header lists
+it. Versions are pinned exactly as for the CPU twin, and the header lists every build that differs from it. An @EXPLICIT install never
 consults `__cuda`, so the same lock also installs on a CPU box -- whether its binary then RUNS
 without a GPU is a run's question, not the lock's.
 """
@@ -169,17 +173,19 @@ def solve(specs, channels):
 
 
 def main():
-    argv, args, cuda, builds, drop = sys.argv[1:], [], None, {}, []
+    argv, args, cuda, builds, drop, add = sys.argv[1:], [], None, {}, [], []
     while argv:
         a = argv.pop(0)
         if a == "--repin":
             continue
-        if a in ("--cuda", "--build", "--drop") and not argv:
+        if a in ("--cuda", "--build", "--drop", "--add") and not argv:
             sys.exit(__doc__)
         if a == "--cuda":
             cuda = argv.pop(0)
         elif a == "--drop":
             drop.append(argv.pop(0))
+        elif a == "--add":
+            add.append(argv.pop(0))
         elif a == "--build":
             n, sep, g = argv.pop(0).partition("=")
             if not (sep and n and g):
@@ -187,7 +193,7 @@ def main():
             builds[n] = g
         else:
             args.append(a)
-    if len(args) != 1 or bool(cuda) != bool(builds) or (drop and not cuda):
+    if len(args) != 1 or bool(cuda) != bool(builds) or ((drop or add) and not cuda):
         sys.exit(__doc__)
     recipe, repin = args[0], "--repin" in sys.argv
     if cuda:
@@ -201,23 +207,32 @@ def main():
         print("env_x86_64: %s-%s%s" % (env, lock_hash, suffix))
         return
     commit, lock, channels, declared = env_at(env, lock_hash)
-    unknown = sorted((set(builds) | set(drop)) - {n for n, _ in declared})
+    names = {n for n, _ in declared}
+    unknown = sorted((set(drop) - names) | {n for n in builds if n not in names and n not in lock})
     if unknown:
-        sys.exit("--build/--drop names a package envs/%s.yaml does not declare: %s" % (env, ", ".join(unknown)))
+        sys.exit("--drop names a package envs/%s.yaml does not declare, or --build one it neither declares nor locks: %s"
+                 % (env, ", ".join(unknown)))
     declared = [(n, builds.get(n, b)) for n, b in declared if n not in drop]
+    # a --build for a locked-but-undeclared package becomes a declared spec at its locked version
+    declared += [(n, builds[n]) for n in sorted(builds) if n not in names]
     def pin(n, b):
         v = lock.get(n)
         if b:
             return "%s=%s=%s" % (n, v or "*", b)
         return "%s=%s" % (n, v) if v else n
-    pins = [pin(n, b) for n, b in declared]
-    declared = [n for n, _ in declared]
+    pins = [pin(n, b) for n, b in declared] + add
+    declared = [n for n, _ in declared] + [re.split(r"[=<>!\s]", a)[0] for a in add]
     notes = []
     if cuda:
         notes.append("CUDA variant: solved with CONDA_OVERRIDE_CUDA=%s; build constraints replaced: %s"
                      % (cuda, ", ".join("%s=%s" % kv for kv in sorted(builds.items()))))
+        added = sorted(n for n in builds if n not in names)
+        if added:
+            notes.append("locked but not declared by the env, so added as specs at their locked versions: %s" % ", ".join(added))
         if drop:
             notes.append("declared packages dropped (they do not co-solve with the CUDA builds on linux-64): %s" % ", ".join(sorted(drop)))
+        if add:
+            notes.append("added, neither declared nor locked (a library a CUDA build links without declaring it): %s" % ", ".join(add))
     # `cuda-version` declared in an env is a build SELECTOR, not a dependency: arm64 envs pin an
     # old one to get CPU builds (comp-chem: cuda-version=11.8 -> CPU openmm). linux-64 conda-forge
     # has no CPU openmm at all, so the selector is dropped there and the CUDA build's runtime libs

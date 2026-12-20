@@ -1,0 +1,25 @@
+status: PASS
+task: B4 PyTorch 2.14.1 cuda129_generic lock, c8a (cpu), ladder batch 8..8 x 120 s, wall at none
+memory_peak_bytes: 23385399296 (container-wide)
+--- rows ---
+b8 batch=8 status=ok tokens_per_s=1185.6 mtok_per_hr=4.268 steps=18 loss_first5=6.8008 loss_last=4.3795 wall_s=147.4 avg_cores=15.79 alloc_mib=NA reserved_mib=NA 
+--- checks ---
+same_build                         PASS  libtorch-2.14.1-cuda129_generic_hca2a637_200.json pytorch-2.14.1-cuda129_generic_py314_h176d184_200.json want pytorch-2.14.1-cuda129_generic_py314_h176d184_200
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+identities                         PASS  rc 0, 10.6s; 0 failed: 
+id:autograd_cases_passing          ----  7 of 7
+id:svd:_||U_S_V                    ----  2.808e-15 (bound 1e-13)
+id:observed:_svd_driver_gesvd,     ----  
+id:observed:_svd_driver_gesvdj     ----  
+id:observed:_svd_driver_gesvda     ----  
+id:logistic:_torch_vs_statsmodels  ----  3.545e-09 (bound 1e-06)
+id:logistic:_cuda_optimum_vs       ----  
+id:determinism:_same_seed          ----  True
+id:torch.version.cuda              ----  12.9
+id:device_name                     ----  
+id:arch_list                       ----  
+id:lstsq_driver                    ----  gelsd
+b8-completed                       PASS  rc 0 status ok; 18 timed steps, 1185.6 tokens/s (4.268 Mtok/hr); wall 147.4s avg_cores 15.79
+b8-same-model                      PASS  parameters 86628864 want 86628864 (every rung, every card)
+b8-trains                          PASS  loss first 5 steps 6.8008, last 10% 4.3795 (ln V = 6.9315), finite True
+ladder                             ----  b8 status=ok; wall at batch none below 8

@@ -1,0 +1,143 @@
+# PyTorch on GPUs: conda-forge's 2.14.1 cuda129 build, the recipe's version, and the same binary on a CPU
+
+> **One L4 trains a fixed 86.6M-parameter decoder at 45,371 tokens/s (bf16 autocast, batch 32), $0.0081 per
+> million tokens. That is 38× the same binary on 16 Zen 5 cores and a twenty-fifth of the cost per token.
+> The card is full from batch 8, so a bigger batch buys no speed, and memory is the wall: batch 64 runs out
+> of the L4's 22 GiB.** The recipe's identities hold on the card except the SVD's, which failed on both runs
+> (1.010e-13, then 1.559e-13, against the recipe's 1e-13). The cause is cuSOLVER's default Jacobi driver.
+> The fail is recorded, not loosened.
+
+## December 2026, B4 (#125)
+
+The build is conda-forge `pytorch-2.14.1-cuda129_generic_py314_h176d184_200` (libtorch
+`cuda129_generic_hca2a637_200`, cuDNN 9.10.2, cuBLAS 12.9.3, MAGMA 2.10.0). That is the recipe's version, and
+its feedstock build 0 matches the recipe's CPU build (`cpu_generic_…_0`). It is installed offline from
+[`single-cell-957f8c9c38e0-cuda129-pytorch`](../../envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock),
+the recipe's `single-cell` twin with that one build swapped. The lock has 552 packages, and 510 of the 533
+arm64 versions are identical. PyTorch comes into `single-cell` through `spatialdata` and is not declared,
+so `lock_env_x86.py --build` now accepts a locked but undeclared package. Every GPU task is a host command
+on the B2 template ([`b2_host.sh`](../gpu-gromacs/b2_host.sh); spawn#1758). 2026-12-20 (UTC), spawn
+0.179.0, us-west-2, on-demand, DLAMI `ami-08fbb02d44c187ac9`, driver 620.70.10 (CUDA ceiling 13.5), CUDA
+runtime 12.9.
+
+Two scripts:
+
+- [`b4_torch.py`](b4_torch.py) is the [pytorch recipe](../../recipes/pytorch/README.md)'s
+  [`identities.py`](../../recipes/pytorch/identities.py) on a device, at the recipe's bounds. TF32 is off,
+  and `CUBLAS_WORKSPACE_CONFIG=:4096:8` is set for determinism. On the card it adds three things: the
+  logistic optimum against the same binary's CPU optimum, the training path on the card against the CPU
+  (reported), and the CUDA kernels torch.profiler saw.
+- [`b4_ladder.py`](b4_ladder.py) is the memory ladder: a fixed decoder-only transformer with 12 pre-LN
+  blocks, d_model 768, sequence 1024, vocabulary 1024 and 86,628,864 parameters. It uses AdamW and bf16
+  autocast, and each sequence follows a planted successor permutation, so the loss can fall. The batch
+  doubles from 8 until a rung runs out of memory. That first OOM is the wall, recorded and not retried.
+  Each rung is its own process and its own ≥ 60 s window (65 s of timed steps after 3 warm-up steps).
+
+### The L4 — `results/b4-l4/`, `results/b4-l4id/`
+
+`g6.4xlarge` for the ladder (`g6.2xlarge` was refused), us-west-2c:
+
+| batch | tokens/s | Mtok/hr | plateau | HBM peak (nvidia-smi) | torch max allocated | $/Mtok |
+|---|---|---|---|---|---|---|
+| 8 | 44,680.2 | 160.849 | 100% | 4,830 MiB | 4,299 MiB | 0.00823 |
+| 16 | 45,204.8 | 162.737 | 100% | 7,656 MiB | 7,004 MiB | 0.00813 |
+| 32 | **45,370.9** | **163.335** | 100% | 13,330 MiB | 12,447 MiB | **0.00810** |
+| 64 | **out of memory**: `CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free` | | | 22,546 MiB | 22,259 MiB | — |
+
+Each rung's loss fell from 6.8 (ln 1024 = 6.93) to 0.0036, 0.024 and 0.0118: the planted successor table
+was learned. Every rung used the same 86,628,864 parameters and one host core. **Throughput is flat from
+batch 8 (+1.5% to batch 32) at a 100% plateau, so the card is saturated before memory binds**. Batch 32 holds
+2.8× batch 8's HBM for 1.5% more tokens, and batch 64 does not fit.
+
+**The recipe's identities on the L4** (fp64, TF32 off; the ladder task, then `b4-l4id` on `g6.2xlarge`,
+us-west-2c, after `b4_torch.py` stopped hiding its later checks behind its first failure):
+
+| check | bound (the recipe's) | L4, CUDA |
+|---|---|---|
+| gradcheck + gradgradcheck, 7 cases; a 0.1%-wrong backward rejected | all `True` | 7 of 7; rejected |
+| closed-form gradient, Hessian, `nn.LSTMCell` | `< 1e-13`, `< 1e-14`, `< 1e-14` | 0, 0, 2.220e-16 |
+| solve backward error; eigh; cholesky; lstsq (`gels`, the only CUDA driver) | `< 1e-14`, `< 1e-13`, `< 1e-14`, `< 1e-13` | 2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16 |
+| **svd: ‖USVᵀ−A‖/‖A‖, ‖UᵀU−I‖** | **`< 1e-13`** | **failed both times**: 1.010e-13 on the first run, then 9.270e-14 and **1.559e-13** |
+| logistic MLE vs statsmodels and sklearn; score equation | `< 1e-6`; `< 1e-7` | 3.545e-09; 5.090e-10 |
+| **logistic: the card's optimum vs the same binary's CPU optimum** | **`< 1e-6`** (a convex fixed point) | **5.551e-17** |
+| OLS by LBFGS vs lstsq; MLP held-out MSE / σ²; the linear control | `< 1e-8`; 0.8–1.5; `> 3` | 3.822e-10; 1.1830; 17.43 |
+| same seed, deterministic algorithms, twice on the card | bit-identical | identical; a different seed differs by 1.396 |
+| offload: the device torch used; kernels in torch.profiler's list | the CUDA device | `NVIDIA L4`, `sm_89`; `cutlass_80_tensorop_d884gemm` (FP64 tensor-op GEMM), `getrf`, `pytorch_flash::flash_fwd_kernel` |
+
+**The SVD miss is the default cuSOLVER driver's, not the GPU's.** The script reconstructs with each
+driver and reports the residual, without asserting it. The default path gives the same number as `gesvdj`
+(9.270e-14), while `gesvd` gives 4.652e-15 and `gesvda` 1.965e-15, against the recipe's 2.8e-15 on the
+CPU. The default's two runs also differ (1.010e-13, then 9.270e-14). The recipe's bound is about
+2.3 n·ε for n = 200, and it stays. The training path on the card differs from the CPU's from the first
+step (max parameter difference 1.431e-06 after 300 epochs). It is a path, so only its held-out score is
+compared, and that is the same, 1.1830. Reported throughput: fp64 GEMM 401.8 GFLOP/s, fp32 13,222.9 and
+bf16 77,293.1.
+
+### Same binary, CPU only — `results/b4-c8a/`
+
+**The CUDA build runs on a GPU-less `c8a.4xlarge`.** `torch.cuda.is_available()` is `False` there, and
+the run uses the binary's CPU path (`AVX512`, OpenBLAS 0.3.34 `Cooperlake`). Every identity of the recipe
+holds at the recipe's bounds, at the recipe's x86 values: SVD reconstruction 2.808e-15, the logistic fit
+3.545e-09 from statsmodels and sklearn, held-out MSE 1.1830 σ², seeded training bit-identical, and 1
+thread equal to 16. The ladder's batch 8 ran 120 s of timed steps:
+
+| box | device | batch 8 tokens/s | Mtok/hr | $/hr | $/Mtok |
+|---|---|---|---|---|---|
+| L4, `g6.4xlarge` | CUDA, bf16 autocast | 44,680.2 | 160.849 | 1.3232 | 0.00823 |
+| `c8a.4xlarge` | CPU, 16 threads, bf16 autocast | 1,185.6 | 4.268 | 0.8622 | 0.2020 |
+
+**The L4 is 37.7× the same binary on 16 Zen 5 cores, at a twenty-fifth of the cost per token.** The CPU
+rung used 15.79 cores. Its loss fell from 6.8008 to 4.3795 in 18 steps.
+
+### The card ladder
+
+| card | instance | outcome |
+|---|---|---|
+| L4 | `g6.4xlarge` | above |
+| L40S | `g6e.2xlarge` | refused: one unpinned try and one per zone, 21:37–21:38Z |
+| RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z |
+
+The two card tasks ([`b4-l40s.task.json`](b4-l40s.task.json), [`b4-rtx6000.task.json`](b4-rtx6000.task.json))
+carry the LAMMPS leg too, and are ready for a lagotto watch unchanged. Without them this record cannot say
+where a bigger card's memory moves the wall or whether its higher bf16 rate is cheaper per token.
+
+### tach (DCGM) — `results/*/tach/`, `results/*/tach-canary/`
+
+[tach](https://github.com/scttfrdmn/tach) v0.1.2 (release binary, sha256 `3f620de4…`, attestation
+verified) ran on the host with its default `triage` profile around each window
+([`b4_host.sh`](b4_host.sh): the container marks each window's start and end, and the host wraps a wait on
+them). The DCGM 4.8 canary on each box ran first, as described in [gpu-lammps](../gpu-lammps/README.md).
+
+On the L4 the canary gave 31 rows, `dcp: true` and `sample_coverage` 1 on both boxes, with
+`fp64_active`, `tensor_imma_active` and `tensor_hmma_active` unsupported. Every window had coverage 1 and
+no sampling gaps:
+
+| window | verdict, findings | busy_fraction | sm_active | sm_occupancy | dram_active | fp32 | tensor | fb_used peak | energy | per Mtok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| batch 8 | `oversized memory`; `memory_headroom` | 0.944 | 0.868 | 0.439 | 0.634 | 0.019 | 0.366 | 4,830 MiB | 4,846.035 J | $0.00877, 1,666 J |
+| batch 16 | `busy (SM active 0.89); no bottleneck flagged` | 0.944 | 0.889 | 0.443 | 0.655 | 0.020 | 0.395 | 7,656 MiB | 4,881.037 J | $0.00865, 1,655 J |
+| batch 32 | `busy (SM active 0.90); no bottleneck flagged` | 0.945 | 0.903 | 0.434 | 0.637 | 0.021 | 0.428 | 13,330 MiB | 5,008.378 J | $0.00881, 1,680 J |
+| batch 64 (OOM) | `underutilized`; `starved` | 0.167 | 0.046 | 0.023 | 0.059 | 0.001 | 0.022 | 22,546 MiB | 192.411 J | — |
+| identities | `underutilized; tensor cores idle; oversized memory`; `starved`, `tensor_idle`, `memory_headroom` | 0.059 | 0.028 | 0.005 | 0.001 | 0.002 | 0.000 | 730 MiB | 1,194.157 J | — |
+
+The tensor pipes are 37–43% active, DRAM 63–65%, and sm_active rises only from 0.87 to 0.90 between
+batches 8 and 32, which matches the flat tokens/s. tach's per-Mtok dollars time the whole rung process,
+including Python start-up, model build and warm-up, so they are 6–9% above the table's $0.0081, which
+times the steps alone. Batch 8 still flags `memory_headroom`: it uses a fifth of the card, and the next
+rungs show that more memory buys no speed.
+
+### Acquisition and spend
+
+| task | spec | outcome | EC2 window | $ |
+|---|---|---|---|---|
+| L4 ladder + identities, `g6.4xlarge` | [`b4-l4.task.json`](b4-l4.task.json) | ladder pass; identities **fail** (svd 1.010e-13) | 480 s | 0.1764 |
+| CPU leg, `c8a.4xlarge` | [`b4-c8a.task.json`](b4-c8a.task.json) | **pass** | 388 s | 0.0929 |
+| L4 identities again, `g6.2xlarge` | [`b4-l4-ident.task.json`](b4-l4-ident.task.json) | identities **fail** (svd ‖UᵀU−I‖ 1.559e-13); offload pass | 297 s | 0.0807 |
+| L40S, RTX PRO 6000 | the card tasks | no capacity, 10 placements | — | 0 |
+
+PyTorch's share is **$0.3500**. All of B4 cost $1.4565 of its $7.20 ceiling ([gpu-lammps](../gpu-lammps/README.md)
+has the rest). The refusals are dated and verbatim in [`no-capacity.txt`](results/no-capacity.txt): seven
+L4 placements and ten card placements. The windows are in [`billed-windows.txt`](results/billed-windows.txt).
+The first L4 task ran the earlier `b4_torch.py` and `b4_torch.sh` (`26bff175…`, `08070f33…`, in git at
+`4d20ea20`). They stopped at the first failure; the ladder script was the same. Bucket check: 56 objects for
+the L4 task, 33 for the identities rerun and 13 for the CPU leg (`bucket-listing.txt` in each).

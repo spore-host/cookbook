@@ -1,0 +1,2 @@
+cudaRuntimeGetVersion 12090
+cuDriverGetVersion unavailable (OSError)
