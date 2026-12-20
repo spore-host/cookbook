@@ -1,0 +1,11 @@
+watch: [2026-12-20T20:18:56.252Z] runner start leg=b3-l4x1 uptime_s=36 user=ec2-user shell_opts=hB
+watch: [2026-12-20T20:18:57.024Z] spec ok gpu-relion-b3-l4x1
+watch: [2026-12-20T20:18:57.045Z] box ok: g6.4xlarge ami-08fbb02d44c187ac9
+watch: [2026-12-20T20:18:57.049Z] stage-in start
+watch: [2026-12-20T20:19:05.483Z] stage-in done rc=0 bytes=931074628
+watch: [2026-12-20T20:19:05.487Z] command start
+watch: [2026-12-20T20:24:24.636Z] command exit rc=0
+watch: [2026-12-20T20:24:24.694Z] stage-out start
+watch: [2026-12-20T20:24:25.895Z] stage-out /tmp/out/ -> s3://cookbook-942542972736-us-west-2/runs-x86_64/gpu-relion/b3-l4x1/ rc=0
+watch: [2026-12-20T20:24:25.899Z] stage-out done rc=0
+watch: [2026-12-20T20:24:29.437Z] runner end command_rc=0 stage_out_rc=0

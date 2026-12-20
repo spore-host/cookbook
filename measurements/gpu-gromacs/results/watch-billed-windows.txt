@@ -1,9 +1,0 @@
-# #125 hosted lagotto watches: every instance a watch launched. ec2 window = describe-instances LaunchTime -> the terminate time in its
-# StateTransitionReason; usd = window x the on-demand rate spawn tagged at launch (spawn:price-per-hour), compute only. Retrieved after each landing.
-leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
-# --- CPU wiring canaries, 2026-12-20 (w0-canary's second launch is lagotto relaunching a finished job; see README)
-w0-canary	w-bf7d473f	c7i.large	i-019f3dd94777c7e10	us-west-2a	0.089250	2026-12-20T19:51:12Z	2026-12-20T19:53:17Z	125	0.0031
-w0-kill	w-5fa80cfa	c7i.large	i-071dc6dc951b5c21c	us-west-2a	0.089250	2026-12-20T19:51:14Z	2026-12-20T19:57:51Z	397	0.0098
-w0-canary	w-bf7d473f	c7i.large	i-06f2211eab7cd3cb5	us-west-2a	0.089250	2026-12-20T19:55:47Z	2026-12-20T19:57:54Z	127	0.0031
-w0-canary2	w-3b0b45ca	c7i.large	i-042bf8f1b71ae0b1b	us-west-2a	0.089250	2026-12-20T20:06:35Z	2026-12-20T20:15:42Z	547	0.0136
-# canaries total 0.0297

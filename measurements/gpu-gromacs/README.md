@@ -611,7 +611,7 @@ container is unchanged and stays the record's `util_series`.
 | [`w0-kill`](w0-kill.task.json) | a 6-minute TTL kills a `sleep 3600`; `pre_stop` stages the partial output and a record | `state: killed` at 19:57:42Z, 5 m 50 s after the command started; the partial file is in the bucket |
 | [`w0-canary2`](w0-canary2.task.json) | the runner's minimum-uptime hold; `tach_host.sh` on the DLAMI with no GPU | `status: OK`: lagotto recorded `spawned`, with no relaunch; DCGM 4.8.0 found 0 GPUs, tach refused, `TACH_OK=0`, and the container tach could not start ran once without it |
 
-All four instances terminated themselves ([`watch-billed-windows.txt`](results/watch-billed-windows.txt)).
+All four instances terminated themselves ([`billed-windows.txt`](results/billed-windows.txt)).
 
 **lagotto relaunched a finished job.** `w0-canary` ran in 2 minutes and terminated itself at 19:53:17Z.
 The poller confirms a landing only at its next poll. At 19:55:45Z it found the instance terminated and

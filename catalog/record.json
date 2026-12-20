@@ -27750,6 +27750,56 @@
      "kind": "reported",
      "observed": "nvml init failed: NVML Not Initialized; Please double check that GPU passthrough is enabled",
      "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "40 of 40 pins; 4,452 = 4,452 in and out; converged with RELION_JOB_EXIT_SUCCESS",
+     "claim": "both legs refine the same 4,452 particles from relion-real's 40 pinned inputs, seed 1697716706, to convergence",
+     "id": "b3-same-work",
+     "kind": "conservation",
+     "observed": "c8a.16xlarge: 40 of 40, 4,452, converged; 1×L4: 40 of 40, 4,452, converged",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "3 × 6 from run.out; converged; 4,452 of 4,452 in the depositors' halves; their half-maps through this build max|diff| ≤ 1e-6; our resolution > 2.489 Å and ≤ 4.0 Å",
+     "claim": "1×L4: relion-real's check.py, every assertion",
+     "id": "b3-l4x1-relion-real",
+     "kind": "reference",
+     "observed": "3 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); 0.000e+00, 3.153109 Å, −31.39202; 3.18464 Å",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "followers × threads 'mapped to device' lines (2 × 6 = 12), naming exactly the launched devices {0}",
+     "claim": "1×L4: the offload, in RELION's own words",
+     "id": "b3-l4x1-offload",
+     "kind": "offload",
+     "observed": "12 lines, devices {0}",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "≥ 60 samples, 0 NVML errors; nvidia-smi -L lists 1 card after the run",
+     "claim": "1×L4: a 1 Hz nvidia-smi series over the refinement, and the card still visible after it",
+     "id": "b3-l4x1-gpu-window",
+     "kind": "sentinel",
+     "observed": "235 samples, 0 errors, refinement 234.3 s; 1 card",
+     "outcome": "pass"
+    },
+    {
+     "claim": "1×L4 against the depositors' 4-GPU run and the CPU leg: the refinement is a path",
+     "id": "b3-l4x1-path",
+     "kind": "reported",
+     "observed": "16 iterations (theirs 16); 3.18464 Å masked, 3.793783 Å unmasked (theirs 3.153109, 3.793783); B −33.24317; corrected FSC max|diff| 0.0073 at 3.122 Å; map-to-map FSC ≥ 0.879 to Nyquist; run_data.star f6cd6006…",
+     "outcome": "reported"
+    },
+    {
+     "claim": "On the L4 the entrypoint hands over the sm60 build",
+     "id": "b3-nventry-gpu",
+     "kind": "reported",
+     "observed": "nventry -build=gpu_native put /usr/local/relion/sm60/bin first on PATH on an sm_89 card; binary 83c20ead…",
+     "outcome": "reported"
     }
    ],
    "cross_code": [
@@ -27772,11 +27822,7 @@
    "not_swept": [
     {
      "axis": "gpu_count",
-     "reason": "1×L4 (g6.4xlarge) and 4×L4 (g6.12xlarge) were refused in every us-west-2 zone on 2026-12-20, so there is no 1×L4-against-4×L4 scaling here"
-    },
-    {
-     "axis": "accelerator",
-     "reason": "no GPU leg was placed, so the same-digest CPU leg has no GPU row to pair with"
+     "reason": "1×L4 (g6.4xlarge) landed through a hosted lagotto watch on 2026-12-20; 4×L4 (g6.12xlarge) has not, so there is no 1×L4-against-4×L4 scaling here"
     }
    ],
    "owners": [],
@@ -27805,6 +27851,9 @@
      "host": "results/b3-c8a/host.txt",
      "id": "b3-c8a",
      "image": "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c",
+     "in": [
+      "b3-accelerator"
+     ],
      "instance": "c8a.16xlarge",
      "launch": "task",
      "n": 1,
@@ -28094,9 +28143,126 @@
      "spawn_version": "0.179.0",
      "variant": "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2d",
      "vcpus": 48
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 9.96,
+     "billed_basis": "ec2",
+     "billed_s": 554,
+     "billed_usd": 0.2036,
+     "bind": "--bind-to none",
+     "binding": "gpu",
+     "build": "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm60 build the entrypoint chose on the L4 (sm_89), binary 83c20ead...",
+     "compute_usd": 0.0861,
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "ec2_s": 554,
+     "effective_usd_hr": 1.408,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.923,
+      "count": 1,
+      "cuda": "12.3",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 20388,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "expectation"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "run.out: 'Follower 1 will distribute threads over devices 0' and 12 'Thread t on follower f mapped to device 0' lines = 2 followers x 6 threads; Precision: BASE=double, CUDA-ACC=single",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 71.0,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 94.0,
+      "util_series": "results/b3-l4x1/l4x1/util-l4x1.csv"
+     },
+     "host": "results/b3-l4x1/host.txt",
+     "id": "b3-l4x1",
+     "image": "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c",
+     "in": [
+      "b3-accelerator"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "landed on the watch's first poll (us-west-2c). 1.14x faster than the same digest CPU-only on c8a.16xlarge (266.0 s), at 0.34x the compute $/result. tach (DCGM 4.8, --profile hpc, the whole container, 260.8 s): sm_active mean 0.200 (0.274 over busy samples), sm_occupancy 0.050, dram_active 0.019, fp32_active 0.018, tensor_active 0.000, fp64 unsupported on the L4; busy_fraction 0.725; fb_used peak 20,387 of 23,034 MiB; sample_coverage 1, no gaps; 11,934 J (counter), so $0.0958 and 11,934 J per refinement; verdict underutilized (starved). The billed window holds 111 s of the runner's minimum-uptime hold",
+     "peak_gib": 7.3,
+     "peak_kind": "cgroup-memory.peak",
+     "phase_s": {
+      "acquire": 41.3,
+      "boot": 36,
+      "pull": 14,
+      "source": "results/b3-l4x1/launch-phases.txt",
+      "stage_in": 8.4,
+      "stage_out": 1.2,
+      "tool": 234.3
+     },
+     "phase_total_s": 293.90000000000003,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 3,
+     "region": "us-west-2",
+     "results": "results/b3-l4x1/",
+     "run_outcome": "completed",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 6,
+     "tmpfs_peak_gib": 3.12,
+     "usd_hr": 1.3232,
+     "util": {
+      "cpu": 0.623,
+      "gpu": 0.94,
+      "hbm": 0.885
+     },
+     "vcpus": 16,
+     "wall_s": 234.3,
+     "workers": 18
     }
    ],
    "schema": 2,
+   "series": [
+    {
+     "attribution": "same-version-other-build",
+     "attribution_note": "one NGC digest (5.0-beta-3) on both boxes: the CPU leg runs the sm86 build's binary CPU-only (entrypoint bypassed), the L4 leg the sm60 build the entrypoint chose (83c20ead...), with CUDA-ACC=single",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "billed_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.16xlarge",
+        "billed_usd": 0.3257,
+        "compute_usd": 0.2548,
+        "id": "b3-c8a",
+        "instance": "c8a.16xlarge",
+        "n": 1,
+        "wall_s": 266.0
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "billed_usd": 0.2036,
+        "compute_usd": 0.0861,
+        "id": "b3-l4x1",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "wall_s": 234.3
+       }
+      ]
+     },
+     "equal_work": "b3-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b3-accelerator",
+     "note": "relion-real's Refine3D/job019 to convergence: the same-digest CPU leg (c8a.16xlarge, 9 x 8) against 1xL4 (g6.4xlarge, 3 x 6, --gpu 0:0)"
+    }
+   ],
    "status": "fail-reported",
    "timing": {
     "billed_basis": "spawn-task",

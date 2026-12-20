@@ -1,9 +1,9 @@
 # RELION on GPUs: B3 (#125), NGC's CUDA build of relion-real's Refine3D
 
-> **No GPU row yet: `g6.4xlarge` (1×L4) and `g6.12xlarge` (4×L4) were refused in every us-west-2
-> zone on 2026-12-20, ten dated tries.** The same-digest CPU leg ran: NGC's CUDA build, run CPU-only
-> on `c8a.16xlarge`, refines the tutorial's 4,452 particles in 266.0 s ($0.3257 billed) to the
-> depositors' 3.153109 Å, once you bypass the image's entrypoint, which refuses to start without a GPU.
+> **One L4 refines the tutorial's 4,452 particles in 234.3 s, at a third of the CPU leg's compute
+> $/result** ($0.0861 against $0.2548), and every relion-real assertion holds. It landed through a hosted
+> lagotto watch after ten refusals. 4×L4 (`g6.12xlarge`) has not been placed. The same-digest CPU leg
+> runs on `c8a.16xlarge` once you bypass the image's entrypoint, which refuses to start without a GPU.
 
 This is the GPU leg of [relion](../../recipes/relion/README.md) under the #125 plan. Its CPU rows,
 on bioconda's 5.1.0 on three chips, are in [relion-real](../relion-real/README.md). The workload,
@@ -50,9 +50,8 @@ level=fatal msg="Please double check that GPU passthrough is enabled: `--nv` (Si
 Nothing is wrong with the binary. With `--entrypoint /usr/bin/env` and the `sm86` build's `bin/`
 and `lib/` put first on `PATH` and `LD_LIBRARY_PATH`, every library resolves without `libcuda`.
 The CUDA build then runs CPU-only. Its Open MPI warns once that CUDA-aware support is disabled.
-The binary is `/usr/local/relion/sm86/bin/relion_refine_mpi`, `693c9b4e…`. `sm86` is the build
-that an sm_89 L4 would most plausibly be handed. Whether nventry hands it that build is still
-untested, because no L4 was placed.
+The binary is `/usr/local/relion/sm86/bin/relion_refine_mpi`, `693c9b4e…`. On an sm_89 L4, nventry
+hands over the `sm60` build, not `sm86` (below).
 
 `c8a.16xlarge` ran 9 ranks × 8 threads, relion-real's AMD layout and flags, without `--gpu`:
 
@@ -113,7 +112,7 @@ back to the host user after the container exits, and it passes only on `grep -qx
 the leg's own smoke check. The a1 numbers above come from its in-task digests and RELION's own
 outputs, and they are never a verdict. It cost $0.3726.
 
-### The GPU legs were not placed — `results/b3-no-capacity.txt`
+### The GPU legs were not placed by task run — `results/b3-no-capacity.txt`
 
 | leg | instance | layout (pre-registered) | outcome |
 |---|---|---|---|
@@ -121,9 +120,9 @@ outputs, and they are never a verdict. It cost $0.3726.
 | 4×L4, the depositors' shape | `g6.12xlarge` (48 vCPU) | 5 ranks × 6 threads, `--gpu "0:1:2:3"` | refused unpinned and in us-west-2a, b, c and d, 08:18:21–08:19:01Z |
 
 Each refusal pinned to a zone named the other three as available. Each leg got one unpinned try
-and one pass over the zones, with no second pass (spawn#1757: task run has no zone fallback). So
-there is no GPU $/result and no 1×L4-against-4×L4 scaling here. Nothing about either is
-established.
+and one pass over the zones, with no second pass (spawn#1757: task run has no zone fallback). Both
+then went to hosted lagotto watches (below). 1×L4 landed; there is still no 1×L4-against-4×L4
+scaling.
 
 The GPU assertions stand before any run, in [`b3_relion.sh`](b3_relion.sh), beside relion-real's
 table above:
@@ -139,7 +138,61 @@ table above:
 Landing on the depositors' 3.153109 Å is reported, not asserted. Their reference is itself a
 single-precision GPU path.
 
+### 1×L4 through a hosted lagotto watch — [`b3-l4x1.task.json`](b3-l4x1.task.json), `results/b3-l4x1/`
+
+The watch ([`b3-l4x1.lagotto.yaml`](b3-l4x1.lagotto.yaml); mechanism in
+[gpu-gromacs](../gpu-gromacs/README.md#hosted-lagotto-watches-for-the-capacity-blocked-legs-125-2026-12-20))
+was armed at 20:17:15Z and landed on its first poll, at 20:17:57Z in us-west-2c, after a 41.3 s wait.
+The spec is the one task run was refused, plus tach around the container. Its leg passed (`status: OK`)
+and every file is in the bucket. The instance terminated itself.
+
+**On the L4 the entrypoint hands over the `sm60` build**, binary `83c20ead…`, not `sm86`. It still
+runs `CUDA-ACC=single`.
+
+| assertion | bound | observed |
+|---|---|---|
+| relion-real's `check.py`: MPI layout, convergence, particles, split, control, our resolution | as in the CPU table | 3 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); **0.000e+00**, 3.153109 Å, −31.39202; 3.18464 Å |
+| the offload, in RELION's own words | 2 followers × 6 threads = 12 `mapped to device` lines, devices {0} | 12, {0} |
+| a 1 Hz series per device, and the card after the run | ≥ 60 samples, 0 NVML errors; 1 card | 235 samples, 0 errors; 1 card |
+| the staged inputs | relion-real's 40 pins | 40 of 40 |
+
+Reported, not asserted (a path): 16 iterations, as the depositors' run took. The masked resolution is
+3.18464 Å against their 3.153109 Å; the unmasked 3.793783 Å equals theirs; the B-factor is −33.24317.
+The corrected FSC differs from theirs by at most 0.0073 (at 3.122 Å), and the map-to-map FSC against
+their final map is ≥ 0.879 to Nyquist. `run_data.star` is `f6cd6006…`.
+
+| leg | instance | refine wall | billed | $/hr | compute $/result | billed $/result |
+|---|---|---|---|---|---|---|
+| NGC CUDA build, 1×L4, 3 × 6 | `g6.4xlarge` | **234.3 s** | 554 s (EC2) | 1.3232 | **0.0861** | 0.2036 |
+| the same digest, CPU-only, 9 × 8 | `c8a.16xlarge` | 266.0 s | 340 s (spawn) | 3.4486 | 0.2548 | 0.3257 |
+
+The L4 is 1.14× faster and costs a third as much per refinement in compute. Its billed window is EC2's,
+launch to terminate. That covers the 36 s boot, 8.4 s staging 0.93 GB, the 14 s pull, a 37 s tach
+setup, and 111 s of the runner's minimum-uptime hold, which task run does not have. The host held
+20.4 GB of HBM at peak (20,388 of 23,034 MiB), with a 1 Hz `utilization.gpu` plateau of 94.0% and a
+mean of 71.0%.
+
+**tach says the L4 is underfilled.** tach 0.1.2 on DCGM 4.8 measured the whole container, 260.8 s.
+Its 30 s canary passed: 31 samples, `sample_coverage` 1, `dcp: true`, and `fp64_active`,
+`tensor_imma_active` and `tensor_hmma_active` unsupported on the L4. The maintainer's raw `dcgmi dmon`
+of all twelve fields failed on the L4 with `Feature not supported` (`tach/dcgm-raw/`).
+
+| tach, `relion-l4x1` | value |
+|---|---|
+| verdict / findings | `underutilized` / `starved`: SM active 0.20, idle in 27% of samples |
+| `busy_fraction` | 0.725 |
+| means, whole run (busy samples) | sm_active 0.200 (0.274), sm_occupancy 0.050 (0.067), dram_active 0.019 (0.022), fp32_active 0.018 (0.024), tensor_active 0.000; fp64 not measurable |
+| peak `fb_used` | 20,387 of 23,034 MiB |
+| `sample_coverage`, gaps | 1, none; no `partial_sampling` |
+| energy, per refinement | 11,934 J (counter); 260.8 s, 11,934 J and $0.0958 per refinement (`tach annotate --work 1`) |
+
+A kernel ran in 94% of seconds, yet a quarter of the SMs were active when busy. `utilization.gpu`
+counts time with a kernel resident, not how full the card is. Two followers on one card leave the L4
+mostly idle, and 89% of its memory is in use, so a card's memory, not its SMs, would bound packing more
+followers onto it.
+
 ### Spend — [`billed-windows.txt`](results/billed-windows.txt)
 
 **$0.7452 of the $7 ceiling**, both CPU tasks by their EC2 windows (389 s each at $3.4486/hr).
-The ten refusals launched nothing.
+The ten refusals launched nothing. The watches have a ceiling of $6.25. The 1×L4 landing cost $0.2036
+(554 s at $1.3232/hr).

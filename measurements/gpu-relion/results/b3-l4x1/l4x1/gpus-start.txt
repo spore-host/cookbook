@@ -1,0 +1,3 @@
+GPU 0: NVIDIA L4 (UUID: GPU-80ccb0de-1a5a-9114-dbbf-2d28f665a408)
+index, name, driver_version, memory.total [MiB], compute_cap, pci.bus_id, power.limit [W]
+0, NVIDIA L4, 620.70.10, 23034 MiB, 8.9, 00000000:35:00.0, 72.00 W
