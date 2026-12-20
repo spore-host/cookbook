@@ -82100,7 +82100,7 @@
   "lammps": {
    "env": "md",
    "inputs": "stage",
-   "last_updated": "2026-10-28",
+   "last_updated": "2026-12-20",
    "last_verified": {
     "amd": "2026-10-18",
     "arm64": "2026-10-17",
@@ -84252,7 +84252,7 @@
   "pytorch": {
    "env": "single-cell",
    "inputs": "stage",
-   "last_updated": "2026-10-20",
+   "last_updated": "2026-12-20",
    "last_verified": {
     "amd": "2026-10-18",
     "arm64": "2026-10-16",
