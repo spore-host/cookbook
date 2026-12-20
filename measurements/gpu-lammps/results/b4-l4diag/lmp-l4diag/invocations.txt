@@ -1,0 +1,4 @@
+lj rc=0 completed=yes wall_s=16.0
+rhodo-recipe-run0 rc=1 completed=no wall_s=37.1
+s0-maparray rc=1 completed=no wall_s=7.0
+s0-maphash-blocking rc=134 completed=no wall_s=121.1

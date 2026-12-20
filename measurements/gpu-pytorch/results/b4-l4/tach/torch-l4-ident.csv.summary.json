@@ -1,0 +1,152 @@
+{
+  "tach_version": "0.1.2",
+  "label": "torch-l4-ident",
+  "profile": "triage",
+  "command": [
+    "bash",
+    "-c",
+    "until [ -e '/tmp/tach-mark/torch-l4-ident.end' ]; do sleep 0.2; done"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-20T20:29:03Z",
+  "wall_seconds": 7.492524194,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "g6.4xlarge",
+  "hostname": "gpu-pytorch-b4-l4-20261220202559",
+  "csv": "/tmp/out/tach/torch-l4-ident.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 9,
+      "fields": {
+        "dram_active": {
+          "n": 9,
+          "missing": 0,
+          "mean": 0.00022222222222222223,
+          "p50": 0,
+          "p95": 0.001,
+          "min": 0,
+          "max": 0.001
+        },
+        "fb_total_mib": {
+          "n": 9,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 9,
+          "missing": 0,
+          "mean": 185,
+          "p50": 292,
+          "p95": 360,
+          "min": 0,
+          "max": 360
+        },
+        "fp32_active": {
+          "n": 9,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_temp_c": {
+          "n": 9,
+          "missing": 0,
+          "mean": 39.44444444444444,
+          "p50": 39,
+          "p95": 40,
+          "min": 39,
+          "max": 40
+        },
+        "gpu_util_pct": {
+          "n": 9,
+          "missing": 0,
+          "mean": 2.2222222222222223,
+          "p50": 0,
+          "p95": 10.599999999999998,
+          "min": 0,
+          "max": 13
+        },
+        "power_w": {
+          "n": 9,
+          "missing": 0,
+          "mean": 33.36533333333333,
+          "p50": 33.602,
+          "p95": 33.928000000000004,
+          "min": 31.185,
+          "max": 33.948
+        },
+        "sm_active": {
+          "n": 9,
+          "missing": 0,
+          "mean": 0.002888888888888889,
+          "p50": 0,
+          "p95": 0.01479999999999999,
+          "min": 0,
+          "max": 0.024
+        },
+        "sm_clock_mhz": {
+          "n": 9,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 9,
+          "missing": 0,
+          "mean": 0.0007777777777777778,
+          "p50": 0,
+          "p95": 0.004199999999999998,
+          "min": 0,
+          "max": 0.007
+        },
+        "tensor_active": {
+          "n": 9,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "busy_fraction": 0
+    }
+  ],
+  "energy_joules": 251.634,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 7,
+  "sample_coverage": 1,
+  "unsupported_fields": [
+    "fp64_active",
+    "tensor_imma_active",
+    "tensor_hmma_active"
+  ],
+  "price_per_hour": 1.3232,
+  "findings": [
+    {
+      "code": "starved",
+      "text": "SM active averaged 0.00: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 0.4 GiB of 22.5 GiB (2%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "underutilized; oversized memory",
+  "notes": [
+    "unsupported on this GPU, not recorded: fp64_active, tensor_imma_active, tensor_hmma_active"
+  ]
+}

@@ -1,0 +1,5 @@
+spawn: [2026-12-20T20:41:20.916Z] wrapper start
+spawn: S3 transfer client crt target 15Gb/s
+spawn: [2026-12-20T20:41:21.063Z] stage-in start
+spawn: [2026-12-20T20:41:28.496Z] stage-in done rc=0
+spawn: [2026-12-20T20:41:28.735Z] command start

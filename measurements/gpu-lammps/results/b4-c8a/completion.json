@@ -1,0 +1,14 @@
+{
+  "task_id": "gpu-lammps-b4-c8a-20261220204101",
+  "run_id": "909937b5-dca7-4368-b93e-8bb645fbf2a3",
+  "exit_code": -1,
+  "state": "failed",
+  "started_at": "2026-12-20T20:41:20Z",
+  "ended_at": "2026-12-20T21:12:20Z",
+  "instance_type": "c8a.4xlarge", "purchase": "on_demand",
+  "outputs_staged": "complete",
+  "cost_basis": {"cost_limit":0.45,"accrued":0.4533832833788239,"compute_basis":"on-demand","compute_per_hour":0.86216,"rate_collected_at":"2026-12-20T20:41:06Z","rate_source":"live"},
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-lammps-b4-c8a-20261220204101/command.log"],
+  "retry_class": "",
+  "terminal_reason": "cost_limit_exceeded"
+}

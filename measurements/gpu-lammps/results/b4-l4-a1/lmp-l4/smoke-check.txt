@@ -1,0 +1,16 @@
+status: FAIL: binary_loads kokkos_canary
+task: B4 LAMMPS 2025.07.22 cuda129 lock, l4 (gpu), CPU ranks 1, timed steps auto
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: none  hbm_total_mib: 23034
+memory_peak_bytes: 8970903552 (container-wide)
+--- invocations ---
+s0-base-kk-cold rc=127 wall_s=0.0
+--- rows ---
+--- checks ---
+data_pinned                        PASS  data.rhodo 9b14e259... (the lammps recipe's pin)
+same_build                         PASS  lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json want lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json
+binary_loads                       FAIL  lmp -h rc 127:  lmp: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
+kokkos_build                       ----  
+cuda_libs_linked                   ----  libcuda.so.1 libcudart.so.12  2 not found
+cuda_runtime                       ----  liblammps_cuda_release_strings none (liblammps.so) libcudart_in_env none (static) cuDriverGetVersion 13050  -> none
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+kokkos_canary                      FAIL  rc 127 wall 0.0s: lmp: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory 

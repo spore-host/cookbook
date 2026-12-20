@@ -1,0 +1,10 @@
+6:WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110)
+90:cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered /home/conda/feedstock_root/build_artifacts/lammps_1789968319077/work/lib/kokkos/core/src/Cuda/Kokkos_Cuda_Instance.cpp:154
+92:[0x7fe1b7c4eac6] Kokkos::Impl::save_stacktrace()
+93:[0x7fe1b7c3c6a0] Kokkos::Impl::host_abort(char const*)
+94:[0x7fe1b7c57395] Kokkos::Impl::cuda_internal_error_abort(cudaError, char const*, char const*, int)
+95:[0x7fe1b7c57613] Kokkos::Impl::cuda_device_synchronize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+96:[0x7fe1b7c3eea5] Kokkos::Impl::ExecSpaceManager::static_fence(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+97:[0x7fe1b392e62d] LAMMPS_NS::AtomKokkos::map_set_device()
+116:[b8878e9c0429:01024] [ 5] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN6Kokkos4Impl25cuda_internal_error_abortE9cudaErrorPKcS3_i+0x115) [0x7fe1b7c57395]
+119:[b8878e9c0429:01024] [ 8] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN9LAMMPS_NS10AtomKokkos14map_set_deviceEv+0x1d2d) [0x7fe1b392e62d]

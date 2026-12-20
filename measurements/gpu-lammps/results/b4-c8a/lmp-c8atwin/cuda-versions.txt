@@ -1,0 +1,2 @@
+cudaRuntimeGetVersion unavailable (IndexError)
+cuDriverGetVersion unavailable (OSError)

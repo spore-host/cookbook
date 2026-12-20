@@ -1,0 +1,17 @@
+status: FAIL: kokkos_canary
+task: B4 LAMMPS 2025.07.22 cuda129 lock, l4 (gpu), CPU ranks 1, timed steps auto
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.9  hbm_total_mib: 23034
+memory_peak_bytes: 9248337920 (container-wide)
+--- invocations ---
+s0-base-kk-cold rc=134 wall_s=130.2
+--- rows ---
+--- checks ---
+data_pinned                        PASS  data.rhodo 9b14e259... (the lammps recipe's pin)
+same_build                         PASS  lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json want lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json
+cudart_in_env                      ----  cuda-cudart-12.9.79-h5888daf_0.json (added to the lock by --add cuda-cudart; not a lammps dependency)
+binary_loads                       PASS  lmp -h rc 0: Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 
+kokkos_build                       ----  KOKKOS package API: CUDA Serial;KOKKOS package precision: double;Kokkos library version: 4.6.2;
+cuda_libs_linked                   ----  libcuda.so.1 libcudart.so.12  0 not found
+cuda_runtime                       ----  cudaRuntimeGetVersion 12090 cuDriverGetVersion 13050  -> 12.9
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+kokkos_canary                      FAIL  rc 134 wall 130.2s: KOKKOS mode with Kokkos version 4.6.2 is enabled Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 5.0 on device with compute capability 8.9 , this will likely reduce potential performance. WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110) PPPM Kokkos initialization ...       attributes: full, newton off, kokkos_device cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered /home/conda/feedstock_root/build_artifacts/lammps_1789968319077/work/lib/kokk

@@ -1,0 +1,25 @@
+      pair build: full/bin/kk/device
+  (1) pair lj/charmm/coul/long/kk, perpetual
+  will use up to 1 GPU(s) per node
+KOKKOS mode with Kokkos version 4.6.2 is enabled
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 5.0 on device with compute capability 8.9 , this will likely reduce potential performance.
+PPPM Kokkos initialization ...
+WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110)
+[0x7f9523fc462d] LAMMPS_NS::AtomKokkos::map_set_device()
+[0x7f952401f433] void LAMMPS_NS::CommKokkos::borders_device<Kokkos::Cuda>()
+[0x7f95240316c9] LAMMPS_NS::CommKokkos::borders()
+[0x7f9524d6b0a4] LAMMPS_NS::VerletKokkos::setup(int)
+[0x7f95282d26a0] Kokkos::Impl::host_abort(char const*)
+[0x7f95282d4ea5] Kokkos::Impl::ExecSpaceManager::static_fence(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[0x7f95282e4ac6] Kokkos::Impl::save_stacktrace()
+[0x7f95282ed395] Kokkos::Impl::cuda_internal_error_abort(cudaError, char const*, char const*, int)
+[0x7f95282ed613] Kokkos::Impl::cuda_device_synchronize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[56495d1b9996:00950] [ 4] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN6Kokkos4Impl10host_abortEPKc+0x4f) [0x7f95282d26af]
+[56495d1b9996:00950] [ 5] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN6Kokkos4Impl25cuda_internal_error_abortE9cudaErrorPKcS3_i+0x115) [0x7f95282ed395]
+[56495d1b9996:00950] [ 6] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN6Kokkos4Impl23cuda_device_synchronizeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE+0x1e3) [0x7f95282ed613]
+[56495d1b9996:00950] [ 7] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN6Kokkos4Impl16ExecSpaceManager12static_fenceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE+0x25) [0x7f95282d4ea5]
+[56495d1b9996:00950] [ 8] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN9LAMMPS_NS10AtomKokkos14map_set_deviceEv+0x1d2d) [0x7f9523fc462d]
+[56495d1b9996:00950] [ 9] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN9LAMMPS_NS10CommKokkos14borders_deviceIN6Kokkos4CudaEEEvv+0x643) [0x7f952401f433]
+[56495d1b9996:00950] [10] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN9LAMMPS_NS10CommKokkos7bordersEv+0x209) [0x7f95240316c9]
+[56495d1b9996:00950] [11] /var/tmp/env/bin/../lib/liblammps.so.0(_ZN9LAMMPS_NS12VerletKokkos5setupEi+0x134) [0x7f9524d6b0a4]
+cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered /home/conda/feedstock_root/build_artifacts/lammps_1789968319077/work/lib/kokkos/core/src/Cuda/Kokkos_Cuda_Instance.cpp:154

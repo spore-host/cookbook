@@ -1,0 +1,15 @@
+status: DIAG (reported, not asserted)
+task: B4 LAMMPS Kokkos canary follow-up, l4diag: which KOKKOS runs survive on this card
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  hbm_total_mib: 23034
+--- invocations ---
+lj rc=0 completed=yes wall_s=16.0
+rhodo-recipe-run0 rc=1 completed=no wall_s=37.1
+s0-maparray rc=1 completed=no wall_s=7.0
+s0-maphash-blocking rc=134 completed=no wall_s=121.1
+--- checks ---
+data_pinned                        PASS  data.rhodo 9b14e259...
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+lj                                 ----  rc 0, completed yes, 16.0s; Loop time of 0.209971 on 1 procs for 100 steps with 32000 atoms Loop time of 0.209971 on 1 procs for 100 steps with 32000 atoms 
+rhodo-recipe-run0                  ----  rc 1, completed no, 37.1s; ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77) ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77) 
+s0-maparray                        ----  rc 1, completed no, 7.0s; ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77) ERROR: Dihedral_style charmm/kk requires half neighbor list (src/KOKKOS/dihedral_charmm_kokkos.cpp:77) 
+s0-maphash-blocking                ----  rc 134, completed no, 121.1s; cudaDeviceSynchronize() error( cudaErrorIllegalAddress): an illegal memory access was encountered /home/conda/feedstock_root/build_artifacts/lammps_1789968319077/work/lib/kokkos/core/src/Cuda/Kokkos_Cuda_Instance.cpp:154 [0x7fe1b7c57395] Kokkos::Impl::cuda_internal_error_abort(cudaError, char const*

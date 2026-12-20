@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 36.2s, exit 0, g6.4xlarge
+GPU 0 (38 samples)
+  sm_active      mean 0.00868421 p50 0          p95 0.02705    max 0.071
+  sm_occupancy   mean 0.00381579 p50 0          p95 0.0111     max 0.036
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0110263  p50 0          p95 0.041      max 0.041
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  power_w        mean 35.8343    p50 34.981     p95 37.8697    max 39.337
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 777.737    p50 807        p95 1226       max 1226
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 10.0263    p50 0          p95 49.45      max 67
+  gpu_temp_c     mean 54.4474    p50 54         p95 55         max 55
+energy: 1289.8 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.01: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 95% of samples; the other findings describe the rest.
+  - Peak memory 1.2 GiB of 22.5 GiB (5%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/lmp-l4diag-rhodo-recipe-run0.csv.summary.json

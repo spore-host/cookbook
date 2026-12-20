@@ -1,0 +1,7 @@
+# B4 (#125) billed windows per launched task. ec2 = CloudTrail RunInstances -> TerminateInstances (us-west-2), the window a bill is
+# made of; usd = window x the on-demand $/hr spawn printed at launch, compute only. No no-capacity attempt launched anything ($0).
+task_id	code	instance	instance_id	usd_hr	ec2_run_at	ec2_terminate_at	ec2_window_s	ec2_window_usd	outcome
+gpu-pytorch-b4-l4-20261220202559	torch	g6.4xlarge	i-0e1350daaebe7d213	1.3232	2026-12-20T20:26:04Z	2026-12-20T20:34:04Z	480	0.1764	ladder pass; identities FAIL (svd 1.010e-13)
+gpu-pytorch-b4-c8a-20261220212308	torch	c8a.4xlarge	i-05ddeab356310ab12	0.8622	2026-12-20T21:23:14Z	2026-12-20T21:29:42Z	388	0.0929	pass
+gpu-pytorch-b4-l4id-20261220213104	torch	g6.2xlarge	i-056ae3dffd489ae00	0.9776	2026-12-20T21:31:10Z	2026-12-20T21:36:07Z	297	0.0807	identities FAIL (svd U'U 1.559e-13)
+# PyTorch total $0.3500; B4 total over every launched task (both codes) $1.4565 of the $7.20 ceiling

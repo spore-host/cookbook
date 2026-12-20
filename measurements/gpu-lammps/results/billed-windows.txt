@@ -1,0 +1,10 @@
+# B4 (#125) billed windows per launched task. ec2 = CloudTrail RunInstances -> TerminateInstances (us-west-2), the window a bill is
+# made of; usd = window x the on-demand $/hr spawn printed at launch, compute only. No no-capacity attempt launched anything ($0).
+task_id	code	instance	instance_id	usd_hr	ec2_run_at	ec2_terminate_at	ec2_window_s	ec2_window_usd	outcome
+gpu-lammps-b4-l4-20261220194731	lmp	g6.4xlarge	i-04ff64a1daca641a3	1.3232	2026-12-20T19:47:37Z	2026-12-20T19:50:34Z	177	0.0651	a1 failed: libcudart.so.12 not found
+gpu-lammps-b4-l4-20261220195835	lmp	g6.4xlarge	i-0604b4db134821f40	1.3232	2026-12-20T19:58:41Z	2026-12-20T20:03:40Z	299	0.1099	a2 failed: cudaErrorIllegalAddress (KOKKOS canary)
+gpu-lammps-b4-l4diag-20261220200532	lmp	g6.4xlarge	i-052de15667d02a67a	1.3232	2026-12-20T20:05:38Z	2026-12-20T20:11:38Z	360	0.1323	diagnostic
+gpu-lammps-b4-l4-20261220201350	lmp	g6.4xlarge	i-0863dc02ae717b530	1.3232	2026-12-20T20:13:56Z	2026-12-20T20:24:54Z	658	0.2419	a3 pass
+gpu-lammps-b4-c8a-20261220204101	lmp	c8a.4xlarge	i-0f40844a7a8e7accf	0.8622	2026-12-20T20:41:08Z	2026-12-20T21:12:27Z	1879	0.4500	killed at cost_limit 0.45 (one-rank twin)
+gpu-lammps-b4-c8atwin-20261220211500	lmp	c8a.4xlarge	i-09763089468c4b030	0.8622	2026-12-20T21:15:06Z	2026-12-20T21:22:34Z	448	0.1073	pass
+# LAMMPS total $1.1065; B4 total over every launched task (both codes) $1.4565 of the $7.20 ceiling

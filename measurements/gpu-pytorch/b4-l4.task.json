@@ -1,0 +1,70 @@
+{
+  "task_id": "gpu-pytorch-b4-l4",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B4 (#125): a host command (no spec.container), so each pinned image runs under docker run --privileged\n# --gpus all (b2_host.sh, the B2 template; spawn#1758). Scripts are checked against their pins first.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n864b0d7c07294001ae23fb3e24a450c08ee14f782949548cbbd0017bc581c887  /tmp/b4_host.sh\\n3f620de46693ab4ea64033f3000416fdc441cb18c92822e98a8773c31b047f7a  /tmp/tach_linux_amd64\\n08070f33a56ddc31e4959c64e2710e1de0241870df3a53a731ca5945e319f776  /tmp/b4_torch.sh\\n26bff175ff77307fac2b4d8a25814ce6e324be94a4b1ff04d865585acbf72c9b  /tmp/b4_torch.py\\n8951ded5b8d7c44b4d300de980c7c8842700ba7589eede032f7072dffadfbf67  /tmp/b4_ladder.py\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\n# tach v0.1.2 (DCGM) around each timed configuration, after its DCGM 4.8 canary (b4_host.sh)\n. /tmp/b4_host.sh\ntach_setup\npull \"$MM_IMG\"\ntach_watch_start torch-l4 triage\nrun_in torch-l4 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b4_torch.sh' -v /tmp/xenv-torch-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-torch.lock:/tmp/xenv.lock:ro -e T_TAG=\"l4\" -e T_MODE=\"gpu\" -e T_B0=\"8\" -e T_BMAX=\"512\" -e T_SEC=\"65\"\ntach_watch_stop torch-l4\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt\n# pass only on each leg's own status: PASS (B3, #125); a missing smoke check fails, a glob that matches nothing must not pass\nfor leg in torch-l4; do grep -qx 'status: PASS' /tmp/out/$leg/smoke-check.txt || { echo \"leg $leg: no status: PASS\"; exit 1; }; done\n"
+  ],
+  "resources": {
+    "instance_type": "g6.2xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 100,
+    "gpus": 1
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_host.sh",
+      "destination": "/tmp/b4_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/tach/0.1.2/tach_linux_amd64",
+      "destination": "/tmp/tach_linux_amd64"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_torch.sh",
+      "destination": "/tmp/b4_torch.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_torch.py",
+      "destination": "/tmp/b4_torch.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b4/b4_ladder.py",
+      "destination": "/tmp/b4_ladder.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch/pkgs/",
+      "destination": "/tmp/xenv-torch-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock",
+      "destination": "/tmp/xenv-torch.lock"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-pytorch/b4-l4/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "90m",
+    "on_complete": "terminate",
+    "cost_limit": 0.5
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}
