@@ -77,7 +77,8 @@ record ([`results/billed-windows.txt`](results/billed-windows.txt)).
 (`--gpu "0:1:2:3"`), and their next job started 11 m 46 s after it, an upper bound on its wall.
 Refinement and classification are where cryo-EM's compute goes, and RELION's GPU path is what its
 authors tune for. This page answers whether a CPU box completes a real refinement correctly and
-what it costs — not whether to prefer one over a GPU, which is Round Two.
+what it costs — not whether to prefer one over a GPU, which is Round Two
+([gpu-relion](../gpu-relion/README.md)).
 
 ## Why this is a real refinement
 

@@ -1,0 +1,61 @@
+spawn: [2026-12-20T08:02:58.727Z] wrapper start
+spawn: S3 transfer client crt target 30Gb/s
+spawn: [2026-12-20T08:02:58.882Z] stage-in start
+download: s3://cookbook-942542972736-us-west-2/inputs/gpu-relion/b2_host.sh to ../../tmp/b2_host.sh
+download: s3://cookbook-942542972736-us-west-2/inputs/gpu-relion/b3_host.sh to ../../tmp/b3_host.sh
+download: s3://cookbook-942542972736-us-west-2/inputs/gpu-relion/b3_relion.sh to ../../tmp/b3_relion.sh
+download: s3://cookbook-942542972736-us-west-2/inputs/gpu-relion/b3_report.py to ../../tmp/b3_report.py
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/check.py to ../../tmp/check.py
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/inputs.sha256 to ../../tmp/inputs.sha256
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Class3D/job016/note.txt to ../../tmp/Tutorial5.0/Class3D/job016/note.txt
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/MaskCreate/job020/note.txt to ../../tmp/Tutorial5.0/MaskCreate/job020/note.txt
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/PostProcess/job021/postprocess.star to ../../tmp/Tutorial5.0/PostProcess/job021/postprocess.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/note.txt to ../../tmp/Tutorial5.0/Refine3D/job019/note.txt
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run.out to ../../tmp/Tutorial5.0/Refine3D/job019/run.out
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/particles.star to ../../tmp/Tutorial5.0/Extract/job018/particles.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/PostProcess/job021/note.txt to ../../tmp/Tutorial5.0/PostProcess/job021/note.txt
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_model.star to ../../tmp/Tutorial5.0/Refine3D/job019/run_model.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_optimiser.star to ../../tmp/Tutorial5.0/Refine3D/job019/run_optimiser.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/mtf_k2_200kV.star to ../../tmp/Tutorial5.0/mtf_k2_200kV.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00021_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00021_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00049_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00049_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00027_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00027_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_data.star to ../../tmp/Tutorial5.0/Refine3D/job019/run_data.star
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00045_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00045_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00046_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00046_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00031_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00031_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00048_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00048_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00026_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00026_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00036_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00036_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00042_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00042_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00039_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00039_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00030_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00030_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00022_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00022_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00047_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00047_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00028_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00028_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00023_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00023_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00043_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00043_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00040_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00040_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00035_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00035_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00029_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00029_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00025_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00025_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Class3D/job016/run_it025_class002_box256.mrc to ../../tmp/Tutorial5.0/Class3D/job016/run_it025_class002_box256.mrc
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_half1_class001_unfil.mrc to ../../tmp/Tutorial5.0/Refine3D/job019/run_half1_class001_unfil.mrc
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00037_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00037_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/MaskCreate/job020/mask.mrc to ../../tmp/Tutorial5.0/MaskCreate/job020/mask.mrc
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_class001.mrc to ../../tmp/Tutorial5.0/Refine3D/job019/run_class001.mrc
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00024_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00024_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Extract/job018/Movies/20170629_00044_frameImage.mrcs to ../../tmp/Tutorial5.0/Extract/job018/Movies/20170629_00044_frameImage.mrcs
+download: s3://cookbook-942542972736-us-west-2/inputs/relion-real/Tutorial5.0/Refine3D/job019/run_half2_class001_unfil.mrc to ../../tmp/Tutorial5.0/Refine3D/job019/run_half2_class001_unfil.mrc
+spawn: [2026-12-20T08:03:21.639Z] stage-in done rc=0
+spawn: [2026-12-20T08:03:21.759Z] command start
+/tmp/b3_host.sh: line 38: /tmp/out/c8a/check.txt: Permission denied
+/tmp/b3_host.sh: line 40: /tmp/out/c8a/report.txt: Permission denied
+grep: /tmp/out/c8a/check.txt: No such file or directory
+/tmp/b3_host.sh: line 46: /tmp/out/c8a/smoke-check.txt: Permission denied
+grep: /tmp/out/*/smoke-check.txt: No such file or directory
+grep: /tmp/out/*/smoke-check.txt: No such file or directory
+spawn: [2026-12-20T08:08:36.623Z] command exit rc=0
+spawn: [2026-12-20T08:08:36.857Z] stage-out start
+spored provenance: upload up to 16 files at once, 256 part requests of 16 MiB
+spawn: [2026-12-20T08:08:37.337Z] stage-out done rc=0

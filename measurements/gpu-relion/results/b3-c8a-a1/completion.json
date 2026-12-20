@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-relion-b3-c8a-20261220080237",
+  "run_id": "e689a94d-229b-49f6-9934-b22f0d9c3b54",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T08:02:58Z",
+  "ended_at": "2026-12-20T08:08:36Z",
+  "cost_estimate": 0.323789,
+  "instance_type": "c8a.16xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-relion-b3-c8a-20261220080237/command.log"],
+  "retry_class": ""
+}
