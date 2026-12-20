@@ -1,0 +1,45 @@
+{
+  "task_id": "gpu-w0-canary2",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# #125 capacity-blocked legs: the launch-path wiring canary, second run. The first (w0-canary) ran twice: it\n# self-terminated before lagotto's next poll, which recorded landing_failed and launched it again. This run\n# checks the runner's minimum-uptime hold, and tach_host.sh on the DLAMI with no GPU: its gate must refuse\n# (TACH_OK=0), and a container tach cannot start must still run, exactly once, without it. The rest is\n# w0-canary's: the role reads a file and a directory, Docker runs a pinned image as the host user, stage-out.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n1b951e574930a3a31b71217fa887a018c927353bd68efe25fb4e4295dd7c9608  /tmp/tach_host.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\n. /tmp/tach_host.sh\nhost_setup\ntach_setup w0-canary2 0.0892\npull \"$MM_IMG\"\nrun_in w0-docker \"$MM_IMG\" 0 \"$H_UID\" 'id -u > /tmp/out/w0-docker-uid.txt; ls /tmp/w0-debs | wc -l > /tmp/out/w0-docker-debs.txt'\ntach_or_plain w0-tachwrap sudo docker run --rm --user \"$H_UID\" -v /tmp:/tmp \"$MM_IMG\" bash -c 'id -u >> /tmp/out/w0-tachwrap-uid.txt'\nmkdir -p /tmp/out/w0\nF=\"\"\n[ \"$(ls /tmp/w0-debs | wc -l)\" = 80 ] || F=\"$F staged-dir-count($(ls /tmp/w0-debs | wc -l))\"\n[ \"$(cat /tmp/out/w0-docker-debs.txt 2>/dev/null)\" = 80 ] || F=\"$F container-sees-staged-dir\"\n[ \"$(cat /tmp/out/w0-docker-uid.txt 2>/dev/null)\" = \"$(id -u)\" ] || F=\"$F container-uid\"\ncommand -v python3 > /dev/null || F=\"$F host-python3\"\ngrep -q 'TACH_OK=0' /tmp/out/tach/tach-setup.txt || F=\"$F tach-gate-did-not-refuse-a-gpu-less-box\"\n[ \"$(cat /tmp/out/w0-tachwrap-uid.txt 2>/dev/null)\" = \"$(id -u)\" ] || F=\"$F tach-wrapped-container-ran-$(wc -l < /tmp/out/w0-tachwrap-uid.txt 2>/dev/null)-times\"\nif [ -z \"$F\" ]; then echo \"status: OK\" > /tmp/out/w0/smoke-check.txt; else echo \"status: FAIL reason:$F\" > /tmp/out/w0/smoke-check.txt; fi\nhost_end\ncat /tmp/out/w0/smoke-check.txt\ngrep -qx 'status: OK' /tmp/out/w0/smoke-check.txt\n"
+  ],
+  "resources": {
+    "instance_type": "c7i.large",
+    "architecture": "x86_64",
+    "disk_gib": 75
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/w0-debs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-watch/tach_host.sh",
+      "destination": "/tmp/tach_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/tach/0.1.2/tach_linux_amd64",
+      "destination": "/tmp/tach_linux_amd64"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-watch/w0-canary2/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "45m",
+    "on_complete": "terminate",
+    "cost_limit": 0.1
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

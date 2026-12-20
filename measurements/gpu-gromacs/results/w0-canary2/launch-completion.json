@@ -1,0 +1,4 @@
+{"leg": "w0-canary2", "path": "lagotto watch -> spawn launch --command", "state": "completed", "reason": "the spec's own pass line succeeded",
+ "command_rc": 0, "stage_in_rc": 0, "stage_out_rc": 0,
+ "spec_sha256": "7e8e9518a51aecb7f643c8aa5bf937410ac1a7be69c63a952c22f4b769d9b740", "instance_id": "i-042bf8f1b71ae0b1b", "instance_type": "c7i.large", "az": "us-west-2a", "ami": "ami-08fbb02d44c187ac9",
+ "runner_started_at": "2026-12-20T20:07:16Z", "ended_at": "2026-12-20T20:07:45Z", "boot_to_runner_s": "33"}

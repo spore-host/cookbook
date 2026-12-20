@@ -74,6 +74,18 @@ fi
 
 T0=$(date -u +%FT%TZ)
 BOOT_S=$(awk '{printf "%d", $1}' /proc/uptime)
+# lagotto 0.78.0 confirms a landing only at its next poll (~5 min), and an --until-landed watch whose
+# instance is gone by then records landing_failed and launches it again (measured 2026-12-20: the w0-canary
+# finished in 2 min, self-terminated, and was relaunched). So on every exit path the runner holds until
+# MIN_UP s of uptime; a GPU leg that ran its course is past it already, and a fast failure costs one hold,
+# not a relaunch per poll.
+MIN_UP=480
+hold_min_up() {
+  local up
+  up=$(awk '{printf "%d", $1}' /proc/uptime)
+  if [ "$up" -lt "$MIN_UP" ]; then ph "hold: uptime ${up}s < ${MIN_UP}s, sleeping $((MIN_UP - up))s so the poller sees the instance running"; sleep $((MIN_UP - up)); fi
+}
+trap hold_min_up EXIT
 : > "$W/outputs.tsv"
 ph "runner start leg=$LEG uptime_s=$BOOT_S user=$(id -un) shell_opts=$-"
 SPEC=$W/spec.json

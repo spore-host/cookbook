@@ -1,0 +1,3 @@
+#Entity         1002         155               156                     203               252               
+ID                            W                 mJ                                                         
+Error getting values information. Return -35: The specified group is empty, and this operation is incompatible with an empty group

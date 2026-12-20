@@ -1,0 +1,1 @@
+status: FAIL reason: killed before it finished, as designed

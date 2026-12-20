@@ -25869,6 +25869,16 @@
      "note": "task run has no zone fallback. B2: unpinned requests were refused where a pinned zone then placed, three times (the suite's g6.2xlarge in us-west-2c, OpenMM's and the first GROMACS L4 task's in us-west-2a/2d after an unpinned refusal); every B2 task got one unpinned try and then one per zone",
      "ref": "spawn#1757",
      "role": "cited"
+    },
+    {
+     "note": "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measured: dcgmi version 4.8.0 on ami-08fbb02d44c187ac9). tach_host.sh records the maintainer's raw dcgmi canary and a 30 s tach canary on every leg and uses tach only if that canary passes",
+     "ref": "scttfrdmn/tach#76",
+     "role": "cited"
+    },
+    {
+     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
+     "ref": "scttfrdmn/tach#8",
+     "role": "cited"
     }
    ],
    "workload": {
@@ -87895,6 +87905,26 @@
     {
      "measurement": "measurements/scikit-learn-real",
      "note": "nearest existing issue (learning rates above 0.1); does not cover this divergence",
+     "role": "cited"
+    }
+   ]
+  },
+  {
+   "ref": "scttfrdmn/tach#76",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measured: dcgmi version 4.8.0 on ami-08fbb02d44c187ac9). tach_host.sh records the maintainer's raw dcgmi canary and a 30 s tach canary on every leg and uses tach only if that canary passes",
+     "role": "cited"
+    }
+   ]
+  },
+  {
+   "ref": "scttfrdmn/tach#8",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
      "role": "cited"
     }
    ]

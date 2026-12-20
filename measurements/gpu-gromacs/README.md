@@ -579,3 +579,47 @@ task was refused `g6.4xlarge` in every zone the same morning ([gpu-relion](../gp
 **Spend for all the follow-ups: $0.9544 of the $5 approved** ([`billed-windows.txt`](results/billed-windows.txt)).
 It went on three tasks, all OpenMM and Amber ([gpu-openmm](../gpu-openmm/README.md),
 [gpu-amber](../gpu-amber/README.md)).
+
+## Hosted lagotto watches for the capacity-blocked legs (#125, 2026-12-20)
+
+Six legs were refused in every us-west-2 zone: GROMACS on `g6.4xlarge`, the RTX PRO 6000 (`g7e.2xlarge`),
+the quarter-L4 (`g6f.2xlarge`), L40S ApoA1 ([gpu-openmm](../gpu-openmm/README.md)), and RELION on 1×L4 and
+4×L4 ([gpu-relion](../gpu-relion/README.md)). Each is now a hosted `lagotto watch --action spawn
+--until-landed` (lagotto 0.78.0), us-west-2 only, the exact instance type, no group. A watch's spawn action
+takes a launch config, not a TaskSpec, so [`watch_run.sh`](watch_run.sh) runs the leg's own task-run spec on
+the launch path. It checks the spec against its pin and the box against the spec's type and AMI, stages
+the inputs, runs the command, and stages `/tmp/out` to the spec's own prefix. It also uploads
+`launch-command.log`, `launch-phases.txt` and `launch-completion.json` beside the outputs on every exit
+path, and through `pre_stop` on a TTL or cost-limit kill. One `*.lagotto.yaml` per leg pins the runner and
+the staged spec by sha256 ([`stage-watch.sh`](stage-watch.sh)). The instances run as
+`cookbook-gpu-watch-instance`, which can read `inputs/*` and write only the legs' own prefixes.
+
+**tach.** Each GPU container in these legs runs under [tach](https://github.com/scttfrdmn/tach) v0.1.2.
+That is the release binary `tach_linux_amd64`, `3f620de4…`, attested by its own release workflow at
+`6c2b3c93`. tach records DCGM usage at 1 Hz with `--profile hpc`. [`tach_host.sh`](tach_host.sh) starts
+`nvidia-dcgm` and records the raw dcgmi canary the maintainer asked for (DCGM 4.8 is unvalidated by tach,
+tach#76). It then runs `tach -- sleep 30` and uses tach only if that canary has ≥ 25 samples per GPU,
+`sample_coverage` ≥ 0.9, and `dcp: true`, or no profiling metrics listed at all (a vGPU, tach#8). If tach
+cannot start a container, the container runs without it. The 1 Hz `nvidia-smi` series inside each
+container is unchanged and stays the record's `util_series`.
+
+### The CPU canaries — `results/w0-*`, all on `c7i.large`, $0.0297
+
+| canary | what it proves | outcome |
+|---|---|---|
+| [`w0-canary`](w0-canary.task.json) | the role reads a file and an 80-file directory; Docker runs a pinned image as the host user; stage-out and the completion record | `status: OK` (`w0/smoke-check.txt`); uid 1000 = host; 80 = 80 |
+| [`w0-kill`](w0-kill.task.json) | a 6-minute TTL kills a `sleep 3600`; `pre_stop` stages the partial output and a record | `state: killed` at 19:57:42Z, 5 m 50 s after the command started; the partial file is in the bucket |
+| [`w0-canary2`](w0-canary2.task.json) | the runner's minimum-uptime hold; `tach_host.sh` on the DLAMI with no GPU | `status: OK`: lagotto recorded `spawned`, with no relaunch; DCGM 4.8.0 found 0 GPUs, tach refused, `TACH_OK=0`, and the container tach could not start ran once without it |
+
+All four instances terminated themselves ([`watch-billed-windows.txt`](results/watch-billed-windows.txt)).
+
+**lagotto relaunched a finished job.** `w0-canary` ran in 2 minutes and terminated itself at 19:53:17Z.
+The poller confirms a landing only at its next poll. At 19:55:45Z it found the instance terminated and
+recorded `landing_failed`, `Client.UserInitiatedShutdown`, "terminated before it landed". The
+`--until-landed` watch then launched the same job again (`i-06f2211e…`). That run overwrote the first one's
+outputs at the same prefix, so `results/w0-canary/` holds the relaunch. Cancelling the watch stopped it.
+A GPU leg that failed fast would have been relaunched once per poll, so the runner now holds every exit
+path until 480 s of uptime. `w0-canary2` shows the fix. Its runner finished at 64 s of uptime, the
+instance was still running at the next poll (`spawned`, `landed_at` set), and it terminated at 547 s. A
+leg that runs its course is past 480 s anyway. A fast failure costs one hold instead of a relaunch per
+poll.

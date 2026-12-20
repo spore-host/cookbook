@@ -2463,3 +2463,14 @@ symptom = "the same L4, binary, tpr and 8 threads run 771.426 ns/day on g6.2xlar
 blames = "nothing: both runs pass every check"
 cause = "GROMACS still runs part of each step on the CPU (avg_cores 7.80); g6.2xlarge's 8 vCPU are 4 cores with 2 hyperthreads each, g6.4xlarge's 16 are 8 cores"
 fix = "hold the host's vCPU count across a card ladder (every B2 card is a .2xlarge) and say which host a GPU rate is for"
+
+# --- hosted lagotto watches for the capacity-blocked legs (#125, 2026-12-20): tach wraps each GPU container ---
+[[upstream]]
+ref = "scttfrdmn/tach#76"
+role = "cited"
+note = "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measured: dcgmi version 4.8.0 on ami-08fbb02d44c187ac9). tach_host.sh records the maintainer's raw dcgmi canary and a 30 s tach canary on every leg and uses tach only if that canary passes"
+
+[[upstream]]
+ref = "scttfrdmn/tach#8"
+role = "cited"
+note = "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics"
