@@ -14,7 +14,10 @@ Same checks, same seed, same bounds as the CPU recipe, with these changes and no
  * torch.linalg.lstsq on CUDA has only the `gels` driver (QR), so it replaces the recipe's `gelsd` there;
    the identity asserted (the residual is orthogonal to the column space) is the same;
  * determinism needs CUBLAS_WORKSPACE_CONFIG=:4096:8 (set below, before torch loads);
- * added, on `cuda`: the logistic optimum on the card vs the same binary's CPU optimum (< 1e-6, the
+ * a failed check is recorded and the run goes on (it still exits 1), so one miss cannot hide the rest;
+   the build, device and architecture claims still stop it;
+ * added, on `cuda`: each cuSOLVER SVD driver's reconstruction (reported), the logistic optimum on the card vs
+   the same binary's CPU optimum (< 1e-6, the
    recipe's bound: a convex fixed point), the training path on the card vs the CPU (reported: a path),
    and kernel evidence from torch.profiler (reported).
 The 1-thread-vs-N observation is CPU-only, so on `cuda` it is replaced by the CUDA-vs-CPU path.
@@ -45,9 +48,22 @@ def rec(k, v):
 
 
 def die(msg):
+    """A claim the rest of the run depends on (the build, the device): stop here."""
     print("FAIL: %s" % msg)
+    rec("status", "FAIL: %s" % msg)
     write_score()
     sys.exit(1)
+
+
+FAILED = []
+
+
+def fail(msg):
+    """Every other check: record the failure and go on, so one miss cannot hide the checks after it (the recipe
+    stops at its first failure; on the L4's first run that hid the logistic fixed point, determinism and the
+    kernel evidence behind an SVD reconstruction at 1.010e-13). Bounds are unchanged; the run still fails."""
+    print("FAIL: %s" % msg)
+    FAILED.append(msg)
 
 
 def ver(label, fn):
@@ -63,15 +79,18 @@ def finite(name, *vals):
     for v in vals:
         a = v.detach().cpu().numpy() if hasattr(v, "detach") else v
         if not np.all(np.isfinite(np.asarray(a, dtype="float64"))):
-            die("%s is not finite" % name)
+            fail("%s is not finite" % name)
+            return False
+    return True
 
 
 def check(name, val, bound):
-    finite(name, val)
+    if not finite(name, val):
+        return
     val = float(val)
     rec(name, "%.3e (bound %.0e)" % (val, bound))
     if not val < bound:
-        die("%s = %.3e, bound %.0e" % (name, val, bound))
+        fail("%s = %.3e, bound %.0e" % (name, val, bound))
 
 
 def write_score():
@@ -193,8 +212,9 @@ for name, fn, args in CASES:
     ok2 = gradgradcheck(fn, args, eps=1e-6, atol=1e-8, rtol=1e-6, raise_exception=False)
     rec("gradcheck/gradgradcheck %s" % name, "%s / %s" % (ok1, ok2))
     if not (ok1 and ok2):
-        die("autograd disagrees with finite differences for %s" % name)
-    n_ok += 1
+        fail("autograd disagrees with finite differences for %s" % name)
+    else:
+        n_ok += 1
 rec("autograd cases passing", "%d of %d" % (n_ok, len(CASES)))
 
 
@@ -214,7 +234,7 @@ ctl = gradcheck(WrongSquare.apply, (r(6),), eps=1e-6, atol=1e-8, rtol=1e-6,
                 raise_exception=False)
 rec("control: gradcheck on a 0.1%-wrong backward", ctl)
 if ctl:
-    die("gradcheck accepted a wrong gradient -- it cannot discriminate")
+    fail("gradcheck accepted a wrong gradient -- it cannot discriminate")
 
 # Closed form: d/dW ||XW - Y||_F^2 = 2 X'(XW - Y)
 X = to(torch.randn(200, 10, generator=g, dtype=D))
@@ -278,6 +298,14 @@ check("svd: ||U'U - I||", (U.T @ U - to(torch.eye(n, dtype=D))).abs().max(), 1e-
 check("svd: singular values vs planted, rel", np.abs(npy(S) - s_planted).max() / s_planted[0], 1e-13)
 check("svd vs numpy singular values, rel",
       np.abs(npy(S) - np.linalg.svd(An, compute_uv=False)).max() / s_planted[0], 1e-13)
+if DEV == "cuda":   # which cuSOLVER path the default took is not printed, so each driver's reconstruction is (reported)
+    for drv in ("gesvd", "gesvdj", "gesvda"):
+        try:
+            Ud, Sd, Vd = torch.linalg.svd(At, driver=drv)
+            rec("observed: svd driver %s, ||U S V' - A|| / ||A||" % drv,
+                "%.3e" % float(torch.linalg.norm(Ud @ torch.diag(Sd) @ Vd - At) / torch.linalg.norm(At)))
+        except Exception as exc:
+            rec("observed: svd driver %s" % drv, "unavailable (%s)" % type(exc).__name__)
 
 # eigh: symmetric matrix with planted, signed eigenvalues
 lam = np.linspace(-5.0, 7.0, n)
@@ -298,7 +326,7 @@ Lc = torch.linalg.cholesky(Pt)
 check("cholesky: ||LL' - A|| / ||A||", torch.linalg.norm(Lc @ Lc.T - Pt) / torch.linalg.norm(Pt), 1e-14)
 check("cholesky: upper triangle", torch.triu(Lc, 1).abs().max(), 1e-300)
 if not bool((torch.diagonal(Lc) > 0).all()):
-    die("cholesky diagonal not positive")
+    fail("cholesky diagonal not positive")
 check("cholesky vs numpy, rel", np.abs(npy(Lc) - np.linalg.cholesky(Spd)).max() / np.abs(npy(Lc)).max(), 1e-12)
 
 # lstsq: tall system; the residual is orthogonal to the column space. CUDA has only `gels`.
@@ -314,7 +342,7 @@ check("lstsq vs numpy, rel", np.abs(npy(beta) - bn).max() / np.abs(bn).max(), 1e
 ctl = np.abs(npy(torch.linalg.solve(At.T, bt)) - xn).max() / np.abs(xn).max()
 rec("control: solve(A') vs numpy solve(A), rel", "%.3e" % ctl)
 if not ctl > 1e-3:
-    die("a transposed solve agreed with the untransposed one -- the comparison cannot see a layout error")
+    fail("a transposed solve agreed with the untransposed one -- the comparison cannot see a layout error")
 
 # ======================================= 3. optimisation: LBFGS vs closed forms and two codes
 import statsmodels.api as sm
@@ -428,16 +456,16 @@ finite("mlp test MSE", te1)
 rec("mlp held-out MSE / noise floor sigma^2", "%.4f" % (te1 / floor))
 # Lower bound: the floor cannot be beaten (2000-point estimate has rel SD sqrt(2/2000) = 3.2%).
 if not te1 > 0.8 * floor:
-    die("held-out MSE below the noise floor -- test data leaked into training")
+    fail("held-out MSE below the noise floor -- test data leaked into training")
 if not te1 < 1.5 * floor:
-    die("held-out MSE %.4f > 1.5 sigma^2 -- the net did not learn the planted function" % te1)
+    fail("held-out MSE %.4f > 1.5 sigma^2 -- the net did not learn the planted function" % te1)
 Xtr_c, ytr_c, Xte_c, yte_c = (t.cpu() for t in (Xtr, ytr, Xte, yte))
 Xl1 = torch.cat([torch.ones(2000, 1), Xtr_c], 1).double()
 bl = torch.linalg.lstsq(Xl1, ytr_c.double().unsqueeze(1)).solution
 lin_te = F.mse_loss((torch.cat([torch.ones(2000, 1), Xte_c], 1).double() @ bl).squeeze(1), yte_c.double()).item()
 rec("control: linear model held-out MSE / sigma^2", "%.2f" % (lin_te / floor))
 if not lin_te > 3 * floor:
-    die("a linear model fits the planted function -- the MLP check cannot discriminate")
+    fail("a linear model fits the planted function -- the MLP check cannot discriminate")
 
 # ======================================= 4. determinism
 net2, te2, loss2, _ = train(SEED, NCPU)
@@ -445,12 +473,12 @@ same = all(torch.equal(a, b) for a, b in zip(net1.state_dict().values(), net2.st
 rec("determinism: same seed, %s, params bit-identical" % DEV, same)
 rec("determinism: same seed, loss trajectory identical", bool(np.array_equal(loss1, loss2)))
 if not (same and np.array_equal(loss1, loss2) and te1 == te2):
-    die("two identically seeded trainings differ")
+    fail("two identically seeded trainings differ")
 net3, te3, _, _ = train(SEED + 1, NCPU)
 d3 = max((a - b).abs().max().item() for a, b in zip(net1.state_dict().values(), net3.state_dict().values()))
 rec("control: different seed, max |param diff|", "%.3e" % d3)
 if not d3 > 1e-3:
-    die("a different seed gave the same model -- the determinism check is vacuous")
+    fail("a different seed gave the same model -- the determinism check is vacuous")
 if DEV == "cuda":
     net4, te4, loss4, _ = train(SEED, NCPU, dev="cpu")
     d4 = max((a.cpu() - b).abs().max().item() for a, b in zip(net1.state_dict().values(), net4.state_dict().values()))
@@ -510,6 +538,10 @@ if DEV == "cuda":
         rec("kernel evidence", "profiler unavailable (%s: %s)" % (type(exc).__name__, str(exc)[:120]))
     ver("max_memory_allocated_mib", lambda: torch.cuda.max_memory_allocated() // 2 ** 20)
 
+if FAILED:
+    rec("status", "FAIL: %d check(s): %s" % (len(FAILED), " | ".join(FAILED)))
+    write_score()
+    sys.exit(1)
 rec("status", "PYTORCH IDENTITIES OK")
 write_score()
 print("PYTORCH IDENTITIES OK")

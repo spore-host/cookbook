@@ -148,7 +148,7 @@ perf() {  # LOG -> "ns/day steps atoms ranks finalT neighbor_builds"
 }
 rate_row() {  # TAG MODE RANKS LOG -> a rows.txt line, and the window's work (simulated ns at 2 fs) for tach annotate
   read -r ns st at rk T nb <<< "$(perf "$4")"
-  [ "$L_MODE" = gpu ] && awk -v s="$st" 'BEGIN{if (s > 0) printf "%.6f ns\n", s * 2e-6}' > "/tmp/tach-mark/$B2_NAME-$1.work" 2>/dev/null
+  [ "$L_MODE" = gpu ] && awk -v s="$st" 'BEGIN{if (s > 0) printf "%.6f ns\n", s * 2e-6}' > "/tmp/tach-mark/$B2_NAME-$WIN_TAG.work" 2>/dev/null
   echo "$1 mode=$2 ranks=$3 steps=$st atoms=$at ns_day=$ns wall_s=$SMP_WALL avg_cores=$SMP_AVGC neighbor_builds=$nb rc=$RC $( [ "$L_MODE" = gpu ] && plat "$SMP_CSV")" >> rows.txt
 }
 

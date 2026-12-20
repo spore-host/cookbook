@@ -36,8 +36,8 @@ win_stop() {
 win_start ident
 timeout 1800 python3 -u /tmp/b4_torch.py "$DEV" > identities.log 2>&1; RC=$?
 win_stop
-chk identities $([ "$RC" = 0 ] && grep -q 'PYTORCH IDENTITIES OK' identities.log; echo $?) "rc $RC, ${SMP_WALL}s; $(grep -m1 '^FAIL' identities.log | cut -c1-200)"
-for k in 'autograd cases passing' 'logistic: torch vs statsmodels' 'logistic: cuda optimum vs' 'determinism: same seed' 'torch.version.cuda' 'device_name' 'arch_list' 'lstsq driver'; do
+chk identities $([ "$RC" = 0 ] && grep -q 'PYTORCH IDENTITIES OK' identities.log; echo $?) "rc $RC, ${SMP_WALL}s; $(grep -c '^FAIL' identities.log) failed: $(grep '^FAIL' identities.log | cut -c7-140 | tr '\n' ';' | cut -c1-420)"
+for k in 'autograd cases passing' 'svd: ||U S V' 'observed: svd driver gesvd,' 'observed: svd driver gesvdj' 'observed: svd driver gesvda' 'logistic: torch vs statsmodels' 'logistic: cuda optimum vs' 'determinism: same seed' 'torch.version.cuda' 'device_name' 'arch_list' 'lstsq driver'; do
   rep "id:${k// /_}" "$(grep -m1 -F "$k" identities.log | cut -f2- | cut -c1-200)"
 done
 CUDA_RT=$(awk -F'\t' '$1=="torch.version.cuda"{print $2}' identities.log)
