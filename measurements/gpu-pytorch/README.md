@@ -98,7 +98,12 @@ rung used 15.79 cores. Its loss fell from 6.8008 to 4.3795 in 18 steps.
 | RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z |
 
 The two card tasks ([`b4-l40s.task.json`](b4-l40s.task.json), [`b4-rtx6000.task.json`](b4-rtx6000.task.json))
-carry the LAMMPS leg too, and are ready for a lagotto watch unchanged. Without them this record cannot say
+carry the LAMMPS leg too. On 2026-12-20 at 23:57Z both went to hosted lagotto watches, on the launch path in
+[gpu-gromacs](../gpu-gromacs/README.md#hosted-lagotto-watches-for-the-capacity-blocked-legs-125-2026-12-20):
+[`b4w-l40s.lagotto.yaml`](b4w-l40s.lagotto.yaml), capped at $1.50, and
+[`b4-rtx6000.lagotto.yaml`](b4-rtx6000.lagotto.yaml), capped at $2.25. Each cap is about 2× a 20-minute
+estimate from the L4 windows. `b4w-l40s` is `b4-l40s` without its DCGM canary
+([`b4_watch.sh`](b4_watch.sh)), because the L40S canary had already passed on that card's first landing. Without them this record cannot say
 where a bigger card's memory moves the wall or whether its higher bf16 rate is cheaper per token.
 
 ### tach (DCGM) — `results/*/tach/`, `results/*/tach-canary/`
