@@ -1,0 +1,30 @@
+# B2 (#125): the first line of every leg's smoke-check.txt, read from the bucket on 2026-12-20 08:29 UTC, after B3 found that the
+# B2 specs' last line (! grep -qh '^status: FAIL' over /tmp/out/*/smoke-check.txt) passes when the glob matches nothing.
+# A leg that ran and wrote no smoke check would show MISSING. g6f and rtx6000 never placed (no-capacity rows), so theirs are
+# missing by construction; b2-amber-build, b2-suite and b2-step0 end on the container's exit code, not on that line.
+spec	leg	bucket key	first line
+gpu-amber/b2-c8a.task.json	amber-c8a	runs-x86_64/gpu-amber/b2-c8a/amber-c8a/smoke-check.txt	status: FAIL: sp-JAC-control-coarse-grid sp-FactorIX-control-coarse-grid
+gpu-amber/b2-l4.task.json	amber-l4	runs-x86_64/gpu-amber/b2-l4/amber-l4/smoke-check.txt	status: FAIL: sp-JAC-control-order4-vs-5 sp-FactorIX-control-order4-vs-5 sp-FactorIX-dpfp-vs-cpu
+gpu-amber/b2-l4.task.json	omm-l4m	runs-x86_64/gpu-amber/b2-l4/omm-l4m/smoke-check.txt	status: FAIL: l4m-M-completed l4m-M-platform l4m-M-atoms l4m-M-temperature-band l4m-M-window sp
+gpu-amber/b2-suite.task.json	amber-suite	runs-x86_64/gpu-amber/b2-suite/amber-suite/smoke-check.txt	status: FAIL: debs_offline_install
+gpu-gromacs/b2-c8a.task.json	gmx-c8a	runs-x86_64/gpu-gromacs/b2-c8a/gmx-c8a/smoke-check.txt	status: PASS
+gpu-gromacs/b2-g6f.task.json	amber-g6f	runs-x86_64/gpu-b2/g6f/amber-g6f/smoke-check.txt	MISSING
+gpu-gromacs/b2-g6f.task.json	omm-g6f	runs-x86_64/gpu-b2/g6f/omm-g6f/smoke-check.txt	MISSING
+gpu-gromacs/b2-g6f.task.json	gmx-g6f	runs-x86_64/gpu-b2/g6f/gmx-g6f/smoke-check.txt	MISSING
+gpu-gromacs/b2-l4.task.json	gmx-l4	runs-x86_64/gpu-gromacs/b2-l4/gmx-l4/smoke-check.txt	status: FAIL: l4-M-completed l4-M-atoms l4-M-temperature-band l4-M-offload l4-M-window l4-mpsM-n1-all-completed l4-mpsM-n1-window l4-mpsM-n2-all-completed l4-mpsM-n2-window l4-mpsM-n3-all-completed l4-mpsM-n3-window l4-mpsM-n4-all-completed l4-mpsM-n4-window
+gpu-gromacs/b2-l4.task.json	omm-l4m2	runs-x86_64/gpu-gromacs/b2-l4/omm-l4m2/smoke-check.txt	status: FAIL: sp
+gpu-gromacs/b2-l4.task.json	amber-l4sp	runs-x86_64/gpu-gromacs/b2-l4/amber-l4sp/smoke-check.txt	status: FAIL: sp-JAC-control-coarse-grid sp-FactorIX-control-coarse-grid sp-FactorIX-spfp-vs-cpu sp-FactorIX-dpfp-vs-cpu
+gpu-gromacs/b2-l40s.task.json	amber-l40s	runs-x86_64/gpu-b2/l40s/amber-l40s/smoke-check.txt	status: FAIL: sp-JAC-control-coarse-grid sp-FactorIX-control-coarse-grid
+gpu-gromacs/b2-l40s.task.json	omm-l40s	runs-x86_64/gpu-b2/l40s/omm-l40s/smoke-check.txt	status: PASS
+gpu-gromacs/b2-l40s.task.json	gmx-l40s	runs-x86_64/gpu-b2/l40s/gmx-l40s/smoke-check.txt	status: PASS
+gpu-gromacs/b2-l4M.task.json	gmx-l4M	runs-x86_64/gpu-gromacs/b2-l4M/gmx-l4M/smoke-check.txt	status: PASS
+gpu-gromacs/b2-l4M.task.json	amber-l4sp2	runs-x86_64/gpu-gromacs/b2-l4M/amber-l4sp2/smoke-check.txt	status: FAIL: sp-JAC-control-coarse-grid sp-FactorIX-control-coarse-grid sp-FactorIX-control-cut8 sp-FactorIX-spfp-vs-cpu sp-FactorIX-dpfp-vs-cpu
+gpu-gromacs/b2-rtx4500.task.json	amber-rtx4500	runs-x86_64/gpu-b2/rtx4500/amber-rtx4500/smoke-check.txt	status: FAIL: sp-JAC-control-coarse-grid sp-FactorIX-control-coarse-grid
+gpu-gromacs/b2-rtx4500.task.json	omm-rtx4500	runs-x86_64/gpu-b2/rtx4500/omm-rtx4500/smoke-check.txt	status: PASS
+gpu-gromacs/b2-rtx4500.task.json	gmx-rtx4500	runs-x86_64/gpu-b2/rtx4500/gmx-rtx4500/smoke-check.txt	status: PASS
+gpu-gromacs/b2-rtx6000.task.json	amber-rtx6000	runs-x86_64/gpu-b2/rtx6000/amber-rtx6000/smoke-check.txt	MISSING
+gpu-gromacs/b2-rtx6000.task.json	omm-rtx6000	runs-x86_64/gpu-b2/rtx6000/omm-rtx6000/smoke-check.txt	MISSING
+gpu-gromacs/b2-rtx6000.task.json	gmx-rtx6000	runs-x86_64/gpu-b2/rtx6000/gmx-rtx6000/smoke-check.txt	MISSING
+gpu-gromacs/b2-step0.task.json	gmx-step0	runs-x86_64/gpu-gromacs/b2-step0/gmx-step0/smoke-check.txt	status: FAIL: step0_gpu_vs_c1_cpu
+gpu-openmm/b2-c8a.task.json	omm-c8a	runs-x86_64/gpu-openmm/b2-c8a/omm-c8a/smoke-check.txt	status: PASS
+gpu-openmm/b2-l4.task.json	omm-l4	runs-x86_64/gpu-openmm/b2-l4/omm-l4/smoke-check.txt	status: FAIL: l4-M-completed l4-M-platform l4-M-atoms l4-M-temperature-band l4-M-window sp

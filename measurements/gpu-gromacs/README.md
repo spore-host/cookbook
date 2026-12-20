@@ -534,3 +534,14 @@ passes, `auto` rank count and the reworked single points (pinned grid, the cut-8
 OpenMM's torsion repair, Reference per-force energies, the cross-code checks and the nvrtc lookup. None
 changed a timed configuration that had already run; the M runs' `-update cpu` is recorded as its own
 variant.
+
+**The B2 specs' pass line was too weak, and is now stricter; nothing is re-run for it.** Every B2 task
+above ran with the last line `! grep -qh '^status: FAIL' /tmp/out/*/smoke-check.txt`. B3 found that
+this line passes when the glob matches nothing, so a leg that never wrote a smoke check would have
+passed (gpu-relion's first canary did exactly that). The committed `b2-*.task.json` now pass only if each
+leg's own `smoke-check.txt` reads `status: PASS`. A stricter pass condition cannot turn a recorded fail
+into a pass, so no row needs a re-run. The bucket shows no B2 leg was a false green: every leg that ran
+has its smoke check (20 legs: 7 PASS, 13 recorded FAIL), and each first line is the one these pages state
+([`b2-leg-status.txt`](results/b2-leg-status.txt)). The two legs listed as missing there belong to
+`g6f` and `g7e`, which never placed. `b2-amber-build`, `b2-suite` and `b2-step0` end on the container's
+exit code, not on that line.

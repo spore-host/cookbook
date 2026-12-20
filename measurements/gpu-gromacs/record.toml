@@ -16,6 +16,7 @@ schema = 2
 result_unit = "one simulated nanosecond of a 21,087-atom SPC water box (PME, 1.0 nm cut-offs, 2 fs, h-bond constraints, V-rescale 300 K)"
 throughput_unit = "ns/day"
 throughput_is_result = true
+trap_refs = ["root-container-host-check-eacces-false-green"]
 
 [workload]
 size = { atoms = 21087, steps = 25000 }
@@ -1968,6 +1969,15 @@ attempt = "nc29"
 variant = "B2 task g6f-r2; placement.availability_zone = us-west-2d"
 results = "results/b2-no-capacity.txt"
 note = "refused at 2026-12-20T07:07:05Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: ec54b5"
+
+[[check]]
+id = "b2-leg-smoke-checks-present"
+claim = "The bucket shows no B2 leg was a false green"
+kind = "sentinel"
+bound = "every B2 leg that ran has /tmp/out/<leg>/smoke-check.txt in the bucket, and its first line matches the page (the specs' original last line passed on an empty glob)"
+observed = "20 legs ran: 7 status: PASS, 13 the recorded FAILs; none missing (results/b2-leg-status.txt; the g6f and g7e legs never placed)"
+outcome = "pass"
+across_chips = "n/a"
 
 [[check]]
 id = "b2-step0-staged-tpr"

@@ -259,3 +259,8 @@ AMBER/MPI version on 16 MPI task`, is asserted on both runs, as are NSTEP, the I
 The two legs are the same version but not the same code path: pmemd.MPI computes in double precision
 and picks its own PME grid, so this is `same-version-other-build`. Its single points equal pmemd.MPI's on the GPU hosts in every printed digit, on three different CPUs
 (EPYC 7R13 under the L4, Xeon 6975P-C under the RTX PRO 4500, EPYC 9R45 here).
+
+**The B2 specs' pass line.** The B2 tasks here ran with `! grep -qh '^status: FAIL'` over a glob, which passes
+when no smoke check exists. The committed specs now require each leg's own `status: PASS`. That is stricter,
+so nothing is re-run. The bucket shows every B2 leg wrote its smoke check, and none was a false green
+([gpu-gromacs](../gpu-gromacs/README.md), `results/b2-leg-status.txt` there).

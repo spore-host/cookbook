@@ -122,6 +122,11 @@ CPU run used 11.96 cores on average. Its checks held: 23,558 atoms, 295.79 K at 
 GPU on the box, the same conda-meta build, and the bonded cross-code terms. For scale,
 openmm-mdanalysis-real ran the same protocol on 32 threads of `c8a.8xlarge` at 55.3 ns/day.
 
+**The B2 specs' pass line.** The B2 tasks here ran with `! grep -qh '^status: FAIL'` over a glob, which passes
+when no smoke check exists. The committed specs now require each leg's own `status: PASS`. That is stricter,
+so nothing is re-run. The bucket shows every B2 leg wrote its smoke check, and none was a false green
+([gpu-gromacs](../gpu-gromacs/README.md), `results/b2-leg-status.txt` there).
+
 ## B1 (#125): the canary that never placed
 
 This directory is the GPU leg of [openmm-mdanalysis](../../recipes/openmm-mdanalysis/README.md),
