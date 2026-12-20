@@ -607,7 +607,7 @@ container is unchanged and stays the record's `util_series`.
 tach. Its watch landed on the first poll, at 20:17:57Z in us-west-2a, after a 43.7 s wait. Both
 containers passed (`status: PASS`, every check row PASS, 300.0 K at both sizes), every file is in the
 bucket, and the instance terminated itself. B2's binary and step counts ran at 8 threads, as on
-`g6.2xlarge`, and then at 16.
+`g6.2xlarge`, and then at 16. It billed 1,574 s, **$0.5785** at $1.3232/hr ([`billed-windows.txt`](results/billed-windows.txt)).
 
 | host | threads | S ns/day | S plateau | M ns/day (`-update cpu`) | M plateau | $/hr | S $/ns | M $/ns |
 |---|---|---|---|---|---|---|---|---|

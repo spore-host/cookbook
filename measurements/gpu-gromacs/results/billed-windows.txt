@@ -32,3 +32,5 @@ w0-kill	w-5fa80cfa	c7i.large	i-071dc6dc951b5c21c	us-west-2a	0.089250	2026-12-20T
 w0-canary	w-bf7d473f	c7i.large	i-06f2211eab7cd3cb5	us-west-2a	0.089250	2026-12-20T19:55:47Z	2026-12-20T19:57:54Z	127	0.0031
 w0-canary2	w-3b0b45ca	c7i.large	i-042bf8f1b71ae0b1b	us-west-2a	0.089250	2026-12-20T20:06:35Z	2026-12-20T20:15:42Z	547	0.0136
 # canaries total 0.0297
+# --- GPU legs
+b2w-g6-4xl	w-ae1480e6	g6.4xlarge	i-0563ae2dc5d1b64e3	us-west-2a	1.323200	2026-12-20T20:18:11Z	2026-12-20T20:44:25Z	1574	0.5785
