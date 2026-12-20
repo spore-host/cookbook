@@ -762,7 +762,7 @@ id = "b2-sp-dpfp-vs-cpu"
 claim = "DPFP vs CPU < 1e-8"
 kind = "band"
 bound = "|dE|/|E| < 1e-8"
-observed = "JAC 0 (L4, L40S, RTX PRO 4500); FactorIX 0 with 144x96x80 pinned (L40S, RTX PRO 4500), but 3.902e-07 at the builds' own grids on the L4 (pmemd.cuda 144x84x80, pmemd.MPI 144x90x80)"
+observed = "JAC 0 (L4, L40S, RTX PRO 4500); FactorIX 0 with 144x96x80 pinned (L40S, RTX PRO 4500, and the L4 in b2f-sp-dpfp-l4-pinned), but 3.902e-07 at the builds' own grids on the L4 (pmemd.cuda 144x84x80, pmemd.MPI 144x90x80): a grid-choice method difference, kept as the recorded fail"
 outcome = "fail"
 across_chips = "n/a"
 
@@ -773,6 +773,24 @@ kind = "band"
 bound = "each control must move the CPU's EPtot by more than 1e-5"
 observed = "order 4 -> 5: 5.429e-07 (JAC), 4.845e-07 (FactorIX); 0.75x grid: 8.536e-06, 9.239e-06; cut 9 -> 8 A: 3.179e-03, 2.908e-03"
 outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-sp-dpfp-l4-pinned"
+claim = "FactorIX DPFP, 144×96×80 on both binaries"
+kind = "band"
+bound = "|dE|/|E| < 1e-8 against pmemd.MPI, the grid pinned on both, one L4 box"
+observed = "0.000e+00 (-278037.5430 on both); SPFP 1.403e-06 on the same grid; JAC DPFP 0.000e+00, SPFP 1.020e-06; at the builds' own grids DPFP 3.902e-07 again"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-sp-control-cut8"
+claim = "The 8 Å cutoff is the registered control for every Amber single point from here on"
+kind = "band"
+bound = "the CPU's EPtot moves more than 1e-5 from cut 9 A to 8 A on the pinned grid"
+observed = "3.179e-03 (JAC), 2.908e-03 (FactorIX) on the L4 follow-up; the 0.75x grid, now reported, 8.536e-06 and 9.239e-06"
+outcome = "pass"
 across_chips = "n/a"
 
 [[check]]

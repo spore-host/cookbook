@@ -1,0 +1,2 @@
+b2f-l4-M size=M steps=250000 N=1 ns_day=255.039 step_wall_s=338.8 wall_s=349.3 avg_cores=1.00 rc=0 T=300.01 plateau=100.0 mean=95.7 hbm_peak_mib=300 n=350 active=339
+b2f-l4-Mshort size=M steps=70000 N=1 ns_day=252.405 step_wall_s=95.8 wall_s=101.8 avg_cores=1.01 rc=0 T=300.68 plateau=100.0 mean=93.1 hbm_peak_mib=300 n=102 active=96

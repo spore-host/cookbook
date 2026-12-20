@@ -545,3 +545,37 @@ has its smoke check (20 legs: 7 PASS, 13 recorded FAIL), and each first line is 
 ([`b2-leg-status.txt`](results/b2-leg-status.txt)). The two legs listed as missing there belong to
 `g6f` and `g7e`, which never placed. `b2-amber-build`, `b2-suite` and `b2-step0` end on the container's
 exit code, not on that line.
+
+## B2 follow-ups (#125, 2026-12-20): `g6.4xlarge`, the RTX PRO 6000 and the quarter-L4, all refused
+
+Scott's decisions 4 and 5 asked for three GROMACS rows. **None could be placed, so this section has no
+new rate:**
+
+- **The L4 on `g6.4xlarge`**, S and M at B2's binary and step counts, at 8 threads (B2's) and then
+  16. It tests whether the host's 4 physical cores bound the `g6.2xlarge` rows.
+- **One retry of the RTX PRO 6000** (`g7e.2xlarge`). It was to run B2's three codes, now with ApoA1,
+  and the GROMACS MPS ladder N = 1, 2, 4, 8. Per-job steps were to be split so that each rung is the
+  same total work (`G_MPS_SPLIT`; [`b2_gmx.sh`](b2_gmx.sh)).
+- **One retry of the quarter-L4** (`g6f.2xlarge`), with the spawn#1579 workaround (`placement.ami`
+  plus `resources.gpus`).
+
+The specs are [`b2f-g6-4xl.task.json`](b2f-g6-4xl.task.json), [`b2f-rtx6000.task.json`](b2f-rtx6000.task.json)
+and [`b2f-g6f.task.json`](b2f-g6f.task.json). Each now starts with a fail-fast `nvidia-smi -L` guard, and
+each passes only on every leg's own `status: PASS`.
+
+| task | instance | placements tried (UTC) | outcome |
+|---|---|---|---|
+| L4 host test (it also carried the OpenMM and Amber L4 legs until those placed on `g6.2xlarge`) | `g6.4xlarge` | unpinned, then us-west-2a–d at 08:11–08:13Z; the same again at 09:47–09:48Z | **refused in all 10** |
+| RTX PRO 6000 retry | `g7e.2xlarge` | unpinned, then us-west-2a–d at 09:00–09:01Z | **refused in all 5** |
+| quarter-L4 retry | `g6f.2xlarge` | unpinned, then us-west-2a–d at 08:59–09:00Z | **refused in all 5** |
+
+Every refusal is a dated row, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt), and
+none cost anything. That makes three passes refused in every zone for the RTX PRO 6000 and `g6f`, so
+the "N ≈ 6–10 to fill a big card" extrapolation is still unmeasured. **The host question stays open.**
+The only same-card evidence is still B1's 925.497 ns/day on `g6.4xlarge` against B2's 771.426 on
+`g6.2xlarge`, and those runs differ in run length too (200,000 against 1,250,000 steps). The B3 RELION
+task was refused `g6.4xlarge` in every zone the same morning ([gpu-relion](../gpu-relion/README.md)).
+
+**Spend for all the follow-ups: $0.9544 of the $5 approved** ([`billed-windows.txt`](results/billed-windows.txt)).
+It went on three tasks, all OpenMM and Amber ([gpu-openmm](../gpu-openmm/README.md),
+[gpu-amber](../gpu-amber/README.md)).

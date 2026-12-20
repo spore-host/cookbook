@@ -16,3 +16,9 @@ gpu-b2-rtx4500-20261219210127	gmx,amber,omm	g7.2xlarge	i-06bcfcea8731cc1cd	2.520
 gpu-gromacs-b2-c8a-20261219212145	gmx	c8a.4xlarge	i-085924e2ab65e9080	0.8622	2026-12-20T05:21:51Z	2026-12-20T05:31:19Z	568	0.1360
 gpu-b2-l40s-20261219223755	gmx,amber,omm	g6e.2xlarge	i-0c454d722535e8416	2.2421	2026-12-20T06:38:04Z	2026-12-20T06:59:04Z	1260	0.7847
 # batch total over every B2 task: $5.2057
+
+# --- B2 follow-ups (#125, 2026-12-20): same columns; spawn 0.179.0. Every other follow-up launch was refused ($0).
+gpu-b2f-c8a-20261220081504	omm	c8a.4xlarge	i-053096b38fdc65cae	0.8622	2026-12-20T08:15:10Z	2026-12-20T08:53:38Z	2308	0.5528
+gpu-b2f-rtx4500-20261220085425	omm	g7.2xlarge	i-0b54b2cc38c290f93	2.5200	2026-12-20T08:54:31Z	2026-12-20T08:59:25Z	294	0.2058
+gpu-b2f-l4-20261220094817	omm,amber	g6.2xlarge	i-086cf1c9d2ec09a27	0.9776	2026-12-20T09:48:23Z	2026-12-20T10:00:24Z	721	0.1958
+# follow-up total over every launched task: $0.9544, of the $5 approved from B2's remaining ceiling

@@ -1,0 +1,1 @@
+b2f-c8a-M size=M steps=70000 N=1 ns_day=11.133 step_wall_s=2173.0 wall_s=2177.1 avg_cores=13.30 rc=0 T=301.12 

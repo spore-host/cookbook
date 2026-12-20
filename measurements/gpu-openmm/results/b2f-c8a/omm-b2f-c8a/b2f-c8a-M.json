@@ -1,0 +1,29 @@
+{
+ "system": "ApoA1",
+ "steps": 70000,
+ "platform": "CPU",
+ "properties": {
+  "Threads": "16",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 92224,
+ "n_constraints": 80690,
+ "setup_s": 3.8381243010000006,
+ "wall_s": 2173.02121742,
+ "ns_per_day": 11.13288715547971,
+ "etot_start_kj": -1062670.0551605185,
+ "etot_end_kj": -795304.3784362546,
+ "drift_rel": 0.25159801523143305,
+ "temperature_end_k": 301.1233142430088,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "LangevinMiddleIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

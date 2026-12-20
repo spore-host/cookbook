@@ -3,7 +3,9 @@
 > **On the Amber20 suite's JAC (23,558 atoms, 4 fs NVE), one L4 runs OpenMM 8.6.1 at 1156.426
 > ns/day, a 98% plateau and $0.0203 per ns, and the RTX PRO 4500 at 1822.956 and $0.0332.** Four jobs
 > packed onto the L4 with MPS add 25% from a 98% plateau. OpenMM cannot load the suite's FactorIX
-> topology, so there is no M row.
+> topology, so the M size is ApoA1 (92,224 atoms) from OpenMM's own benchmarks: 255.039 ns/day at a 100%
+> plateau on the L4 ($0.0920/ns), 544.551 on the RTX PRO 4500 ($0.1111/ns), and 22.7× the same binary
+> on 16 Zen 5 cores.
 
 ## December 2026, B2 (#125) — `results/b2-*`
 
@@ -54,7 +56,7 @@ fraction of the card in use. The MPS server started once per rung and served eve
 ([`mps-clients.txt`](results/b2-l4/omm-l4/mps-clients.txt); the script's own count printed 0, a
 case-sensitive match for `New client` that driver 620's `NEW CLIENT` never meets).
 
-### FactorIX: OpenMM refuses the suite's topology — **failed**, so OpenMM has no M size
+### FactorIX: OpenMM refuses the suite's topology — **failed**, so FactorIX is not OpenMM's M size
 
 `openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive`, at Context creation, on
 every platform (`results/b2-l4/omm-l4/l4-M.log`). FactorIX.prmtop, titled "Converted old-style
@@ -105,7 +107,7 @@ single point 7.025e-07 and 7.513e-07, and the bonded cross-code terms.
 | RTX PRO 4500 | `g7.2xlarge` | **1822.956** | 96% | 291 MiB | 2.52 | 0.0332 |
 
 1.49× and 1.58× faster, 54% and 64% dearer per ns. The RTX PRO 6000 and the quarter-L4 `g6f` were refused
-in every us-west-2 zone, twice each ([gpu-gromacs](../gpu-gromacs/README.md)).
+in every us-west-2 zone, twice each in B2 and once more in the follow-ups ([gpu-gromacs](../gpu-gromacs/README.md)).
 
 ### The same binary CPU-only — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 
@@ -121,6 +123,74 @@ the L4 MPS series' 240,000 steps, so the pair is the same work:
 CPU run used 11.96 cores on average. Its checks held: 23,558 atoms, 295.79 K at the last step, no
 GPU on the box, the same conda-meta build, and the bonded cross-code terms. For scale,
 openmm-mdanalysis-real ran the same protocol on 32 threads of `c8a.8xlarge` at 55.3 ns/day.
+
+## B2 follow-ups (#125): ApoA1 as the M size — `results/b2f-*`
+
+**Why ApoA1.** Scott's decision 3 (2026-12-20) made it the M size, because OpenMM will not load FactorIX
+(above). It is `examples/benchmarks/apoa1.pdb` from openmm/openmm at tag 8.6.1. The pinned binary reports
+`8.6.1.dev-b399af4`, which is that tag's commit. The file is 9,142,346 bytes, git blob `3c286590…` and
+sha256 `900cdb7a…` ([`inputs.sha256`](inputs.sha256)). It was streamed from GitHub into the bucket with
+no local copy and re-hashed from there. The protocol is that benchmark's own `apoa1pme`:
+
+- amber14 `protein.ff14SB` + `lipid17` + `tip3p`;
+- PME at 0.9 nm, HBonds, hydrogen mass 1.5 amu, 4 fs;
+- `LangevinMiddleIntegrator` at 300 K and 1/ps, constraint tolerance 1e-5;
+- velocities drawn at 300 K, seeded with 2026 here, as is the integrator.
+
+It runs 250,000 steps (1.0 ns) on every card. [`b2_omm.py`](b2_omm.py) and [`b2_omm.sh`](b2_omm.sh) are
+the revised scripts. 2026-12-20 (UTC), spawn 0.179.0, us-west-2, on-demand. These are the same assertions
+as JAC's. The bonded cross-code check is absent, because ApoA1 has no Amber counterpart:
+
+| check | assertion | observed |
+|---|---|---|
+| the input | `apoa1.pdb` by its pin; 92,224 ATOM/HETATM records | pass on every box |
+| completes | rc 0, finite energies; the context's platform is `CUDA` (`CPU` with `Threads` 16 on c8a) | all rows |
+| atoms | the System holds 92,224 particles | 92224 |
+| temperature | 280–330 K at the last step (a path band) | 300.01 K (L4), 301.63 K (RTX PRO 4500), 301.12 K (c8a) |
+| window | ≥ 60 samples, 0 NVML errors, ≥ 60 s per GPU configuration | the shortest is 102 samples over 101.8 s |
+| **single point, same binary** | CUDA (mixed) vs the CPU platform at the PDB geometry, < 1e-5 | **5.687e-07** (L4), 5.986e-07 (RTX PRO 4500) |
+| its control | CUDA at `ewaldErrorTolerance` 5e-3 instead of 5e-4 must move the energy past 1e-5 | 3.955e-04 on both |
+
+The total energy changes by about a quarter over a run (2.473e-01 on the L4; reported, not asserted). Under a Langevin thermostat,
+started from the PDB geometry with fresh velocities, total energy is not a conserved quantity. CUDA in
+double precision is 1.410e-07 from the Reference platform.
+
+| card | instance | ApoA1 ns/day | plateau | HBM peak | $/hr | $/ns |
+|---|---|---|---|---|---|---|
+| L4 | `g6.2xlarge` | 255.039 | 100% | 300 MiB | 0.9776 | **0.0920** |
+| L40S | `g6e.2xlarge` | — refused, 10 placements | | | 2.2421 | |
+| RTX PRO 4500 | `g7.2xlarge` | **544.551** | 95% | 371 MiB | 2.52 | 0.1111 |
+
+**At four times the atoms, the RTX PRO 4500 gains more and is still the dearer nanosecond.** It runs
+2.14× the L4 here against 1.58× on JAC, and costs 21% more per ns against 64%. The L4 holds a 100%
+plateau. Each job uses one host core (avg_cores 1.00) and about 1% of the card's memory.
+
+**The same binary on the CPU platform** ([`b2f-c8a.task.json`](b2f-c8a.task.json)), against the L4's
+70,000-step comparator in the same task. The count was fixed before either ran, about 70 s on an L4:
+
+| box | platform | ApoA1 ns/day, 70,000 steps | $/hr | $/ns |
+|---|---|---|---|---|
+| L4, `g6.2xlarge` | CUDA, mixed | 252.405 | 0.9776 | 0.0930 |
+| `c8a.4xlarge` | CPU, 16 threads | 11.133 | 0.8622 | 1.8587 |
+
+The L4 is **22.7×** the CPU platform and a twentieth of the cost per ns, as on JAC (22.3×). The CPU run
+used 13.30 cores, 2173.0 s of stepping, and the CPU platform agrees with Reference to 1.344e-07.
+
+**Acquisition and spend.** The task specs are [`b2f-l4.task.json`](b2f-l4.task.json) (the L4 task,
+which also ran gpu-amber's grid-pinned single points), [`b2f-rtx4500.task.json`](b2f-rtx4500.task.json),
+[`b2f-l40s.task.json`](b2f-l40s.task.json) and [`b2f-c8a.task.json`](b2f-c8a.task.json). Each refused task
+got one unpinned try and then one try per zone, and one later pass after that, B2's rule. The refusals
+are dated, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt).
+
+| task | outcome | EC2 window | $ |
+|---|---|---|---|
+| L4, `g6.2xlarge` | refused in all five placements at 08:09–08:10Z; placed unpinned on the later pass (09:48Z, us-west-2c) | 721 s | 0.1958 |
+| RTX PRO 4500, `g7.2xlarge` | placed first try (us-west-2c) | 294 s | 0.2058 |
+| CPU leg, `c8a.4xlarge` | placed first try (us-west-2a) | 2,308 s | 0.5528 |
+| L40S, `g6e.2xlarge` | refused in all five placements at 08:53Z and again at 09:59Z: no row | — | 0 |
+
+The CPU leg ran before the stricter pass line below. It ended on the old line, and its own smoke check
+reads `status: PASS`. Every later task ran the stricter line.
 
 **The B2 specs' pass line.** The B2 tasks here ran with `! grep -qh '^status: FAIL'` over a glob, which passes
 when no smoke check exists. The committed specs now require each leg's own `status: PASS`. That is stricter,

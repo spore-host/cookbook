@@ -7,6 +7,7 @@
 > **December (B2, #125): Amber 26 rebuilt with MPI and CUDA passes its own CUDA test suite by its
 > own rules, runs the Amber20 suite's JAC at 891.53 ns/day on an L4 ($0.0263/ns) and 1294.68 on an
 > RTX PRO 4500 ($0.0467/ns), packs 33% more onto one L4 from a 92% plateau, and starts cold in 3 s.**
+> With FactorIX's PME grid pinned, DPFP on the L4 equals `pmemd.MPI` in every digit (the follow-up).
 
 Amber 26 `pmemd.cuda_SPFP`, built from Scott's licensed source in `nvidia/cuda:12.8.1-devel` and
 run natively on the Deep Learning Base OSS Nvidia Driver AMI (Amazon Linux 2023), through `spawn
@@ -200,11 +201,12 @@ different grids: pmemd.cuda refuses 90 (`nfft2 must be a multiple of 4 with prim
 |---|---|---|---|
 | JAC (64³ on all three) | 1.020e-06 | 0 | L4, RTX PRO 4500 |
 | FactorIX at the builds' own grids | 1.793e-06 | **FAIL: 3.902e-07** (a grid difference) | L4 |
-| FactorIX, 144×96×80 pinned | **1.403e-06** | **0** | RTX PRO 4500 |
+| FactorIX, 144×96×80 pinned | **1.403e-06** | **0** | RTX PRO 4500, and the L4 in the follow-up below |
 
-The grid-matched FactorIX point was not re-run on the L4, so the L4's DPFP check stays failed with its
-cause shown. **SPFP gives the same single point on both cards**, in every printed digit of every term,
-for JAC and for FactorIX at the default grid, as SPFP's fixed-point accumulation is meant to make it
+**The follow-up re-ran the grid-pinned FactorIX point on the L4** (`results/b2f-l4/`, below). DPFP
+equals pmemd.MPI there too, so the L4's default-grid fail stays recorded with its cause, a grid choice,
+and is not a DPFP error. **SPFP gives the same single point on every card**, in every printed digit of
+every term, for JAC and for FactorIX at the default grid, as SPFP's fixed-point accumulation is meant to make it
 (an integer sum does not depend on the order the card adds it in). pmemd.cuda prints `WARNING: pmemd cuda supports order = 4 only, set order = 4` for an
 `order=5` input and runs at 4, so the order-5 point is CPU-only.
 
@@ -214,18 +216,38 @@ accurate, not that the bound sees nothing: interpolation order 4 → 5 moved the
 9.239e-06. A cutoff of 8 Å instead of 9, added after those, moves it 3.179e-03 and 2.908e-03, so the
 bound does detect a change of method.
 
+**Cross-code.** `pmemd.MPI` at order 5 reproduces the committed `sander` single point of
+openmm-mdanalysis-real on JAC in **every printed digit of all seven terms** (BOND 458.7319 … EEL
+−91601.9738, 1-4 EEL 6697.6910). Against OpenMM's Reference platform on the same bytes, the bonded
+terms agree within the plan's 1e-6: bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07 on JAC, and bond
+5.65e-09, angle 7.18e-09 on FactorIX. OpenMM cannot load FactorIX's torsions as Amber reads them, so there is no FactorIX torsion
+comparison. [gpu-openmm](../gpu-openmm/README.md) now shows how Amber reads them: a negative periodicity
+chains the next parameter types, which reproduces pmemd's `DIHED` of 11202.7843 kcal/mol exactly.
+
+### B2 follow-up (#125): FactorIX DPFP on the L4 with the grid pinned — `results/b2f-l4/amber-b2f-l4sp/`
+
+The single-point block of the fixed-point section above ([`b2_amber.sh`](b2_amber.sh), `A_SP=1`), run on an L4 in the OpenMM
+follow-up's task ([`b2f-l4.task.json`](../gpu-openmm/b2f-l4.task.json), `g6.2xlarge`, us-west-2c,
+2026-12-20, spawn 0.179.0, driver 620.70.10). pmemd.MPI ran 8 ranks on the same box, from the same tree
+and the same runtime image.
+
+| check | assertion | observed |
+|---|---|---|
+| **FactorIX DPFP, 144×96×80 on both binaries** | \|ΔE\|/\|E\| < 1e-8 against pmemd.MPI | **pass: 0.000e+00** (−278037.5430 on both, every printed term equal) |
+| FactorIX SPFP, the same grid | < 1e-5 | 1.403e-06, the L40S's and the RTX PRO 4500's value |
+| JAC DPFP and SPFP, 64³ | < 1e-8 and < 1e-5 | 0.000e+00 and 1.020e-06 |
+| the registered control, cut 9 → 8 Å on pmemd.MPI | moves EPtot by more than 1e-5 | 3.179e-03 (JAC), 2.908e-03 (FactorIX) |
+| FactorIX DPFP at each binary's own grid | reported, the recorded fail's cause | 3.902e-07 again: pmemd.cuda 144×84×80, pmemd.MPI 144×90×80 |
+
+The 0.75× grid moved EPtot by 8.536e-06 and 9.239e-06 again (reported). The block took 64 s of the
+task's 721 s EC2 window. The task's cost, $0.1958, is shared with OpenMM's ApoA1 rows
+([gpu-openmm](../gpu-openmm/README.md)).
+
 **The 8 Å cutoff is the registered control for every Amber single point from here on** (Scott, #125
 decision 2, 2026-12-20). [`b2_amber.sh`](b2_amber.sh) asserts it: the CPU's EPtot at cut 8 Å must
 move more than 1e-5 from cut 9 Å on the pinned grid. It reports the 0.75× grid without asserting it.
 The two B2 controls that fell short stay recorded fails. They were registered, so they were not
 dropped after the fact.
-
-**Cross-code.** `pmemd.MPI` at order 5 reproduces the committed `sander` single point of
-openmm-mdanalysis-real on JAC in **every printed digit of all seven terms** (BOND 458.7319 … EEL
-−91601.9738, 1-4 EEL 6697.6910). Against OpenMM's Reference platform on the same bytes, the bonded
-terms agree within the plan's 1e-6: bond 1.46e-08, angle 4.08e-09, torsion 1.90e-07 on JAC, and bond
-5.65e-09, angle 7.18e-09 on FactorIX. OpenMM cannot load FactorIX's torsions as Amber reads them
-([gpu-openmm](../gpu-openmm/README.md)), so there is no FactorIX torsion comparison.
 
 ### The card ladder: L4, L40S, RTX PRO 4500 — `results/b2-l40s/`, `results/b2-rtx4500/`
 
@@ -242,8 +264,8 @@ on the L4, including the grid-pinned single points (SPFP 1.403e-06, DPFP 0 on Fa
 On JAC the bigger cards are 1.30× and 1.45× faster and 76–78% dearer per ns. On FactorIX, four times
 the atoms, the L40S is 2.14× the L4 and only 7% dearer per ns, and the RTX PRO 4500 1.89× and 37%
 dearer: the larger system closes most of the gap, and the L4 is still the cheaper nanosecond. The RTX
-PRO 6000 and the quarter-L4 `g6f` were refused in every us-west-2 zone, twice each
-([gpu-gromacs](../gpu-gromacs/README.md)).
+PRO 6000 and the quarter-L4 `g6f` were refused in every us-west-2 zone, twice each in B2 and once more in
+the follow-ups ([gpu-gromacs](../gpu-gromacs/README.md)).
 
 ### The CPU leg: pmemd.MPI from the same tree — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 
