@@ -481,7 +481,7 @@ has no fourier-spacing control tpr.
 
 **A refused task got one pass: an unpinned `spawn task run`, then (from the Amber suite on) one try
 pinned to each us-west-2 zone** (spawn#1757: task run has no zone fallback of its own), and no loop
-beyond that. 29 tries were refused
+beyond that. 34 tries were refused
 ([`b2-no-capacity.txt`](results/b2-no-capacity.txt), the record's `no-capacity` rows). Three times an
 unpinned refusal was followed by a pinned zone that placed, so a single unpinned try under-reports
 what is available.
@@ -492,7 +492,7 @@ what is available.
 | L40S | `g6e.2xlarge` | refused in all five placements at 05:00Z; placed in us-west-2c on one later pass at 06:38Z |
 | RTX PRO 4500 | `g7.2xlarge` | placed first try |
 | RTX PRO 6000 | `g7e.2xlarge` | **refused in all five placements, twice** (05:20Z and 06:59Z): no row, no N = 8 MPS ladder |
-| ¼ L4 | `g6f.2xlarge` | **refused in all five placements** at 07:01Z: no row |
+| ¼ L4 | `g6f.2xlarge` | **refused in all five placements, twice** (07:01Z and 07:07Z): no row |
 
 Spend, from CloudTrail's RunInstances → TerminateInstances window × the rate spawn printed
 ([`billed-windows.txt`](results/billed-windows.txt)), **$5.2057 for the batch**, against a $15

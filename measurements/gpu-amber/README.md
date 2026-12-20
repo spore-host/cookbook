@@ -236,7 +236,8 @@ on the L4, including the grid-pinned single points (SPFP 1.403e-06, DPFP 0 on Fa
 On JAC the bigger cards are 1.30× and 1.45× faster and 76–78% dearer per ns. On FactorIX, four times
 the atoms, the L40S is 2.14× the L4 and only 7% dearer per ns, and the RTX PRO 4500 1.89× and 37%
 dearer: the larger system closes most of the gap, and the L4 is still the cheaper nanosecond. The RTX
-PRO 6000 was refused in every us-west-2 zone, twice ([gpu-gromacs](../gpu-gromacs/README.md)).
+PRO 6000 and the quarter-L4 `g6f` were refused in every us-west-2 zone, twice each
+([gpu-gromacs](../gpu-gromacs/README.md)).
 
 ### The CPU leg: pmemd.MPI from the same tree — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 

@@ -79,8 +79,8 @@ single point 7.025e-07 and 7.513e-07, and the bonded cross-code terms.
 | L40S | `g6e.2xlarge` | 1720.085 | 96% | 463 MiB | 2.2421 | 0.0313 |
 | RTX PRO 4500 | `g7.2xlarge` | **1822.956** | 96% | 291 MiB | 2.52 | 0.0332 |
 
-1.49× and 1.58× faster, 54% and 64% dearer per ns. The RTX PRO 6000 was refused in every us-west-2
-zone, twice ([gpu-gromacs](../gpu-gromacs/README.md)).
+1.49× and 1.58× faster, 54% and 64% dearer per ns. The RTX PRO 6000 and the quarter-L4 `g6f` were refused
+in every us-west-2 zone, twice each ([gpu-gromacs](../gpu-gromacs/README.md)).
 
 ### The same binary CPU-only — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 
