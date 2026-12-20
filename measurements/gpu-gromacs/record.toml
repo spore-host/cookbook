@@ -1048,7 +1048,7 @@ note = "81,743 atoms; B2's M size, run at 400,000 steps (-nsteps) on every card"
 
 [[run]]
 id = "b2-l4-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b2w-host-s"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -1123,7 +1123,7 @@ gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10",
 
 [[run]]
 id = "b2-l4-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b2w-host-m"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2464,6 +2464,163 @@ blames = "nothing: both runs pass every check"
 cause = "GROMACS still runs part of each step on the CPU (avg_cores 7.80); g6.2xlarge's 8 vCPU are 4 cores with 2 hyperthreads each, g6.4xlarge's 16 are 8 cores"
 fix = "hold the host's vCPU count across a card ladder (every B2 card is a .2xlarge) and say which host a GPU rate is for"
 
+# --- the L4 on g6.4xlarge through a hosted lagotto watch (b2w-g6-4xl, 2026-12-20): B2's binary and steps at 8 and 16 threads ---
+[[run]]
+id = "b2w-nt8-s"
+in = ["b2w-threads-s", "b2w-host-s"]
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+size = { atoms = 21087, steps = 1250000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 289.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 7.87
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 751.792
+results = "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-S.csv" }
+note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window (tach_slice.py, results/b2w-g6-4xl/tach/slices.txt): sm_active 0.804, sm_occupancy 0.536, fp32_active 0.245, dram_active 0.000, tensor_active 0.000, 71.6 W, 8,229 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container"
+
+[[run]]
+id = "b2w-nt8-m"
+in = ["b2w-threads-m", "b2w-host-m"]
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+size = { atoms = 81743, steps = 400000 }
+variant = "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)"
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 381.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 7.80
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 186.297
+results = "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-M.csv" }
+note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.463, sm_occupancy 0.320, fp32_active 0.119, dram_active 0.004, tensor_active 0.000, 70.3 W, 33,420 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container"
+
+[[run]]
+id = "b2w-nt16-s"
+in = ["b2w-threads-s"]
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+size = { atoms = 21087, steps = 1250000 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 286.5
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 15.75
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 764.406
+results = "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-S.csv" }
+note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.814, sm_occupancy 0.543, fp32_active 0.248, dram_active 0.000, tensor_active 0.000, 71.5 W, 8,168 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container"
+
+[[run]]
+id = "b2w-nt16-m"
+in = ["b2w-threads-m"]
+instance = "g6.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+size = { atoms = 81743, steps = 400000 }
+variant = "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)"
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 373.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 15.57
+usd_hr = 1.3232
+price_source = "spawn"
+throughput = 190.454
+results = "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-M.csv" }
+note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.479, sm_occupancy 0.331, fp32_active 0.123, dram_active 0.004, tensor_active 0.000, 70.7 W, 32,917 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container"
+
+[[series]]
+id = "b2w-threads-s"
+axis = "workers"
+held = ["image", "instance", "size"]
+equal_work = "b2w-same-work"
+attribution = "same-binary"
+note = "the L4 on g6.4xlarge (16 vCPU, 8 cores), S at 8 and 16 OpenMP threads"
+
+[[series]]
+id = "b2w-threads-m"
+axis = "workers"
+held = ["image", "instance", "size"]
+equal_work = "b2w-same-work"
+attribution = "same-binary"
+note = "the L4 on g6.4xlarge, M (-update cpu) at 8 and 16 OpenMP threads"
+
+[[series]]
+id = "b2w-host-s"
+axis = "instance"
+held = ["image", "size", "workers", "layout"]
+equal_work = "b2w-same-work"
+attribution = "same-binary"
+note = "one L4 behind 8 vCPU (g6.2xlarge, 4 cores) and 16 vCPU (g6.4xlarge, 8 cores), S at 8 threads on both"
+
+[[series]]
+id = "b2w-host-m"
+axis = "instance"
+held = ["image", "size", "workers", "layout"]
+equal_work = "b2w-same-work"
+attribution = "same-binary"
+note = "one L4 behind g6.2xlarge and g6.4xlarge, M (-update cpu) at 8 threads on both"
+
+[[check]]
+id = "b2w-same-work"
+claim = "every g6.4xlarge row completed B2's steps on B2's atoms, on the GPU path GROMACS reports"
+kind = "conservation"
+bound = "S: 1,250,001 steps and 21,087 atoms out; M: 400,001 steps and 81,743 atoms out; S 4 'on the GPU' lines, M 2"
+observed = "4 of 4 rows: 1250001 / 21087 and 400001 / 81743; 4 and 2 lines"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2w-legs-pass"
+claim = "both watch containers' own smoke checks"
+kind = "sentinel"
+bound = "status: PASS from each leg's smoke-check.txt, the spec's pass line"
+observed = "status: PASS, 2 of 2 (every check row PASS, temperature 300.0 K in both sizes)"
+outcome = "pass"
+across_chips = "n/a"
+
 # --- hosted lagotto watches for the capacity-blocked legs (#125, 2026-12-20): tach wraps each GPU container ---
 [[upstream]]
 ref = "scttfrdmn/tach#76"
@@ -2474,3 +2631,8 @@ note = "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measur
 ref = "scttfrdmn/tach#8"
 role = "cited"
 note = "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics"
+
+[[upstream]]
+ref = "scttfrdmn/tach#6"
+role = "cited"
+note = "tach lists a real HPC code (GROMACS) as unvalidated; the g6.4xlarge L4 rows are that evidence: GROMACS 2026.3 CUDA under tach 0.1.2 on DCGM 4.8, two 684-696 s containers, coverage 1, no gaps, verdict oversized memory only, sm_active 0.80 (S) and 0.46-0.48 (M, -update cpu) by run window"

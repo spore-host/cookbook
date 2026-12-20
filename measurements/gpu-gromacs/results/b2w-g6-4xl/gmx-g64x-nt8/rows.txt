@@ -1,0 +1,2 @@
+g64x-nt8-S size=S steps=1250000 N=1 ntomp=8 ns_day=751.792 wall_s=289.0 avg_cores=7.87 rc=0 plateau=93.0 mean=90.5 hbm_peak_mib=218 n=289 active=285
+g64x-nt8-M size=M steps=400000 N=1 ntomp=8 ns_day=186.297 wall_s=381.7 avg_cores=7.80 rc=0 plateau=69.0 mean=66.2 hbm_peak_mib=250 n=382 active=376

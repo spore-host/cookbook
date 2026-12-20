@@ -1,0 +1,19 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 696.0s, exit 0, g6.4xlarge
+GPU 0 (697 samples)
+  sm_active      mean 0.587433   p50 0.48       p95 0.824      max 0.825
+  sm_occupancy   mean 0.39804    p50 0.332      p95 0.549      max 0.55
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.00213343 p50 0.004      p95 0.004      max 0.004
+  fp32_active    mean 0.16677    p50 0.123      p95 0.2522     max 0.253
+  power_w        mean 69.5688    p50 71.82      p95 72.965     max 75.303
+  sm_clock_mhz   mean 1651.57    p50 1710       p95 2040       max 2040
+  fb_used_mib    mean 224.921    p50 250        p95 250        max 250
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 73.7991    p50 69         p95 93         max 93
+  gpu_temp_c     mean 77.9957    p50 81         p95 83         max 84
+energy: 48289.6 J (counter)
+verdict (heuristic): oversized memory
+  - Peak memory 0.2 GiB of 22.5 GiB (1%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/gmx-g64x-nt8.csv.summary.json

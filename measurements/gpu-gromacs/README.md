@@ -431,10 +431,9 @@ the CPU. Every later M row is that configuration.
 | M, 400,000 steps, `-update cpu` | **161.495** | 55% | 250 MiB | 0.9776 | 0.1453 |
 
 S held the card at 90%, as in B1. **This L4 is 17% slower than B1's** (925.497), on the same card
-and binary at the same 8 threads. B1 ran on `g6.4xlarge`, whose 16 vCPU are 8 physical cores. A
-`g6.2xlarge`'s 8 vCPU are 4 cores with two hyperthreads each, and GROMACS still does work on the CPU
-every step (avg_cores 7.80). So the host size is part of the GPU rate, and every card row below is a
-`.2xlarge`.
+and binary at the same 8 threads. B1 ran on `g6.4xlarge` for 200,000 steps. That was not the host:
+`g6.4xlarge` at B2's 1,250,000 steps ran S at 751.792 ([below](#the-l4-on-g64xlarge--resultsb2w-g6-4xl)).
+The host shows only in M, where the update runs on the CPU. Every card row below is a `.2xlarge`.
 
 ### MPS on the L4: a knee at N = 2 for S; M keeps climbing to N = 4
 
@@ -468,7 +467,7 @@ September's `g7` failure (`FAIL reason: mdrun`, NGC 2023.2) does not reproduce: 
 | L40S | `g6e.2xlarge` | 1417.639 | 83% | 0.0380 | 181.019 | 45% | 0.2973 | 461 / 495 MiB |
 | RTX PRO 4500 | `g7.2xlarge` | **1578.424** | 83% | 0.0383 | **279.124** | 54% | 0.2167 | 291 / 323 MiB |
 
-The L4 is the cheapest nanosecond at both sizes. The record derives each row's binding resource, and for every single GROMACS job it is the host CPU (7.6–7.8 of 8 vCPU busy), not the card: on an 8-vCPU host GROMACS is CPU-bound before it is GPU-bound. The bigger cards are 1.84× and 2.05× faster on S and
+The L4 is the cheapest nanosecond at both sizes. The record derives each row's binding resource, and for every single GROMACS job it is the host CPU (7.6–7.8 of 8 vCPU busy), not the card. Busy is not binding for S, though: twice the host gave S nothing, and gave M 15–18% ([below](#the-l4-on-g64xlarge--resultsb2w-g6-4xl)). The bigger cards are 1.84× and 2.05× faster on S and
 about 25% dearer per ns. M is where the host shows: with the update on the CPU, the L40S, whose host is
 the same 4-core EPYC 7R13 as the L4's, gains only 1.12× and costs 2.05× per ns, while the RTX PRO
 4500 (a Xeon 6975P-C host) gains 1.73×. HBM use is about 1% of every card. The RTX PRO 6000
@@ -571,10 +570,9 @@ each passes only on every leg's own `status: PASS`.
 
 Every refusal is a dated row, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt), and
 none cost anything. That makes three passes refused in every zone for the RTX PRO 6000 and `g6f`, so
-the "N ≈ 6–10 to fill a big card" extrapolation is still unmeasured. **The host question stays open.**
-The only same-card evidence is still B1's 925.497 ns/day on `g6.4xlarge` against B2's 771.426 on
-`g6.2xlarge`, and those runs differ in run length too (200,000 against 1,250,000 steps). The B3 RELION
-task was refused `g6.4xlarge` in every zone the same morning ([gpu-relion](../gpu-relion/README.md)).
+the "N ≈ 6–10 to fill a big card" extrapolation is still unmeasured. The host question went to a
+hosted lagotto watch, which landed `g6.4xlarge` that evening ([below](#the-l4-on-g64xlarge--resultsb2w-g6-4xl)).
+The B3 RELION task was refused `g6.4xlarge` in every zone the same morning ([gpu-relion](../gpu-relion/README.md)).
 
 **Spend for all the follow-ups: $0.9544 of the $5 approved** ([`billed-windows.txt`](results/billed-windows.txt)).
 It went on three tasks, all OpenMM and Amber ([gpu-openmm](../gpu-openmm/README.md),
@@ -602,6 +600,54 @@ tach#76). It then runs `tach -- sleep 30` and uses tach only if that canary has 
 `sample_coverage` ≥ 0.9, and `dcp: true`, or no profiling metrics listed at all (a vGPU, tach#8). If tach
 cannot start a container, the container runs without it. The 1 Hz `nvidia-smi` series inside each
 container is unchanged and stays the record's `util_series`.
+
+### The L4 on `g6.4xlarge` — `results/b2w-g6-4xl/`
+
+[`b2w-g6-4xl.task.json`](b2w-g6-4xl.task.json) is `b2f-g6-4xl` without its OpenMM and Amber legs, plus
+tach. Its watch landed on the first poll, at 20:17:57Z in us-west-2a, after a 43.7 s wait. Both
+containers passed (`status: PASS`, every check row PASS, 300.0 K at both sizes), every file is in the
+bucket, and the instance terminated itself. B2's binary and step counts ran at 8 threads, as on
+`g6.2xlarge`, and then at 16.
+
+| host | threads | S ns/day | S plateau | M ns/day (`-update cpu`) | M plateau | $/hr | S $/ns | M $/ns |
+|---|---|---|---|---|---|---|---|---|
+| `g6.2xlarge` (8 vCPU, 4 cores; B2) | 8 | **771.426** | 90% | 161.495 | 55% | 0.9776 | **0.0304** | **0.1453** |
+| `g6.4xlarge` (16 vCPU, 8 cores) | 8 | 751.792 | 93.0% | 186.297 | 69.0% | 1.3232 | 0.0422 | 0.1705 |
+| `g6.4xlarge` | 16 | 764.406 | 93.0% | **190.454** | 71.0% | 1.3232 | 0.0415 | 0.1667 |
+
+**The host bounds M, not S.** S is 2.5% slower on the bigger host at 8 threads and gains 1.7% at 16.
+That is within card-to-card spread, and the card held a 93% plateau throughout. M, with the update on the
+CPU, is 15.4% faster with 8 physical cores and 17.9% faster at 16 threads. **The 8-vCPU host is still
+the cheaper nanosecond at both sizes**, so the speed costs money. B1's 925.497 ns/day on `g6.4xlarge`
+came from a 200,000-step run and does not reproduce at 1,250,000 steps on the same instance type.
+
+**tach (DCGM 4.8, `--profile hpc`), one window per container, S then M.** The 30 s canary passed:
+31 samples, `sample_coverage` 1, `dcp: true`. `fp64_active`, `tensor_imma_active` and
+`tensor_hmma_active` are unsupported on the L4 and were dropped. The maintainer's raw twelve-field
+`dcgmi dmon` failed on the L4 with `Feature not supported` (`tach/dcgm-raw/`).
+
+| tach | 8 threads | 16 threads |
+|---|---|---|
+| verdict / findings | `oversized memory` / `memory_headroom` only | the same |
+| `busy_fraction` | 0.950 | 0.953 |
+| means: sm_active / sm_occupancy / dram_active / fp32_active / tensor_active | 0.587 / 0.398 / 0.002 / 0.167 / 0.000 | 0.603 / 0.408 / 0.002 / 0.171 / 0.000 |
+| peak `fb_used` | 250 of 23,034 MiB | 250 of 23,034 MiB |
+| `sample_coverage`, gaps | 1, none; no `partial_sampling` | 1, none |
+| energy, per ns (3.3 ns, `tach annotate`) | 48,290 J (counter); 210.9 s, 14,633 J, $0.0775 per ns | 47,760 J; 207.1 s, 14,473 J, $0.0761 per ns |
+
+A container window mixes S, M and the 19–22 s of env install and setup before S. [`tach_slice.py`](tach_slice.py) cuts tach's
+samples at each run's own `nvidia-smi` timestamps ([`slices.txt`](results/b2w-g6-4xl/tach/slices.txt)):
+
+| run (8 / 16 threads) | sm_active | sm_occupancy | fp32_active | power | J per ns (sampled power) |
+|---|---|---|---|---|---|
+| S | 0.804 / 0.814 | 0.536 / 0.543 | 0.245 / 0.248 | 71.6 / 71.5 W | 8,229 / 8,168 |
+| M, `-update cpu` | 0.463 / 0.479 | 0.320 / 0.331 | 0.119 / 0.123 | 70.3 / 70.7 W | 33,420 / 32,917 |
+
+This is the first real HPC code tach has read (tach#6). It reports GROMACS's mixed precision as FP32
+work, with no tensor and almost no DRAM activity. It finds no starvation and no low occupancy at either
+size. S keeps 80% of the SMs active, and M only 46–48% while the CPU does the update, at the same
+~71 W against the L4's 72 W limit. Its one finding is memory, 250 MiB of 22.5 GiB, so a smaller or
+sliced card would hold this system.
 
 ### The CPU canaries — `results/w0-*`, all on `c7i.large`, $0.0297
 
