@@ -1,0 +1,11 @@
+FactorIX.prmtop: 90906 atoms, 16824 dihedral entries, 54 parameter types (title: | Converted old-style topology)
+periodicity of each type, with its count: [(-4.0, 3), (-2.0, 2), (1.0, 3), (2.0, 41), (3.0, 5)]
+negative types (index, n, k kcal/mol, phase rad): [(31, -4.0, 0.40000001, 3.141593), (32, -4.0, 0.5, 3.141593), (33, -4.0, 0.1, 0.0), (34, -2.0, 2.5, 3.141593), (35, -2.0, 3.5, 0.0)]
+the type after them (index, n, k): (36, 1.0, 0.0)
+entries on a negative type: 1555 ({-2.0: 448, -4.0: 1107}); atom quads with more than one entry among them: 0
+torsion energy, kcal/mol, at FactorIX.inpcrd:
+  chain   (pmemd's duplicate_dihedrals)            11202.7843
+  abs     (|n| = 4, 2)                              1338.6415
+  openmm  (int(0.5 + n), then |n|: 3, 1)            3393.0193
+  dropped (negative-periodicity entries left out)   955.2024
+pmemd 26 DIHED on the same bytes: 11202.7843 (gpu-amber results/*/amber-*/sp-terms.txt); OpenMM Reference with B2's repair: 3393.0193 (results/b2-l4m2)

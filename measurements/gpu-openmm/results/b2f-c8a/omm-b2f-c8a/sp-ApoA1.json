@@ -1,0 +1,39 @@
+{
+ "system": "ApoA1",
+ "cpu": {
+  "epot_kj": -1361416.880452158,
+  "s": 0.4190992329999972,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "reference": {
+  "epot_kj": -1361416.6974980922,
+  "s": 2.1483563900001172,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu_tol5e-3": {
+  "epot_kj": -1361953.4735795725,
+  "s": 0.32798959299998387,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

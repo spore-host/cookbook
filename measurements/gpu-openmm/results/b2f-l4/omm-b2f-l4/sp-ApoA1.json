@@ -1,0 +1,75 @@
+{
+ "system": "ApoA1",
+ "cuda_mixed": {
+  "epot_kj": -1361416.1062553031,
+  "s": 0.6920170259999168,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_double": {
+  "epot_kj": -1361416.5055894377,
+  "s": 2.7716773170000124,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu": {
+  "epot_kj": -1361416.8804521584,
+  "s": 0.7773193529999389,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "reference": {
+  "epot_kj": -1361416.6974980922,
+  "s": 3.629120515000068,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_mixed_tol5e-3": {
+  "epot_kj": -1361954.6130723236,
+  "s": 1.1025416040000664,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu_tol5e-3": {
+  "epot_kj": -1361953.473335432,
+  "s": 0.770881286999952,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

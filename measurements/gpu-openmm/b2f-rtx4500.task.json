@@ -1,0 +1,66 @@
+{
+  "task_id": "gpu-b2f-rtx4500",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B2 follow-up (#125): OpenMM ApoA1 on g7.2xlarge\n# A host command (no spec.container), so each pinned image runs under docker run --privileged --gpus all\n# (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\na5e869fb4fc8de2e003451369cf00a2a299e1066b9eeb49b79ef0d1c30662252  /tmp/b2_omm.sh\\n1af20f18d5f91bbdad4981d8a15a7cfa8cd82c01934f8c1c8ddce740e57f4f66  /tmp/b2_omm.py\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\nnvidia-smi -L 2>&1 | grep -q '^GPU 0' || { hlog \"no GPU on the host: $(nvidia-smi -L 2>&1 | head -2 | tr '\\n' ' ')\"; echo 'status: FAIL reason: no GPU visible on the host after host_setup (nvidia-smi -L)' > /tmp/out/smoke-check.txt; host_end; exit 1; }\npull \"$MM_IMG\"\nrun_in omm-b2f-rtx4500 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_omm.sh' -v /tmp/xenv-cc-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-cc.lock:/tmp/xenv.lock:ro -e O_TAG=\"b2f-rtx4500\" -e O_MODE=\"gpu\" -e O_RUNS=\"M:250000\" -e O_SP=\"1\" -e O_SP_SYSTEMS=\"ApoA1\" -e O_THREADS=\"8\"\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt\nfor leg in omm-b2f-rtx4500; do grep -qx 'status: PASS' /tmp/out/$leg/smoke-check.txt || { echo \"leg $leg: no status: PASS\"; exit 1; }; done\n"
+  ],
+  "resources": {
+    "instance_type": "g7.2xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 100,
+    "gpus": 1
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_omm.sh",
+      "destination": "/tmp/b2_omm.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_omm.py",
+      "destination": "/tmp/b2_omm.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/",
+      "destination": "/tmp/xenv-cc-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/comp-chem-1243f25ebfec.linux-64.lock",
+      "destination": "/tmp/xenv-cc.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-openmm/apoa1.pdb",
+      "destination": "/tmp/apoa1.pdb"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+      "destination": "/tmp/Amber20_Benchmark_Suite.tar.gz"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-b2/b2f-rtx4500/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "90m",
+    "on_complete": "terminate",
+    "cost_limit": 0.85
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

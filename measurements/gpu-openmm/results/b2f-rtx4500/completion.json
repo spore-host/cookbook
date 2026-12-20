@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-b2f-rtx4500-20261220085425",
+  "run_id": "98539a2b-41f1-43ec-8b09-e9b5846aaebe",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-20T08:55:13Z",
+  "ended_at": "2026-12-20T08:58:48Z",
+  "cost_estimate": 0.150500,
+  "instance_type": "g7.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-b2f-rtx4500-20261220085425/command.log"],
+  "retry_class": ""
+}

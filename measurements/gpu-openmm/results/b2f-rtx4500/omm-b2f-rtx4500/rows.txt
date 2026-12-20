@@ -1,0 +1,1 @@
+b2f-rtx4500-M size=M steps=250000 N=1 ns_day=544.551 step_wall_s=158.7 wall_s=170.8 avg_cores=0.98 rc=0 T=301.63 plateau=95.0 mean=90.1 hbm_peak_mib=371 n=171 active=159

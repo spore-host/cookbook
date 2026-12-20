@@ -1,0 +1,37 @@
+{
+ "system": "ApoA1",
+ "steps": 70000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA L4",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 92224,
+ "n_constraints": 80690,
+ "setup_s": 5.2995201409999595,
+ "wall_s": 95.84611512400005,
+ "ns_per_day": 252.4045963542895,
+ "etot_start_kj": -1062197.2212875253,
+ "etot_end_kj": -797278.7850098715,
+ "drift_rel": 0.24940607164885742,
+ "temperature_end_k": 300.6793151944801,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "LangevinMiddleIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

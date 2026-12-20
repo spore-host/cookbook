@@ -87,11 +87,34 @@ attribution = "same-binary"
 attribution_note = "one comp-chem lock installed offline into one micromamba digest on both boxes; the CPU platform on c8a.4xlarge (16 threads) against the CUDA platform on the L4"
 note = "B2: JAC at 240,000 steps"
 
+[[series]]
+id = "b2f-card-m"
+axis = "gpu_model"
+held = ["image", "size", "layout", "workers"]
+equal_work = "b2f-same-work-m"
+attribution = "same-binary"
+note = "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements"
+
+[[series]]
+id = "b2f-accelerator-m"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b2f-same-work-m"
+attribution = "same-binary"
+attribution_note = "one comp-chem lock installed offline into one micromamba digest on both boxes; the CPU platform on c8a.4xlarge (16 threads) against the CUDA platform on the L4"
+note = "B2 follow-up: ApoA1 at 70,000 steps on both: 22.7x"
+
 [[dataset]]
 id = "Amber20 benchmark suite (ambermd.org), JAC and FactorIX: inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz"
 tier = "versioned-release"
 pins = "measurements/openmm-mdanalysis-real/inputs.sha256"
 note = "the same bytes Amber runs in gpu-amber; staged on AWS in October by openmm-mdanalysis-real"
+
+[[dataset]]
+id = "openmm/openmm 8.6.1 examples/benchmarks/apoa1.pdb (git blob 3c28659077eab9e6ca35fd8e663c8f2b5e7e438b): inputs/gpu-openmm/apoa1.pdb"
+tier = "versioned-release"
+pins = "inputs.sha256"
+note = "ApoA1, 92,224 atoms, OpenMM's own benchmark input at the tag matching the pinned OpenMM; streamed from GitHub into the bucket with no local copy and re-hashed from the bucket, 2026-12-20"
 
 [[run]]
 id = "b2-l4-s"
@@ -370,6 +393,362 @@ results = "results/b2-no-capacity.txt"
 note = "refused at 2026-12-20T03:20:00Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 468775"
 
 
+# --- B2 follow-ups (#125): ApoA1 (92,224 atoms, OpenMM's own benchmark input), the M size --------------------------
+[[run]]
+id = "b2f-l4-m"
+in = ["b2f-card-m"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 92224, steps = 250000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 349.3
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.00
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 255.039
+results = "results/b2f-l4/omm-b2f-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2f-l4/omm-b2f-l4/util-b2f-l4-M.csv" }
+
+[[run]]
+id = "b2f-l4-mshort"
+in = ["b2f-accelerator-m"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 92224, steps = 70000 }
+variant = "the CPU leg's comparator: 70,000 steps, fixed before either ran"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 101.8
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.01
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 252.405
+results = "results/b2f-l4/omm-b2f-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b2f-l4/omm-b2f-l4/util-b2f-l4-Mshort.csv" }
+
+[[run]]
+id = "b2f-rtx4500-m"
+in = ["b2f-card-m"]
+instance = "g7.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 92224, steps = 250000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 170.8
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 0.98
+usd_hr = 2.52
+price_source = "spawn"
+throughput = 544.551
+results = "results/b2f-rtx4500/omm-b2f-rtx4500/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_mib = 32623, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 4500 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2f-rtx4500/omm-b2f-rtx4500/util-b2f-rtx4500-M.csv" }
+
+[[run]]
+id = "b2f-c8a-m"
+in = ["b2f-accelerator-m"]
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 92224, steps = 70000 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 2177.1
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 13.30
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 11.133
+results = "results/b2f-c8a/omm-b2f-c8a/smoke-check.txt"
+note = "ran with the specs' earlier last line (! grep -qh '^status: FAIL' over a glob); its own smoke check reads status: PASS"
+
+[[run]]
+id = "b2f-nocap-01-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc01"
+variant = "B2 follow-up task gpu-b2f-l4; AZ unpinned"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:09:20Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d9cb67"
+
+[[run]]
+id = "b2f-nocap-02-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc02"
+variant = "B2 follow-up task gpu-b2f-l4; placement.availability_zone = us-west-2a"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:10:24Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 5de761"
+
+[[run]]
+id = "b2f-nocap-03-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc03"
+variant = "B2 follow-up task gpu-b2f-l4; placement.availability_zone = us-west-2b"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:10:36Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 283a20"
+
+[[run]]
+id = "b2f-nocap-04-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc04"
+variant = "B2 follow-up task gpu-b2f-l4; placement.availability_zone = us-west-2c"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:10:45Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: acd9a6"
+
+[[run]]
+id = "b2f-nocap-05-l4-g6.2xlarge"
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc05"
+variant = "B2 follow-up task gpu-b2f-l4; placement.availability_zone = us-west-2d"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:10:53Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 828b05"
+
+[[run]]
+id = "b2f-nocap-06-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc06"
+variant = "B2 follow-up task gpu-b2f-l40s; AZ unpinned"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:53:20Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: f72a26"
+
+[[run]]
+id = "b2f-nocap-07-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc07"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2a"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:53:31Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 2aca51"
+
+[[run]]
+id = "b2f-nocap-08-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc08"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2b"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:53:43Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 22100a"
+
+[[run]]
+id = "b2f-nocap-09-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc09"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2c"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:53:53Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d5ae98"
+
+[[run]]
+id = "b2f-nocap-10-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc10"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2d"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T08:54:04Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: d37291"
+
+[[run]]
+id = "b2f-nocap-11-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc11"
+variant = "B2 follow-up task gpu-b2f-l40s; AZ unpinned"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T09:59:29Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 3da0d8"
+
+[[run]]
+id = "b2f-nocap-12-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc12"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2a"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T09:59:40Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 6aad44"
+
+[[run]]
+id = "b2f-nocap-13-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc13"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2b"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T09:59:47Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 40c010"
+
+[[run]]
+id = "b2f-nocap-14-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc14"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2c"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T09:59:55Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 34e9b6"
+
+[[run]]
+id = "b2f-nocap-15-l40s-g6e.2xlarge"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-20"
+date_source = "run"
+spawn_version = "0.179.0"
+run_outcome = "no-capacity"
+attempt = "fnc15"
+variant = "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2d"
+results = "results/b2f-no-capacity.txt"
+note = "refused at 2026-12-20T10:00:05Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: cd1dab"
+
 [[check]]
 id = "b2-testinstallation"
 claim = "OpenMM's own cross-platform check"
@@ -438,7 +817,7 @@ id = "b2-factorix-loads"
 claim = "OpenMM refuses the suite's topology"
 kind = "sentinel"
 bound = "a Context builds from FactorIX.prmtop"
-observed = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 torsions with periodicity -3 or -1"
+observed = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 of 16,824 dihedral entries on 5 types whose periodicity is -4 or -2 in the file, which OpenMM's int(0.5 + n) reads as -3 and -1"
 outcome = "fail"
 across_chips = "n/a"
 
@@ -447,8 +826,80 @@ id = "b2-factorix-abs-repair"
 claim = "But the cross-code check fails"
 kind = "cross-code"
 bound = "OpenMM's torsion energy with |n| == pmemd.MPI's DIHED, < 1e-6 rel"
-observed = "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01"
+observed = "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01 (|n| of OpenMM's rounded periodicity, 3 and 1; |n| of the file's, 4 and 2, gives 1338.6415)"
 outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-apoa1-input"
+claim = "the input"
+kind = "pin"
+bound = "apoa1.pdb by its pin (900cdb7a...); 92,224 ATOM/HETATM records"
+observed = "pass on every box (L4, RTX PRO 4500, c8a)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-platform"
+claim = "completes"
+kind = "offload"
+bound = "rc 0, finite energies; context platform CUDA (CPU with Threads 16 on c8a)"
+observed = "CUDA, DeviceName NVIDIA L4 / NVIDIA RTX PRO 4500 Blackwell Server Edition, Precision mixed; CPU Threads 16"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-sp-cuda-vs-cpu"
+claim = "single point, same binary"
+kind = "band"
+bound = "< 1e-5 rel, CUDA mixed vs the CPU platform at the PDB geometry, one box"
+observed = "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-sp-control"
+claim = "its control"
+kind = "band"
+bound = "> 1e-5 (ewaldErrorTolerance 5e-4 -> 5e-3 on CUDA)"
+observed = "3.955e-04 on both cards"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-window"
+claim = "window"
+kind = "sentinel"
+bound = ">= 60 samples, 0 NVML errors, >= 60 s per GPU configuration"
+observed = "the shortest is 102 samples over 101.8 s (L4 comparator)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-temperature"
+claim = "temperature"
+kind = "band"
+bound = "280-330 K at the last step (a path band)"
+observed = "300.01 K (L4), 301.63 K (RTX PRO 4500), 301.12 K (c8a)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-same-work-m"
+claim = "It runs 250,000 steps (1.0 ns) on every card."
+kind = "sentinel"
+bound = "250,000 steps and 92,224 atoms on every card row; 70,000 on the L4 comparator and the CPU leg"
+observed = "250000 on the L4 and the RTX PRO 4500; 70000 on both comparator rows"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-factorix-amber-reading"
+claim = "Recomputed from the prmtop and inpcrd alone, that rule gives pmemd's `DIHED` in every printed digit."
+kind = "cross-code"
+bound = "the torsion energy under pmemd's duplicate_dihedrals rule == pmemd.MPI's DIHED, every printed digit"
+observed = "11202.7843 == 11202.7843 kcal/mol; the other readings 1338.6415 (|n|), 3393.0193 (OpenMM's rounding, then |n|), 955.2024 (dropped)"
+outcome = "pass"
 across_chips = "n/a"
 
 [[check]]
@@ -479,6 +930,11 @@ outcome = "pass"
 across_chips = "n/a"
 
 [[upstream]]
+ref = "openmm/openmm#3391"
+role = "cited"
+note = "amber20-factorix benchmark fails with 'PeriodicTorsionForce: periodicity must be positive': the maintainers chose to fail on a negative prmtop periodicity rather than guess Amber's reading; B2's follow-up characterised that reading (pmemd 26 duplicate_dihedrals) and reproduced pmemd's DIHED from it"
+
+[[upstream]]
 ref = "spawn#1758"
 role = "cited"
 note = "task run GPU containers lose the GPU; every B2 task is the host-command fallback that runs docker run --privileged --gpus all itself"
@@ -488,5 +944,5 @@ id = "openmm-amber-negative-torsion-periodicity"
 scope = "tool"
 symptom = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive (AmberPrmtopFile on the Amber20 suite's FactorIX.prmtop, at Context creation, every platform)"
 blames = "the force, as if the periodicity were a user input"
-cause = "FactorIX.prmtop carries 1,555 torsions with periodicity -3 or -1; pmemd reads the file, OpenMM refuses it, and giving each its absolute value is not Amber's reading (OpenMM's torsion energy 3393.0193 vs pmemd's DIHED 11202.7843 kcal/mol)"
-fix = "none found: FactorIX is not an OpenMM size; a topology OpenMM and Amber read alike is the un-deferral condition"
+cause = "FactorIX.prmtop (an old-style topology, converted) gives 5 of its 54 dihedral types periodicity -4 or -2, used by 1,555 entries. pmemd 26 reads a negative periodicity as the old multi-term convention (prmtop_dat.F90 duplicate_dihedrals: the entry also takes the next parameter index's term, until a positive one, all at |n|), which reproduces its DIHED 11202.7843 kcal/mol exactly. OpenMM 8.6.1's AmberPrmtopFile rounds the periodicity with int(0.5 + n), which truncates -4 to -3 and -2 to -1, and the Force refuses it. |n| alone is not Amber's reading (1338.6415)"
+fix = "none in OpenMM 8.6.1 (openmm#3391 chose to fail rather than guess); expanding the chain in getDihedrals reproduces pmemd's DIHED in every printed digit (factorix_torsions.py). OpenMM's M size is ApoA1 instead"

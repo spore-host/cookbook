@@ -1,0 +1,13 @@
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+apoa1_pinned                       PASS  apoa1.pdb 900cdb7a... (openmm/openmm 8.6.1 examples/benchmarks, git blob 3c286590...)
+atoms-ApoA1-pdb                    PASS  apoa1.pdb ATOM/HETATM records 92224 want 92224
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+b2f-c8a-M-completed                PASS  rc 0  70000 steps  ns/day 11.133 (stepping 2173.0s; process 2177.1s)  avg_cores 13.30  energies finite True
+b2f-c8a-M-platform                 PASS  context platform CPU want CPU Threads 16
+b2f-c8a-M-atoms                    PASS  92224 want 92224
+b2f-c8a-M-temperature-band         PASS  T at the last step 301.12 K want 280..330 (a path band)
+b2f-c8a-M-energy-change            ----  2.516e-01 rel over 70000 steps (reported, not a conservation quantity: LangevinMiddleIntegrator, OpenMM's benchmark protocol)
+b2f-c8a-M-zero-periodicity         ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+sp-ApoA1-cpu-vs-reference          ----  CPU -1361416.880452158 Reference -1361416.6974980922 kJ/mol: 1.344e-07
+sp-ApoA1-torsion-repair            ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}
