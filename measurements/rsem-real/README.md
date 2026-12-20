@@ -19,12 +19,17 @@ real per-sample job at its real size. These are the same reads and the same tran
 ([`results/align/pins.txt`](results/align/pins.txt), [`results/prepare/pins.txt`](results/prepare/pins.txt)).
 The RSEM reference and the 14.3 GB gzipped SAM are built once on Graviton4 (tasks 00 and 01) and
 pinned by sha256 in [`inputs.sha256`](inputs.sha256), which every quant task checks before it runs.
+salmon's Graviton4 `quant-c8g-16t.sf` is pinned there too, and it needs no re-pin: `recipes/salmon` now
+writes to `r2/`, and its 2026-12-19 re-run wrote that table byte-identical to the pin (`7ea70b61…`) on all
+three chips. In a fresh bucket [`stage-inputs.sh`](stage-inputs.sh) copies it to the `r1` path task 00
+reads, and stages nothing if it does not match; quant-depth's
+[`stage-inputs.sh`](../quant-depth/stage-inputs.sh) also puts both salmon `r1` objects in place.
 
 ## Run it
 
 ```sh
 export AWS_PROFILE=aws B=<your bucket>
-bash measurements/rsem-real/stage-inputs.sh "$B"                # scripts + salmon-real's quant.sf; the data is already staged
+bash measurements/rsem-real/stage-inputs.sh "$B"                # scripts + salmon's quant.sf, against its pin; the data is already staged
 for s in 00-prepare 01-bowtie2-align; do                         # once, Graviton4
   spawn task run --wait --spec "$(python3 scripts/spec_arch.py rsem arm64 "$B" r1 measurements/rsem-real/$s.task.json)"
 done

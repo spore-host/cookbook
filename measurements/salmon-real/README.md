@@ -12,6 +12,7 @@ Ensembl 116 transcripts. Not a slice, not a subset annotation.
 
 ```sh
 export AWS_PROFILE=aws
+bash stage-inputs.sh "$COOKBOOK_BUCKET"   # each chip's index tar, against its pin (copied from the recipe's r2 if missing)
 for f in c6g c7g c8g c9g; do
   sed "s|\${COOKBOOK_BUCKET}|$COOKBOOK_BUCKET|g" 02-quant-$f.task.json > /tmp/q.json
   spawn task run --spec /tmp/q.json --wait
@@ -23,6 +24,12 @@ done
 
 The index is built once by `recipes/salmon/01-index.task.json` (50 s, 1.68 GB tar) and shared
 by every run in the sweep — which is also how a real cohort should use it.
+[`index.sha256`](index.sha256) pins this account's build on each chip: a rebuilt index differs in bytes
+(the recipe's 2026-12-19 rebuilds, now written to `r2/`, are the same size and different), and those
+rebuilds left `quant.sf` byte-identical (`7ea70b61…`) on all three chips, so the science is
+unchanged. In a fresh bucket [`stage-inputs.sh`](stage-inputs.sh) copies your build to the `r1` path the
+specs read and names the line to re-pin. quant-depth's [`stage-inputs.sh`](../quant-depth/stage-inputs.sh)
+also puts both Graviton4 `r1` objects, this tar and `quant-c8g-16t.sf`, in place.
 
 ## Results
 
