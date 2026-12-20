@@ -57,14 +57,39 @@ case-sensitive match for `New client` that driver 620's `NEW CLIENT` never meets
 ### FactorIX: OpenMM refuses the suite's topology — **failed**, so OpenMM has no M size
 
 `openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive`, at Context creation, on
-every platform (`results/b2-l4/omm-l4/l4-M.log`). FactorIX.prmtop carries **1,555 torsions with
-negative periodicity** (−3 and −1, \|k\| up to 14.644 kJ/mol). A repair that sets k = 0 terms to
-periodicity 1 did not apply to any of them (`results/b2-l4m/`). Giving each its absolute value lets the
-system load and run, at 307.120 ns/day on the L4 (`results/b2-l4m2/`). **But the cross-code check
-fails**: OpenMM's torsion energy is then 3393.0193 kcal/mol where `pmemd.MPI`, on the same bytes, has
-11202.7843 (6.97e-01). Bond and angle agree (5.65e-09 and 7.18e-09). So the absolute value is not how
-Amber reads these terms, and the repaired run is a different force field. Its rows are kept as
-diagnostics and are not a card-ladder size, and the card tasks ran JAC only.
+every platform (`results/b2-l4/omm-l4/l4-M.log`). FactorIX.prmtop, titled "Converted old-style
+topology", gives 5 of its 54 dihedral types a negative periodicity (−4, −4, −4, −2, −2), and **1,555
+of its 16,824 dihedral entries** use them. OpenMM's reader rounds each periodicity with `int(0.5 + n)`
+(`amber_file_parser.py`, `getDihedrals`), which truncates toward zero, so it reports them as −3 and −1
+(\|k\| up to 14.644 kJ/mol). A repair that sets k = 0 terms to periodicity 1 did not apply to any of
+them (`results/b2-l4m/`). Giving each its absolute value lets the system load and run, at 307.120
+ns/day on the L4 (`results/b2-l4m2/`). **But the cross-code check fails**: OpenMM's torsion energy is
+then 3393.0193 kcal/mol where `pmemd.MPI`, on the same bytes, has 11202.7843 (6.97e-01). Bond and angle
+agree (5.65e-09 and 7.18e-09). The repaired run is a different force field, so its rows are kept as
+diagnostics and are not a card-ladder size. The card tasks ran JAC only.
+
+**How Amber reads a negative periodicity** ($0: [`factorix_torsions.py`](factorix_torsions.py),
+[`b2f-factorix-torsions.txt`](results/b2f-factorix-torsions.txt)). pmemd 26's prmtop reader
+(`prmtop_dat.F90`, subroutine `duplicate_dihedrals`, run before the parameters are set up) treats it as
+the old multi-term convention. The entry also takes the term at the **next parameter index**, then the
+next, until a type with a positive periodicity, and every term is then used at \|n\|. Here each chain
+ends at type 36, which has n = 1 and k = 0. pmemd computes the 1-4 pair only for a type whose
+periodicity is positive, so each chain gets one 1-4, as in OpenMM. Recomputed from the prmtop and
+inpcrd alone, that rule gives pmemd's `DIHED` in every printed digit. The script's other readings
+miss it:
+
+| reading of a negative periodicity | torsion energy, kcal/mol |
+|---|---|
+| pmemd.MPI and pmemd.cuda_DPFP on the same bytes ([gpu-amber](../gpu-amber/README.md); SPFP 11202.7847) | 11202.7843 |
+| the next types chained until a positive one, the rule above | **11202.7843** |
+| each entry's own term at \|n\| (4 and 2) | 1338.6415 |
+| OpenMM's rounding, then \|n\| (3 and 1), B2's repair | 3393.0193 (the same as OpenMM's Reference platform) |
+| negative entries dropped | 955.2024 |
+
+B2's repair was wrong twice over: it took \|n\| of a misrounded value, and \|n\| alone loses the
+chained terms. OpenMM refuses such prmtops on purpose. The maintainers closed openmm#3391 rather than
+guess at a reading they could not pin down. This is that reading, and `getDihedrals` could expand the
+chain the same way. Until it does, OpenMM's FactorIX size is ApoA1, below.
 
 ### The card ladder: L4, L40S, RTX PRO 4500 — `results/b2-l40s/`, `results/b2-rtx4500/`
 

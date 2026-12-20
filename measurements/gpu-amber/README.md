@@ -214,6 +214,12 @@ accurate, not that the bound sees nothing: interpolation order 4 → 5 moved the
 9.239e-06. A cutoff of 8 Å instead of 9, added after those, moves it 3.179e-03 and 2.908e-03, so the
 bound does detect a change of method.
 
+**The 8 Å cutoff is the registered control for every Amber single point from here on** (Scott, #125
+decision 2, 2026-12-20). [`b2_amber.sh`](b2_amber.sh) asserts it: the CPU's EPtot at cut 8 Å must
+move more than 1e-5 from cut 9 Å on the pinned grid. It reports the 0.75× grid without asserting it.
+The two B2 controls that fell short stay recorded fails. They were registered, so they were not
+dropped after the fact.
+
 **Cross-code.** `pmemd.MPI` at order 5 reproduces the committed `sander` single point of
 openmm-mdanalysis-real on JAC in **every printed digit of all seven terms** (BOND 458.7319 … EEL
 −91601.9738, 1-4 EEL 6697.6910). Against OpenMM's Reference platform on the same bytes, the bonded

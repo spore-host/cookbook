@@ -1,6 +1,9 @@
 """B2 (#125): OpenMM 8.6.1 (the comp-chem x86 twin) on the Amber20 suite's JAC and FactorIX, the same bytes
 Amber runs, by openmm-mdanalysis-real's production protocol (4 fs on the suite's HMR topologies, SHAKE on
-bonds to H at 1e-6, 9 A cutoff, PME at OpenMM's defaults, NVE from the suite's restarts).
+bonds to H at 1e-6, 9 A cutoff, PME at OpenMM's defaults, NVE from the suite's restarts). The M size is
+ApoA1 (92,224 atoms, openmm/openmm 8.6.1 examples/benchmarks/apoa1.pdb, staged by sha256), by that
+benchmark's own apoa1pme protocol: amber14 ff14SB + lipid17 + TIP3P, PME at 0.9 nm, HBonds, hydrogen mass
+1.5 amu, 4 fs, LangevinMiddleIntegrator at 300 K and 1/ps, constraint tolerance 1e-5, velocities at 300 K.
 
     python3 -u b2_omm.py run SYS STEPS PLATFORM OUT.json [BARRIER_DIR N]   timed NVE window
     python3 -u b2_omm.py sp SYS OUT.json                                    single points, every platform
@@ -45,17 +48,46 @@ def platform(name):
     return p, {}
 
 
+APOA1 = os.environ.get("O_APOA1", "/tmp/apoa1.pdb")
+_APOA1 = {}
+
+
+def build_apoa1(tol=None):
+    """ApoA1 by OpenMM's benchmark.py (apoa1pme). The ForceField template match is the slow part, so the
+    System is built once per process and copied; a tolerance is the NonbondedForce's own setting."""
+    import copy
+    if "system" not in _APOA1:
+        pdb = app.PDBFile(APOA1)
+        ff = app.ForceField("amber14/protein.ff14SB.xml", "amber14/lipid17.xml", "amber14/tip3p.xml")
+        _APOA1["pdb"] = pdb
+        _APOA1["system"] = ff.createSystem(pdb.topology, nonbondedMethod=app.PME, nonbondedCutoff=0.9 * unit.nanometer,
+                                           constraints=app.HBonds, hydrogenMass=1.5 * unit.amu)
+    system = copy.deepcopy(_APOA1["system"])
+    if tol is not None:
+        for f in system.getForces():
+            if isinstance(f, mm.NonbondedForce):
+                f.setEwaldErrorTolerance(tol)
+    return None, _APOA1["pdb"], system
+
+
 def build(S, tol=None):
+    if S == "ApoA1":
+        ZERO_PER.clear()
+        r = build_apoa1(tol)
+        json.dump(zero_per(), open(os.path.join(os.environ.get("O_OUTDIR", "/tmp"), "torsion-repair-%s.json" % S), "w"))
+        return r
     prm = app.AmberPrmtopFile("%s/Topologies/%s.prmtop" % (SUITE, S))
     crd = app.AmberInpcrdFile("%s/Coordinates/%s.inpcrd" % (SUITE, S))
     kw = {} if tol is None else {"ewaldErrorTolerance": tol}
     system = prm.createSystem(nonbondedMethod=app.PME, nonbondedCutoff=0.9 * unit.nanometer, constraints=app.HBonds, **kw)
     system.setDefaultPeriodicBoxVectors(*crd.boxVectors)
     # FactorIX.prmtop makes OpenMM refuse the System at Context creation ("PeriodicTorsionForce:
-    # periodicity must be positive", B2 L4, twice). Amber reads a torsion's periodicity as its absolute
-    # value, so a negative one is given its absolute value here, and a zero one with k == 0 (which
-    # contributes nothing) is given 1; any other offender is left, so the run still fails. Every change
-    # is counted, and b2_omm.sh asserts the repaired torsion energy against pmemd's DIHED on the same bytes.
+    # periodicity must be positive", B2 L4, twice). This repair is a DIAGNOSTIC, not Amber's reading: pmemd
+    # reads a negative periodicity as "this torsion continues with the next parameter type, until a positive
+    # one" (pmemd 26 prmtop_dat.F90, duplicate_dihedrals), and OpenMM's reader has already rounded the value
+    # with int(0.5 + p), which takes -4 to -3 and -2 to -1. A negative one is given its absolute value here
+    # and a zero one with k == 0 (which contributes nothing) is given 1, so the System loads; every change is
+    # counted, and b2_omm.sh compares the torsion energy with pmemd's DIHED on the same bytes.
     ZERO_PER.clear()
     for f in system.getForces():
         if isinstance(f, mm.PeriodicTorsionForce):
@@ -86,14 +118,23 @@ def epot(ctx):
 def run(S, steps, plat_name, out, barrier=None, n=1):
     t0 = time.perf_counter()
     prm, crd, system = build(S)
-    integ = mm.VerletIntegrator(DT_FS * unit.femtosecond)
-    integ.setConstraintTolerance(1e-6)
     plat, pr = platform(plat_name)
-    ctx = mm.Context(system, integ, plat, pr)
-    ctx.setPositions(crd.positions)
-    ctx.setVelocities(crd.velocities)
-    ctx.applyConstraints(1e-6)
-    ctx.applyVelocityConstraints(1e-6)
+    if S == "ApoA1":                                 # benchmark.py's apoa1pme: Langevin NVT, its seedless calls seeded
+        seed = int(os.environ.get("O_SEED", "2026"))
+        integ = mm.LangevinMiddleIntegrator(300 * unit.kelvin, 1 / unit.picosecond, DT_FS * unit.femtosecond)
+        integ.setRandomNumberSeed(seed)
+        integ.setConstraintTolerance(1e-5)
+        ctx = mm.Context(system, integ, plat, pr)
+        ctx.setPositions(crd.positions)
+        ctx.setVelocitiesToTemperature(300 * unit.kelvin, seed)
+    else:
+        integ = mm.VerletIntegrator(DT_FS * unit.femtosecond)
+        integ.setConstraintTolerance(1e-6)
+        ctx = mm.Context(system, integ, plat, pr)
+        ctx.setPositions(crd.positions)
+        ctx.setVelocities(crd.velocities)
+        ctx.applyConstraints(1e-6)
+        ctx.applyVelocityConstraints(1e-6)
     integ.step(10)                                   # kernels compiled and the first steps run before the clock
     s = ctx.getState(getEnergy=True)
     e0 = (s.getKineticEnergy() + s.getPotentialEnergy()).value_in_unit(KJ)
@@ -115,6 +156,7 @@ def run(S, steps, plat_name, out, barrier=None, n=1):
          "setup_s": setup, "wall_s": dt, "ns_per_day": steps * DT_FS * 1e-6 / dt * 86400,
          "etot_start_kj": e0, "etot_end_kj": e1, "drift_rel": abs(e1 - e0) / abs(e0), "temperature_end_k": temp,
          "finite": all(x == x and abs(x) < 1e30 for x in (e0, e1, temp)), "openmm_version": str(mm.version.version),
+         "integrator": integ.__class__.__name__,
          "zero_periodicity_torsions": zero_per()}
     json.dump(r, open(out, "w"), indent=1)
     rec("%s %s %d steps: %.2f ns/day over %.1f s; T_end %.1f K; drift %.2e; %s" %
@@ -139,7 +181,7 @@ def sp(S, out):
             ctx = mm.Context(system, mm.VerletIntegrator(DT_FS * unit.femtosecond), plat, pr)
             ctx.setPositions(crd.positions)
             r[tag] = {"epot_kj": epot(ctx), "s": time.perf_counter() - t0, "zero_periodicity_torsions": zero_per()}
-            if tag == "reference":   # the bonded terms by force class, for the cross-code check against pmemd
+            if tag == "reference" and S != "ApoA1":   # the bonded terms by force class, for the cross-code check against pmemd
                 for fi, f in enumerate(system.getForces()):
                     f.setForceGroup(fi % 32)
                 ctx.reinitialize(preserveState=True)

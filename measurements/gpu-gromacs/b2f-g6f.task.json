@@ -1,0 +1,98 @@
+{
+  "task_id": "gpu-b2f-g6f",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B2 follow-up (#125): the quarter-L4 retry (spawn#1579: placement.ami + resources.gpus), B2's three codes plus ApoA1\n# A host command (no spec.container), so each pinned image runs under docker run --privileged --gpus all\n# (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n48ed820db7a0afdbd7d6e32ffa94a9e3cfe113d50464f837d7fe805c05c5f48a  /tmp/b2_gmx.sh\\na5e869fb4fc8de2e003451369cf00a2a299e1066b9eeb49b79ef0d1c30662252  /tmp/b2_omm.sh\\n1af20f18d5f91bbdad4981d8a15a7cfa8cd82c01934f8c1c8ddce740e57f4f66  /tmp/b2_omm.py\\n4cd939fdf333b71ecbd9491be72f14f31a48ee8c3c0a10e8974acc4aeed1edb7  /tmp/b2_amber.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\nnvidia-smi -L 2>&1 | grep -q '^GPU 0' || { hlog \"no GPU on the host: $(nvidia-smi -L 2>&1 | head -2 | tr '\\n' ' ')\"; echo 'status: FAIL reason: no GPU visible on the host after host_setup (nvidia-smi -L)' > /tmp/out/smoke-check.txt; host_end; exit 1; }\nmkdir -p /tmp/amber-tree && echo '521cc71afe555a0b0771a0f4d76eb88c787fa131644016e8eda1deafa0efc5c4  /tmp/pmemd26-b2.tar.gz' | sha256sum -c --quiet && tar xzf /tmp/pmemd26-b2.tar.gz -C /tmp/amber-tree; hlog \"amber tree pin+extract rc=$?\"\npull \"$CUDA_RT_IMG\"\nrun_in amber-g6f \"$CUDA_RT_IMG\" 1 0:0 '. /tmp/b2_amber.sh' -v /tmp/amber-tree:/amber -e A_TAG=\"g6f\" -e A_MODE=\"gpu\" -e A_RUNS=\"S:550000 M:200000\" -e A_SP=\"1\" -e A_NP=\"auto\"\npull \"$MM_IMG\"\nrun_in omm-g6f \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_omm.sh' -v /tmp/xenv-cc-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-cc.lock:/tmp/xenv.lock:ro -e O_TAG=\"g6f\" -e O_MODE=\"gpu\" -e O_RUNS=\"S:550000 M:250000\" -e O_ARGON=\"1\" -e O_TESTINSTALL=\"1\" -e O_SP=\"1\" -e O_SP_SYSTEMS=\"JAC ApoA1\" -e O_THREADS=\"8\"\npull \"$MM_IMG\"\nrun_in gmx-g6f \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_gmx.sh' -v /tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-md.lock:/tmp/xenv.lock:ro -e G_TAG=\"g6f\" -e G_MODE=\"gpu\" -e G_NT=\"8\" -e G_RUNS=\"S:1250000 M:400000\" -e G_STEP0=\"1\" -e G_UPDATE_M=\"cpu\"\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt; ! grep -qh '^status: FAIL' /tmp/out/*/smoke-check.txt\n"
+  ],
+  "resources": {
+    "instance_type": "g6f.2xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 120,
+    "gpus": 1
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_gmx.sh",
+      "destination": "/tmp/b2_gmx.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_omm.sh",
+      "destination": "/tmp/b2_omm.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_omm.py",
+      "destination": "/tmp/b2_omm.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b2f/b2_amber.sh",
+      "destination": "/tmp/b2_amber.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/pkgs/",
+      "destination": "/tmp/xenv-md-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock",
+      "destination": "/tmp/xenv-md.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-gromacs/spc21087.tpr",
+      "destination": "/tmp/spc21087.tpr"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gromacs/benchMEM.tpr",
+      "destination": "/tmp/benchMEM.tpr"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/",
+      "destination": "/tmp/xenv-cc-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/comp-chem-1243f25ebfec.linux-64.lock",
+      "destination": "/tmp/xenv-cc.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-openmm/apoa1.pdb",
+      "destination": "/tmp/apoa1.pdb"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/pmemd26-b2.tar.gz",
+      "destination": "/tmp/pmemd26-b2.tar.gz"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/amber-debs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+      "destination": "/tmp/Amber20_Benchmark_Suite.tar.gz"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-b2/g6f/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "4h",
+    "on_complete": "terminate",
+    "cost_limit": 1.3
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

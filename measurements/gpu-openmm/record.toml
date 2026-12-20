@@ -93,6 +93,12 @@ tier = "versioned-release"
 pins = "measurements/openmm-mdanalysis-real/inputs.sha256"
 note = "the same bytes Amber runs in gpu-amber; staged on AWS in October by openmm-mdanalysis-real"
 
+[[dataset]]
+id = "openmm/openmm 8.6.1 examples/benchmarks/apoa1.pdb (git blob 3c28659077eab9e6ca35fd8e663c8f2b5e7e438b): inputs/gpu-openmm/apoa1.pdb"
+tier = "versioned-release"
+pins = "inputs.sha256"
+note = "ApoA1, 92,224 atoms, OpenMM's own benchmark input at the tag matching the pinned OpenMM; streamed from GitHub into the bucket with no local copy and re-hashed from the bucket, 2026-12-20"
+
 [[run]]
 id = "b2-l4-s"
 in = ["b2-card-s"]
@@ -438,7 +444,7 @@ id = "b2-factorix-loads"
 claim = "OpenMM refuses the suite's topology"
 kind = "sentinel"
 bound = "a Context builds from FactorIX.prmtop"
-observed = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 torsions with periodicity -3 or -1"
+observed = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive; 1,555 of 16,824 dihedral entries on 5 types whose periodicity is -4 or -2 in the file, which OpenMM's int(0.5 + n) reads as -3 and -1"
 outcome = "fail"
 across_chips = "n/a"
 
@@ -447,8 +453,17 @@ id = "b2-factorix-abs-repair"
 claim = "But the cross-code check fails"
 kind = "cross-code"
 bound = "OpenMM's torsion energy with |n| == pmemd.MPI's DIHED, < 1e-6 rel"
-observed = "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01"
+observed = "3393.0193 vs 11202.7843 kcal/mol: 6.97e-01 (|n| of OpenMM's rounded periodicity, 3 and 1; |n| of the file's, 4 and 2, gives 1338.6415)"
 outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b2f-factorix-amber-reading"
+claim = "Recomputed from the prmtop and inpcrd alone, that rule gives pmemd's `DIHED` in every printed digit."
+kind = "cross-code"
+bound = "the torsion energy under pmemd's duplicate_dihedrals rule == pmemd.MPI's DIHED, every printed digit"
+observed = "11202.7843 == 11202.7843 kcal/mol; the other readings 1338.6415 (|n|), 3393.0193 (OpenMM's rounding, then |n|), 955.2024 (dropped)"
+outcome = "pass"
 across_chips = "n/a"
 
 [[check]]
@@ -479,6 +494,11 @@ outcome = "pass"
 across_chips = "n/a"
 
 [[upstream]]
+ref = "openmm/openmm#3391"
+role = "cited"
+note = "amber20-factorix benchmark fails with 'PeriodicTorsionForce: periodicity must be positive': the maintainers chose to fail on a negative prmtop periodicity rather than guess Amber's reading; B2's follow-up characterised that reading (pmemd 26 duplicate_dihedrals) and reproduced pmemd's DIHED from it"
+
+[[upstream]]
 ref = "spawn#1758"
 role = "cited"
 note = "task run GPU containers lose the GPU; every B2 task is the host-command fallback that runs docker run --privileged --gpus all itself"
@@ -488,5 +508,5 @@ id = "openmm-amber-negative-torsion-periodicity"
 scope = "tool"
 symptom = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be positive (AmberPrmtopFile on the Amber20 suite's FactorIX.prmtop, at Context creation, every platform)"
 blames = "the force, as if the periodicity were a user input"
-cause = "FactorIX.prmtop carries 1,555 torsions with periodicity -3 or -1; pmemd reads the file, OpenMM refuses it, and giving each its absolute value is not Amber's reading (OpenMM's torsion energy 3393.0193 vs pmemd's DIHED 11202.7843 kcal/mol)"
-fix = "none found: FactorIX is not an OpenMM size; a topology OpenMM and Amber read alike is the un-deferral condition"
+cause = "FactorIX.prmtop (an old-style topology, converted) gives 5 of its 54 dihedral types periodicity -4 or -2, used by 1,555 entries. pmemd 26 reads a negative periodicity as the old multi-term convention (prmtop_dat.F90 duplicate_dihedrals: the entry also takes the next parameter index's term, until a positive one, all at |n|), which reproduces its DIHED 11202.7843 kcal/mol exactly. OpenMM 8.6.1's AmberPrmtopFile rounds the periodicity with int(0.5 + n), which truncates -4 to -3 and -2 to -1, and the Force refuses it. |n| alone is not Amber's reading (1338.6415)"
+fix = "none in OpenMM 8.6.1 (openmm#3391 chose to fail rather than guess); expanding the chain in getDihedrals reproduces pmemd's DIHED in every printed digit (factorix_torsions.py). OpenMM's M size is ApoA1 instead"

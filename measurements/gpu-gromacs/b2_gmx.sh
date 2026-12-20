@@ -4,7 +4,9 @@
 # the gromacs recipe's pin, 81,743 atoms), each at a step count fixed for the whole card series; then,
 # where asked, an MPS ladder (N packed jobs, equal steps each, 8/N OpenMP threads each).
 # Settings, from the task: G_TAG (card), G_MODE (gpu|cpu), G_NT (threads, 8), G_RUNS ("S:steps M:steps"),
-# G_MPS_S / G_MPS_M ("N N ..." rungs), G_MPS_STEPS_S / G_MPS_STEPS_M, G_STEP0 (1: step 0 of M, GPU vs CPU).
+# G_MPS_S / G_MPS_M ("N N ..." rungs), G_MPS_STEPS_S / G_MPS_STEPS_M, G_STEP0 (1: step 0 of M, GPU vs CPU),
+# G_MPS_SEC (the seconds "auto" sizes for, 70) and G_MPS_SPLIT (1: each rung's N jobs share one solo-sized
+# count, N jobs x steps/N, so a rung is constant total work; 0, the B2 L4 ladders: every job runs the count).
 # Each configuration's window must hold >= 60 samples and >= 60 s (the rule B1 missed); a miss is a FAIL.
 D=/tmp/out/gmx-$G_TAG; mkdir -p "$D"; cd "$D" || exit 1
 . /tmp/b2_in_lib.sh
@@ -111,12 +113,15 @@ mps() {
 }
 
 for r in $G_RUNS; do solo "${r%%:*}" "${r##*:}" "${G_TAG}-${r%%:*}"; [ "${r%%:*}" = S ] && S_NS=$LAST_NS; [ "${r%%:*}" = M ] && M_NS=$LAST_NS; done
-# "auto": per-job MPS steps sized from this card's own solo rate, to ~70 s per job at 2 fs (both tprs)
-auto() { awk -v r="${1:-0}" 'BEGIN{s = r / 86400 * 70 / 2e-6; s = int((s + 9999) / 10000) * 10000; if (s < 10000) s = 10000; print s}'; }
-[ "$G_MPS_STEPS_S" = auto ] && G_MPS_STEPS_S=$(auto "$S_NS") && rep mps_S_per_job_steps "$G_MPS_STEPS_S (from the S solo rate $S_NS ns/day, ~70 s per job)"
-[ "$G_MPS_STEPS_M" = auto ] && G_MPS_STEPS_M=$(auto "$M_NS") && rep mps_M_per_job_steps "$G_MPS_STEPS_M (from the M solo rate $M_NS ns/day, ~70 s per job)"
-for n in $G_MPS_S; do mps S "$G_MPS_STEPS_S" "$n" "${G_TAG}-mpsS-n$n"; done
-for n in $G_MPS_M; do mps M "$G_MPS_STEPS_M" "$n" "${G_TAG}-mpsM-n$n"; done
+# "auto": per-job MPS steps sized from this card's own solo rate, to ~G_MPS_SEC (70) s per job at 2 fs (both tprs)
+SEC=${G_MPS_SEC:-70}
+auto() { awk -v r="${1:-0}" -v t="$SEC" 'BEGIN{s = r / 86400 * t / 2e-6; s = int((s + 9999) / 10000) * 10000; if (s < 10000) s = 10000; print s}'; }
+# G_MPS_SPLIT=1: a rung of N jobs runs steps/N each (rounded up to 10,000), so every rung is the same total work
+per() { if [ "${G_MPS_SPLIT:-0}" = 1 ]; then awk -v s="$1" -v n="$2" 'BEGIN{x = int((s / n + 9999) / 10000) * 10000; if (x < 10000) x = 10000; print x}'; else echo "$1"; fi; }
+[ "$G_MPS_STEPS_S" = auto ] && G_MPS_STEPS_S=$(auto "$S_NS") && rep mps_S_per_job_steps "$G_MPS_STEPS_S (from the S solo rate $S_NS ns/day, ~$SEC s per job; split over N jobs: ${G_MPS_SPLIT:-0})"
+[ "$G_MPS_STEPS_M" = auto ] && G_MPS_STEPS_M=$(auto "$M_NS") && rep mps_M_per_job_steps "$G_MPS_STEPS_M (from the M solo rate $M_NS ns/day, ~$SEC s per job; split over N jobs: ${G_MPS_SPLIT:-0})"
+for n in $G_MPS_S; do mps S "$(per "$G_MPS_STEPS_S" "$n")" "$n" "${G_TAG}-mpsS-n$n"; done
+for n in $G_MPS_M; do mps M "$(per "$G_MPS_STEPS_M" "$n")" "$n" "${G_TAG}-mpsM-n$n"; done
 if [ "${G_STEP0:-0}" = 1 ]; then   # benchMEM step 0, GPU vs the same binary CPU-only on this box: reported (no control tpr for M)
   for m in gpu cpu; do
     f="-nb $m -pme $m -update $m"; [ $m = gpu ] && f=$(flags M)
@@ -129,7 +134,7 @@ fi
 [ "$G_MODE" = gpu ] && nvidia-smi -L > "$D/gpus-end.txt" 2>&1
 {
   echo "status: $([ -z "$FAILS" ] && echo PASS || echo "FAIL:$FAILS")"
-  echo "task: B2 GROMACS 2026.3 CUDA lock, $G_TAG ($G_MODE), runs [$G_RUNS] mps S [$G_MPS_S] x $G_MPS_STEPS_S, M [$G_MPS_M] x $G_MPS_STEPS_M, ntomp $NT"
+  echo "task: B2 GROMACS 2026.3 CUDA lock, $G_TAG ($G_MODE), runs [$G_RUNS] mps S [$G_MPS_S] x $G_MPS_STEPS_S, M [$G_MPS_M] x $G_MPS_STEPS_M, split ${G_MPS_SPLIT:-0}, ntomp $NT"
   [ "$G_MODE" = gpu ] && echo "gpu: $GPUNAME  driver: $DRIVER  driver_cuda_ceiling: $DRV_CEIL  cuda_runtime_used: $CUDA_RT  hbm_total_mib: $HBM_TOTAL"
   echo "memory_peak_bytes: $(cat /sys/fs/cgroup/memory.peak 2>/dev/null) (container-wide)"
   echo "--- rows ---"; cat "$D/rows.txt"

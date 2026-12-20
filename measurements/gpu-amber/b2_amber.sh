@@ -138,8 +138,10 @@ fi
 #       4 with prime factors of only 2,3,5,7") and pmemd.MPI dies with no message on the GPU's 144x84x80 (a
 #       factor of 7), both measured on the L4, so it is 144x96x80. JAC is 64^3, which both choose.
 #   o5  order 5, CPU only (pmemd.cuda supports order 4 only and says so): equals sander's committed single point.
-#   ctl the CPU at a coarser grid (0.75x), and ctl2 the CPU at cut = 8 A: controls, which must exceed the
-#       SPFP bound (B2 L4: the order 4 -> 5 and the 0.75x-grid controls both fell short of 1e-5)
+#   ctl the CPU at a coarser grid (0.75x): reported. B2 pre-registered it, with order 4 -> 5, as a control that
+#       must exceed the SPFP bound, and both fell short of 1e-5 (PME is that accurate); those fails stay recorded.
+#   ctl2 the CPU at cut = 8 A: THE registered control for every single point since (#125, decision 2,
+#       2026-12-20). It must exceed the SPFP bound, so a bound that passes is shown able to see a method change.
 if [ "${A_SP:-0}" = 1 ]; then
   mkdir -p "$D/sp" && cd "$D/sp"
   declare -A GRID=([JAC]="64 64 64" [FactorIX]="144 96 80") CGRID=([JAC]="48 48 48" [FactorIX]="108 64 60")
@@ -162,8 +164,8 @@ if [ "${A_SP:-0}" = 1 ]; then
   sumof() { awk -v k="$1 $2 $3 " 'index($0, k) == 1' "$D/sp-terms.txt" | grep -oE 'SUM=-?[0-9.]+' | cut -d= -f2; }
   for S in JAC FactorIX; do
     C=$(sumof $S o4g mpi); CC=$(sumof $S ctl mpi); C2=$(sumof $S ctl2 mpi)
-    chk "sp-$S-control-coarse-grid" $(gt "$(rel "$CC" "$C")" 1e-5; echo $?) "CPU EPtot at the pinned grid $C, at 0.75x the grid $CC: $(rel "$CC" "$C") must exceed 1e-5 to show the SPFP bound can see a PME change"
-    chk "sp-$S-control-cut8" $(gt "$(rel "$C2" "$C")" 1e-5; echo $?) "CPU EPtot at cut 9 A $C, at cut 8 A $C2: $(rel "$C2" "$C") must exceed 1e-5"
+    rep "sp-$S-coarse-grid" "CPU EPtot at the pinned grid $C, at 0.75x the grid $CC: $(rel "$CC" "$C") (reported: B2's pre-registered control, which fell short of 1e-5)"
+    chk "sp-$S-control-cut8" $(gt "$(rel "$C2" "$C")" 1e-5; echo $?) "CPU EPtot at cut 9 A $C, at cut 8 A $C2: $(rel "$C2" "$C") must exceed 1e-5 (the registered control, #125 decision 2)"
     rep "sp-$S-o5-cpu" "order 5 on pmemd.MPI: SUM $(sumof $S o5 mpi) (compare sander's committed single point term by term)"
     if [ "$A_MODE" = gpu ]; then
       SP=$(sumof $S o4g spfp); DP=$(sumof $S o4g dpfp)

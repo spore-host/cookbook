@@ -2,7 +2,9 @@
 # recipe verified CPU-only), on one card or CPU-only: the same binary on both, the plan's cleanest pair.
 # Sourced after the env twin installs, with b2_in_lib.sh. Settings: O_TAG, O_MODE (gpu|cpu), O_RUNS
 # ("S:steps M:steps", the card series), O_MPS_S ("1 2 3 4", per-job steps sized from the S solo rate to
-# ~70 s), O_ARGON / O_TESTINSTALL / O_SP (1 to run), O_THREADS (CPU platform threads).
+# ~70 s), O_ARGON / O_TESTINSTALL / O_SP (1 to run), O_SP_SYSTEMS, O_THREADS (CPU platform threads).
+# S is the Amber20 suite's JAC; M is ApoA1 from OpenMM's own benchmark inputs (B2 follow-up, #125 decision 3:
+# OpenMM refuses the suite's FactorIX, whose B2 rows stay as diagnostics).
 D=/tmp/out/omm-$O_TAG; mkdir -p "$D"; cd "$D" || exit 1
 . /tmp/b2_in_lib.sh
 : > "$D/checks.txt"; : > "$D/rows.txt"
@@ -17,7 +19,13 @@ echo "7fee3a02f85f0eb1d07b6eb8902516947f29774ac870dbe17a7cb134d916f401  /tmp/Amb
 chk suite_pinned $? "Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)"
 tar xzf /tmp/Amber20_Benchmark_Suite.tar.gz PME/Topologies/JAC.prmtop PME/Coordinates/JAC.inpcrd PME/Topologies/FactorIX.prmtop PME/Coordinates/FactorIX.inpcrd
 cd "$D"
-declare -A SYS=([S]=JAC [M]=FactorIX) ATOMS=([S]=23558 [M]=90906)
+declare -A SYS=([S]=JAC [M]=ApoA1) ATOMS=([S]=23558 [M]=92224)
+if [[ " $O_RUNS ${O_SP_SYSTEMS:-} " == *" M:"* ]] || [[ " ${O_SP_SYSTEMS:-} " == *" ApoA1 "* ]]; then
+  echo "900cdb7a2d9a90f4cbd1de43e9562566cb281a92e8696ce5a87f95a4bb2cb88e  /tmp/apoa1.pdb" | sha256sum -c --quiet
+  chk apoa1_pinned $? "apoa1.pdb 900cdb7a... (openmm/openmm 8.6.1 examples/benchmarks, git blob 3c286590...)"
+  n=$(grep -cE '^(ATOM|HETATM)' /tmp/apoa1.pdb)
+  chk atoms-ApoA1-pdb $([ "$n" = 92224 ]; echo $?) "apoa1.pdb ATOM/HETATM records $n want 92224"
+fi
 if [ "$O_MODE" = gpu ]; then
   gpu_capture
   { ls -l "$CONDA_PREFIX"/lib/plugins/libOpenMMCUDA.so; ldd "$CONDA_PREFIX"/lib/plugins/libOpenMMCUDA.so | grep -E 'cuda|nvrtc|cufft'; } > "$D/cuda-plugin.txt" 2>&1
@@ -88,7 +96,11 @@ print('%.3f %.1f %.2f %s %d %s %.3e' % (r['ns_per_day'], r['wall_s'], r['tempera
   chk "$tag-platform" $([ "$PLATN" = "$PLAT" ]; echo $?) "context platform $PLATN want $PLAT $( [ "$O_MODE" = cpu ] && echo "Threads $(python3 -c "import json;print(json.load(open('$D/$tag.json'))['properties'].get('Threads'))" 2>/dev/null)")"
   chk "$tag-atoms" $([ "$NAT" = "${ATOMS[$sz]}" ]; echo $?) "$NAT want ${ATOMS[$sz]}"
   chk "$tag-temperature-band" $(awk -v t="$T" 'BEGIN{exit !(t>280 && t<330)}'; echo $?) "T at the last step $T K want 280..330 (a path band)"
-  rep "$tag-nve-drift" "$DRIFT rel over $st steps (reported: the suite's own README says this protocol has bad energy conservation)"
+  if [ "$sz" = M ]; then
+    rep "$tag-energy-change" "$DRIFT rel over $st steps (reported, not a conservation quantity: LangevinMiddleIntegrator, OpenMM's benchmark protocol)"
+  else
+    rep "$tag-nve-drift" "$DRIFT rel over $st steps (reported: the suite's own README says this protocol has bad energy conservation)"
+  fi
   rep "$tag-zero-periodicity" "$(python3 -c "import json;print(json.load(open('$D/$tag.json')).get('zero_periodicity_torsions'))" 2>/dev/null) (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)"
   if [ "$O_MODE" = gpu ]; then
     chk "$tag-window" $(win_ok; echo $?) "$SMP_N samples, $SMP_BAD error lines, ${SMP_WALL}s process wall (want >= 60, 0, >= 60)"
@@ -99,9 +111,14 @@ print('%.3f %.1f %.2f %s %d %s %.3e' % (r['ns_per_day'], r['wall_s'], r['tempera
 }
 for r in $O_RUNS; do orun "${r%%:*}" "${r##*:}" "${O_TAG}-${r%%:*}"; [ "${r%%:*}" = S ] && S_NS=$LAST_NS; [ "${r%%:*}" = M ] && M_NS=$LAST_NS; done
 # the CPU leg's comparator for M: the same system sized to ~70 s on this card, from the rate just measured
-if [ "${O_SHORT_M:-0}" = 1 ] && [ -n "$M_NS" ]; then
-  PJM=$(awk -v r="$M_NS" 'BEGIN{s = r / 86400 * 70 / 4e-6; s = int((s + 9999) / 10000) * 10000; if (s < 10000) s = 10000; print s}')
-  rep m_short_steps "$PJM (from the M rate $M_NS ns/day, ~70 s)"
+# O_SHORT_M=1 sizes it from the M rate; a larger number is the step count itself (fixed before the CPU leg ran)
+if [ "${O_SHORT_M:-0}" != 0 ] && [ -n "$M_NS" ]; then
+  if [ "$O_SHORT_M" = 1 ]; then
+    PJM=$(awk -v r="$M_NS" 'BEGIN{s = r / 86400 * 70 / 4e-6; s = int((s + 9999) / 10000) * 10000; if (s < 10000) s = 10000; print s}')
+    rep m_short_steps "$PJM (from the M rate $M_NS ns/day, ~70 s)"
+  else
+    PJM=$O_SHORT_M; rep m_short_steps "$PJM (fixed, the CPU leg's count; the M rate here is $M_NS ns/day)"
+  fi
   orun M "$PJM" "${O_TAG}-Mshort"
 fi
 if [ -n "$O_MPS_S" ] && [ "$O_MODE" = gpu ]; then
@@ -162,7 +179,7 @@ for S in os.environ.get("O_SP_SYSTEMS", "JAC FactorIX").split():
     PM = {"JAC": {"HarmonicBondForce": 458.7319, "HarmonicAngleForce": 1240.8415, "PeriodicTorsionForce": 1009.5200},
           "FactorIX": {"HarmonicBondForce": 1107.1363, "HarmonicAngleForce": 2925.2468, "PeriodicTorsionForce": 11202.7843}}
     bf = (r.get("reference") or {}).get("by_force_kj")
-    for fc, ref in PM[S].items():
+    for fc, ref in PM.get(S, {}).items():   # ApoA1 has no Amber counterpart, so no cross-code term
         o = bf.get(fc) / 4.184 if bf and fc in bf else None
         x = rel(o, ref)
         check("xcode-%s-%s" % (S, fc.replace("Harmonic", "").replace("Force", "").lower()), x < 1e-6,

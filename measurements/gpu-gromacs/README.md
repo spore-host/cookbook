@@ -7,7 +7,8 @@
 >
 > **December (B2, #125), conda-forge GROMACS 2026.3 CUDA on pinned bytes: an L4 runs the same box at
 > 771.426 ns/day at a 90% plateau ($0.0304/ns) and an RTX PRO 4500 at 1578.424 ($0.0383/ns); the GPU
-> step-0 potential is still 1.258e-5 from the CPU's, against a 1e-5 bound.**
+> step-0 potential is still 1.258e-5 from the CPU's, against a 1e-5 bound, a property of the build's
+> float32 short-range kernels against its CPU path.**
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
@@ -389,12 +390,24 @@ ran six diagnostics in the same container, reported and not asserted:
 to 5e-4 kJ/mol (5132.3496 against 5132.3491). `Coulomb (SR)` differs by 2.06 kJ/mol (−332544.59
 against −332546.66) and `LJ (SR)` by 0.19. **So the gap is in the short-range kernels**, the
 GPU's 8×4 against the CPU's AVX2_256, and in neither PME, the seed, the host nor the Ewald-correction
-variant. It is about 6.2e-6 of `Coulomb (SR)` itself, against a bound that divides by \|Epot\|,
-which is 54% of \|`Coulomb (SR)`\| because the terms cancel. The GPU step 0 is not deterministic
-(7e-7 between two calls), and reduction order alone moves the CPU by 1.5e-6, so the noise floor is a
-tenth of the bound. The bound stays where it was registered, and the check stays failed; whether it
-was the right bound is a decision for Scott. `g6.2xlarge` was refused at 02:27Z and the task ran on
-`g6.4xlarge` in us-west-2a: 240 s, $0.0882.
+variant. `g6.2xlarge` was refused at 02:27Z and the task ran on `g6.4xlarge` in us-west-2a: 240 s,
+$0.0882.
+
+**The fail is a property of this build, not of the run.** This build's GPU float32 short-range
+kernels and its CPU path differ by 2.06 kJ/mol in `Coulomb (SR)`, 6.2e-6 of that term. Each scale
+below is relative to \|Epot\|, the bound's own denominator:
+
+- the whole gap is 2.25 kJ/mol, 1.258e-5;
+- the GPU-to-GPU noise floor is 7e-7, 0.125 kJ/mol between two calls on one card, so the gap is 18×
+  it;
+- reduction order moves the CPU path by 1.5e-6 (8 against 16 threads), and the gap is 8.5× that.
+
+So the difference comes back on every call, and a second run would not close it. \|Epot\| is 54% of
+\|`Coulomb (SR)`\| because the terms cancel, which is why the bound reads the same difference as
+1.258e-5. Nothing is re-normalised: the bound stays at 1e-5 as registered, and the check stays a
+recorded fail (Scott, #125 decision 1, 2026-12-20). A GPU-vs-CPU step-0 check on this build would
+need a bound justified by the two kernels' float32 accumulation. The plan's "about 80 ulp" argument
+does not justify one.
 
 ### Step 3: the first B2 runs on an L4 — `results/b2-l4/`, `results/b2-l4M/`
 

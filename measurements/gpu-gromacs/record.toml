@@ -1974,7 +1974,7 @@ id = "b2-step0-staged-tpr"
 claim = "GPU vs C1's CPU | \\|ΔE\\|/\\|E\\| < 1e-5, the plan's bound, unchanged"
 kind = "band"
 bound = "|dE|/|E| < 1e-5 on the step-0 potential, both mixed precision, the staged spc21087.tpr (d29eee7c...) on both halves"
-observed = "GPU -178902.328125, C1 CPU -178904.578125 kJ/mol: 1.258e-05 (B1, on the rebuilt tpr: 1.266e-5)"
+observed = "GPU -178902.328125, C1 CPU -178904.578125 kJ/mol: 1.258e-05 (B1, on the rebuilt tpr: 1.266e-5). A property of the build, kept as a recorded fail with the bound unchanged (#125 decision 1): its GPU float32 short-range kernels against its CPU path, 2.06 kJ/mol or 6.2e-6 of Coulomb (SR); on the bound's scale the gap is 18x the GPU-to-GPU noise floor of 7e-7 and 8.5x the CPU path's 1.5e-6 reduction-order spread"
 outcome = "fail"
 across_chips = "n/a"
 
