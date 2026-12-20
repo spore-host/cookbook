@@ -1,0 +1,146 @@
+host_start 2026-12-20T08:03:21Z
+imds_ami-id ami-013b861a9a786347f
+imds_instance-type c8a.16xlarge
+imds_placement/availability-zone us-west-2a
+imds_instance-id i-0f1ee5fdfc19cc705
+ami_pin ami-08fbb02d44c187ac9 (GPU tasks)
+kernel 6.18.65-135.196.amzn2023.x86_64  cgroup cgroup2fs  host_uid 1000:1000 (ec2-user)
+cpu AMD EPYC 9R45  nproc 64  mem_kib 129446648
+/tmp/b2_host.sh: line 31: nvidia-ctk: command not found
+/tmp/b2_host.sh: line 32: docker: command not found
+Last metadata expiration check: 0:00:05 ago on Sun Dec 20 08:03:17 2026.
+Dependencies resolved.
+================================================================================
+ Package                  Arch     Version                  Repository     Size
+================================================================================
+Installing:
+ docker                   x86_64   25.0.18-1.amzn2023.0.4   amazonlinux    49 M
+Installing dependencies:
+ container-selinux        noarch   4:2.245.0-1.amzn2023     amazonlinux    58 k
+ containerd               x86_64   2.3.7-1.amzn2023.0.5     amazonlinux    24 M
+ iptables-libs            x86_64   1.8.8-3.amzn2023.0.2     amazonlinux   401 k
+ iptables-nft             x86_64   1.8.8-3.amzn2023.0.2     amazonlinux   183 k
+ libcgroup                x86_64   3.0-1.amzn2023.0.1       amazonlinux    75 k
+ libnetfilter_conntrack   x86_64   1.0.8-2.amzn2023.0.2     amazonlinux    58 k
+ libnfnetlink             x86_64   1.0.1-19.amzn2023.0.2    amazonlinux    30 k
+ libnftnl                 x86_64   1.2.2-2.amzn2023.0.2     amazonlinux    84 k
+ pigz                     x86_64   2.5-1.amzn2023.0.4       amazonlinux    83 k
+ runc                     x86_64   1.4.4-1.amzn2023.0.1     amazonlinux   3.4 M
+
+Transaction Summary
+================================================================================
+Install  11 Packages
+
+Total download size: 77 M
+Installed size: 289 M
+Downloading Packages:
+(1/11): container-selinux-2.245.0-1.amzn2023.no 2.0 MB/s |  58 kB     00:00    
+(2/11): iptables-libs-1.8.8-3.amzn2023.0.2.x86_  11 MB/s | 401 kB     00:00    
+(3/11): iptables-nft-1.8.8-3.amzn2023.0.2.x86_6 6.5 MB/s | 183 kB     00:00    
+(4/11): libcgroup-3.0-1.amzn2023.0.1.x86_64.rpm 2.8 MB/s |  75 kB     00:00    
+(5/11): libnetfilter_conntrack-1.0.8-2.amzn2023 2.2 MB/s |  58 kB     00:00    
+(6/11): libnfnetlink-1.0.1-19.amzn2023.0.2.x86_ 1.1 MB/s |  30 kB     00:00    
+(7/11): libnftnl-1.2.2-2.amzn2023.0.2.x86_64.rp 4.1 MB/s |  84 kB     00:00    
+(8/11): pigz-2.5-1.amzn2023.0.4.x86_64.rpm      3.2 MB/s |  83 kB     00:00    
+(9/11): runc-1.4.4-1.amzn2023.0.1.x86_64.rpm     69 MB/s | 3.4 MB     00:00    
+(10/11): containerd-2.3.7-1.amzn2023.0.5.x86_64  54 MB/s |  24 MB     00:00    
+(11/11): docker-25.0.18-1.amzn2023.0.4.x86_64.r  83 MB/s |  49 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                           123 MB/s |  77 MB     00:00     
+Running transaction check
+Waiting for process with pid 8670 to finish.
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : runc-1.4.4-1.amzn2023.0.1.x86_64                      1/11 
+  Installing       : containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Running scriptlet: containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Installing       : pigz-2.5-1.amzn2023.0.4.x86_64                        3/11 
+  Installing       : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                  4/11 
+  Installing       : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64             5/11 
+  Installing       : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64    6/11 
+  Installing       : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64             7/11 
+  Installing       : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              8/11 
+  Running scriptlet: iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              8/11 
+  Installing       : libcgroup-3.0-1.amzn2023.0.1.x86_64                   9/11 
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Installing       : container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Installing       : docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        11/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Verifying        : container-selinux-4:2.245.0-1.amzn2023.noarch         1/11 
+  Verifying        : containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Verifying        : docker-25.0.18-1.amzn2023.0.4.x86_64                  3/11 
+  Verifying        : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64             4/11 
+  Verifying        : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              5/11 
+  Verifying        : libcgroup-3.0-1.amzn2023.0.1.x86_64                   6/11 
+  Verifying        : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64    7/11 
+  Verifying        : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64             8/11 
+  Verifying        : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                  9/11 
+  Verifying        : pigz-2.5-1.amzn2023.0.4.x86_64                       10/11 
+  Verifying        : runc-1.4.4-1.amzn2023.0.1.x86_64                     11/11 
+
+Installed:
+  container-selinux-4:2.245.0-1.amzn2023.noarch                                 
+  containerd-2.3.7-1.amzn2023.0.5.x86_64                                        
+  docker-25.0.18-1.amzn2023.0.4.x86_64                                          
+  iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                     
+  iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                      
+  libcgroup-3.0-1.amzn2023.0.1.x86_64                                           
+  libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                            
+  libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                     
+  libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                          
+  pigz-2.5-1.amzn2023.0.4.x86_64                                                
+  runc-1.4.4-1.amzn2023.0.1.x86_64                                              
+
+Complete!
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Runtimes: runc io.containerd.runc.v2
+ Default Runtime: runc
+  cgroupns
+2026-12-20T08:03:44Z host_setup done
+2026-12-20T08:03:53Z pull ok 9s nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c
+2026-12-20T08:04:04Z nventry probe (no GPU) rc=1: level=error msg="Failed to verify GPU driver: Failed to detect host CUDA driver version: nvml init failed: NVML Not Initialized, unable to determine error!"|level=fatal msg="Please double check that GPU passthrough is enabled: `--nv` (Singularity), `--gpus all` (Docker)"|
+2026-12-20T08:04:04Z nventry refused or gave no binary without a GPU: the CPU leg bypasses it for /usr/local/relion/sm86
+2026-12-20T08:04:04Z run_in relion-c8a start (nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c, gpu=0, user=0:0)
+2026-12-20T08:08:36Z run_in relion-c8a end rc=0 wall=272s
+2026-12-20T08:08:36Z relion-c8a container rc=0
+cat: /tmp/out/c8a/smoke-check.txt: No such file or directory
+build_selected                       ----  /usr/local/relion/sm86 (the entrypoint bypassed), binary dir /usr/local/relion/sm86/bin
+binary_found                         PASS  relion_refine_mpi -> /usr/local/relion/sm86/bin/relion_refine_mpi (/usr/local/relion/sm86/bin/relion_refine_mpi)
+libs_resolve                         PASS  ldd relion_refine_mpi: every library found
+binary_sha256                        ----  693c9b4e29bfae46d860e70f75e98ca9f916f4e77a70d21d7bc1efc88e422860
+cuda_runtime                         ----  /usr/local/cuda-12.3/targets/x86_64-linux/lib/libcudart.so.12.3.101 (the runtime the binary loads; not the driver's ceiling)
+no_gpu_on_box                        PASS  no /dev/nvidia0 in the container (a CPU-only run of the CUDA build)
+inputs_pinned                        PASS  40 of 40 staged files match relion-real's pins
+cpu_kernels_in_build                 ----  no; used: no (relion-real's default path)
+refine_exit                          PASS  rc=0 (124 = stopped at R_TIMEOUT 960 s; 99 = never started)
+precision_line                       ----  Precision: BASE=double, CUDA-ACC=single 
+cpu_no_device_mapping                PASS  0 device-mapping lines in run.out (the CPU path names none)
+cat: /tmp/out/c8a/check.txt: No such file or directory
+host_end 2026-12-20T08:08:36Z
+--- host journal: systemd reloads and nvidia events since boot (tail) ---
+2026-12-20T08:02:48+0000 localhost systemd[1]: Reloading.
+2026-12-20T08:02:54+0000 ip-172-31-18-99.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-20T08:02:54+0000 ip-172-31-18-99.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-20T08:02:59+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:19+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:21+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:22+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:22+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:24+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:41+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+2026-12-20T08:03:42+0000 gpu-relion-b3-c8a-20261220080237 systemd[1]: Reloading.
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   60G  3.8G   57G   7% /
+tmpfs            62G  3.4G   59G   6% /tmp
