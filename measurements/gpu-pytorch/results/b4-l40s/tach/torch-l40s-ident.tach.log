@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── triage profile, 30.3s, exit 0, g6e.2xlarge
+GPU 0 (32 samples)
+  sm_active      mean 0.0160938  p50 0.0155     p95 0.0377     max 0.175
+  sm_occupancy   mean 0.00240625 p50 0.003      p95 0.0058     max 0.015
+  tensor_active  mean 0.00015625 p50 0          p95 0          max 0.005
+  dram_active    mean 0.0003125  p50 0          p95 0.001      max 0.007
+  fp32_active    mean 0.00115625 p50 0.001      p95 0.001      max 0.021
+  power_w        mean 84.0897    p50 84.736     p95 85.0105    max 90.857
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 687.688    p50 802        p95 802        max 1012
+  fb_total_mib   mean 46068      p50 46068      p95 46068      max 46068
+  gpu_util_pct   mean 8.65625    p50 13.5       p95 16         max 16
+  gpu_temp_c     mean 46         p50 46         p95 46         max 46
+energy: 2568.4 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.02: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 94% of samples; the other findings describe the rest.
+  - Peak memory 1.0 GiB of 45.0 GiB (2%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/torch-l40s-ident.csv.summary.json

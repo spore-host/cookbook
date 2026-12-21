@@ -1,0 +1,5 @@
+cuda-cudart-12.9.79-h5888daf_0.json
+cuda-version-12.9-h4f385c5_3.json
+fftw-3.3.11-mpi_openmpi_hf7e5b05_2.json
+libcublas-12.9.3.13-h393e864_0.json
+openmpi-5.0.11-hee33aa4_1.json

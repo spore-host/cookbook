@@ -5,3 +5,9 @@ gpu-pytorch-b4-l4-20261220202559	torch	g6.4xlarge	i-0e1350daaebe7d213	1.3232	202
 gpu-pytorch-b4-c8a-20261220212308	torch	c8a.4xlarge	i-05ddeab356310ab12	0.8622	2026-12-20T21:23:14Z	2026-12-20T21:29:42Z	388	0.0929	pass
 gpu-pytorch-b4-l4id-20261220213104	torch	g6.2xlarge	i-056ae3dffd489ae00	0.9776	2026-12-20T21:31:10Z	2026-12-20T21:36:07Z	297	0.0807	identities FAIL (svd U'U 1.559e-13)
 # PyTorch total $0.3500; B4 total over every launched task (both codes) $1.4565 of the $7.20 ceiling
+
+# --- hosted lagotto watch (#125): one task carried both codes, so this window is counted once in B4's total. ec2 window = describe-instances
+# LaunchTime -> the terminate time in its StateTransitionReason; usd = window x the rate spawn tagged at launch, compute only.
+# leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
+b4w-l40s	w-ae499c09	g6e.2xlarge	i-0e8a52a828ec8dca1	us-west-2a	2.242080	2026-12-21T02:57:56Z	2026-12-21T03:12:11Z	855	0.5325
+# B4 total over every launched task: $1.9890 ($1.4565 + this $0.5325) of the $7.20 ceiling

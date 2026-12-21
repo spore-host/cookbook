@@ -5,7 +5,9 @@
 > The card is full from batch 8, so a bigger batch buys no speed, and memory is the wall: batch 64 runs out
 > of the L4's 22 GiB.** The recipe's identities hold on the card except the SVD's, which failed on both runs
 > (1.010e-13, then 1.559e-13, against the recipe's 1e-13). The cause is cuSOLVER's default Jacobi driver.
-> The fail is recorded, not loosened.
+> The fail is recorded, not loosened. **The L40S (placed by a hosted lagotto watch) runs 3.33× the L4 at
+> half its cost per token ($0.00412 per million at batch 16), and its wall is batch 128.** Its SVD misses by
+> the same 1.559e-13.
 
 ## December 2026, B4 (#125)
 
@@ -94,7 +96,7 @@ rung used 15.79 cores. Its loss fell from 6.8008 to 4.3795 in 18 steps.
 | card | instance | outcome |
 |---|---|---|
 | L4 | `g6.4xlarge` | above |
-| L40S | `g6e.2xlarge` | refused: one unpinned try and one per zone, 21:37–21:38Z |
+| L40S | `g6e.2xlarge` | refused (21:37–21:38Z), then a hosted lagotto watch: below |
 | RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z |
 
 The two card tasks ([`b4-l40s.task.json`](b4-l40s.task.json), [`b4-rtx6000.task.json`](b4-rtx6000.task.json))
@@ -103,8 +105,30 @@ carry the LAMMPS leg too. On 2026-12-20 at 23:57Z both went to hosted lagotto wa
 [`b4w-l40s.lagotto.yaml`](b4w-l40s.lagotto.yaml), capped at $1.50, and
 [`b4-rtx6000.lagotto.yaml`](b4-rtx6000.lagotto.yaml), capped at $2.25. Each cap is about 2× a 20-minute
 estimate from the L4 windows. `b4w-l40s` is `b4-l40s` without its DCGM canary
-([`b4_watch.sh`](b4_watch.sh)), because the L40S canary had already passed on that card's first landing. Without them this record cannot say
-where a bigger card's memory moves the wall or whether its higher bf16 rate is cheaper per token.
+([`b4_watch.sh`](b4_watch.sh)), because the L40S canary had already passed on that card's first landing.
+
+**The L40S, `results/b4-l40s/`.** It was refused 35 times and landed at 02:57:54Z on 2026-12-21 in
+us-west-2a, 3 h 0 min after arming. The LAMMPS leg in the same task passed ([gpu-lammps](../gpu-lammps/README.md)).
+This leg ran its ladder and failed its identities (`status: FAIL: identities`), on the SVD alone, as on
+the L4. The instance terminated itself, and every file is in the bucket. 8 threads, one host core busy:
+
+| batch | tokens/s | Mtok/hr | plateau | HBM peak (nvidia-smi) | torch max allocated | $/hr | $/Mtok |
+|---|---|---|---|---|---|---|---|
+| 8 | 146,094.0 | 525.938 | 99.0% | 5,225 MiB | 4,299 MiB | 2.2421 | 0.00426 |
+| 16 | **151,291.0** | **544.648** | 100.0% | 8,095 MiB | 7,003 MiB | 2.2421 | **0.00412** |
+| 32 | 148,554.3 | 534.795 | 100.0% | 13,613 MiB | 12,447 MiB | 2.2421 | 0.00419 |
+| 64 | 150,774.0 | 542.787 | 100.0% | 24,719 MiB | 23,284 MiB | 2.2421 | 0.00413 |
+| 128 | **out of memory**: `Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 394.38 MiB is free` | | | 45,113 MiB | 44,485 MiB | | — |
+
+**The bigger card is the cheaper token.** The L40S runs 3.33× the L4's best rung (544.648 against 163.335
+Mtok/hr) for 1.69× the price, so it costs 0.51× as much per token. Like the L4, it is flat from batch 8
+(+3.6% at its best), and its memory moves the wall from batch 64 to 128. Each rung trained (loss 6.8 to
+0.0027, 0.0004, 0.0001 and 0.0016) on the same 86,628,864 parameters.
+
+The identities match the L4's on every check. The SVD again fails at 9.270e-14 and 1.559e-13, the L4's
+second run to every printed digit. `gesvd` gives 3.389e-15 and `gesvda` 1.965e-15. Solve is 2.016e-16,
+logistic 3.545e-09 and 5.551e-17 from the CPU optimum, MLP 1.1830, and the same seed is bit-identical.
+Reported throughput: fp64 GEMM 910.5 GFLOP/s, fp32 49,143.1 and bf16 248,869.7.
 
 ### tach (DCGM) — `results/*/tach/`, `results/*/tach-canary/`
 
@@ -125,6 +149,21 @@ no sampling gaps:
 | batch 64 (OOM) | `underutilized`; `starved` | 0.167 | 0.046 | 0.023 | 0.059 | 0.001 | 0.022 | 22,546 MiB | 192.411 J | — |
 | identities | `underutilized; tensor cores idle; oversized memory`; `starved`, `tensor_idle`, `memory_headroom` | 0.059 | 0.028 | 0.005 | 0.001 | 0.002 | 0.000 | 730 MiB | 1,194.157 J | — |
 
+On the L40S (its canary ran on b2f-l40s and was not repeated), every window again had coverage 1 and no
+gaps:
+
+| L40S window | verdict, findings | busy_fraction | sm_active | sm_occupancy | dram_active | fp32 | tensor | fb_used peak | energy | per Mtok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| batch 8 | `oversized memory`; `memory_headroom` | 0.944 | 0.801 | 0.372 | 0.550 | 0.016 | 0.302 | 5,224 MiB | 20,928.844 J | $0.004537, 2,202 J |
+| batch 16 | `oversized memory`; `memory_headroom` | 0.944 | 0.819 | 0.409 | 0.627 | 0.016 | 0.316 | 8,094 MiB | 21,809.707 J | $0.004379, 2,215 J |
+| batch 32 | `busy (SM active 0.85); no bottleneck flagged` | 0.944 | 0.852 | 0.467 | 0.678 | 0.015 | 0.301 | 13,612 MiB | 22,039.176 J | $0.004474, 2,280 J |
+| batch 64 | `busy (SM active 0.88); no bottleneck flagged` | 0.944 | 0.876 | 0.488 | 0.684 | 0.015 | 0.311 | 24,718 MiB | 22,487.222 J | $0.004450, 2,288 J |
+| batch 128 (OOM) | `underutilized`; `starved` | 0.333 | 0.173 | 0.096 | 0.144 | 0.003 | 0.061 | 45,114 MiB | 703.48 J | — |
+
+Per token the L40S spends 1.3× the L4's energy (2,202–2,288 J per Mtok against 1,655–1,680), at 298–316 W
+against the L4's 72 W limit, and it is still cheaper per token. Its tensor pipes are 30–32% active
+against the L4's 37–43%.
+
 The tensor pipes are 37–43% active, DRAM 63–65%, and sm_active rises only from 0.87 to 0.90 between
 batches 8 and 32, which matches the flat tokens/s. tach's per-Mtok dollars time the whole rung process,
 including Python start-up, model build and warm-up, so they are 6–9% above the table's $0.0081, which
@@ -139,6 +178,7 @@ rungs show that more memory buys no speed.
 | CPU leg, `c8a.4xlarge` | [`b4-c8a.task.json`](b4-c8a.task.json) | **pass** | 388 s | 0.0929 |
 | L4 identities again, `g6.2xlarge` | [`b4-l4-ident.task.json`](b4-l4-ident.task.json) | identities **fail** (svd ‖UᵀU−I‖ 1.559e-13); offload pass | 297 s | 0.0807 |
 | L40S, RTX PRO 6000 | the card tasks | no capacity, 10 placements | — | 0 |
+| L40S + LAMMPS, `g6e.2xlarge` | [`b4w-l40s.task.json`](b4w-l40s.task.json), a hosted lagotto watch | ladder pass; identities **fail** (svd 1.559e-13); LAMMPS pass | 855 s | 0.5325 (both codes) |
 
 PyTorch's share is **$0.3500**. All of B4 cost $1.4565 of its $7.20 ceiling ([gpu-lammps](../gpu-lammps/README.md)
 has the rest). The refusals are dated and verbatim in [`no-capacity.txt`](results/no-capacity.txt): seven

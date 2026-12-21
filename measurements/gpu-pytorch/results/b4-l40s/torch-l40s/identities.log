@@ -1,0 +1,88 @@
+device	cuda
+torch	2.14.1
+numpy	2.5.4
+sklearn	1.9.1
+statsmodels	0.15.0
+python	3.14.8
+cpu_count	8
+cpu_capability	AVX2
+torch.version.cuda	12.9
+cudnn	91002
+cuda_available	True
+tf32 matmul / cudnn	False / False
+float32_matmul_precision	highest
+CUBLAS_WORKSPACE_CONFIG	:4096:8
+openblas_corename	Zen (libopenblas.so.0)
+device_name	NVIDIA L40S
+device_capability	sm_89
+arch_list	sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 compute_120
+device_memory_total_mib	45508
+arch	x86_64
+/var/tmp/env/lib/python3.14/site-packages/torch/autograd/graph.py:1072: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /home/conda/feedstock_root/build_artifacts/libtorch_1791585346260/work/aten/src/ATen/cuda/CublasHandlePool.cpp:410.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+gradcheck/gradgradcheck matmul	True / True
+gradcheck/gradgradcheck conv2d	True / True
+gradcheck/gradgradcheck cross_entropy(log_softmax)	True / True
+gradcheck/gradgradcheck softmax	True / True
+gradcheck/gradgradcheck layer_norm	True / True
+gradcheck/gradgradcheck nn.LSTMCell	True / True
+gradcheck/gradgradcheck composite	True / True
+autograd cases passing	7 of 7
+control: gradcheck on a 0.1%-wrong backward	False
+dL/dW vs 2X'(XW-Y), rel	0.000e+00 (bound 1e-13)
+hessian(x'Ax) vs A+A', rel	0.000e+00 (bound 1e-14)
+nn.LSTMCell vs its equations	2.220e-16 (bound 1e-14)
+planted condition number	1.0e+03
+solve: ||Ax-b|| / (||A|| ||x||)	2.016e-16 (bound 1e-14)
+solve vs numpy, rel	3.940e-14 (bound 1e-10)
+svd: ||U S V' - A|| / ||A||	9.270e-14 (bound 1e-13)
+svd: ||U'U - I||	1.559e-13 (bound 1e-13)
+FAIL: svd: ||U'U - I|| = 1.559e-13, bound 1e-13
+svd: singular values vs planted, rel	5.969e-14 (bound 1e-13)
+svd vs numpy singular values, rel	5.946e-14 (bound 1e-13)
+observed: svd driver gesvd, ||U S V' - A|| / ||A||	3.389e-15
+observed: svd driver gesvdj, ||U S V' - A|| / ||A||	9.270e-14
+observed: svd driver gesvda, ||U S V' - A|| / ||A||	1.965e-15
+eigh: ||V L V' - S|| / ||S||	2.713e-15 (bound 1e-13)
+eigh: eigenvalues vs planted, abs/max|l|	1.142e-15 (bound 1e-13)
+eigh vs numpy eigvalsh, abs/max|l|	1.015e-15 (bound 1e-13)
+cholesky: ||LL' - A|| / ||A||	2.438e-16 (bound 1e-14)
+cholesky: upper triangle	0.000e+00 (bound 1e-300)
+cholesky vs numpy, rel	2.184e-15 (bound 1e-12)
+lstsq driver	gels
+lstsq: ||X'r|| / (||X|| ||r||)	2.042e-16 (bound 1e-13)
+lstsq vs numpy, rel	1.436e-15 (bound 1e-11)
+control: solve(A') vs numpy solve(A), rel	1.472e+00
+logistic beta (torch LBFGS, cuda)	[-0.3675995712  0.7824366074 -1.2043691405  0.4415424539 -0.0671092062
+  1.4822708298]
+logistic beta (statsmodels)	[-0.3675995709  0.7824366039 -1.2043691379  0.4415424554 -0.0671092051
+  1.4822708325]
+logistic: score equation max|X'(y-p)|/N at torch's optimum	5.090e-10 (bound 1e-07)
+logistic: torch vs statsmodels, max|diff|	3.545e-09 (bound 1e-06)
+logistic: torch vs sklearn, max|diff|	3.545e-09 (bound 1e-06)
+logistic beta (torch LBFGS, cpu, the same binary)	[-0.3675995712  0.7824366074 -1.2043691405  0.4415424539 -0.0671092062
+  1.4822708298]
+logistic: cuda optimum vs the same binary's cpu optimum, max|diff|	5.551e-17 (bound 1e-06)
+logistic: planted beta recovered, max |z|	1.603e+00 (bound 5e+00)
+OLS: torch LBFGS vs numpy lstsq, max|diff|	3.822e-10 (bound 1e-08)
+mlp train wall (s)	5.6
+mlp held-out MSE / noise floor sigma^2	1.1830
+control: linear model held-out MSE / sigma^2	17.43
+determinism: same seed, cuda, params bit-identical	True
+determinism: same seed, loss trajectory identical	True
+control: different seed, max |param diff|	1.396e+00
+observed: cuda vs the same binary's cpu, same seed, max |param diff| (a path)	3.755e-06
+observed: cuda vs cpu, held-out MSE/sigma^2	1.1830 vs 1.1830
+observed: cuda vs cpu, first step where the loss differs	0
+observed: fp32 4096^3 matmul GFLOP/s (TF32 off)	49143.1
+observed: fp64 2048^3 matmul GFLOP/s (TF32 off)	910.5
+observed: bf16 4096^3 matmul GFLOP/s (TF32 off)	248869.7
+USDT:2026-12-21 03:06:07 1756:1756 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-21 03:06:08 1756:1756 SyncActivityProfilerHandler.cpp:46] profiler_stop
+kernel evidence: CUDA kernels profiled	10
+kernel	void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_nn_align1>(cutlass_80_tensorop_d884gemm_64x64_16 (18791.0 us)
+kernel	void kernel<getrf_wo_pivot_params_<double, 0, 256, 1, 64, 64, 64, 16, 1, 1> >(int, int, void*, int, void*, int (843.4 us)
+kernel	void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::bfloat16_ (70.3 us)
+kernel	void at::native::triu_tril_kernel<double, int, false, 1, true>(at::cuda::detail::TensorInfo<double, int>, at:: (2.6 us)
+max_memory_allocated_mib	259
+status	FAIL: 1 check(s): svd: ||U'U - I|| = 1.559e-13, bound 1e-13

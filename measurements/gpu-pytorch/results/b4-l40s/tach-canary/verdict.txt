@@ -1,0 +1,1 @@
+TACH_USE=1 reason: dcgmi lists the GPU; the canary ran on this card type in b2f-l40s, 2026-12-20T22:34Z: 31 samples, sample_coverage 1, dcp true (gpu-openmm/results/b2f-l40s/tach/)

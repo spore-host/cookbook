@@ -1,6 +1,6 @@
 # measurements/gpu-lammps/record.toml -- B4 (#125), schema 2. LAMMPS 22 Jul 2025 (conda-forge 2025.07.22 cuda129,
-# KOKKOS on CUDA) on the recipe's 128,000-atom rhodopsin. Only the L4 placed; the L40S and RTX PRO 6000 are dated
-# no-capacity rows. The same binary cannot load on a GPU-less box (libcuda.so.1), so the CPU leg is the recipe's
+# KOKKOS on CUDA) on the recipe's 128,000-atom rhodopsin. The L4 placed by task run; the L40S landed through a hosted
+# lagotto watch (b4-l40s-*); the RTX PRO 6000 is dated no-capacity rows. The same binary cannot load on a GPU-less box (libcuda.so.1), so the CPU leg is the recipe's
 # CPU twin: same version, other build. UTC dates. Prices are the on-demand rates spawn printed at launch; EC2 windows
 # from CloudTrail (results/billed-windows.txt). $/ns and the plateau are derived, never authored. tach (DCGM) readings
 # are in each GPU row's note; they are additional to the 1 Hz nvidia-smi util_series.
@@ -25,9 +25,13 @@ attribution = "same-version-other-build"
 attribution_note = "the cuda129 binary does not load without the NVIDIA driver (libcuda.so.1), so the CPU leg is the recipe's CPU twin, the same LAMMPS version and feedstock build number (6) from the CPU build; KOKKOS on 1 GPU and 1 rank against 16 MPI ranks of the plain styles"
 note = "B4: 7,000 steps of the recipe's deck on both boxes; the L4 is 0.88x the 16 Zen 5 cores"
 
-[[not_swept]]
+[[series]]
+id = "b4-card"
 axis = "gpu_model"
-reason = "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has a row"
+held = ["image", "layout", "workers"]
+equal_work = "b4-same-work"
+attribution = "same-binary"
+note = "the timed run (7,000 steps, 1 rank, KOKKOS) on the L4 (task run) and the L40S (a hosted lagotto watch); the RTX PRO 6000 has not landed"
 
 [[dataset]]
 id = "lammps/lammps patch_22Jul2025 bench/data.rhodo (the lammps recipe's staged copy, inputs/lammps/data.rhodo)"
@@ -37,7 +41,7 @@ note = "32,000 atoms, replicated 2x2x1 to 128,000 in the deck; its sha256 is re-
 
 [[run]]
 id = "b4-l4-timed"
-in = ["b4-accelerator"]
+in = ["b4-accelerator", "b4-card"]
 purpose = "primary"
 instance = "g6.4xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
@@ -92,6 +96,63 @@ results = "results/b4-l4/lmp-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
 gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l4/lmp-l4/util-rec.csv" }
 note = "the recipe's own checks on the GPU (128,000 atoms, 1000 steps, 1 rank as launched, 299.8249 K); it sizes the timed run. tach: busy_fraction 0.852, sm_active 0.692, 3,301.482 J; its work was not annotated (a file-name slip, fixed after this run)"
+
+# --- the L40S through a hosted lagotto watch (b4w-l40s: b4-l40s without the canary its card already ran), 2026-12-21 ---
+[[run]]
+id = "b4-l40s-timed"
+in = ["b4-card"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+variant = "lmp -k on g 1 -sf kk -pk kokkos newton on neigh half"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 170.1
+avg_cores = 0.99
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 7.466
+results = "results/b4-l40s/lmp-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l40s/lmp-l40s/util-timed.csv" }
+note = "us-west-2a, after 35 refusals (3 h 0 min). KOKKOS warns: running kernels compiled for compute capability 5.0 on device with compute capability 8.9. Loop: Pair 61.97%, Kspace 23.56%, Neigh 5.14%. tach 0.1.2 (hpc; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'FP64 need unknown on this GPU; oversized memory', findings fp64_unmeasured and memory_headroom (no fp64_unused on this double-precision run); busy_fraction 0.959; sm_active 0.617, sm_occupancy 0.219, dram_active 0.031, fp32 0, tensor 0, fp64_active unsupported on the L40S; fb_used peak 1460 MiB; sample_coverage 1, no sampling gaps; 25,299.039 J; per ns $7.568 and 1,807,074 J over its window"
+
+[[run]]
+id = "b4-l40s-recipe"
+purpose = "diagnostic"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+variant = "the recipe's deck verbatim, 1000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half"
+size = { atoms = 128000, steps = 1000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 30.9
+avg_cores = 0.96
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 7.475
+results = "results/b4-l40s/lmp-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l40s/lmp-l40s/util-rec.csv" }
+note = "the recipe's own checks on the L40S (128,000 atoms, 1000 steps, 1 rank as launched, 300.1657 K). tach: busy_fraction 0.774, sm_active 0.490, 3,929.137 J, findings fp64_unmeasured and memory_headroom"
 
 [[run]]
 id = "b4-c8a-twin-timed"
@@ -425,7 +486,7 @@ id = "b4-upstream-reference"
 claim = "upstream's committed reference"
 kind = "reference"
 bound = "step 0 of the 32,000-atom system on the GPU, every term within 1e-4 of bench/log.15Jul25.rhodo.fixed.g++.1; PPPM grid = 25 32 32, G = 0.24883488"
-observed = "2.89e-05; both PPPM parameters (also on the CPU twin: 2.89e-05)"
+observed = "2.89e-05 on the L4 and the L40S; both PPPM parameters (also on the CPU twin: 2.89e-05)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -434,7 +495,7 @@ id = "b4-gpu-vs-cpu-same-binary"
 claim = "GPU vs CPU, same binary"
 kind = "band"
 bound = "< 1e-8 relative, every term, the recipe's 128,000 atoms at step 0 (double precision)"
-observed = "1.204e-12 (E_vdwl)"
+observed = "1.204e-12 (E_vdwl) on the L4; 2.997e-12 (PotEng) on the L40S"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -443,7 +504,7 @@ id = "b4-control-pppm"
 claim = "its control"
 kind = "band"
 bound = "> 1e-8: the CPU styles at PPPM accuracy 1e-5 instead of 1e-4"
-observed = "2.240e-01 (E_coul)"
+observed = "2.240e-01 (E_coul), on both boxes"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -452,7 +513,7 @@ id = "b4-gpu-vs-cpu-twin"
 claim = "GPU vs the CPU twin"
 kind = "band"
 bound = "< 1e-8: the 32,000-atom system at step 0 vs lammps-real's AMD values (the CPU build, 10 decimals); and the 128,000 atoms vs the c8a twin run"
-observed = "6.531e-13; 2.690e-12"
+observed = "6.531e-13 (the L4 and the L40S); 2.690e-12"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -461,17 +522,17 @@ id = "b4-recipe-deck"
 claim = "the recipe's deck"
 kind = "sentinel"
 bound = "128,000 atoms, 1000 steps, ranks as launched, final T 280-330 K (a path band)"
-observed = "L4: 128000, 1000, 1, 299.8249 K; c8a twin: 128000, 1000, 16, 299.9369 K"
+observed = "L4: 128000, 1000, 1, 299.8249 K; L40S: 128000, 1000, 1, 300.1657 K; c8a twin: 128000, 1000, 16, 299.9369 K"
 outcome = "pass"
 across_chips = "path"
-across_chips_evidence = "final T 299.8249 K on the L4, 299.9369 K on the c8a twin; a band, never asserted equal"
+across_chips_evidence = "final T 299.8249 K on the L4, 300.1657 K on the L40S, 299.9369 K on the c8a twin; a band, never asserted equal"
 
 [[check]]
 id = "b4-same-work"
 claim = "timed run"
 kind = "sentinel"
 bound = "the same deck at 7,000 steps; >= 60 s window, 0 NVML errors on the GPU"
-observed = "7000 steps on the L4 (328 samples over 327.8 s) and on the c8a twin"
+observed = "7000 steps on the L4 (328 samples over 327.8 s), the L40S (171 over 170.1 s) and the c8a twin"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -516,7 +577,7 @@ id = "b4-tach-canary"
 claim = "every GPU box first ran the maintainer's canary"
 kind = "reported"
 bound = "—"
-observed = "L4: 31 rows, dcp true, sample_coverage 1; unsupported_fields fp64_active, tensor_imma_active, tensor_hmma_active"
+observed = "L4: 31 rows, dcp true, sample_coverage 1; unsupported_fields fp64_active, tensor_imma_active, tensor_hmma_active. L40S: not repeated; it ran on b2f-l40s (gpu-openmm): 31 rows, dcp true, sample_coverage 1, the same three unsupported"
 outcome = "pass"
 across_chips = "n/a"
 

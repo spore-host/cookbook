@@ -1,6 +1,7 @@
 # measurements/gpu-pytorch/record.toml -- B4 (#125), schema 2. PyTorch 2.14.1 cuda129_generic (the recipe's version)
 # training a fixed 86,628,864-parameter decoder, batch doubled until it runs out of memory; the recipe's identities on
-# the card; the same binary CPU-only on c8a. Only the L4 placed; the L40S and RTX PRO 6000 are dated no-capacity rows.
+# the card; the same binary CPU-only on c8a. The L4 placed by task run; the L40S landed through a hosted lagotto
+# watch (b4-l40s-*); the RTX PRO 6000 is dated no-capacity rows.
 # UTC dates. Prices are the on-demand rates spawn printed at launch; EC2 windows from CloudTrail (results/billed-
 # windows.txt). $/Mtok and the plateau are derived, never authored. tach (DCGM) readings are in each GPU row's note;
 # they are additional to the 1 Hz nvidia-smi util_series.
@@ -35,9 +36,23 @@ attribution = "same-binary"
 attribution_note = "one lock installed offline into one micromamba digest on both boxes; CUDA with bf16 autocast on the L4 against the binary's CPU path with bf16 autocast at 16 threads on c8a.4xlarge"
 note = "B4: batch 8 on both, 37.7x"
 
-[[not_swept]]
+[[series]]
+id = "b4-batch-l40s"
+axis = "size"
+size_key = "batch"
+held = ["image", "instance"]
+equal_work = "none: each rung is a different batch size, timed for >= 65 s; every rung trains the same model (b4-same-model)"
+attribution = "same-binary"
+verdict = { shape = "wall", at = 64, through = 128, on = "throughput" }
+note = "the L40S through a hosted lagotto watch: 525.938, 544.648, 534.795, 542.787 Mtok/hr at batch 8, 16, 32, 64 (flat at a 99-100% plateau); batch 128 out of memory"
+
+[[series]]
+id = "b4-card-b8"
 axis = "gpu_model"
-reason = "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has rows"
+held = ["image", "size"]
+equal_work = "b4-same-model"
+attribution = "same-binary"
+note = "batch 8 on the L4 (task run, g6.4xlarge, 16 threads) and the L40S (a hosted lagotto watch, g6e.2xlarge, 8 threads); one host core busy on both"
 
 [[dataset]]
 id = "none: b4_ladder.py's planted successor permutation and the recipe's identities, synthesised from fixed seeds"
@@ -46,7 +61,7 @@ unpinned = "nothing is staged; the data is generated in-task from the seeds in b
 
 [[run]]
 id = "b4-l4-b8"
-in = ["b4-batch-l4", "b4-accelerator-b8"]
+in = ["b4-batch-l4", "b4-accelerator-b8", "b4-card-b8"]
 purpose = "primary"
 instance = "g6.4xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
@@ -163,6 +178,145 @@ results = "results/b4-l4/torch-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
 gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free (torch.cuda.max_memory_allocated 22259 MiB)", util_series = "results/b4-l4/torch-l4/util-b64.csv" }
 note = "the wall: out of memory at batch 64 in its first steps, recorded and not retried. tach: starved over its 4.5 s, fb_used peak 22546 MiB"
+
+# --- the L40S through a hosted lagotto watch (b4w-l40s: b4-l40s without the canary its card already ran), 2026-12-21 ---
+[[run]]
+id = "b4-l40s-b8"
+in = ["b4-batch-l40s", "b4-card-b8"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+size = { parameters = 86628864, batch = 8 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 69.1
+avg_cores = 1.00
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 525.938
+results = "results/b4-l40s/torch-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b8.csv" }
+note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.801, sm_occupancy 0.372, dram_active 0.550, fp32 0.016, tensor 0.302; fb_used peak 5224 MiB; sample_coverage 1, no sampling gaps; 20,928.844 J; per Mtok $0.004537 and 2,202 J over the whole rung process"
+
+[[run]]
+id = "b4-l40s-b16"
+in = ["b4-batch-l40s"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+size = { parameters = 86628864, batch = 16 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 69.4
+avg_cores = 1.00
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 544.648
+results = "results/b4-l40s/torch-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b16.csv" }
+note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.819, sm_occupancy 0.409, dram_active 0.627, fp32 0.016, tensor 0.316; fb_used peak 8094 MiB; sample_coverage 1, no sampling gaps; 21,809.707 J; per Mtok $0.004379 and 2,215 J"
+
+[[run]]
+id = "b4-l40s-b32"
+in = ["b4-batch-l40s"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+size = { parameters = 86628864, batch = 32 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 69.6
+avg_cores = 1.00
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 534.795
+results = "results/b4-l40s/torch-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b32.csv" }
+note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.85); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.852, sm_occupancy 0.467, dram_active 0.678, fp32 0.015, tensor 0.301; fb_used peak 13612 MiB; sample_coverage 1, no sampling gaps; 22,039.176 J; per Mtok $0.004474 and 2,280 J"
+
+[[run]]
+id = "b4-l40s-b64"
+in = ["b4-batch-l40s"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+size = { parameters = 86628864, batch = 64 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 70.4
+avg_cores = 1.00
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 542.787
+results = "results/b4-l40s/torch-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 23284 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b64.csv" }
+note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.88); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.876, sm_occupancy 0.488, dram_active 0.684, fp32 0.015, tensor 0.311; fb_used peak 24718 MiB; sample_coverage 1, no sampling gaps; 22,487.222 J; per Mtok $0.004450 and 2,288 J"
+
+[[run]]
+id = "b4-l40s-b128"
+in = ["b4-batch-l40s"]
+purpose = "primary"
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-21"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+attempt = "a1"
+run_outcome = "failed"
+size = { parameters = 86628864, batch = 128 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+usd_hr = 2.2421
+price_source = "spawn"
+results = "results/b4-l40s/torch-l40s/smoke-check.txt"
+host = "results/b4-l40s/host.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory with 44,485 MiB allocated on the NVIDIA L40S", util_series = "results/b4-l40s/torch-l40s/util-b128.csv" }
+note = "the wall: out of memory at batch 128 in its first steps (Tried to allocate 512.00 MiB; 394.38 MiB free of 44.44 GiB), recorded and not retried. tach: starved over its 4.5 s, fb_used peak 45114 MiB"
 
 [[run]]
 id = "b4-c8a-b8"
@@ -494,7 +648,7 @@ id = "b4-autograd"
 claim = "gradcheck + gradgradcheck, 7 cases; a 0.1%-wrong backward rejected"
 kind = "identity"
 bound = "all True; the wrong backward rejected"
-observed = "7 of 7; rejected (L4 and c8a)"
+observed = "7 of 7; rejected (L4, L40S and c8a)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -512,7 +666,7 @@ id = "b4-linalg"
 claim = "solve backward error; eigh; cholesky; lstsq (`gels`, the only CUDA driver)"
 kind = "identity"
 bound = "< 1e-14, < 1e-13, < 1e-14, < 1e-13"
-observed = "2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16"
+observed = "2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16 (L4); 2.016e-16, 2.713e-15, 2.438e-16, 2.042e-16 (L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -521,7 +675,7 @@ id = "b4-svd"
 claim = "svd: ‖USVᵀ−A‖/‖A‖, ‖UᵀU−I‖"
 kind = "identity"
 bound = "< 1e-13 (the recipe's bound)"
-observed = "failed both times: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; reported: gesvd 4.652e-15, gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15"
+observed = "failed both times on the L4: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; and on the L40S: 9.270e-14 and 1.559e-13 again, to every printed digit; reported: gesvd 4.652e-15 (L4) and 3.389e-15 (L40S), gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15"
 outcome = "fail"
 across_chips = "n/a"
 
@@ -530,7 +684,7 @@ id = "b4-logistic-xcode"
 claim = "logistic MLE vs statsmodels and sklearn; score equation"
 kind = "cross-code"
 bound = "< 1e-6; < 1e-7"
-observed = "3.545e-09; 5.090e-10 (L4 and c8a)"
+observed = "3.545e-09; 5.090e-10 (L4, L40S and c8a)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -539,7 +693,7 @@ id = "b4-logistic-gpu-vs-cpu"
 claim = "logistic: the card's optimum vs the same binary's CPU optimum"
 kind = "band"
 bound = "< 1e-6 (a convex fixed point)"
-observed = "5.551e-17"
+observed = "5.551e-17 (L4 and L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -548,7 +702,7 @@ id = "b4-ols-mlp"
 claim = "OLS by LBFGS vs lstsq; MLP held-out MSE / σ²; the linear control"
 kind = "band"
 bound = "< 1e-8; 0.8-1.5; > 3"
-observed = "3.822e-10; 1.1830; 17.43"
+observed = "3.822e-10; 1.1830; 17.43 (L4 and L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -557,7 +711,7 @@ id = "b4-determinism"
 claim = "same seed, deterministic algorithms, twice on the card"
 kind = "identity"
 bound = "bit-identical; a different seed differs by > 1e-3"
-observed = "identical; a different seed differs by 1.396"
+observed = "identical; a different seed differs by 1.396 (L4 and L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -566,7 +720,7 @@ id = "b4-offload"
 claim = "offload: the device torch used; kernels in torch.profiler's list"
 kind = "offload"
 bound = "torch.cuda.get_device_name == the nvidia-smi card; CUDA kernels profiled"
-observed = "NVIDIA L4, sm_89; 10 CUDA kernels incl. cutlass_80_tensorop_d884gemm, getrf, pytorch_flash::flash_fwd_kernel"
+observed = "NVIDIA L4 and NVIDIA L40S, sm_89; 10 CUDA kernels incl. cutlass_80_tensorop_d884gemm, getrf, pytorch_flash::flash_fwd_kernel on each"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -584,7 +738,7 @@ id = "b4-same-model"
 claim = "Every rung used the same 86,628,864 parameters"
 kind = "sentinel"
 bound = "parameters == 86628864 on every rung and box"
-observed = "86628864 at batch 8, 16, 32 on the L4 and batch 8 on c8a"
+observed = "86628864 at batch 8, 16, 32 on the L4, 8 to 64 on the L40S, and batch 8 on c8a"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -593,7 +747,7 @@ id = "b4-trains"
 claim = "Each rung's loss fell"
 kind = "sentinel"
 bound = "finite, and the last 10% of steps below the first 5 steps' mean"
-observed = "6.8 -> 0.0036, 0.024, 0.0118 on the L4; 6.8008 -> 4.3795 on c8a"
+observed = "6.8 -> 0.0036, 0.024, 0.0118 on the L4; 6.8 -> 0.0027, 0.0004, 0.0001, 0.0016 on the L40S; 6.8008 -> 4.3795 on c8a"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -602,7 +756,7 @@ id = "b4-window"
 claim = "Each rung is its own process and its own ≥ 60 s window"
 kind = "sentinel"
 bound = ">= 60 samples, 0 NVML errors, >= 60 s per GPU rung"
-observed = "70, 70 and 72 samples over 69.6, 70.0 and 71.6 s"
+observed = "70, 70 and 72 samples over 69.6, 70.0 and 71.6 s (L4); 70, 70, 70 and 71 over 69.1, 69.4, 69.6 and 70.4 s (L40S)"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -611,7 +765,7 @@ id = "b4-tach-canary"
 claim = "On the L4 the canary gave 31 rows"
 kind = "reported"
 bound = "—"
-observed = "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported"
+observed = "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported. L40S: not repeated; it ran on b2f-l40s (gpu-openmm), 31 rows, dcp true, sample_coverage 1, the same three unsupported"
 outcome = "pass"
 across_chips = "n/a"
 

@@ -8,3 +8,9 @@ gpu-lammps-b4-l4-20261220201350	lmp	g6.4xlarge	i-0863dc02ae717b530	1.3232	2026-1
 gpu-lammps-b4-c8a-20261220204101	lmp	c8a.4xlarge	i-0f40844a7a8e7accf	0.8622	2026-12-20T20:41:08Z	2026-12-20T21:12:27Z	1879	0.4500	killed at cost_limit 0.45 (one-rank twin)
 gpu-lammps-b4-c8atwin-20261220211500	lmp	c8a.4xlarge	i-09763089468c4b030	0.8622	2026-12-20T21:15:06Z	2026-12-20T21:22:34Z	448	0.1073	pass
 # LAMMPS total $1.1065; B4 total over every launched task (both codes) $1.4565 of the $7.20 ceiling
+
+# --- hosted lagotto watch (#125): one task carried both codes, so this window is counted once in B4's total. ec2 window = describe-instances
+# LaunchTime -> the terminate time in its StateTransitionReason; usd = window x the rate spawn tagged at launch, compute only.
+# leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
+b4w-l40s	w-ae499c09	g6e.2xlarge	i-0e8a52a828ec8dca1	us-west-2a	2.242080	2026-12-21T02:57:56Z	2026-12-21T03:12:11Z	855	0.5325
+# B4 total over every launched task: $1.9890 ($1.4565 + this $0.5325) of the $7.20 ceiling

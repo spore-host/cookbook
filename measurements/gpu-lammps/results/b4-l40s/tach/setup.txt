@@ -1,0 +1,5 @@
+# tach setup 2026-12-21T02:59:15Z; price_per_hour 2.2421; the DCGM 4.8 canary is not re-run: b2f-l40s, 2026-12-20T22:34Z: 31 samples, sample_coverage 1, dcp true (gpu-openmm/results/b2f-l40s/tach/)
+3f620de46693ab4ea64033f3000416fdc441cb18c92822e98a8773c31b047f7a  /tmp/tach_linux_amd64
+tach 0.1.2 (commit 6c2b3c9, built 2026-12-20T19:31:14Z)
+--- sudo systemctl --now enable nvidia-dcgm ---
+active

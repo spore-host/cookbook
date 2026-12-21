@@ -1,0 +1,9 @@
+s0-base-kk-cold rc=0 wall_s=43.2
+s0-base-kk rc=0 wall_s=5.6
+s0-128k-kk rc=0 wall_s=8.0
+s0-128k-cpu rc=0 wall_s=4.1
+s0-128k-cpu-pppm1e-5 rc=0 wall_s=4.1
+s0-128k-cpu-table0 rc=0 wall_s=4.1
+s0-128k-kk-table0 rc=0 wall_s=8.0
+recipe rc=0 wall_s=30.9
+timed rc=0 wall_s=170.1
