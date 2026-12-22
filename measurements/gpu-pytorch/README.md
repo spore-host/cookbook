@@ -8,6 +8,9 @@
 > The fail is recorded, not loosened. **The L40S (placed by a hosted lagotto watch) runs 3.33× the L4 at
 > half its cost per token ($0.00412 per million at batch 16), and its wall is batch 128.** Its SVD misses by
 > the same 1.559e-13.
+> **The RTX PRO 6000 (landed in us-east-2 by a cross-region watch) is the cheapest token: 1131.066 Mtok/hr at
+> batch 256, $0.00297 per million, and the only ladder that keeps climbing past batch 8.** Its SVD misses too
+> (1.444e-13).
 
 ## December 2026, B4 (#125)
 

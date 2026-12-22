@@ -9,6 +9,11 @@
 > 771.426 ns/day at a 90% plateau ($0.0304/ns) and an RTX PRO 4500 at 1578.424 ($0.0383/ns); the GPU
 > step-0 potential is still 1.258e-5 from the CPU's, against a 1e-5 bound, a property of the build's
 > float32 short-range kernels against its CPU path.**
+>
+> **Cross-region watches (2026-12-22) landed the last two cards in us-east-2.** The RTX PRO 6000 runs the box at
+> 2159.242 ns/day alone, but packing four MPS jobs makes it the cheapest nanosecond measured for that box ($0.0204).
+> The quarter-L4 (`g6f`) runs at a quarter of the L4's speed for half its price. DCGM cannot profile that vGPU,
+> so tach falls back to device-only metrics there.
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),

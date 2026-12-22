@@ -6,7 +6,8 @@
 > committed reference to 2.89e-05. It ran only after `cuda-cudart` was added to the env and KOKKOS was
 > given half neighbour lists, and its KOKKOS kernels are compiled for compute capability 5.0. The L40S
 > (placed by a hosted lagotto watch) runs 7.466 ns/day, 1.74× the CPU build, and still costs more per ns
-> ($7.207 against $4.82).
+> ($7.207 against $4.82). The RTX PRO 6000 (a cross-region watch, us-east-2) runs 9.458 ns/day at $8.534:
+> faster again, and dearer per ns than the L40S.
 
 ## December 2026, B4 (#125)
 

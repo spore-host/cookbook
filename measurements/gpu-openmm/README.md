@@ -5,7 +5,9 @@
 > packed onto the L4 with MPS add 25% from a 98% plateau. OpenMM cannot load the suite's FactorIX
 > topology, so the M size is ApoA1 (92,224 atoms) from OpenMM's own benchmarks: 255.039 ns/day at a 100%
 > plateau on the L4 ($0.0920/ns), 544.551 on the RTX PRO 4500 ($0.1111/ns), and 22.7× the same binary
-> on 16 Zen 5 cores. **On ApoA1 the L40S is the cheapest nanosecond**: 630.622 ns/day at $0.0853.
+> on 16 Zen 5 cores. **On ApoA1 the bigger cards win**: the L40S at 630.622 ns/day and $0.0853, and the RTX PRO
+> 6000 (landed in us-east-2 by a cross-region watch) at 976.947 and $0.0826, the cheapest ApoA1 nanosecond.
+> The quarter-L4 (`g6f`) could not run OpenMM: its GRID driver is older than the env's NVRTC.
 
 ## December 2026, B2 (#125) — `results/b2-*`
 
@@ -162,6 +164,7 @@ double precision is 1.410e-07 from the Reference platform.
 | L4 | `g6.2xlarge` | 255.039 | 100% | 300 MiB | 0.9776 | **0.0920** |
 | L40S | `g6e.2xlarge` | **630.622** | 95.0% | 543 MiB | 2.2421 | **0.0853** |
 | RTX PRO 4500 | `g7.2xlarge` | **544.551** | 95% | 371 MiB | 2.52 | 0.1111 |
+| RTX PRO 6000 | `g7e.2xlarge`, us-east-2 (2026-12-22, [below](#the-rtx-pro-6000-and-the-quarter-l4-through-cross-region-watches--resultsb2f-rtx6000-resultsb2f-g6f)) | **976.947** | 95% | 669 MiB | 3.3631 | **0.0826** |
 
 **At four times the atoms, the bigger cards gain more, and the L40S becomes the cheaper nanosecond.** It
 runs 2.47× the L4 here against 1.49× on JAC, and costs 7% less per ns against 54% more. That is the first
