@@ -634,6 +634,24 @@ variant = "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2d"
 results = "results/no-capacity.txt"
 note = "refused at 2026-12-20T21:39:50Z: InsufficientInstanceCapacity: operation error EC2: RunInstances, exceeded maximum number of attempts, 3, https response error StatusCode: 500, RequestID: 63b7e294-c468-4c06-b937-a57658fde7ae, api error InsufficientInstanceCapacity: We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional capacity. You can currently get g7e.2xlarge capacity by not specifying an Availability Zone in your request or choosing us-west-2a, us-west-2b, us-west-2c."
 
+# --- the hosted lagotto watch that never landed (#125, armed 2026-12-20 23:57Z, disarmed at the deadline 2026-12-22) ---
+[[run]]
+id = "b4w-nocap-rtx6000-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+run_outcome = "no-capacity"
+attempt = "wnc-rtx6000"
+variant = "B4 task gpu-b4-rtx6000 on the launch path (b4-rtx6000.lagotto.yaml)"
+results = "results/no-capacity.txt"
+note = "a hosted lagotto watch (w-50575e99), --until-landed, us-west-2 only: armed 2026-12-20T23:57:59Z, 530 polls to 2026-12-22T20:07:50Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap"
+
 [[check]]
 id = "b4-build"
 claim = "The build is conda-forge `pytorch-2.14.1-cuda129_generic_py314_h176d184_200`"

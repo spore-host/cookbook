@@ -569,8 +569,9 @@ each passes only on every leg's own `status: PASS`.
 | quarter-L4 retry | `g6f.2xlarge` | unpinned, then us-west-2a–d at 08:59–09:00Z | **refused in all 5** |
 
 Every refusal is a dated row, verbatim, in [`b2f-no-capacity.txt`](results/b2f-no-capacity.txt), and
-none cost anything. That makes three passes refused in every zone for the RTX PRO 6000 and `g6f`, so
-the "N ≈ 6–10 to fill a big card" extrapolation is still unmeasured. The host question went to a
+none cost anything. That makes three passes refused in every zone for the RTX PRO 6000 and `g6f`, then
+a 48-hour hosted watch each ([below](#watch-outcomes-and-spend)), so the "N ≈ 6–10 to fill a big card"
+extrapolation is still unmeasured. The host question went to a
 hosted lagotto watch, which landed `g6.4xlarge` that evening ([below](#the-l4-on-g64xlarge--resultsb2w-g6-4xl)).
 The B3 RELION task was refused `g6.4xlarge` in every zone the same morning ([gpu-relion](../gpu-relion/README.md)).
 
@@ -669,3 +670,30 @@ path until 480 s of uptime. `w0-canary2` shows the fix. Its runner finished at 6
 instance was still running at the next poll (`spawned`, `landed_at` set), and it terminated at 547 s. A
 leg that runs its course is past 480 s anyway. A fast failure costs one hold instead of a relaunch per
 poll.
+
+### Watch outcomes and spend
+
+| leg | card | watch | outcome | where, when | EC2 window | $ | cap |
+|---|---|---|---|---|---|---|---|
+| GROMACS S+M (`b2w-g6-4xl`) | L4, `g6.4xlarge` | `w-ae1480e6` | **landed**, first poll, `status: PASS` | us-west-2a, 2026-12-20T20:17:57Z | 1,574 s | 0.5785 | 1.30 |
+| RELION 1×L4 (`b3-l4x1`) | L4, `g6.4xlarge` | `w-52a44148` | **landed**, first poll, `status: OK` | us-west-2c, 20:17:57Z | 554 s | 0.2036 | 1.90 |
+| RELION 4×L4 (`b3-l4x4`) | 4× L4, `g6.12xlarge` | `w-55342c10` | **landed** after 20 refusals, `status: OK` | us-west-2c, 21:58:14Z | 560 s | 0.7158 | 2.80 |
+| OpenMM ApoA1 (`b2f-l40s`) | L40S, `g6e.2xlarge` | `w-bd38a633` | **landed** after 27 refusals, `status: PASS` | us-west-2a, 22:32:31Z | 553 s | 0.3444 | 0.80 |
+| LAMMPS + PyTorch (`b4w-l40s`) | L40S, `g6e.2xlarge` | `w-ae499c09` | **landed** after 35 refusals; LAMMPS PASS, PyTorch FAIL: identities (SVD) | us-west-2a, 2026-12-21T02:57:54Z | 855 s | 0.5325 | 1.50 |
+| B2's three codes (`b2f-rtx6000`) | RTX PRO 6000, `g7e.2xlarge` | `w-eaa6d849` | **never landed**: 574 polls, 0 matches | — | — | 0 | 3.70 |
+| B2's three codes (`b2f-g6f`) | ¼ L4, `g6f.2xlarge` | `w-71d37820` | **never landed**: 574 polls, 0 matches | — | — | 0 | 1.60 |
+| LAMMPS + PyTorch (`b4-rtx6000`) | RTX PRO 6000, `g7e.2xlarge` | `w-50575e99` | **never landed**: 530 polls, 0 matches | — | — | 0 | 2.25 |
+
+The three that never landed were disarmed at the deadline, 2026-12-22T20:08Z. Each is a dated
+no-capacity row, with its watch's last error verbatim
+([`watch-no-capacity.txt`](results/watch-no-capacity.txt)). Each poll tried every us-west-2 zone with a
+default subnet. The poller's match history was exported before the last watch was cancelled
+([`watch-history/`](results/watch-history/)), because lagotto's idle teardown deletes it. The same
+export holds a `g7e.2xlarge` watch group run by another session in this account, outside this batch.
+Two of its members landed in us-east-2c at 2026-12-21T06:02Z and in us-east-1a at 06:27Z, while
+us-west-2 refused every poll. So the RTX PRO 6000 was obtainable that night, in another region.
+
+**Spend: B2 $0.9526 of $8.84** (canaries $0.0297, GROMACS $0.5785, L40S ApoA1 $0.3444). **B3 $0.9194
+of $6.25. B4 $0.5325 of its $5.74**, both codes in one task. Every instance terminated itself. Each
+watch leg's first landing on a card was also its tach canary. Only the L40S landed twice, and its second
+landing did not repeat the canary.

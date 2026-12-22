@@ -74,7 +74,7 @@ count, and the c8a run below has 16 ranks. `pair_modify table 0` is reported: it
 |---|---|---|---|---|---|---|
 | L4 | `g6.4xlarge` | 3.790 | 94% | 1,050 MiB (5% of 23,034) | 1.3232 | 8.379 |
 | L40S | `g6e.2xlarge` | **7.466** | 88.0% | 1,461 MiB (3% of 46,068) | 2.2421 | **7.207** |
-| RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z | | | 3.3631 | |
+| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls to 2026-12-22T20:07Z, never landed | | | 3.3631 | |
 
 The L40S and RTX PRO 6000 tasks carried both codes
 ([`b4-l40s.task.json`](../gpu-pytorch/b4-l40s.task.json), [`b4-rtx6000.task.json`](../gpu-pytorch/b4-rtx6000.task.json)),

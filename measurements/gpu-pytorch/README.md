@@ -97,7 +97,7 @@ rung used 15.79 cores. Its loss fell from 6.8008 to 4.3795 in 18 steps.
 |---|---|---|
 | L4 | `g6.4xlarge` | above |
 | L40S | `g6e.2xlarge` | refused (21:37–21:38Z), then a hosted lagotto watch: below |
-| RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z |
+| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls, 2026-12-20T23:57Z to 2026-12-22T20:07Z, never landed |
 
 The two card tasks ([`b4-l40s.task.json`](b4-l40s.task.json), [`b4-rtx6000.task.json`](b4-rtx6000.task.json))
 carry the LAMMPS leg too. On 2026-12-20 at 23:57Z both went to hosted lagotto watches, on the launch path in
@@ -178,6 +178,7 @@ rungs show that more memory buys no speed.
 | CPU leg, `c8a.4xlarge` | [`b4-c8a.task.json`](b4-c8a.task.json) | **pass** | 388 s | 0.0929 |
 | L4 identities again, `g6.2xlarge` | [`b4-l4-ident.task.json`](b4-l4-ident.task.json) | identities **fail** (svd ‖UᵀU−I‖ 1.559e-13); offload pass | 297 s | 0.0807 |
 | L40S, RTX PRO 6000 | the card tasks | no capacity, 10 placements | — | 0 |
+| RTX PRO 6000 + LAMMPS, `g7e.2xlarge` | [`b4-rtx6000.task.json`](b4-rtx6000.task.json), a hosted lagotto watch | no capacity: 530 polls in 44 h, disarmed at the deadline | — | 0 |
 | L40S + LAMMPS, `g6e.2xlarge` | [`b4w-l40s.task.json`](b4w-l40s.task.json), a hosted lagotto watch | ladder pass; identities **fail** (svd 1.559e-13); LAMMPS pass | 855 s | 0.5325 (both codes) |
 
 PyTorch's share is **$0.3500**. All of B4 cost $1.4565 of its $7.20 ceiling ([gpu-lammps](../gpu-lammps/README.md)

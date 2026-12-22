@@ -2621,6 +2621,41 @@ observed = "status: PASS, 2 of 2 (every check row PASS, temperature 300.0 K in b
 outcome = "pass"
 across_chips = "n/a"
 
+# --- the hosted lagotto watches that never landed (#125, armed 2026-12-20, disarmed at the deadline 2026-12-22) ---
+[[run]]
+id = "b2w-nocap-b2f-rtx6000-g7e.2xlarge"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+run_outcome = "no-capacity"
+attempt = "wnc-b2f-rtx6000"
+variant = "B2 follow-up task gpu-b2f-rtx6000 on the launch path (b2f-rtx6000.lagotto.yaml)"
+results = "results/watch-no-capacity.txt"
+note = "a hosted lagotto watch (w-eaa6d849), --until-landed, us-west-2 only: armed 2026-12-20T20:17:22Z, 574 polls to 2026-12-22T20:03:18Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap"
+
+[[run]]
+id = "b2w-nocap-b2f-g6f-g6f.2xlarge"
+instance = "g6f.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+run_outcome = "no-capacity"
+attempt = "wnc-b2f-g6f"
+variant = "B2 follow-up task gpu-b2f-g6f on the launch path (b2f-g6f.lagotto.yaml)"
+results = "results/watch-no-capacity.txt"
+note = "a hosted lagotto watch (w-71d37820), --until-landed, us-west-2 only: armed 2026-12-20T20:17:24Z, 574 polls to 2026-12-22T20:03:37Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g6f.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap"
+
 # --- hosted lagotto watches for the capacity-blocked legs (#125, 2026-12-20): tach wraps each GPU container ---
 [[upstream]]
 ref = "scttfrdmn/tach#76"
