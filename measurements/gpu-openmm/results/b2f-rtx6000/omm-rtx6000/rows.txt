@@ -1,0 +1,2 @@
+rtx6000-S size=S steps=550000 N=1 ns_day=2321.070 step_wall_s=81.9 wall_s=85.0 avg_cores=1.01 rc=0 T=297.31 plateau=94.0 mean=90.9 hbm_peak_mib=587 n=85 active=82
+rtx6000-M size=M steps=250000 N=1 ns_day=976.947 step_wall_s=88.4 wall_s=95.2 avg_cores=1.01 rc=0 T=299.03 plateau=95.0 mean=86.8 hbm_peak_mib=669 n=96 active=88

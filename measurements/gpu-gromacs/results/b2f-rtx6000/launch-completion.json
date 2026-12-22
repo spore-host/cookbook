@@ -1,0 +1,4 @@
+{"leg": "b2f-rtx6000.us-east-2", "path": "lagotto watch -> spawn launch --command", "state": "failed", "reason": "the spec's command exited 1; its own smoke checks say why",
+ "command_rc": 1, "stage_in_rc": 0, "stage_out_rc": 0,
+ "spec_sha256": "084c2fa295a7311ea9132c4920cb5136a08217b669510c63fcecad3b1ca9bd5f", "instance_id": "i-038acf232e42c3839", "instance_type": "g7e.2xlarge", "az": "us-east-2c", "ami": "ami-050e00dacdde7bbc9",
+ "runner_started_at": "2026-12-22T22:40:06Z", "ended_at": "2026-12-22T23:03:36Z", "boot_to_runner_s": "70"}

@@ -1,0 +1,43 @@
+x86 env twin: 280 packages installed offline in 12s
+status: FAIL: rtx6000-mpsS-n8-window
+task: B2 GROMACS 2026.3 CUDA lock, rtx6000 (gpu), runs [S:1250000 M:400000] mps S [1 2 4 8] x 1250000, M [] x , split 1, ntomp 8
+gpu: NVIDIA RTX PRO 6000 Blackwell Server Edition  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.90  hbm_total_mib: 97887
+memory_peak_bytes: 12285190144 (container-wide)
+--- rows ---
+rtx6000-S size=S steps=1250000 N=1 ntomp=8 ns_day=2159.242 wall_s=117.9 avg_cores=6.91 rc=0 plateau=73.0 mean=62.4 hbm_peak_mib=587 n=118 active=104
+rtx6000-M size=M steps=400000 N=1 ntomp=8 ns_day=255.644 wall_s=287.1 avg_cores=7.59 rc=0 plateau=31.0 mean=29.3 hbm_peak_mib=621 n=287 active=282
+rtx6000-mpsS-n1 size=S steps=1250000 N=1 ntomp=8 per_job=[ 2145.752 ] ns_day=2145.752 wall_s=107.1 avg_cores=7.64 mps_clients=1 plateau=74.0 mean=69.6 hbm_peak_mib=637 n=108 active=105
+rtx6000-mpsS-n2 size=S steps=630000 N=2 ntomp=4 per_job=[ 1418.919 1438.015 ] ns_day=2856.934 wall_s=82.0 avg_cores=7.56 mps_clients=2 plateau=88.0 mean=81.5 hbm_peak_mib=1213 n=83 active=79
+rtx6000-mpsS-n4 size=S steps=320000 N=4 ntomp=2 per_job=[ 981.008 996.409 985.487 990.403 ] ns_day=3953.307 wall_s=63.3 avg_cores=7.35 mps_clients=4 plateau=96.0 mean=86.9 hbm_peak_mib=2369 n=64 active=60
+rtx6000-mpsS-n8 size=S steps=160000 N=8 ntomp=1 per_job=[ 491.382 492.609 507.593 503.492 490.695 506.663 509.511 505.581 ] ns_day=4007.526 wall_s=59.4 avg_cores=7.61 mps_clients=8 plateau=98.0 mean=90.0 hbm_peak_mib=4674 n=60 active=56
+--- checks ---
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA RTX PRO 6000 Blackwell Server Edition  97887 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+rtx6000-S-completed                PASS  rc 0 steps 1250001 want 1250001  ns/day 2159.242  wall 117.9s avg_cores 6.91
+rtx6000-S-atoms                    PASS  out 21087 want 21087
+rtx6000-S-temperature-band         PASS  mean T 3.00004e+02 K want 280..330 (a path band)
+rtx6000-S-offload                  PASS  4 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the gpu
+rtx6000-S-window                   PASS  118 samples, 0 error lines, 117.9s (want >= 60, 0, >= 60)
+rtx6000-S-util                     ----  plateau=73.0 mean=62.4 hbm_peak_mib=587 n=118 active=104
+rtx6000-M-completed                PASS  rc 0 steps 400001 want 400001  ns/day 255.644  wall 287.1s avg_cores 7.59
+rtx6000-M-atoms                    PASS  out 81743 want 81743
+rtx6000-M-temperature-band         PASS  mean T 3.00001e+02 K want 280..330 (a path band)
+rtx6000-M-offload                  PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+rtx6000-M-window                   PASS  287 samples, 0 error lines, 287.1s (want >= 60, 0, >= 60)
+rtx6000-M-util                     ----  plateau=31.0 mean=29.3 hbm_peak_mib=621 n=287 active=282
+mps_S_per_job_steps                ----  1250000 (from the S solo rate 2159.242 ns/day, ~100 s per job; split over N jobs: 1)
+rtx6000-mpsS-n1-all-completed      PASS  1 of 1 jobs at 1250001 steps; per-job ns/day 2145.752; aggregate 2145.752; wall 107.1s; MPS clients 1
+rtx6000-mpsS-n1-window             PASS  108 samples, 0 error lines, 107.1s
+rtx6000-mpsS-n1-util               ----  plateau=74.0 mean=69.6 hbm_peak_mib=637 n=108 active=105
+rtx6000-mpsS-n2-all-completed      PASS  2 of 2 jobs at 630001 steps; per-job ns/day 1418.919 1438.015; aggregate 2856.934; wall 82.0s; MPS clients 2
+rtx6000-mpsS-n2-window             PASS  83 samples, 0 error lines, 82.0s
+rtx6000-mpsS-n2-util               ----  plateau=88.0 mean=81.5 hbm_peak_mib=1213 n=83 active=79
+rtx6000-mpsS-n4-all-completed      PASS  4 of 4 jobs at 320001 steps; per-job ns/day 981.008 996.409 985.487 990.403; aggregate 3953.307; wall 63.3s; MPS clients 4
+rtx6000-mpsS-n4-window             PASS  64 samples, 0 error lines, 63.3s
+rtx6000-mpsS-n4-util               ----  plateau=96.0 mean=86.9 hbm_peak_mib=2369 n=64 active=60
+rtx6000-mpsS-n8-all-completed      PASS  8 of 8 jobs at 160001 steps; per-job ns/day 491.382 492.609 507.593 503.492 490.695 506.663 509.511 505.581; aggregate 4007.526; wall 59.4s; MPS clients 8
+rtx6000-mpsS-n8-window             FAIL  60 samples, 0 error lines, 59.4s
+rtx6000-mpsS-n8-util               ----  plateau=98.0 mean=90.0 hbm_peak_mib=4674 n=60 active=56
+step0_M_gpu_vs_cpu                 ----  benchMEM Epot(step 0) GPU -1287815.375000000000 CPU -1287819.375000000000 kJ/mol: |dE|/|E| 3.106e-06 (same binary, this box; reported, no control)

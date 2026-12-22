@@ -34,3 +34,9 @@ w0-canary2	w-3b0b45ca	c7i.large	i-042bf8f1b71ae0b1b	us-west-2a	0.089250	2026-12-
 # canaries total 0.0297
 # --- GPU legs
 b2w-g6-4xl	w-ae1480e6	g6.4xlarge	i-0563ae2dc5d1b64e3	us-west-2a	1.323200	2026-12-20T20:18:11Z	2026-12-20T20:44:25Z	1574	0.5785
+# --- cross-region watch groups (#125, armed 2026-12-22T20:37Z): one group per leg, members in us-west-2, us-east-1, us-east-2;
+# every instance below was launched by us-west-2's poller into us-east-2 and read back in us-east-2. Same columns. Compute only:
+# each east box also staged its inputs across regions (4.04 GB per B2 leg, ~$0.02/GB inter-region transfer, ~$0.08 per landing).
+b2f-g6f.us-east-2 (a1)	w-f9564d6b	g6f.2xlarge	i-0cbe93af71bfd01e4	us-east-2a	0.475000	2026-12-22T20:38:13Z	2026-12-22T20:47:50Z	577	0.0761
+b2f-g6f.us-east-2 (a2)	w-5ff9da5b	g6f.2xlarge	i-011fb419f16e830fe	us-east-2a	0.475000	2026-12-22T20:50:43Z	2026-12-22T22:33:20Z	6157	0.8124
+b2f-rtx6000.us-east-2	w-79ad5d29	g7e.2xlarge	i-038acf232e42c3839	us-east-2c	3.363120	2026-12-22T22:38:42Z	2026-12-22T23:04:28Z	1546	1.4443

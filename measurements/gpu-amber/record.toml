@@ -862,3 +862,60 @@ symptom = "curl: (7) Failed to connect to ambermd.org:443 after 111 ms: Could no
 blames = "the network"
 cause = "not established; openmm-mdanalysis-real fetched the same URL on AWS in October"
 fix = "read the copy staged in October, by its pin"
+
+# --- cross-region watch groups (#125, 2026-12-22): g6f, the quarter-L4 vGPU, through gpu-gromacs/b2f-g6f.task.json a2 ---
+[[run]]
+id = "b2x-g6f-s"
+in = ["b2-card-s"]
+instance = "g6f.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a2"
+variant = "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2 (one task for the three codes)"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 1427.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 0.99
+usd_hr = 0.475
+price_source = "spawn"
+throughput = 133.64
+results = "results/b2f-g6f/amber-g6f/smoke-check.txt"
+gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4-6Q", dcgm_summary = "results/b2f-g6f/tach/amber-g6f.annotated.summary.json" }
+note = "us-east-2a, i-011fb419f16e830fe. 0.150x the L4 on g6.2xlarge at half its price, so 3.24x its $/ns; still 2.8x cheaper per ns than the c8a.4xlarge CPU leg. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 19.8%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/amber-g6f/util-g6f-S.csv but is not this row's util_series. tach 0.1.2 device-only (dcp false); over the container (2,726 s: S, M and the single points) verdict oversized memory; device-level only, fb_used peak 567 of 6,144 MiB, coverage 1.000, energy 0 J (power blank in every sample). staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected"
+
+[[run]]
+id = "b2x-g6f-m"
+in = ["b2-card-m"]
+instance = "g6f.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a2"
+variant = "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2"
+size = { atoms = 90906, steps = 200000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 1228.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.00
+usd_hr = 0.475
+price_source = "spawn"
+throughput = 56.33
+results = "results/b2f-g6f/amber-g6f/smoke-check.txt"
+gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4-6Q", dcgm_summary = "results/b2f-g6f/tach/amber-g6f.annotated.summary.json" }
+note = "0.199x the L4 on g6.2xlarge, 2.44x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 21.2%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/amber-g6f/util-g6f-M.csv but is not this row's util_series. Single points at the pinned grid: SPFP 1.020e-06 (JAC) and 1.403e-06 (FactorIX) from pmemd.MPI, DPFP 0.000e+00 for both. staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected"

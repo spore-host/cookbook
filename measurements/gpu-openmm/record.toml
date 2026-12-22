@@ -972,3 +972,59 @@ symptom = "openmm.OpenMMException: PeriodicTorsionForce: periodicity must be pos
 blames = "the force, as if the periodicity were a user input"
 cause = "FactorIX.prmtop (an old-style topology, converted) gives 5 of its 54 dihedral types periodicity -4 or -2, used by 1,555 entries. pmemd 26 reads a negative periodicity as the old multi-term convention (prmtop_dat.F90 duplicate_dihedrals: the entry also takes the next parameter index's term, until a positive one, all at |n|), which reproduces its DIHED 11202.7843 kcal/mol exactly. OpenMM 8.6.1's AmberPrmtopFile rounds the periodicity with int(0.5 + n), which truncates -4 to -3 and -2 to -1, and the Force refuses it. |n| alone is not Amber's reading (1338.6415)"
 fix = "none in OpenMM 8.6.1 (openmm#3391 chose to fail rather than guess); expanding the chain in getDihedrals reproduces pmemd's DIHED in every printed digit (factorix_torsions.py). OpenMM's M size is ApoA1 instead"
+
+# --- cross-region watch groups (#125, 2026-12-22): g6f, the quarter-L4 vGPU, through gpu-gromacs/b2f-g6f.task.json a2 ---
+[[run]]
+id = "b2x-g6f-s"
+in = ["b2-card-s"]
+instance = "g6f.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+run_outcome = "failed"
+attempt = "a2"
+variant = "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2 (one task for the three codes)"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+size = { atoms = 23558, steps = 550000 }
+results = "results/b2f-g6f/omm-g6f/smoke-check.txt"
+gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "13.4", runtime = "docker-privileged", offload_evidence_absent = "the CUDA context never ran: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)", dcgm_summary = "results/b2f-g6f/tach/omm-g6f.csv.summary.json" }
+note = "us-east-2a, i-011fb419f16e830fe. OpenMM's CUDA platform compiles its kernels at run time with the env's NVRTC 13.4, and the GRID driver the DLAMI swaps in for the vGPU (580.196.11) tops out at CUDA 13.0 (cuDriverGetVersion 13000, against 13050 under the 620.70.10 driver every other card ran), so the PTX is too new: testInstallation's CUDA platform fails, and every run exits within 6 s. GROMACS (CUDA 12.9) and Amber (CUDA 12.8) are compiled ahead and ran on the same box. Staging crossed regions (bucket in us-west-2)"
+
+[[run]]
+id = "b2x-g6f-m"
+in = ["b2f-card-m"]
+instance = "g6f.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+run_outcome = "failed"
+attempt = "a2"
+variant = "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2"
+workers = 1
+ranks = 1
+threads_per_rank = 1
+size = { atoms = 92224, steps = 250000 }
+results = "results/b2f-g6f/omm-g6f/smoke-check.txt"
+gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "13.4", runtime = "docker-privileged", offload_evidence_absent = "the CUDA context never ran: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)", dcgm_summary = "results/b2f-g6f/tach/omm-g6f.csv.summary.json" }
+note = "ApoA1: the same CUDA_ERROR_UNSUPPORTED_PTX_VERSION as JAC (b2x-g6f-s)"
+
+[[check]]
+id = "b2x-g6f-cuda-platform"
+claim = "OpenMM's CUDA platform runs on the quarter-L4 vGPU (g6f.2xlarge)"
+kind = "offload"
+bound = "testInstallation: CUDA - Successfully computed forces; context.getPlatform().getName() == CUDA"
+observed = "CUDA - Error computing forces with CUDA platform: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222); env NVRTC 13.4, GRID driver 580.196.11 (CUDA 13.0)"
+outcome = "fail"
+across_chips = "n/a"
