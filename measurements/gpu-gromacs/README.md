@@ -714,7 +714,7 @@ checked for owner 898082745236, x86_64 and the image name.
 
 - **One table holds a whole group.** A group is a single item in the watches table, and a member claims
   it before it launches (lagotto `pkg/watcher/group.go`). Members stored in different regions' tables
-  could therefore not exclude each other. All nine members live in us-west-2's table and pick their
+  could therefore not exclude each other. All twelve members (nine, then three for `g6f`'s second attempt) live in us-west-2's table and pick their
   region with `--regions`. us-west-2's poller launches into us-east-1 and us-east-2, because its
   `ec2:RunInstances` grant is not region-scoped. Another session's `g7e` group in this account works
   the same way. The pollers deployed in us-east-1 and us-east-2 poll empty tables.
