@@ -1,0 +1,7 @@
+      pair build: half/bin/newton/kk/device
+  (1) pair lj/charmm/coul/long/kk, perpetual
+  will use up to 1 GPU(s) per node
+KOKKOS mode with Kokkos version 4.6.2 is enabled
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 5.0 on device with compute capability 12.0 , this will likely reduce potential performance.
+PPPM Kokkos initialization ...
+WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110)

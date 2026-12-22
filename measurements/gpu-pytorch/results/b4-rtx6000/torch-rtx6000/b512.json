@@ -1,0 +1,21 @@
+{
+ "batch": 512,
+ "d_model": 768,
+ "dev": "cuda",
+ "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "dtype": "bf16 autocast, fp32 master weights",
+ "error": "CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 95.03 GiB of which 1.66 GiB is free. Including non-PyTorch memory, this process has 93.36 GiB memory in use. Of the allocated memory 92.18 GiB is allocated by PyTorch, and 488.19 MiB is reserved by PyTorch but unallocated.",
+ "heads": 12,
+ "layers": 12,
+ "max_memory_allocated_mib": 95925,
+ "max_memory_reserved_mib": 96414,
+ "mem_total_mib": 97311,
+ "parameters": 86628864,
+ "sec_target": 65.0,
+ "seq": 1024,
+ "status": "oom",
+ "threads": 8,
+ "torch": "2.14.1",
+ "torch_cuda": "12.9",
+ "vocab": 1024
+}
