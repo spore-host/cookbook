@@ -345,6 +345,11 @@ def derive_perf(e, mdir):
                 g["dcgm"] = dcgm_summary(os.path.join(mdir, g["dcgm_summary"]))
             except ValueError:
                 pass                         # not JSON: check_pages says so, and the record carries no reading
+            else:                            # one tach window over several rows: its readings are theirs together
+                share = sorted(x.get("id") or x["instance"] for x in e.get("run", [])
+                               if (x.get("gpu") or {}).get("dcgm_summary") == g["dcgm_summary"])
+                if len(share) > 1:
+                    g["dcgm"]["shared_by"] = share
         util = {}
         if "avg_cores" in r and v:
             util["cpu"] = round(r["avg_cores"] / v, 3)

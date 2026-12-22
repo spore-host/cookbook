@@ -35,7 +35,7 @@ says in `offload_evidence_absent` why only the launch flags survive; `offload_ba
 `flags`, an assertion rather than a proof. **The tach reading** is copied from the committed tach
 summary `gpu.dcgm_summary` names (verdict, finding codes, per-GPU busy-sample means, `fb_used` peak,
 coverage, energy, `per_unit`), `null` where tach recorded nothing. tach wraps a container or process,
-so two rows can share one summary and its `per_unit` is never the row's $/unit.
+so two rows can share one summary (`dcgm.shared_by` lists them) and its `per_unit` is never the row's $/unit.
 
 ## How to update it
 
