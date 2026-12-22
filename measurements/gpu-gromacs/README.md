@@ -734,11 +734,19 @@ checked for owner 898082745236, x86_64 and the image name.
 | `b2f-g6f` a1 | ¼ L4, `g6f.2xlarge` | `cookbook-125-b2f-g6f` | first poll, 20:38:13Z; **failed before any code** (below) | us-east-2a | 577 s | 0.0761 | 1.60 |
 | `b2f-g6f` a2 | ¼ L4, `g6f.2xlarge` | `cookbook-125-b2f-g6f-a2` | first poll, 20:50:43Z, after us-west-2 and us-east-1 refused | us-east-2a | 6,157 s | 0.8124 | 1.60 |
 | `b2f-rtx6000` | RTX PRO 6000, `g7e.2xlarge` | `cookbook-125-b2f-rtx6000` | 25th poll, 22:38:42Z | us-east-2c | 1,546 s | 1.4443 | 3.70 |
+| `b4-rtx6000` ([gpu-pytorch](../gpu-pytorch/README.md), [gpu-lammps](../gpu-lammps/README.md)) | RTX PRO 6000, `g7e.2xlarge` | `cookbook-125-b4-rtx6000` | 32nd poll, 23:13:24Z | us-east-2c | 1,060 s | 0.9902 | 2.25 |
 
 Prices are spawn's live on-demand rates, $0.475/hr (`g6f.2xlarge`) and $3.3631/hr (`g7e.2xlarge`),
 the same in all three regions. Every landing self-terminated
 ([`billed-windows.txt`](results/billed-windows.txt)), and each group cancelled its other members on the
-next poll.
+next poll. Every landing was in us-east-2, even though us-east-1 and us-west-2 were polled in the same
+sweeps. The groups' status and match history were exported before teardown
+([`watch-xregion/`](results/watch-xregion/)). No watch is left armed.
+
+**Spend.** The B2 legs cost **$2.3328** of their $7.89 ceiling: $0.8885 for `g6f` and $1.4443 for the
+RTX PRO 6000. The B4 leg cost **$0.9902** of $5.21. Each figure is compute only. Cross-region transfer
+adds about $0.02/GB on top: 4.04 GB for each of the three B2 landings and 6.04 GB for B4's, about
+$0.36 in all.
 
 ### `g6f` a1: the GPU guard ran before the DLAMI swapped drivers — `results/b2f-g6f-a1/`
 

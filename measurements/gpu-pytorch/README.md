@@ -97,7 +97,7 @@ rung used 15.79 cores. Its loss fell from 6.8008 to 4.3795 in 18 steps.
 |---|---|---|
 | L4 | `g6.4xlarge` | above |
 | L40S | `g6e.2xlarge` | refused (21:37–21:38Z), then a hosted lagotto watch: below |
-| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls, 2026-12-20T23:57Z to 2026-12-22T20:07Z, never landed |
+| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls, 2026-12-20T23:57Z to 2026-12-22T20:07Z, never landed; then a cross-region watch group, landed in us-east-2c: below |
 
 The two card tasks ([`b4-l40s.task.json`](b4-l40s.task.json), [`b4-rtx6000.task.json`](b4-rtx6000.task.json))
 carry the LAMMPS leg too. On 2026-12-20 at 23:57Z both went to hosted lagotto watches, on the launch path in
@@ -129,6 +129,38 @@ The identities match the L4's on every check. The SVD again fails at 9.270e-14 a
 second run to every printed digit. `gesvd` gives 3.389e-15 and `gesvda` 1.965e-15. Solve is 2.016e-16,
 logistic 3.545e-09 and 5.551e-17 from the CPU optimum, MLP 1.1830, and the same seed is bit-identical.
 Reported throughput: fp64 GEMM 910.5 GFLOP/s, fp32 49,143.1 and bf16 248,869.7.
+
+**The RTX PRO 6000, `results/b4-rtx6000/`.** On 2026-12-22, after us-west-2 had refused it for 48 hours,
+the same spec went to a cross-region lagotto watch group. That group had one member each in us-west-2,
+us-east-1 and us-east-2
+([gpu-gromacs](../gpu-gromacs/README.md#cross-region-watch-groups-the-rtx-pro-6000-and-the-quarter-l4-125-2026-12-22)).
+The us-east-2 member landed in us-east-2c at 23:13:24Z, on the 32nd poll, 2 h 35 min after arming.
+Staging read the us-west-2 bucket cross-region, so no staging time is read from it. The LAMMPS leg passed
+([gpu-lammps](../gpu-lammps/README.md)). This leg ran its ladder and failed its identities on the SVD
+alone (`status: FAIL: identities`), as on the other two cards. The instance terminated itself, and every
+file is in the bucket. It ran 8 threads, with one host core busy, at $3.3631/hr:
+
+| batch | tokens/s | Mtok/hr | plateau | HBM peak (nvidia-smi) | torch max allocated | $/Mtok |
+|---|---|---|---|---|---|---|
+| 8 | 246,892.3 | 888.812 | 99.0% | 5,447 MiB | 4,300 MiB | 0.00378 |
+| 16 | 292,782.5 | 1054.017 | 99.0% | 8,305 MiB | 7,003 MiB | 0.00319 |
+| 32 | 288,704.6 | 1039.336 | 100.0% | 13,863 MiB | 12,446 MiB | 0.00324 |
+| 64 | 301,336.0 | 1084.81 | 100.0% | 24,909 MiB | 23,285 MiB | 0.00310 |
+| 128 | 309,290.1 | 1113.444 | 100.0% | 47,611 MiB | 45,178 MiB | 0.00302 |
+| 256 | **314,184.9** | **1131.066** | 100.0% | 92,627 MiB | 89,115 MiB | **0.00297** |
+| 512 | **out of memory**: `Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 95.03 GiB of which 1.66 GiB is free` | | | 95,613 MiB | 95,925 MiB | — |
+
+**The biggest card is the cheapest token, and the only one whose ladder climbs.** Its best rung is
+6.92× the L4's and 2.08× the L40S's, at 1.50× the L40S's price, so it costs 0.72× the L40S's and 0.37×
+the L4's per token. The L4 and L40S are flat from batch 8. This card gains 27% from batch 8 to 256, and
+tach shows why: batch 8 is `occupancy-limited` (`low_occupancy`, `sm_occupancy` 0.172), and
+`sm_active` climbs from 0.578 to 0.906 by batch 256. Every rung trained the same 86,628,864 parameters
+(final loss 0.0032, 0.0025, 0.0, 0.0, 0.0013, 0.011).
+
+The identities match the other cards on every check except the SVD's digits. The SVD fails at 1.036e-13
+and 1.444e-13. `gesvd` gives 3.866e-15 and `gesvda` 2.347e-15, so the failure is the default driver's
+path again. Solve is 2.747e-16, logistic 3.545e-09 and 6.939e-17 from the CPU optimum, and the same seed
+is bit-identical.
 
 ### tach (DCGM) — `results/*/tach/`, `results/*/tach-canary/`
 
@@ -164,6 +196,24 @@ Per token the L40S spends 1.3× the L4's energy (2,202–2,288 J per Mtok agains
 against the L4's 72 W limit, and it is still cheaper per token. Its tensor pipes are 30–32% active
 against the L4's 37–43%.
 
+On the RTX PRO 6000 the box ran its own DCGM 4.8 canary: 32 rows, `dcp: true`, `sample_coverage` 1 and
+no unsupported fields. The idle window read `underutilized; oversized memory`. Every window had coverage
+1 and no gaps:
+
+| RTX PRO 6000 window | verdict, findings | busy_fraction | sm_active | sm_occupancy | dram_active | fp32 | tensor | fb_used peak | energy | per Mtok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| batch 8 | `occupancy-limited; oversized memory`; `low_occupancy`, `fp64_unused`, `memory_headroom` | 0.776 | 0.578 | 0.172 | 0.312 | 0.012 | 0.247 | 5,446 MiB | 29,888.932 J | $0.004890, 1,862 J |
+| batch 16 | `oversized memory`; `fp64_unused`, `memory_headroom` | 0.844 | 0.682 | 0.213 | 0.423 | 0.016 | 0.322 | 8,304 MiB | 32,004.553 J | $0.003718, 1,681 J |
+| batch 32 | `oversized memory`; `fp64_unused`, `memory_headroom` | 0.943 | 0.805 | 0.285 | 0.590 | 0.017 | 0.350 | 13,862 MiB | 32,901.627 J | $0.003420, 1,752 J |
+| batch 64 | `busy (SM active 0.85); no bottleneck flagged`; `fp64_unused` | 0.944 | 0.849 | 0.314 | 0.626 | 0.017 | 0.362 | 24,908 MiB | 34,952.466 J | $0.003325, 1,784 J |
+| batch 128 | `busy (SM active 0.89); no bottleneck flagged`; `fp64_unused` | 0.944 | 0.895 | 0.331 | 0.636 | 0.017 | 0.366 | 47,610 MiB | 36,384.107 J | $0.003266, 1,803 J |
+| batch 256 | `busy (SM active 0.91); no bottleneck flagged`; `fp64_unused` | 0.945 | 0.906 | 0.338 | 0.650 | 0.018 | 0.373 | 92,626 MiB | 37,568.938 J | $0.003288, 1,837 J |
+| batch 512 (OOM) | `underutilized`; `starved`, `fp64_unused` | 0.200 | 0.053 | 0.019 | 0.050 | 0.001 | 0.024 | 95,609 MiB | 471.300 J | — |
+
+Per token this card spends about the L4's energy (1,681–1,862 J per Mtok, against 1,655–1,680) at 5–7×
+its power (356–522 W, energy over each window, against the L4's 72 W limit). Its
+sm_active is the only one that keeps rising through the ladder.
+
 The tensor pipes are 37–43% active, DRAM 63–65%, and sm_active rises only from 0.87 to 0.90 between
 batches 8 and 32, which matches the flat tokens/s. tach's per-Mtok dollars time the whole rung process,
 including Python start-up, model build and warm-up, so they are 6–9% above the table's $0.0081, which
@@ -179,6 +229,7 @@ rungs show that more memory buys no speed.
 | L4 identities again, `g6.2xlarge` | [`b4-l4-ident.task.json`](b4-l4-ident.task.json) | identities **fail** (svd ‖UᵀU−I‖ 1.559e-13); offload pass | 297 s | 0.0807 |
 | L40S, RTX PRO 6000 | the card tasks | no capacity, 10 placements | — | 0 |
 | RTX PRO 6000 + LAMMPS, `g7e.2xlarge` | [`b4-rtx6000.task.json`](b4-rtx6000.task.json), a hosted lagotto watch | no capacity: 530 polls in 44 h, disarmed at the deadline | — | 0 |
+| RTX PRO 6000 + LAMMPS, `g7e.2xlarge`, us-east-2c | the same spec, a cross-region watch group (`placement.ami` set to us-east-2's DLAMI) | ladder pass; identities **fail** (svd 1.444e-13); LAMMPS pass | 1,060 s | 0.9902 (both codes) |
 | L40S + LAMMPS, `g6e.2xlarge` | [`b4w-l40s.task.json`](b4w-l40s.task.json), a hosted lagotto watch | ladder pass; identities **fail** (svd 1.559e-13); LAMMPS pass | 855 s | 0.5325 (both codes) |
 
 PyTorch's share is **$0.3500**. All of B4 cost $1.4565 of its $7.20 ceiling ([gpu-lammps](../gpu-lammps/README.md)

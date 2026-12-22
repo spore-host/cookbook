@@ -52,7 +52,7 @@ axis = "gpu_model"
 held = ["image", "size"]
 equal_work = "b4-same-model"
 attribution = "same-binary"
-note = "batch 8 on the L4 (task run, g6.4xlarge, 16 threads) and the L40S (a hosted lagotto watch, g6e.2xlarge, 8 threads); one host core busy on both"
+note = "batch 8 on the L4 (task run, g6.4xlarge, 16 threads), the L40S (a hosted lagotto watch, g6e.2xlarge, 8 threads) and the RTX PRO 6000 (a cross-region watch group, g7e.2xlarge in us-east-2, 8 threads); one host core busy on all three"
 
 [[dataset]]
 id = "none: b4_ladder.py's planted successor permutation and the recipe's identities, synthesised from fixed seeds"
@@ -693,7 +693,7 @@ id = "b4-svd"
 claim = "svd: ‖USVᵀ−A‖/‖A‖, ‖UᵀU−I‖"
 kind = "identity"
 bound = "< 1e-13 (the recipe's bound)"
-observed = "failed both times on the L4: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; and on the L40S: 9.270e-14 and 1.559e-13 again, to every printed digit; reported: gesvd 4.652e-15 (L4) and 3.389e-15 (L40S), gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15"
+observed = "failed both times on the L4: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; and on the L40S: 9.270e-14 and 1.559e-13 again, to every printed digit; on the RTX PRO 6000: 1.036e-13 and 1.444e-13; reported: gesvd 4.652e-15 (L4), 3.389e-15 (L40S) and 3.866e-15 (RTX PRO 6000), gesvda 1.965e-15 (2.347e-15 on the RTX PRO 6000), gesvdj 9.270e-14 (the default's path; 1.036e-13 on the RTX PRO 6000); c8a 2.808e-15"
 outcome = "fail"
 across_chips = "n/a"
 
@@ -783,7 +783,7 @@ id = "b4-tach-canary"
 claim = "On the L4 the canary gave 31 rows"
 kind = "reported"
 bound = "—"
-observed = "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported. L40S: not repeated; it ran on b2f-l40s (gpu-openmm), 31 rows, dcp true, sample_coverage 1, the same three unsupported"
+observed = "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported. L40S: not repeated; it ran on b2f-l40s (gpu-openmm), 31 rows, dcp true, sample_coverage 1, the same three unsupported. RTX PRO 6000 (us-east-2c): 32 rows, dcp true, sample_coverage 1, no unsupported fields, verdict underutilized; oversized memory on the idle 30 s (starved, fp64_unused, memory_headroom), and the B2 leg's canary on the same card type an hour earlier read the same"
 outcome = "pass"
 across_chips = "n/a"
 
@@ -813,3 +813,214 @@ note = "task run's GPU containers lose the GPU; every B4 GPU task is the host-co
 ref = "scttfrdmn/tach#76"
 role = "cited"
 note = "DCGM 4.8 is not yet validated by tach; the DLAMI ships 4.8.0, so each GPU box ran the maintainer's canary first"
+
+# --- cross-region watch group cookbook-125-b4-rtx6000 (#125, 2026-12-22): the RTX PRO 6000 landed in us-east-2c ---
+[[series]]
+id = "b4-batch-rtx6000"
+axis = "size"
+size_key = "batch"
+held = ["image", "instance"]
+equal_work = "none: each rung is a different batch size, timed for >= 65 s; every rung trains the same model (b4-same-model)"
+attribution = "same-binary"
+verdict = { shape = "wall", at = 256, through = 512, on = "throughput" }
+note = "the RTX PRO 6000 through a cross-region watch group: 888.812, 1054.017, 1039.336, 1084.81, 1113.444, 1131.066 Mtok/hr at batch 8 to 256 (rising 27%, unlike the flat L4 and L40S); batch 512 out of memory"
+
+[[run]]
+id = "b4-rtx6000-b8"
+in = ["b4-batch-rtx6000", "b4-card-b8"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 8 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 83.6
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 888.812
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 4300 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b8.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b8.csv.summary.json" }
+note = "us-east-2c, landed 2026-12-22T23:13:24Z on the group's 32nd poll; i-034efcf49d5394b03. tach 0.1.2 (triage): verdict 'occupancy-limited; oversized memory', findings low_occupancy and fp64_unused and memory_headroom; busy_fraction 0.776; sm_active 0.578, sm_occupancy 0.172, dram_active 0.312, fp32 0.012, tensor 0.247; fb_used peak 5446 MiB; sample_coverage 1, no sampling gaps; 29,888.932 J; per Mtok $0.004890 and 1,862 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b16"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 16 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 76.0
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1054.017
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b16.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b16.csv.summary.json" }
+note = "tach 0.1.2 (triage): verdict 'oversized memory', findings fp64_unused and memory_headroom; busy_fraction 0.844; sm_active 0.682, sm_occupancy 0.213, dram_active 0.423, fp32 0.016, tensor 0.322; fb_used peak 8304 MiB; sample_coverage 1, no sampling gaps; 32,004.553 J; per Mtok $0.003718 and 1,681 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b32"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 32 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 68.9
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1039.336
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 12446 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b32.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b32.csv.summary.json" }
+note = "tach 0.1.2 (triage): verdict 'oversized memory', findings fp64_unused and memory_headroom; busy_fraction 0.943; sm_active 0.805, sm_occupancy 0.285, dram_active 0.590, fp32 0.017, tensor 0.350; fb_used peak 13862 MiB; sample_coverage 1, no sampling gaps; 32,901.627 J; per Mtok $0.003420 and 1,752 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b64"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 64 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 69.4
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1084.81
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 23285 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b64.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b64.csv.summary.json" }
+note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.85); no bottleneck flagged', findings fp64_unused; busy_fraction 0.944; sm_active 0.849, sm_occupancy 0.314, dram_active 0.626, fp32 0.017, tensor 0.362; fb_used peak 24908 MiB; sample_coverage 1, no sampling gaps; 34,952.466 J; per Mtok $0.003325 and 1,784 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b128"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 128 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 70.2
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1113.444
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 45178 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b128.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b128.csv.summary.json" }
+note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.89); no bottleneck flagged', findings fp64_unused; busy_fraction 0.944; sm_active 0.895, sm_occupancy 0.331, dram_active 0.636, fp32 0.017, tensor 0.366; fb_used peak 47610 MiB; sample_coverage 1, no sampling gaps; 36,384.107 J; per Mtok $0.003266 and 1,803 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b256"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+variant = "b4-rtx6000.task.json through watch group cookbook-125-b4-rtx6000 (member w-8a30bf05, us-east-2)"
+size = { parameters = 86628864, batch = 256 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 71.6
+avg_cores = 1.00
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1131.066
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA RTX PRO 6000 Blackwell Server Edition, torch.cuda.max_memory_allocated 89115 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-rtx6000/torch-rtx6000/kernels.txt)", util_series = "results/b4-rtx6000/torch-rtx6000/util-b256.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b256.csv.summary.json" }
+note = "The best rung: 6.92x the L4's best and 2.08x the L40S's, at $0.00297 per Mtok (0.72x the L40S's). tach 0.1.2 (triage): verdict 'busy (SM active 0.91); no bottleneck flagged', findings fp64_unused; busy_fraction 0.945; sm_active 0.906, sm_occupancy 0.338, dram_active 0.650, fp32 0.018, tensor 0.373; fb_used peak 92626 MiB; sample_coverage 1, no sampling gaps; 37,568.938 J; per Mtok $0.003288 and 1,837 J. staging crossed regions (bucket in us-west-2; 6.04 GB), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b4-rtx6000-b512"
+in = ["b4-batch-rtx6000"]
+purpose = "primary"
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+attempt = "a1"
+run_outcome = "failed"
+size = { parameters = 86628864, batch = 512 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+usd_hr = 3.3631
+price_source = "spawn"
+results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
+host = "results/b4-rtx6000/host.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory with 95,925 MiB allocated on the NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b4-rtx6000/torch-rtx6000/util-b512.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b512.csv.summary.json" }
+note = "the wall: out of memory at batch 512 in its first steps (Tried to allocate 3.00 GiB; 1.66 GiB free of 95.03 GiB), recorded and not retried. tach: starved over its 3.6 s, fb_used peak 95609 MiB"

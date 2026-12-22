@@ -68,13 +68,13 @@ The CPU reference on this box ran on **one** rank, not the box's 16: GNU `nproc`
 count, and the c8a run below has 16 ranks. `pair_modify table 0` is reported: it moves `Press` by
 2.287e-05 on the CPU, and the GPU agrees with the CPU at table 0 to 1.513e-12.
 
-### The card ladder: the L4, then the L40S through a watch
+### The card ladder: the L4, the L40S through a watch, the RTX PRO 6000 through a cross-region watch
 
 | card | instance | ns/day | plateau | HBM peak | $/hr | $/ns |
 |---|---|---|---|---|---|---|
 | L4 | `g6.4xlarge` | 3.790 | 94% | 1,050 MiB (5% of 23,034) | 1.3232 | 8.379 |
 | L40S | `g6e.2xlarge` | **7.466** | 88.0% | 1,461 MiB (3% of 46,068) | 2.2421 | **7.207** |
-| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls to 2026-12-22T20:07Z, never landed | | | 3.3631 | |
+| RTX PRO 6000 | `g7e.2xlarge`, us-east-2c | **9.458** | 89% | 1,721 MiB (2% of 97,887) | 3.3631 | 8.534 |
 
 The L40S and RTX PRO 6000 tasks carried both codes
 ([`b4-l40s.task.json`](../gpu-pytorch/b4-l40s.task.json), [`b4-rtx6000.task.json`](../gpu-pytorch/b4-rtx6000.task.json)),
@@ -104,6 +104,23 @@ nanosecond. Both are dearer than the CPU twin. The loop is 62% `Pair`, 24% `Kspa
 the FFT's share grows on the faster card (KISS FFT, no cuFFT). The kernels are still compute
 capability 5.0 code on an 8.9 card. The task, both codes, billed 855 s, **$0.5325** at $2.24208/hr
 ([`billed-windows.txt`](results/billed-windows.txt)); B4 has now spent $1.9890 of $7.20.
+
+**The RTX PRO 6000, `results/b4-rtx6000/`.** us-west-2 refused it for 48 hours (530 polls to
+2026-12-22T20:07Z). It then went to a cross-region watch group with one member each in us-west-2,
+us-east-1 and us-east-2
+([gpu-gromacs](../gpu-gromacs/README.md#cross-region-watch-groups-the-rtx-pro-6000-and-the-quarter-l4-125-2026-12-22)).
+It landed in us-east-2c at 23:13:24Z on 2026-12-22, on the 32nd poll. Staging read the us-west-2 bucket
+cross-region. The LAMMPS leg passed (`status: PASS`), and every check above held again: upstream's
+reference 2.89e-05, GPU vs CPU **2.997e-12**, the control 2.240e-01, the AMD values 6.531e-13, and the
+recipe's deck at 300.6994 K. The timed run took 7000 steps, 135 samples over 134.8 s, at 299.2914 K.
+
+The card runs 2.50× the L4 and 1.27× the L40S, but costs 1.18× the L40S per ns ($8.534 against $7.207),
+so the L40S stays the cheapest GPU nanosecond for LAMMPS. The CPU twin ($4.82) beats all three cards.
+The loop is 65% `Pair`, 20% `Kspace` and 5% `Neigh`. KOKKOS warns of compute capability 5.0 kernels on
+a 12.0 device, so this card too runs PTX that the driver JIT-compiles. tach (`hpc`) gave
+`FP64 need unknown on this GPU; oversized memory`: `sm_active` 0.511, `sm_occupancy` 0.128, busy
+fraction 0.949, `fb_used` peak 1,720 MiB. The task, both codes, billed 1,060 s, **$0.9902**. B4 has now
+spent $2.9792 of $7.20.
 
 ### CPU legs on `c8a.4xlarge` — `results/b4-c8a/`, `results/b4-c8a-twin/`
 
@@ -168,6 +185,7 @@ the card runs.
 | c8a a1 | [`b4-c8a.task.json`](b4-c8a.task.json) | killed at its cost limit (one-rank twin) | 1,879 s | 0.4500 |
 | c8a twin | [`b4-c8a-twin.task.json`](b4-c8a-twin.task.json) | **pass** | 448 s | 0.1073 |
 | L4 on `g6.2xlarge`; L40S, RTX PRO 6000 | `b4-l4.task.json`; the two card tasks | no capacity: 2 placements; 10 | — | 0 |
+| RTX PRO 6000 + PyTorch, `g7e.2xlarge`, us-east-2c | `b4-rtx6000.task.json`, a cross-region watch group | **pass** (PyTorch: identities fail) | 1,060 s | 0.9902 (both codes) |
 
 LAMMPS' share is **$1.1065**. All of B4, both codes, cost $1.4565 of its $7.20 ceiling. a1 and a2 ran
 earlier versions of `b4_lmp.sh`. Their pins are in each one's `as-run-pins.txt`. a1 predates tach and
