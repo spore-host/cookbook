@@ -493,7 +493,7 @@ usd_hr = 2.2421
 price_source = "spawn"
 throughput = 630.622
 results = "results/b2f-l40s/omm-b2f-l40s/smoke-check.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)", util_series = "results/b2f-l40s/omm-b2f-l40s/util-b2f-l40s-M.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)", util_series = "results/b2f-l40s/omm-b2f-l40s/util-b2f-l40s-M.csv", dcgm_summary = "results/b2f-l40s/tach/omm-b2f-l40s.annotated.summary.json" }
 note = "the B2 follow-up spec through a hosted lagotto watch (b2f-l40s.lagotto.yaml): landed after 27 refusals, us-west-2a. The cheapest ApoA1 ns of the three cards. tach (DCGM 4.8, --profile hpc), sliced to this run's window (results/b2f-l40s/tach/slices.txt): sm_active 0.708, sm_occupancy 0.245, dram_active 0.065, fp32_active 0.108, tensor_active 0.000, 209.2 W, 30,849 J per ns. Over the container (183.8 s, with the single points): verdict oversized memory (memory_headroom only), sm_active 0.572 (0.761 busy), busy_fraction 0.751, fb_used peak 987 of 46,068 MiB, coverage 1, no gaps, 33,833 J (counter)"
 
 [[run]]

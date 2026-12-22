@@ -25171,6 +25171,51 @@
       "active_fraction": 0.986,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 48290.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.95,
+         "busy_mean": {
+          "dram_active": 0.00224,
+          "fp32_active": 0.176,
+          "fp64_active": null,
+          "sm_active": 0.618,
+          "sm_occupancy": 0.419,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 250,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.07753,
+        "joules": 14630.0,
+        "seconds": 210.9
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2w-nt8-m",
+        "b2w-nt8-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 696.0,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2w-g6-4xl/tach/gmx-g64x-nt8.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 218,
       "mem_mib": 23034,
@@ -25239,6 +25284,51 @@
       "active_fraction": 0.984,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 48290.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.95,
+         "busy_mean": {
+          "dram_active": 0.00224,
+          "fp32_active": 0.176,
+          "fp64_active": null,
+          "sm_active": 0.618,
+          "sm_occupancy": 0.419,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 250,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.07753,
+        "joules": 14630.0,
+        "seconds": 210.9
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2w-nt8-m",
+        "b2w-nt8-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 696.0,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2w-g6-4xl/tach/gmx-g64x-nt8.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 250,
       "mem_mib": 23034,
@@ -25307,6 +25397,51 @@
       "active_fraction": 0.986,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 47760.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.953,
+         "busy_mean": {
+          "dram_active": 0.00223,
+          "fp32_active": 0.18,
+          "fp64_active": null,
+          "sm_active": 0.633,
+          "sm_occupancy": 0.428,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 250,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.07614,
+        "joules": 14470.0,
+        "seconds": 207.1
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2w-nt16-m",
+        "b2w-nt16-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 683.6,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2w-g6-4xl/tach/gmx-g64x-nt16.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 218,
       "mem_mib": 23034,
@@ -25374,6 +25509,51 @@
       "active_fraction": 0.984,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 47760.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.953,
+         "busy_mean": {
+          "dram_active": 0.00223,
+          "fp32_active": 0.18,
+          "fp64_active": null,
+          "sm_active": 0.633,
+          "sm_occupancy": 0.428,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 250,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.07614,
+        "joules": 14470.0,
+        "seconds": 207.1
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2w-nt16-m",
+        "b2w-nt16-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 683.6,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2w-g6-4xl/tach/gmx-g64x-nt16.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 250,
       "mem_mib": 23034,
@@ -26535,6 +26715,48 @@
       "active_fraction": 0.988,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 23050.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.973,
+         "busy_mean": {
+          "dram_active": 0.0516,
+          "fp32_active": 0.0,
+          "fp64_active": null,
+          "sm_active": 0.824,
+          "sm_occupancy": 0.313,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1050,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 8.597,
+        "joules": 1646000.0,
+        "seconds": 23390.0
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 327.5,
+       "work": 0.014
+      },
+      "dcgm_summary": "results/b4-l4/tach/lmp-l4-timed.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 1050,
       "mem_mib": 23034,
@@ -26601,6 +26823,44 @@
       "active_fraction": 0.925,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 3301.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.852,
+         "busy_mean": {
+          "dram_active": 0.0519,
+          "fp32_active": 0.0,
+          "fp64_active": null,
+          "sm_active": 0.81,
+          "sm_occupancy": 0.308,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1044,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": null,
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": null,
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 52.48,
+       "work": null
+      },
+      "dcgm_summary": "results/b4-l4/tach/lmp-l4-rec.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 1042,
       "mem_mib": 23034,
@@ -26667,6 +26927,48 @@
       "active_fraction": 0.977,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 25300.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.959,
+         "busy_mean": {
+          "dram_active": 0.0317,
+          "fp32_active": 0.0,
+          "fp64_active": null,
+          "sm_active": 0.642,
+          "sm_occupancy": 0.228,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1460,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 7.568,
+        "joules": 1807000.0,
+        "seconds": 12150.0
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 170.1,
+       "work": 0.014
+      },
+      "dcgm_summary": "results/b4-l40s/tach/lmp-l40s-timed.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 1461,
       "mem_mib": 46068,
@@ -26732,6 +27034,48 @@
       "active_fraction": 0.871,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 3929.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.774,
+         "busy_mean": {
+          "dram_active": 0.0312,
+          "fp32_active": 0.0,
+          "fp64_active": null,
+          "sm_active": 0.63,
+          "sm_occupancy": 0.223,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1456,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 9.184,
+        "joules": 1965000.0,
+        "seconds": 14750.0
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 29.49,
+       "work": 0.002
+      },
+      "dcgm_summary": "results/b4-l40s/tach/lmp-l40s-rec.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 1459,
       "mem_mib": 46068,
@@ -28476,6 +28820,47 @@
       "active_fraction": 0.919,
       "count": 1,
       "cuda": "13.4",
+      "dcgm": {
+       "energy_joules": 33830.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.751,
+         "busy_mean": {
+          "dram_active": 0.0703,
+          "fp32_active": 0.117,
+          "fp64_active": null,
+          "sm_active": 0.761,
+          "sm_occupancy": 0.264,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 987,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1145,
+        "joules": 33830.0,
+        "seconds": 183.8
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 183.8,
+       "work": 1
+      },
+      "dcgm_summary": "results/b2f-l40s/tach/omm-b2f-l40s.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 543,
       "mem_mib": 46068,
@@ -29353,6 +29738,47 @@
       "active_fraction": 0.929,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 4846.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.672,
+          "fp32_active": 0.0203,
+          "fp64_active": null,
+          "sm_active": 0.92,
+          "sm_occupancy": 0.465,
+          "tensor_active": 0.388
+         },
+         "fb_used_peak_mib": 4830,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.008774,
+        "joules": 1666.0,
+        "seconds": 23.87
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 69.42,
+       "work": 2.90816
+      },
+      "dcgm_summary": "results/b4-l4/tach/torch-l4-b8.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 4830,
       "mem_mib": 23034,
@@ -29423,6 +29849,45 @@
       "active_fraction": 0.943,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 4881.0,
+       "energy_method": "counter",
+       "findings": null,
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.694,
+          "fp32_active": 0.0209,
+          "fp64_active": null,
+          "sm_active": 0.942,
+          "sm_occupancy": 0.47,
+          "tensor_active": 0.418
+         },
+         "fb_used_peak_mib": 7656,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.008652,
+        "joules": 1655.0,
+        "seconds": 23.54
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "busy (SM active 0.89); no bottleneck flagged",
+       "wall_seconds": 69.42,
+       "work": 2.94912
+      },
+      "dcgm_summary": "results/b4-l4/tach/torch-l4-b16.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 7656,
       "mem_mib": 23034,
@@ -29491,6 +29956,45 @@
       "active_fraction": 0.944,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 5008.0,
+       "energy_method": "counter",
+       "findings": null,
+       "gpus": [
+        {
+         "busy_fraction": 0.945,
+         "busy_mean": {
+          "dram_active": 0.674,
+          "fp32_active": 0.0223,
+          "fp64_active": null,
+          "sm_active": 0.955,
+          "sm_occupancy": 0.459,
+          "tensor_active": 0.452
+         },
+         "fb_used_peak_mib": 13330,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.008805,
+        "joules": 1680.0,
+        "seconds": 23.96
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "busy (SM active 0.90); no bottleneck flagged",
+       "wall_seconds": 71.44,
+       "work": 2.981888
+      },
+      "dcgm_summary": "results/b4-l4/tach/torch-l4-b32.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 13330,
       "mem_mib": 23034,
@@ -29557,6 +30061,43 @@
       "active_fraction": 0.2,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 192.4,
+       "energy_method": "counter",
+       "findings": [
+        "starved"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.167,
+         "busy_mean": {
+          "dram_active": 0.262,
+          "fp32_active": 0.009,
+          "fp64_active": null,
+          "sm_active": 0.276,
+          "sm_occupancy": 0.138,
+          "tensor_active": 0.13
+         },
+         "fb_used_peak_mib": 22546,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": null,
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": null,
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "underutilized",
+       "wall_seconds": 4.459,
+       "work": null
+      },
+      "dcgm_summary": "results/b4-l4/tach/torch-l4-b64.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 22546,
       "mem_mib": 23034,
@@ -29617,6 +30158,47 @@
       "active_fraction": 0.929,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 20930.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.583,
+          "fp32_active": 0.0168,
+          "fp64_active": null,
+          "sm_active": 0.849,
+          "sm_occupancy": 0.395,
+          "tensor_active": 0.32
+         },
+         "fb_used_peak_mib": 5224,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.004537,
+        "joules": 2202.0,
+        "seconds": 7.285
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 69.23,
+       "work": 9.50272
+      },
+      "dcgm_summary": "results/b4-l40s/tach/torch-l40s-b8.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 5225,
       "mem_mib": 46068,
@@ -29684,6 +30266,47 @@
       "active_fraction": 0.929,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 21810.0,
+       "energy_method": "counter",
+       "findings": [
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.665,
+          "fp32_active": 0.0169,
+          "fp64_active": null,
+          "sm_active": 0.868,
+          "sm_occupancy": 0.433,
+          "tensor_active": 0.335
+         },
+         "fb_used_peak_mib": 8094,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.004379,
+        "joules": 2215.0,
+        "seconds": 7.03
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "oversized memory",
+       "wall_seconds": 69.23,
+       "work": 9.846784
+      },
+      "dcgm_summary": "results/b4-l40s/tach/torch-l40s-b16.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 8095,
       "mem_mib": 46068,
@@ -29750,6 +30373,45 @@
       "active_fraction": 0.943,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 22040.0,
+       "energy_method": "counter",
+       "findings": null,
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.719,
+          "fp32_active": 0.0156,
+          "fp64_active": null,
+          "sm_active": 0.903,
+          "sm_occupancy": 0.495,
+          "tensor_active": 0.319
+         },
+         "fb_used_peak_mib": 13612,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.004474,
+        "joules": 2280.0,
+        "seconds": 7.183
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "busy (SM active 0.85); no bottleneck flagged",
+       "wall_seconds": 69.44,
+       "work": 9.66656
+      },
+      "dcgm_summary": "results/b4-l40s/tach/torch-l40s-b32.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 13613,
       "mem_mib": 46068,
@@ -29816,6 +30478,45 @@
       "active_fraction": 0.986,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 22490.0,
+       "energy_method": "counter",
+       "findings": null,
+       "gpus": [
+        {
+         "busy_fraction": 0.944,
+         "busy_mean": {
+          "dram_active": 0.724,
+          "fp32_active": 0.0161,
+          "fp64_active": null,
+          "sm_active": 0.928,
+          "sm_occupancy": 0.517,
+          "tensor_active": 0.329
+         },
+         "fb_used_peak_mib": 24718,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.00445,
+        "joules": 2288.0,
+        "seconds": 7.145
+       },
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "Mtok",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "busy (SM active 0.88); no bottleneck flagged",
+       "wall_seconds": 70.24,
+       "work": 9.8304
+      },
+      "dcgm_summary": "results/b4-l40s/tach/torch-l40s-b64.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 24719,
       "mem_mib": 46068,
@@ -29881,6 +30582,43 @@
       "active_fraction": 0.2,
       "count": 1,
       "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 703.5,
+       "energy_method": "counter",
+       "findings": [
+        "starved"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.333,
+         "busy_mean": {
+          "dram_active": 0.403,
+          "fp32_active": 0.0095,
+          "fp64_active": null,
+          "sm_active": 0.52,
+          "sm_occupancy": 0.287,
+          "tensor_active": 0.182
+         },
+         "fb_used_peak_mib": 45114,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": null,
+       "profile": "triage",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": null,
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "underutilized",
+       "wall_seconds": 4.459,
+       "work": null
+      },
+      "dcgm_summary": "results/b4-l40s/tach/torch-l40s-b128.csv.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 45113,
       "mem_mib": 46068,
@@ -31162,6 +31900,47 @@
       "active_fraction": 0.923,
       "count": 1,
       "cuda": "12.3",
+      "dcgm": {
+       "energy_joules": 11930.0,
+       "energy_method": "counter",
+       "findings": [
+        "starved"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.725,
+         "busy_mean": {
+          "dram_active": 0.0222,
+          "fp32_active": 0.0242,
+          "fp64_active": null,
+          "sm_active": 0.274,
+          "sm_occupancy": 0.0666,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 20387,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.09585,
+        "joules": 11930.0,
+        "seconds": 260.8
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "refinement",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "underutilized",
+       "wall_seconds": 260.8,
+       "work": 1
+      },
+      "dcgm_summary": "results/b3-l4x1/tach/relion-l4x1.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 20388,
       "mem_mib": 23034,
@@ -31241,6 +32020,89 @@
       "active_fraction": 0.827,
       "count": 4,
       "cuda": "12.3",
+      "dcgm": {
+       "energy_joules": 22870.0,
+       "energy_method": "counter",
+       "findings": [
+        "starved"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.423,
+         "busy_mean": {
+          "dram_active": 0.0176,
+          "fp32_active": 0.0174,
+          "fp64_active": null,
+          "sm_active": 0.2,
+          "sm_occupancy": 0.0478,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 21480,
+         "id": "0",
+         "type": "GPU"
+        },
+        {
+         "busy_fraction": 0.423,
+         "busy_mean": {
+          "dram_active": 0.015,
+          "fp32_active": 0.0178,
+          "fp64_active": null,
+          "sm_active": 0.203,
+          "sm_occupancy": 0.0487,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 21480,
+         "id": "1",
+         "type": "GPU"
+        },
+        {
+         "busy_fraction": 0.423,
+         "busy_mean": {
+          "dram_active": 0.0144,
+          "fp32_active": 0.0179,
+          "fp64_active": null,
+          "sm_active": 0.203,
+          "sm_occupancy": 0.0497,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 21480,
+         "id": "2",
+         "type": "GPU"
+        },
+        {
+         "busy_fraction": 0.43,
+         "busy_mean": {
+          "dram_active": 0.0165,
+          "fp32_active": 0.0172,
+          "fp64_active": null,
+          "sm_active": 0.198,
+          "sm_occupancy": 0.0478,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 21480,
+         "id": "3",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1795,
+        "joules": 22870.0,
+        "seconds": 140.4
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "tach_version": "0.1.2",
+       "unit": "refinement",
+       "unsupported_fields": [
+        "fp64_active",
+        "tensor_imma_active",
+        "tensor_hmma_active"
+       ],
+       "verdict": "underutilized",
+       "wall_seconds": 140.4,
+       "work": 1
+      },
+      "dcgm_summary": "results/b3-l4x4/tach/relion-l4x4.annotated.summary.json",
       "driver": "620.70.10",
       "hbm_peak_mib": 85924,
       "mem_mib": 23034,

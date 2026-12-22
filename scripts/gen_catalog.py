@@ -225,6 +225,33 @@ def gpu_summary(path):
     return out
 
 
+DCGM_PIPES = ("sm_active", "sm_occupancy", "dram_active", "fp32_active", "fp64_active", "tensor_active")
+
+
+def dcgm_summary(path):
+    """A committed tach summary, copied and never filled: tach's summary JSON is a contract whose
+    paths are added, never renamed, so each value is read from its documented path and is null where
+    tach recorded nothing. Per GPU: busy_fraction, the busy-sample means (tach's busy rule, sm_active
+    >= 0.05) and the whole-run fb_used peak. per_unit is over tach's window, which may be wider than
+    the row's (a container, a process with its start-up), so it is never the row's $/unit."""
+    s = json.load(open(path, encoding="utf-8"))
+    if not isinstance(s, dict):
+        raise ValueError(f"{path}: not a tach summary")
+    r = lambda x, n: sig(x, n) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+    stat = lambda e, grp, f, k: ((e.get(grp) or {}).get(f) or {}).get(k)
+    pu = s.get("per_unit")
+    return {"tach_version": s.get("tach_version"), "profile": s.get("profile"), "verdict": s.get("verdict"),
+            "findings": None if s.get("findings") is None else [f.get("code") for f in s["findings"]],
+            "wall_seconds": r(s.get("wall_seconds"), 4), "sample_coverage": s.get("sample_coverage"),
+            "energy_joules": r(s.get("energy_joules"), 4), "energy_method": s.get("energy_method"),
+            "work": s.get("work"), "unit": s.get("unit"),
+            "per_unit": {k: r(pu.get(k), 4) for k in ("seconds", "joules", "dollars")} if pu else None,
+            "unsupported_fields": s.get("unsupported_fields"),
+            "gpus": [{"type": e.get("type"), "id": e.get("id"), "busy_fraction": r(e.get("busy_fraction"), 3),
+                      "busy_mean": {f: r(stat(e, "busy_fields", f, "mean"), 3) for f in DCGM_PIPES},
+                      "fb_used_peak_mib": stat(e, "fields", "fb_used_mib", "max")} for e in s.get("entities") or []]}
+
+
 SERIES_AXIS = {"workers": lambda r: r.get("workers"), "generation": lambda r: r.get("generation"),
                "chip": lambda r: " ".join(x for x in (r.get("vendor"), r.get("chip")) if x) or r["instance"].split(".")[0],
                "layout": lambda r: f"{r.get('ranks')}x{r.get('threads_per_rank')}",
@@ -313,6 +340,16 @@ def derive_perf(e, mdir):
             g["offload_basis"] = "log" if "offload_evidence" in g else "flags"
         if g and g.get("util_series") and os.path.exists(os.path.join(mdir, g["util_series"])):
             g.update(gpu_summary(os.path.join(mdir, g["util_series"])))
+        if g and g.get("dcgm_summary") and os.path.exists(os.path.join(mdir, g["dcgm_summary"])):
+            try:
+                g["dcgm"] = dcgm_summary(os.path.join(mdir, g["dcgm_summary"]))
+            except ValueError:
+                pass                         # not JSON: check_pages says so, and the record carries no reading
+            else:                            # one tach window over several rows: its readings are theirs together
+                share = sorted(x.get("id") or x["instance"] for x in e.get("run", [])
+                               if (x.get("gpu") or {}).get("dcgm_summary") == g["dcgm_summary"])
+                if len(share) > 1:
+                    g["dcgm"]["shared_by"] = share
         util = {}
         if "avg_cores" in r and v:
             util["cpu"] = round(r["avg_cores"] / v, 3)

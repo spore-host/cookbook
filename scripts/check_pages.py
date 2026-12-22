@@ -749,6 +749,54 @@ def _text_of(path, cap=256 << 10):
     return _norm("\n".join(parts))
 
 
+def _agrees(pred, stated):
+    """The cost checks' tolerance: 1%, or half a unit in the last place the stated value was written to."""
+    half_ulp = 0.5 * 10 ** decimal.Decimal(repr(stated)).as_tuple().exponent
+    return abs(pred - stated) <= max(0.01 * abs(stated), half_ulp) * 1.0001
+
+
+def _tach_quotes(mdir):
+    """The README's backticked spans that are tach verdicts: every '; ' clause of the span is a clause
+    some tach summary under results/ printed. Raw text, since _norm strips the backticks."""
+    clauses = set()
+    for f in glob.glob(os.path.join(mdir, "results", "**", "*.summary.json"), recursive=True):
+        try:
+            s = json.load(open(f, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        v = s.get("verdict") if isinstance(s, dict) and s.get("tach_version") else None
+        clauses |= set(v.split("; ")) if isinstance(v, str) else set()
+    text = open(os.path.join(mdir, "README.md"), encoding="utf-8").read()
+    return {q for q in re.findall(r"`([^`\n]+)`", text) if set(q.split("; ")) <= clauses}
+
+
+def check_dcgm(e, r, tag, mdir, quotes):
+    """gpu.dcgm_summary: it parses and is tach's; a partly sampled run warns; where it carries per_unit,
+    its price is the row's and its work is the row's unit (or result count); the README's verdict for it
+    is its own. Never the two $/unit figures: tach's window is not the row's."""
+    p = r["gpu"]["dcgm_summary"]
+    try:
+        s = json.load(open(os.path.join(mdir, p), encoding="utf-8"))
+    except (OSError, ValueError) as x:
+        return errors.append(f"{tag}: gpu.dcgm_summary {p} does not exist or does not parse ({x})")
+    if not isinstance(s, dict) or not s.get("tach_version"):
+        return errors.append(f"{tag}: gpu.dcgm_summary {p} has no tach_version")
+    cov, codes = s.get("sample_coverage"), {f.get("code") for f in s.get("findings") or []}
+    if (isinstance(cov, (int, float)) and cov < 0.9) or "partial_sampling" in codes:
+        warns.append(f"{tag}: {p} has sample_coverage {cov}{' and partial_sampling' * ('partial_sampling' in codes)}"
+                     f": its readings describe part of the run")
+    unit = e.get("throughput_unit", "").rsplit("/", 1)[0]
+    if s.get("per_unit"):
+        if "usd_hr" in r and s.get("price_per_hour") is not None and not _agrees(s["price_per_hour"], r["usd_hr"]):
+            errors.append(f"{tag}: {p} priced ${s.get('price_per_hour')}/hr, the row ${r['usd_hr']}/hr")
+        if unit and s.get("unit") != unit:
+            errors.append(f"{tag}: {p} is per {s.get('unit')}, the row's rate per {unit}")
+        if not unit and not _agrees(s.get("work") or 0, e.get("results_per_run", 1)):
+            errors.append(f"{tag}: {p} has work {s.get('work')}, the row {e.get('results_per_run', 1)} result(s)")
+    if quotes and s.get("verdict") and s["verdict"] not in quotes:
+        errors.append(f"{tag}: README quotes tach verdicts {sorted(quotes)}, never this row's `{s.get('verdict')}` ({p})")
+
+
 def _refs(text):
     """repo#N and github.com/<org>/<repo>/(issues|pull)/N, normalised to repo#N."""
     refs = {m.group(1) + "#" + m.group(2) for m in
@@ -805,8 +853,7 @@ def check_records(only=None):
                     errors.append(f"{tag}: {key} without the seconds and $/hr it was computed from")
                 elif key in run:
                     pred = secs * run["usd_hr"] / 3600 / rpr
-                    half_ulp = 0.5 * 10 ** decimal.Decimal(repr(run[key])).as_tuple().exponent
-                    if abs(pred - run[key]) > max(0.01 * run[key], half_ulp) * 1.0001:
+                    if not _agrees(pred, run[key]):
                         errors.append(f"{tag}: {key} {run[key]} != {secs} s x ${run['usd_hr']}/hr / {rpr} = {pred:.5f}")
             # 2. round-trip: every number is printed in the README or in the results the run cites
             for key in ("results", "host"):
@@ -890,7 +937,7 @@ def check_v2(rec, rel, mdir, rnums):
     sids, rids = {s["id"] for s in e.get("series", [])}, [r["id"] for r in runs if "id" in r]
     if len(rids) != len(set(rids)):
         errors.append(f"{rel}: run ids repeat")
-    res = []
+    res, tq = [], []
 
     def printed(x, key=""):   # README first; all of results/ only when needed (it is the slow read)
         if _printed(key, x, rnums):
@@ -920,6 +967,9 @@ def check_v2(rec, rel, mdir, rnums):
         g = r.get("gpu", {})
         if "util_series" in g and not os.path.exists(os.path.join(mdir, g["util_series"])):
             errors.append(f"{tag}: gpu.util_series {g['util_series']} does not exist")
+        if "dcgm_summary" in g:
+            tq or tq.append(_tach_quotes(mdir))
+            check_dcgm(e, r, tag, mdir, tq[0])
         if "util_plateau_pct" in g and not _printed("", g["util_plateau_pct"], rnums):   # derived, so the page may lag
             warns.append(f"{tag}: the plateau derived from {g['util_series']} ({g['util_plateau_pct']}%) is not printed in README.md")
         if g.get("mps_clients") and g["mps_clients"] != r["concurrent"]:
