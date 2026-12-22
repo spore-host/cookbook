@@ -1,0 +1,34 @@
+Success	 20:42:12 up 3 min,  0 users,  load average: 0.97, 1.13, 0.51
+GPU 0: NVIDIA L4-6Q (UUID: GPU-a03d3a5f-fe47-11f1-b433-b3d64b88dc73)
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA L4-6Q, 580.196.11, 6144 MiB, 8.9
+    Product Name                                       : NVIDIA L4-6Q
+    GPU Virtualization Mode
+        Virtualization Mode                            : VGPU
+        Host VGPU Mode                                 : N/A
+        vGPU Heterogeneous Mode                        : N/A
+    vGPU Software Licensed Product
+        Product Name                                   : NVIDIA RTX Virtual Workstation
+        License Status                                 : Licensed (Expiry: N/A)
+0 GPUs found (Active).
++--------+----------------------------------------------------------------------+
+| GPU ID | Device Information                                                   |
++--------+----------------------------------------------------------------------+
++--------+----------------------------------------------------------------------+
+0 NvSwitches found.
++-----------+----------------------------------------------------------------------+
+| Switch ID | Device Information                                                   |
++-----------+----------------------------------------------------------------------+
++-----------+----------------------------------------------------------------------+
+0 ConnectX found.
++----------+----------------------------------------------------------------------+
+| ConnectX | Device Information                                                   |
++----------+----------------------------------------------------------------------+
++----------+----------------------------------------------------------------------+
+0 CPUs found.
++--------+----------------------------------------------------------------------+
+| CPU ID | Device Information                                                   |
++--------+----------------------------------------------------------------------+
++--------+----------------------------------------------------------------------+
+Error: Unable to Get supported metric groups: This request is serviced by a module of DCGM that is not currently loaded.
+

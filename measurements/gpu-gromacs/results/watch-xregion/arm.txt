@@ -1,0 +1,129 @@
+### b2f-rtx6000 us-west-2 4ecea73d91423c840b2e98e3d837cede39d7df3a9b2f509180a1be1c9307a746 2026-12-22T20:37:27Z
+Created watch w-953cdd96
+  Pattern:  g7e.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-rtx6000 (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: gpu-gromacs/b2f-rtx6000.lagotto.yaml
+  Expires:  2026-12-24T20:37:27Z
+rc=0
+### b2f-rtx6000 us-east-1 510a1e8e69eec10010f92df0466706a63bb7956cf9524c8efd1d639821efb214 2026-12-22T20:37:29Z
+Created watch w-b33199d7
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-rtx6000 (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b2f-rtx6000.us-east-1.lagotto.yaml
+  Expires:  2026-12-24T20:37:30Z
+rc=0
+### b2f-rtx6000 us-east-2 8085098d484fa0e5017e1ad0b7d484e02d51a0e7e28d224d6edb67c854be596a 2026-12-22T20:37:32Z
+Created watch w-79ad5d29
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-rtx6000 (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b2f-rtx6000.us-east-2.lagotto.yaml
+  Expires:  2026-12-24T20:37:32Z
+rc=0
+### b2f-g6f us-west-2 a202ab95187909ba209aeec760a789a6c14069c23b4ef152658e7a7dc55a03bc 2026-12-22T20:37:49Z
+Created watch w-a7b4cb3a
+  Pattern:  g6f.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: gpu-gromacs/b2f-g6f.lagotto.yaml
+  Expires:  2026-12-24T20:37:49Z
+rc=0
+### b2f-g6f us-east-1 f8ee7904ba79cb26cc529037d7d7404e5bbc74d2c505479d6b2c177066567a99 2026-12-22T20:37:51Z
+Created watch w-6f937767
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b2f-g6f.us-east-1.lagotto.yaml
+  Expires:  2026-12-24T20:37:52Z
+rc=0
+### b2f-g6f us-east-2 18579462cda3ed3c7600a4fd2d7113011ad4f3ffc29a54d2c72b707c53b9c396 2026-12-22T20:37:54Z
+Created watch w-f9564d6b
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b2f-g6f.us-east-2.lagotto.yaml
+  Expires:  2026-12-24T20:37:54Z
+rc=0
+### b4-rtx6000 us-west-2 06c63ec82937853041a822c4ab8897bd95d185473d1902841665d0420c5f869d 2026-12-22T20:37:56Z
+Created watch w-61c47099
+  Pattern:  g7e.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b4-rtx6000 (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: gpu-pytorch/b4-rtx6000.lagotto.yaml
+  Expires:  2026-12-24T20:37:56Z
+rc=0
+### b4-rtx6000 us-east-1 7583ec8c0e73b6cd215d8cd9ae0294b5a50c83660d8d98ef167e44ebcc8bf2cf 2026-12-22T20:37:59Z
+Created watch w-db2006b5
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b4-rtx6000 (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b4-rtx6000.us-east-1.lagotto.yaml
+  Expires:  2026-12-24T20:37:59Z
+rc=0
+### b4-rtx6000 us-east-2 86d566f4a3078683179593eff1f382ea7b76e069f58ef7e387c4b9c6050de07e 2026-12-22T20:38:01Z
+Created watch w-8a30bf05
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b4-rtx6000 (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg/b4-rtx6000.us-east-2.lagotto.yaml
+  Expires:  2026-12-24T20:38:01Z
+rc=0
+### b2f-g6f a2 us-west-2 ff6c7c2d23621832de99ef62a10ac373825cd691bf9191127aca8de39821620d 2026-12-22T20:46:48Z
+Created watch w-a9b49f62
+  Pattern:  g6f.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f-a2 (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: gpu-gromacs/b2f-g6f.lagotto.yaml
+  Expires:  2026-12-24T20:46:48Z
+### b2f-g6f a2 us-east-1 857ae45f8a44e5f3176326d95ae942e326e7634f5c0aac52a5d37442bc4c8a87 2026-12-22T20:46:50Z
+Created watch w-8e0c978c
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f-a2 (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg-a2/b2f-g6f.us-east-1.lagotto.yaml
+  Expires:  2026-12-24T20:46:50Z
+### b2f-g6f a2 us-east-2 aebd839a0fb1819c51a20447459a593f7deaa7bd1293d33ca0acd88c58f5eb84 2026-12-22T20:46:53Z
+Created watch w-5ff9da5b
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b2f-g6f-a2 (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Spawn config: <scratch>/cfg-a2/b2f-g6f.us-east-2.lagotto.yaml
+  Expires:  2026-12-24T20:46:53Z

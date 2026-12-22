@@ -1,5 +1,5 @@
 # #125 capacity-blocked leg, armed as a hosted `lagotto watch --action spawn` (lagotto spawn-config schema).
-# quarter-L4, the three codes; est ~100 min, $0.79 (spawn#1579: the pinned DLAMI)
+# quarter-L4, the three codes; est ~100 min, $0.79 (spawn#1579: the pinned DLAMI); a2: waits for the DLAMI driver swap
 # The poller launches this config (spawn launch --command); watch_run.sh then runs b2f-g6f.task.json, the
 # repo's task-run spec, unchanged: its inputs, command and output prefix. Both are checked against pins.
 # The cost cap is ~2x the estimate; the TTL is only a hang backstop (cost_limit is the spend guard).
@@ -22,4 +22,4 @@ command: |
   set +e
   aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
   echo 'b71d62ab11e00891dd8589249cd894793b19c745496740953cdfb129e318664d  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; sleep 450; exit 3; }
-  bash /tmp/watch_run.sh run b2f-g6f 4f735a6b470e8bf0b4eeb05a853c37125ee2ab6eb0db77d4ff8e472dc092221d
+  bash /tmp/watch_run.sh run b2f-g6f 0e490a272cbac47c984b68641e22064cf5fe3bd6935946138b253aabacc07bb5

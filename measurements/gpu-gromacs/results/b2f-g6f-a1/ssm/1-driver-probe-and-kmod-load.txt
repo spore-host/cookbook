@@ -1,0 +1,39 @@
+# #125 g6f a1 (i-0cbe93af71bfd01e4, us-east-2a, DLAMI 20261215 ami-050e00dacdde7bbc9), read over SSM (AWS-RunShellScript,
+# read-only) at 20:40:3x-20:41Z, after the spec's GPU guard had failed. Verbatim excerpts of two invocations:
+# `lspci -nn | grep -i nvidia; dmesg | grep -i -E "nvidia|NVRM" | tail -25` and `journalctl -b | grep -i -E "kmod-load|nvidia-kmod|variant" | tail -30`.
+31:00.0 3D controller [0302]: NVIDIA Corporation AD104GL [L4] [10de:27b8] (rev a1)
+[   41.535993] nvidia-nvlink: Nvlink Core is being initialized, major device number 240
+[   41.540797] NVRM: The NVIDIA vGPU 0000:31:00.0 (PCI ID: 10de:27b8)
+               NVRM: installed in this system is not supported by open
+               NVRM: nvidia.ko.
+               NVRM: Please see the 'Open Linux Kernel Modules' and 'GSP
+               NVRM: Firmware' sections in the NVIDIA Virtual GPU (vGPU)
+               NVRM: Software documentation, available at docs.nvidia.com.
+[   41.547477] nvidia 0000:31:00.0: probe with driver nvidia failed with error -1
+[   41.548578] NVRM: The NVIDIA probe routine failed for 1 device(s).
+[   41.549549] NVRM: None of the NVIDIA devices were initialized.
+[   41.551666] nvidia-nvlink: Unregistered Nvlink Core, major device number 240
+[   43.254826] nvidia: unknown parameter 'NVreg_GrdmaPciTopoCheckOverride' ignored
+[   43.261018] NVRM: The NVIDIA vGPU 0000:31:00.0 (PCI ID: 10de:27b8)
+               NVRM: installed in this system is not supported by open
+               NVRM: nvidia.ko.
+[   43.267394] nvidia 0000:31:00.0: probe with driver nvidia failed with error -1
+[   43.268582] NVRM: The NVIDIA probe routine failed for 1 device(s).
+--- journal ---
+Dec 22 20:39:13 ip-172-31-9-38.us-east-2.compute.internal nvidia-kmod-load.sh[4596]: Before uninstall, this module version was ACTIVE on this kernel.
+Dec 22 20:39:13 ip-172-31-9-38.us-east-2.compute.internal nvidia-kmod-load.sh[4596]: Deleting /lib/modules/6.12.120-145.219.amzn2023.x86_64/extra/nvidia.ko
+Dec 22 20:39:36 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[4596]: Deleting module nvidia-open/620.70.10 completely from the DKMS tree.
+Dec 22 20:39:36 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[3962]: Loading NVIDIA kernel module: nvidia-open-grid
+Dec 22 20:40:21 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[3962]: Switched driver userspace to variant: grid
+Dec 22 20:40:21 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[39309]: 2026-12-22T20:40:21+0000 [kmod-util] unpacking: nvidia-open-grid
+Dec 22 20:40:54 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[39430]: Loading tarball for nvidia-open-grid/580.196.11
+Dec 22 20:40:55 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[55378]: Installing /lib/modules/6.12.120-145.219.amzn2023.x86_64/extra/nvidia.ko
+Dec 22 20:40:57 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[39309]: 2026-12-22T20:40:57+0000 [kmod-util] installed: nvidia-open-grid
+Dec 22 20:40:57 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[3962]: Skipping gdrdrv/nvidia_fs/efa_nv_peermem: GPUDirect P2P is unsupported on the GRID/vGPU driver.
+Dec 22 20:40:57 cookbook-b2f-g6f-us-east-2 nvidia-kmod-load.sh[3962]: Successfully loaded: nvidia-open-grid
+Dec 22 20:40:57 cookbook-b2f-g6f-us-east-2 systemd[1]: Finished nvidia-kmod-load.service - NVIDIA Kernel Module Loader (kmod-util).
+--- units (systemctl list-units --all | grep -i -E "nvidia|kmod|dcgm"), excerpt ---
+  nvidia-dcgm.service        loaded    active   running   NVIDIA DCGM service
+  nvidia-gridd.service       loaded    active   running   NVIDIA Grid Daemon
+  nvidia-kmod-load.service   loaded    active   exited    NVIDIA Kernel Module Loader (kmod-util)
+/opt/nvidia/userspace/current-variant: grid
