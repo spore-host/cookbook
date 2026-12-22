@@ -21122,6 +21122,424 @@
      "spawn_version": "0.178.0",
      "variant": "B2 task suite; placement.availability_zone = us-west-2b",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "avg_cores": 0.99,
+     "binding": "cpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.831,
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "12.8",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 567,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1199,
+        "joules": null,
+        "seconds": 908.7
+       },
+       "profile": "hpc",
+       "sample_coverage": 0.9996331621423331,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 2726.0,
+       "work": 3
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/amber-g6f.annotated.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4-6Q",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-east-2a, i-011fb419f16e830fe. 0.150x the L4 on g6.2xlarge at half its price, so 3.24x its $/ns; still 2.8x cheaper per ns than the c8a.4xlarge CPU leg. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 19.8%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/amber-g6f/util-g6f-S.csv but is not this row's util_series. tach 0.1.2 device-only (dcp false); over the container (2,726 s: S, M and the single points) verdict oversized memory; device-level only, fb_used peak 567 of 6,144 MiB, coverage 1.000, energy 0 J (power blank in every sample). staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/amber-g6f/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 133.64,
+     "usd_hr": 0.475,
+     "usd_per_result": 0.0853,
+     "usd_per_unit": 0.0853,
+     "util": {
+      "cpu": 0.124
+     },
+     "variant": "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2 (one task for the three codes)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1427.8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "avg_cores": 1.0,
+     "binding": "cpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.8,
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "12.8",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 567,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1199,
+        "joules": null,
+        "seconds": 908.7
+       },
+       "profile": "hpc",
+       "sample_coverage": 0.9996331621423331,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 2726.0,
+       "work": 3
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/amber-g6f.annotated.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4-6Q",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "0.199x the L4 on g6.2xlarge, 2.44x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 21.2%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/amber-g6f/util-g6f-M.csv but is not this row's util_series. Single points at the pinned grid: SPFP 1.020e-06 (JAC) and 1.403e-06 (FactorIX) from pmemd.MPI, DPFP 0.000e+00 for both. staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/amber-g6f/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 56.33,
+     "usd_hr": 0.475,
+     "usd_per_result": 0.2024,
+     "usd_per_unit": 0.2024,
+     "util": {
+      "cpu": 0.125
+     },
+     "variant": "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1228.8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 4.257,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.952,
+      "count": 1,
+      "cuda": "12.8",
+      "dcgm": {
+       "energy_joules": 51700.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.725,
+         "busy_mean": {
+          "dram_active": 0.0124,
+          "fp32_active": 0.0424,
+          "fp64_active": 0.000399,
+          "sm_active": 0.424,
+          "sm_occupancy": 0.133,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 960,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.08697,
+        "joules": 17230.0,
+        "seconds": 93.1
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 279.3,
+       "work": 3
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/amber-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 755,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 75.2,
+      "util_peak_pct": 79.0,
+      "util_plateau_pct": 79.0,
+      "util_series": "results/b2f-rtx6000/amber-rtx6000/util-rtx6000-S.csv"
+     },
+     "id": "b2x-rtx6000-s",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-east-2c, i-038acf232e42c3839. 1.78x the L4 on g6.2xlarge, 1.94x its $/ns. tach slice of this run (results/b2f-rtx6000/tach/slices.txt): sm_active 0.328, sm_occupancy 0.080, fp32_active 0.028, 194.1 W, 10,983 J/ns. Over the container (279.3 s: S, M and the single points): verdict oversized memory (fp64_unused, memory_headroom), sm_active 0.308, busy_fraction 0.725, fb_used peak 960 of 97,887 MiB, coverage 1, no gaps, 51,700 J (counter). staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/amber-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 1582.51,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.051,
+     "usd_per_unit": 0.051,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.79,
+      "hbm": 0.008
+     },
+     "variant": "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 125.4,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 4.052,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.988,
+      "count": 1,
+      "cuda": "12.8",
+      "dcgm": {
+       "energy_joules": 51700.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.725,
+         "busy_mean": {
+          "dram_active": 0.0124,
+          "fp32_active": 0.0424,
+          "fp64_active": 0.000399,
+          "sm_active": 0.424,
+          "sm_occupancy": 0.133,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 960,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.08697,
+        "joules": 17230.0,
+        "seconds": 93.1
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 279.3,
+       "work": 3
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/amber-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 961,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 81.4,
+      "util_peak_pct": 84.0,
+      "util_plateau_pct": 83.0,
+      "util_series": "results/b2f-rtx6000/amber-rtx6000/util-rtx6000-M.csv"
+     },
+     "id": "b2x-rtx6000-m",
+     "image": "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "2.99x the L4, 1.15x its $/ns: the fastest FactorIX of the five cards. Single points at the pinned grid: SPFP 1.403e-06 from pmemd.MPI, DPFP 0.000e+00, as on every card. tach slice: sm_active 0.534, sm_occupancy 0.201, dram_active 0.030, 285.6 W, 29,048 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/amber-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 90906,
+      "steps": 200000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 845.29,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0955,
+     "usd_per_unit": 0.09549,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.83,
+      "hbm": 0.01
+     },
+     "variant": "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 82.7,
+     "workers": 1
     }
    ],
    "schema": 2,
@@ -21145,6 +21563,15 @@
         "wall_s": 213.8
        },
        {
+        "axis": "NVIDIA L4-6Q",
+        "compute_usd": 0.0853,
+        "id": "b2x-g6f-s",
+        "instance": "g6f.2xlarge",
+        "n": 1,
+        "throughput": 133.64,
+        "wall_s": 1427.8
+       },
+       {
         "axis": "NVIDIA L40S",
         "compute_usd": 0.0463,
         "id": "b2-l40s-s",
@@ -21161,6 +21588,15 @@
         "n": 1,
         "throughput": 1294.68,
         "wall_s": 156.1
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.051,
+        "id": "b2x-rtx6000-s",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 1582.51,
+        "wall_s": 125.4
        }
       ]
      },
@@ -21193,6 +21629,15 @@
         "wall_s": 245.7
        },
        {
+        "axis": "NVIDIA L4-6Q",
+        "compute_usd": 0.2024,
+        "id": "b2x-g6f-m",
+        "instance": "g6f.2xlarge",
+        "n": 1,
+        "throughput": 56.33,
+        "wall_s": 1228.8
+       },
+       {
         "axis": "NVIDIA L40S",
         "compute_usd": 0.089,
         "id": "b2-l40s-m",
@@ -21209,6 +21654,15 @@
         "n": 1,
         "throughput": 532.77,
         "wall_s": 130.8
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.0955,
+        "id": "b2x-rtx6000-m",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 845.29,
+        "wall_s": 82.7
        }
       ]
      },
@@ -21748,6 +22202,24 @@
      "kind": "sentinel",
      "observed": "status: PASS, 2 of 2 (every check row PASS, temperature 300.0 K in both sizes)",
      "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "N = 1: 1,250,001; N = 2: 630,001 per job; N = 4: 320,001; N = 8: 160,001, every job",
+     "claim": "every MPS rung's N jobs completed equal steps, and every rung about 1,250,000 in total",
+     "id": "b2x-mps-rtx6000-same-work",
+     "kind": "sentinel",
+     "observed": "1 of 1, 2 of 2, 4 of 4, 8 of 8 jobs at their step counts",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": ">= 60 s",
+     "claim": "each MPS rung's sampling window is >= 60 s",
+     "id": "b2x-mps-rtx6000-n8-window",
+     "kind": "band",
+     "observed": "59.4 s at N = 8 (60 samples); N = 1, 2, 4: 107.1, 82.0, 63.3 s. The per-job steps were split from the solo rate, so the window shrank as packing raised the aggregate. The rung's eight jobs all completed; its throughput stands, its window is short by 0.6 s",
+     "outcome": "fail"
     }
    ],
    "dataset": [
@@ -25651,6 +26123,921 @@
      "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
      "variant": "B2 follow-up task gpu-b2f-g6f on the launch path (b2f-g6f.lagotto.yaml)",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a1",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2x-g6f-a1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "landed on the group's first poll (us-east-2a, 20:38:13Z; i-0cbe93af71bfd01e4). The spec's GPU guard failed (no GPU visible) before any code ran: the DLAMI boots the open nvidia.ko, which refuses the vGPU ('not supported by open nvidia.ko'), and its nvidia-kmod-load.service then swaps in the GRID driver (nvidia-open-grid 580.196.11), finishing 2 min 44 s after launch and 41 s after this command started. DCGM, started before the swap, listed no GPU until restarted (results/b2f-g6f-a1/ssm/). 577 s, $0.0761, self-terminated. staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected",
+     "purpose": "primary",
+     "region": "us-east-2",
+     "results": "results/b2f-g6f-a1/smoke-check.txt",
+     "run_outcome": "failed",
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2)",
+     "variant": "b2f-g6f.task.json before the driver-swap wait, through watch group cookbook-125-b2f-g6f (member w-f9564d6b, us-east-2)",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "avg_cores": 6.29,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 0.604,
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 245,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1225,
+        "joules": null,
+        "seconds": 928.6
+       },
+       "profile": "hpc",
+       "sample_coverage": 0.9983681462140992,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 3064.0,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/gmx-g6f.annotated.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-east-2a, landed 2026-12-22T20:50:43Z after us-west-2 and us-east-1 refused in the same poll; i-011fb419f16e830fe. A quarter of an L4 (L4-6Q, 6 GiB) behind 8 vCPU: 0.233x the L4 on g6.2xlarge at half its price, so 2.09x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 21.8%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/gmx-g6f/util-g6f-S.csv but is not this row's util_series. tach 0.1.2 read it device-only (dcp false: DCGM profiling is not supported on the vGPU); over the container (3,064 s, S then M) verdict oversized memory; device-level only, fb_used peak 245 of 6,144 MiB, coverage 0.998, power blank in every sample so energy reads 0 J. staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/gmx-g6f/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 179.375,
+     "usd_hr": 0.475,
+     "usd_per_result": 0.0635,
+     "usd_per_unit": 0.06355,
+     "util": {
+      "cpu": 0.786
+     },
+     "variant": "b2f-g6f.task.json a2 (waits for nvidia-kmod-load, restarts nvidia-dcgm), watch group cookbook-125-b2f-g6f-a2",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1217.0,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "avg_cores": 7.52,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 0.505,
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 245,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.1225,
+        "joules": null,
+        "seconds": 928.6
+       },
+       "profile": "hpc",
+       "sample_coverage": 0.9983681462140992,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 3064.0,
+       "work": 3.3
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/gmx-g6f.annotated.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "-update cpu as on every card. 0.245x the L4 on g6.2xlarge, 1.98x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 64% of its 1 Hz samples while the run advances at a steady rate (mean 18.1%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/gmx-g6f/util-g6f-M.csv but is not this row's util_series. Step 0, GPU vs CPU on this box: 4.077e-06 (reported, no control). staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/gmx-g6f/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 39.538,
+     "usd_hr": 0.475,
+     "usd_per_result": 0.2883,
+     "usd_per_unit": 0.2883,
+     "util": {
+      "cpu": 0.94
+     },
+     "variant": "b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 1762.0,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 6.91,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.892,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.881,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 587,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 62.4,
+      "util_peak_pct": 76.0,
+      "util_plateau_pct": 73.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-S.csv"
+     },
+     "id": "b2x-rtx6000-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-east-2c, landed 2026-12-22T22:38:42Z on the group's 25th poll, after 48 h of us-west-2 refusals; i-038acf232e42c3839. 2.80x the L4 on g6.2xlarge and 1.23x its $/ns. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.428, sm_occupancy 0.180, fp32_active 0.098, dram_active 0.000, 260.7 W, 12,151 J/ns. Over the container under tach (755.8 s: S, M, the four MPS rungs and step 0): verdict oversized memory (fp64_unused, memory_headroom), sm_active 0.407, busy_fraction 0.898, fb_used peak 4,673 of 97,887 MiB, coverage 1, no gaps, 195,438 J (counter); 13.44 ns over all of them, so $0.0525 per ns over the container. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 2159.242,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0374,
+     "usd_per_unit": 0.03738,
+     "util": {
+      "cpu": 0.864,
+      "gpu": 0.73,
+      "hbm": 0.006
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 117.9,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 7.59,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.544,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.983,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 621,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 29.3,
+      "util_peak_pct": 44.0,
+      "util_plateau_pct": 31.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-M.csv"
+     },
+     "id": "b2x-rtx6000-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-m"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "-update cpu as on every card. 1.58x the L4, 2.17x its $/ns. Step 0, GPU vs CPU on this box: 3.106e-06 (reported, no control). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.174, sm_occupancy 0.086, fp32_active 0.043, dram_active 0.001, 172.3 W, 61,481 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 255.644,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.3157,
+     "usd_per_unit": 0.3157,
+     "util": {
+      "cpu": 0.949,
+      "gpu": 0.31,
+      "hbm": 0.006
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 287.1,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 7.64,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.522,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.972,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 637,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps_clients": 1,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 69.6,
+      "util_peak_pct": 77.0,
+      "util_plateau_pct": 74.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n1.csv"
+     },
+     "id": "b2x-rtx6000-mpss-n1",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2x-mps-rtx6000-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "MPS rung N = 1, 1,250,000 steps per job. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.469, sm_occupancy 0.198, fp32_active 0.107, 275.8 W, 11,741 J/ns",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 2145.752,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0376,
+     "usd_per_unit": 0.03762,
+     "util": {
+      "cpu": 0.955,
+      "gpu": 0.74,
+      "hbm": 0.007
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 107.1,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 7.56,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 2,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.559,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.952,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 1213,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps_clients": 2,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 81.5,
+      "util_peak_pct": 92.0,
+      "util_plateau_pct": 88.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n2.csv"
+     },
+     "id": "b2x-rtx6000-mpss-n2",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2x-mps-rtx6000-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "MPS rung N = 2, 630,000 steps per job. +33.1% over N = 1. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.671, sm_occupancy 0.306, fp32_active 0.183, 352.1 W, 11,388 J/ns",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 630000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 4,
+     "throughput": 2856.934,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0283,
+     "usd_per_unit": 0.02825,
+     "util": {
+      "cpu": 0.945,
+      "gpu": 0.88,
+      "hbm": 0.012
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 82.0,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 7.35,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 4,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.503,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.938,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 2369,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps_clients": 4,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 86.9,
+      "util_peak_pct": 99.0,
+      "util_plateau_pct": 96.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n4.csv"
+     },
+     "id": "b2x-rtx6000-mpss-n4",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2x-mps-rtx6000-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "MPS rung N = 4, 320,000 steps per job. +38.4% over N = 2; $0.0204 per ns, below the L4's best MPS rung ($0.0271 at N = 2). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.782, sm_occupancy 0.365, fp32_active 0.196, 405.9 W, 9,925 J/ns",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 320000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 2,
+     "throughput": 3953.307,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0204,
+     "usd_per_unit": 0.02042,
+     "util": {
+      "cpu": 0.919,
+      "gpu": 0.96,
+      "hbm": 0.024
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 63.3,
+     "workers": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 7.61,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 8,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.432,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.933,
+      "count": 1,
+      "cuda": "12.9",
+      "dcgm": {
+       "energy_joules": 195400.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unused",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.898,
+         "busy_mean": {
+          "dram_active": 0.00122,
+          "fp32_active": 0.114,
+          "fp64_active": 0.0,
+          "sm_active": 0.453,
+          "sm_occupancy": 0.208,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 4673,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.05253,
+        "joules": 14540.0,
+        "seconds": 56.23
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-mpss-n1",
+        "b2x-rtx6000-mpss-n2",
+        "b2x-rtx6000-mpss-n4",
+        "b2x-rtx6000-mpss-n8",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "oversized memory",
+       "wall_seconds": 755.8,
+       "work": 13.44
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 4674,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps_clients": 8,
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 90.0,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 98.0,
+      "util_series": "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n8.csv"
+     },
+     "id": "b2x-rtx6000-mpss-n8",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2x-mps-rtx6000-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "MPS rung N = 8, 160,000 steps per job. +1.4% over N = 4 while sm_active rises 0.077 and J/ns 11%: the knee is N = 4. Its window is 59.4 s, under the 60 s bound (b2x-mps-rtx6000-n8-window, a recorded fail). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.859, sm_occupancy 0.420, fp32_active 0.241, 481.8 W, 10,990 J/ns",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 160000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 4007.526,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0201,
+     "usd_per_unit": 0.02014,
+     "util": {
+      "cpu": 0.951,
+      "gpu": 0.98,
+      "hbm": 0.048
+     },
+     "variant": "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs",
+     "wall_s": 59.4,
+     "workers": 8
     }
    ],
    "schema": 2,
@@ -26057,6 +27444,15 @@
         "wall_s": 282.8
        },
        {
+        "axis": "NVIDIA L4-6Q",
+        "compute_usd": 0.0635,
+        "id": "b2x-g6f-s",
+        "instance": "g6f.2xlarge",
+        "n": 1,
+        "throughput": 179.375,
+        "wall_s": 1217.0
+       },
+       {
         "axis": "NVIDIA L40S",
         "compute_usd": 0.038,
         "id": "b2-l40s-s",
@@ -26073,6 +27469,15 @@
         "n": 1,
         "throughput": 1578.424,
         "wall_s": 142.9
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.0374,
+        "id": "b2x-rtx6000-s",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 2159.242,
+        "wall_s": 117.9
        }
       ]
      },
@@ -26105,6 +27510,15 @@
         "wall_s": 440.6
        },
        {
+        "axis": "NVIDIA L4-6Q",
+        "compute_usd": 0.2883,
+        "id": "b2x-g6f-m",
+        "instance": "g6f.2xlarge",
+        "n": 1,
+        "throughput": 39.538,
+        "wall_s": 1762.0
+       },
+       {
         "axis": "NVIDIA L40S",
         "compute_usd": 0.2973,
         "id": "b2-l40s-m",
@@ -26121,6 +27535,15 @@
         "n": 1,
         "throughput": 279.124,
         "wall_s": 260.1
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.3157,
+        "id": "b2x-rtx6000-m",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 255.644,
+        "wall_s": 287.1
        }
       ]
      },
@@ -26500,6 +27923,75 @@
      ],
      "id": "b2w-host-m",
      "note": "one L4 behind g6.2xlarge and g6.4xlarge, M (-update cpu) at 8 threads on both"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "concurrent",
+     "curve": {
+      "cost_knee": {
+       "at": 8,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "compute_usd": 0.0376,
+        "efficiency": 1.0,
+        "id": "b2x-rtx6000-mpss-n1",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 2145.752,
+        "wall_s": 107.1
+       },
+       {
+        "axis": 2,
+        "compute_usd": 0.0283,
+        "efficiency": 0.666,
+        "id": "b2x-rtx6000-mpss-n2",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "speedup": 1.331,
+        "throughput": 2856.934,
+        "wall_s": 82.0
+       },
+       {
+        "axis": 4,
+        "compute_usd": 0.0204,
+        "efficiency": 0.461,
+        "id": "b2x-rtx6000-mpss-n4",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "speedup": 1.842,
+        "throughput": 3953.307,
+        "wall_s": 63.3
+       },
+       {
+        "axis": 8,
+        "compute_usd": 0.0201,
+        "efficiency": 0.233,
+        "id": "b2x-rtx6000-mpss-n8",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "speedup": 1.868,
+        "throughput": 4007.526,
+        "wall_s": 59.4
+       }
+      ]
+     },
+     "equal_work": "b2x-mps-rtx6000-same-work",
+     "held": [
+      "image",
+      "instance"
+     ],
+     "id": "b2x-mps-rtx6000-s",
+     "note": "the RTX PRO 6000 (g7e.2xlarge, 8 vCPU), the 21,087-atom box: 2145.752, 2856.934, 3953.307, 4007.526 aggregate ns/day at N = 1, 2, 4, 8, about 1,250,000 steps per rung split evenly over its N jobs, 8/N threads each. The first MPS ladder under tach: sm_active 0.469, 0.671, 0.782, 0.859 by rung window",
+     "verdict": {
+      "at": 4,
+      "on": "throughput",
+      "shape": "knee",
+      "through": 8
+     }
     }
    ],
    "status": "fail-reported",
@@ -26531,7 +28023,7 @@
      "role": "cited"
     },
     {
-     "note": "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Never exercised: g6f was refused in every placement on three passes",
+     "note": "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Refused in every us-west-2 placement on three passes and a 48 h watch; on 2026-12-22 a cross-region watch landed it in us-east-2 on the launch path, with the DLAMI named by the launch config (b2x-g6f-*)",
      "ref": "spawn#1579",
      "role": "workaround"
     },
@@ -26546,7 +28038,7 @@
      "role": "cited"
     },
     {
-     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
+     "note": "tach's device-only fallback (no DCGM profiling). Exercised on real hardware 2026-12-22 by the quarter-L4 (g6f.2xlarge, NVIDIA L4-6Q vGPU, GRID 580.196.11, DCGM 4.8): dcgmi profile -l -i 0 says Profiling is not supported for this group of GPUs or GPU, and tach 0.1.2 printed its fallback warning, wrote no *_active columns, recorded dcp false and gave the verdict oversized memory; device-level only, with no starved even idle (results/b2f-g6f/tach/, results/b2f-g6f-a1/ssm/). Two rough edges: the warning blames a non-datacenter GPU or a non-root host engine (neither applies; the vGPU is the cause), and with power blank in every sample energy reads 0.0 J rather than unavailable",
      "ref": "scttfrdmn/tach#8",
      "role": "cited"
     },
@@ -26554,6 +28046,11 @@
      "note": "tach lists a real HPC code (GROMACS) as unvalidated; the g6.4xlarge L4 rows are that evidence: GROMACS 2026.3 CUDA under tach 0.1.2 on DCGM 4.8, two 684-696 s containers, coverage 1, no gaps, verdict oversized memory only, sm_active 0.80 (S) and 0.46-0.48 (M, -update cpu) by run window",
      "ref": "scttfrdmn/tach#6",
      "role": "cited"
+    },
+    {
+     "note": "an --until-landed job that finishes within one poll is recorded landing_failed and launched again. watch_run.sh holds every exit to 480 s of uptime; the cross-region groups (--group refuses --until-landed, so --ttl 48h) keep the hold, since a group also releases its slot when a launch dies before the next poll",
+     "ref": "lagotto#392",
+     "role": "workaround"
     }
    ],
    "workload": {
@@ -27890,6 +29387,15 @@
      "kind": "sentinel",
      "observed": "550000 on the L4, the L40S and the RTX PRO 4500; all N of N jobs at 240000, and the CPU leg at 240000",
      "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "testInstallation: CUDA - Successfully computed forces; context.getPlatform().getName() == CUDA",
+     "claim": "OpenMM's CUDA platform runs on the quarter-L4 vGPU (g6f.2xlarge)",
+     "id": "b2x-g6f-cuda-platform",
+     "kind": "offload",
+     "observed": "CUDA - Error computing forces with CUDA platform: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222); env NVRTC 13.4, GRID driver 580.196.11 (CUDA 13.0)",
+     "outcome": "fail"
     }
    ],
    "dataset": [
@@ -29300,6 +30806,384 @@
      "spawn_version": "0.179.0",
      "variant": "B2 follow-up task gpu-b2f-l40s; placement.availability_zone = us-west-2d",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "13.4",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 561,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": null,
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": null,
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 52.21,
+       "work": null
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/omm-g6f.csv.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload_basis": "flags",
+      "offload_evidence_absent": "the CUDA context never ran: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "us-east-2a, i-011fb419f16e830fe. OpenMM's CUDA platform compiles its kernels at run time with the env's NVRTC 13.4, and the GRID driver the DLAMI swaps in for the vGPU (580.196.11) tops out at CUDA 13.0 (cuDriverGetVersion 13000, against 13050 under the 620.70.10 driver every other card ran), so the PTX is too new: testInstallation's CUDA platform fails, and every run exits within 6 s. GROMACS (CUDA 12.9) and Amber (CUDA 12.8) are compiled ahead and ran on the same box. Staging crossed regions (bucket in us-west-2)",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/omm-g6f/smoke-check.txt",
+     "run_outcome": "failed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "variant": "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2 (one task for the three codes)",
+     "vcpus": 8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "attempt": "a2",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 6,
+     "gpu": {
+      "count": 1,
+      "cuda": "13.4",
+      "dcgm": {
+       "energy_joules": 0.0,
+       "energy_method": "power-integral",
+       "findings": [
+        "no_dcp",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": null,
+         "busy_mean": {
+          "dram_active": null,
+          "fp32_active": null,
+          "fp64_active": null,
+          "sm_active": null,
+          "sm_occupancy": null,
+          "tensor_active": null
+         },
+         "fb_used_peak_mib": 561,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": null,
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-g6f-m",
+        "b2x-g6f-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": null,
+       "unsupported_fields": null,
+       "verdict": "oversized memory; device-level only",
+       "wall_seconds": 52.21,
+       "work": null
+      },
+      "dcgm_summary": "results/b2f-g6f/tach/omm-g6f.csv.summary.json",
+      "driver": "580.196.11",
+      "mem_mib": 6144,
+      "model": "NVIDIA L4-6Q",
+      "offload_basis": "flags",
+      "offload_evidence_absent": "the CUDA context never ran: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)",
+      "runtime": "docker-privileged"
+     },
+     "id": "b2x-g6f-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2f-card-m"
+     ],
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "ApoA1: the same CUDA_ERROR_UNSUPPORTED_PTX_VERSION as JAC (b2x-g6f-s)",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-g6f/omm-g6f/smoke-check.txt",
+     "run_outcome": "failed",
+     "size": {
+      "atoms": 92224,
+      "steps": 250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "variant": "gpu-gromacs/b2f-g6f.task.json a2, watch group cookbook-125-b2f-g6f-a2",
+     "vcpus": 8,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 1.01,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.578,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.965,
+      "count": 1,
+      "cuda": "13.4",
+      "dcgm": {
+       "energy_joules": 51790.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.77,
+         "busy_mean": {
+          "dram_active": 0.00956,
+          "fp32_active": 0.0889,
+          "fp64_active": 0.000977,
+          "sm_active": 0.614,
+          "sm_occupancy": 0.124,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1235,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.0658,
+        "joules": 16180.0,
+        "seconds": 70.43
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 225.4,
+       "work": 3.2
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/omm-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 587,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 90.9,
+      "util_peak_pct": 96.0,
+      "util_plateau_pct": 94.0,
+      "util_series": "results/b2f-rtx6000/omm-rtx6000/util-rtx6000-S.csv"
+     },
+     "id": "b2x-rtx6000-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2-card-s"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-east-2c, i-038acf232e42c3839. 2.01x the L4 on g6.2xlarge, 1.71x its $/ns. Every check held: testInstallation CPU vs CUDA 7.72479e-07, argon 6.66e-07, the JAC single point 7.524e-07 (control 1.876e-04). tach slice (results/b2f-rtx6000/tach/slices.txt): sm_active 0.478, sm_occupancy 0.074, fp32_active 0.062, 228.9 W, 8,674 J/ns. Over the container (225.4 s: testInstallation, argon, JAC, ApoA1 and the single points): verdict FP64 need unknown on this GPU; oversized memory (fp64_unmeasured, memory_headroom), sm_active 0.473, busy_fraction 0.770, fb_used peak 1,235 of 97,887 MiB, coverage 1, no gaps, 51,786 J (counter). staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/omm-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 23558,
+      "steps": 550000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 2321.07,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0348,
+     "usd_per_unit": 0.03477,
+     "util": {
+      "cpu": 0.126,
+      "gpu": 0.94,
+      "hbm": 0.006
+     },
+     "variant": "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 85.0,
+     "workers": 1
+    },
+    {
+     "ami": "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)",
+     "avg_cores": 1.01,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "effective_usd_hr": 3.54,
+     "generation": 7,
+     "gpu": {
+      "active_fraction": 0.917,
+      "count": 1,
+      "cuda": "13.4",
+      "dcgm": {
+       "energy_joules": 51790.0,
+       "energy_method": "counter",
+       "findings": [
+        "fp64_unmeasured",
+        "memory_headroom"
+       ],
+       "gpus": [
+        {
+         "busy_fraction": 0.77,
+         "busy_mean": {
+          "dram_active": 0.00956,
+          "fp32_active": 0.0889,
+          "fp64_active": 0.000977,
+          "sm_active": 0.614,
+          "sm_occupancy": 0.124,
+          "tensor_active": 0.0
+         },
+         "fb_used_peak_mib": 1235,
+         "id": "0",
+         "type": "GPU"
+        }
+       ],
+       "per_unit": {
+        "dollars": 0.0658,
+        "joules": 16180.0,
+        "seconds": 70.43
+       },
+       "profile": "hpc",
+       "sample_coverage": 1,
+       "shared_by": [
+        "b2x-rtx6000-m",
+        "b2x-rtx6000-s"
+       ],
+       "tach_version": "0.1.2",
+       "unit": "ns",
+       "unsupported_fields": null,
+       "verdict": "FP64 need unknown on this GPU; oversized memory",
+       "wall_seconds": 225.4,
+       "work": 3.2
+      },
+      "dcgm_summary": "results/b2f-rtx6000/tach/omm-rtx6000.annotated.summary.json",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 669,
+      "mem_mib": 97887,
+      "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 86.8,
+      "util_peak_pct": 95.0,
+      "util_plateau_pct": 95.0,
+      "util_series": "results/b2f-rtx6000/omm-rtx6000/util-rtx6000-M.csv"
+     },
+     "id": "b2x-rtx6000-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2f-card-m"
+     ],
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "ApoA1: the cheapest ApoA1 ns of the four cards ($0.0826, against the L40S's $0.0853 and the L4's $0.0920). Single point 5.992e-07 from the CPU platform (control 3.955e-04). tach slice: sm_active 0.687, sm_occupancy 0.160, dram_active 0.017, fp32_active 0.106, 302.0 W, 28,480 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-east-2",
+     "results": "results/b2f-rtx6000/omm-rtx6000/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 92224,
+      "steps": 250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 976.947,
+     "usd_hr": 3.3631,
+     "usd_per_result": 0.0826,
+     "usd_per_unit": 0.08262,
+     "util": {
+      "cpu": 0.126,
+      "gpu": 0.95,
+      "hbm": 0.007
+     },
+     "variant": "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)",
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps",
+     "wall_s": 95.2,
+     "workers": 1
     }
    ],
    "schema": 2,
@@ -29339,6 +31223,15 @@
         "n": 1,
         "throughput": 1822.956,
         "wall_s": 107.9
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.0348,
+        "id": "b2x-rtx6000-s",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 2321.07,
+        "wall_s": 85.0
        }
       ]
      },
@@ -29464,7 +31357,7 @@
      "axis": "gpu_model",
      "curve": {
       "cost_knee": {
-       "at": "NVIDIA L40S",
+       "at": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
        "on": "compute_usd"
       },
       "points": [
@@ -29494,6 +31387,15 @@
         "n": 1,
         "throughput": 544.551,
         "wall_s": 170.8
+       },
+       {
+        "axis": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "compute_usd": 0.0826,
+        "id": "b2x-rtx6000-m",
+        "instance": "g7e.2xlarge",
+        "n": 1,
+        "throughput": 976.947,
+        "wall_s": 95.2
        }
       ]
      },
@@ -92046,6 +93948,16 @@
    ]
   },
   {
+   "ref": "lagotto#392",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "an --until-landed job that finishes within one poll is recorded landing_failed and launched again. watch_run.sh holds every exit to 480 s of uptime; the cross-region groups (--group refuses --until-landed, so --ttl 48h) keep the hold, since a group also releases its slot when a launch dies before the next poll",
+     "role": "workaround"
+    }
+   ]
+  },
+  {
    "ref": "lith#232",
    "uses": [
     {
@@ -92150,7 +94062,7 @@
    "uses": [
     {
      "measurement": "measurements/gpu-gromacs",
-     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
+     "note": "tach's device-only fallback (no DCGM profiling). Exercised on real hardware 2026-12-22 by the quarter-L4 (g6f.2xlarge, NVIDIA L4-6Q vGPU, GRID 580.196.11, DCGM 4.8): dcgmi profile -l -i 0 says Profiling is not supported for this group of GPUs or GPU, and tach 0.1.2 printed its fallback warning, wrote no *_active columns, recorded dcp false and gave the verdict oversized memory; device-level only, with no starved even idle (results/b2f-g6f/tach/, results/b2f-g6f-a1/ssm/). Two rough edges: the warning blames a non-datacenter GPU or a non-root host engine (neither applies; the vGPU is the cause), and with power blank in every sample energy reads 0.0 J rather than unavailable",
      "role": "cited"
     }
    ]
@@ -92345,7 +94257,7 @@
    "uses": [
     {
      "measurement": "measurements/gpu-gromacs",
-     "note": "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Never exercised: g6f was refused in every placement on three passes",
+     "note": "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Refused in every us-west-2 placement on three passes and a 48 h watch; on 2026-12-22 a cross-region watch landed it in us-east-2 on the launch path, with the DLAMI named by the launch config (b2x-g6f-*)",
      "role": "workaround"
     }
    ]

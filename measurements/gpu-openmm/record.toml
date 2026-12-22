@@ -1028,3 +1028,58 @@ bound = "testInstallation: CUDA - Successfully computed forces; context.getPlatf
 observed = "CUDA - Error computing forces with CUDA platform: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222); env NVRTC 13.4, GRID driver 580.196.11 (CUDA 13.0)"
 outcome = "fail"
 across_chips = "n/a"
+
+# --- cross-region watch groups (#125, 2026-12-22): the RTX PRO 6000 (g7e.2xlarge), us-east-2c, through gpu-gromacs/b2f-rtx6000.task.json ---
+[[run]]
+id = "b2x-rtx6000-s"
+in = ["b2-card-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 85.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.01
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 2321.07
+results = "results/b2f-rtx6000/omm-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2f-rtx6000/omm-rtx6000/util-rtx6000-S.csv", dcgm_summary = "results/b2f-rtx6000/tach/omm-rtx6000.annotated.summary.json" }
+note = "us-east-2c, i-038acf232e42c3839. 2.01x the L4 on g6.2xlarge, 1.71x its $/ns. Every check held: testInstallation CPU vs CUDA 7.72479e-07, argon 6.66e-07, the JAC single point 7.524e-07 (control 1.876e-04). tach slice (results/b2f-rtx6000/tach/slices.txt): sm_active 0.478, sm_occupancy 0.074, fp32_active 0.062, 228.9 W, 8,674 J/ns. Over the container (225.4 s: testInstallation, argon, JAC, ApoA1 and the single points): verdict FP64 need unknown on this GPU; oversized memory (fp64_unmeasured, memory_headroom), sm_active 0.473, busy_fraction 0.770, fb_used peak 1,235 of 97,887 MiB, coverage 1, no gaps, 51,786 J (counter). staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b2x-rtx6000-m"
+in = ["b2f-card-m"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)"
+size = { atoms = 92224, steps = 250000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 95.2
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.01
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 976.947
+results = "results/b2f-rtx6000/omm-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2f-rtx6000/omm-rtx6000/util-rtx6000-M.csv", dcgm_summary = "results/b2f-rtx6000/tach/omm-rtx6000.annotated.summary.json" }
+note = "ApoA1: the cheapest ApoA1 ns of the four cards ($0.0826, against the L40S's $0.0853 and the L4's $0.0920). Single point 5.992e-07 from the CPU platform (control 3.955e-04). tach slice: sm_active 0.687, sm_occupancy 0.160, dram_active 0.017, fp32_active 0.106, 302.0 W, 28,480 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"

@@ -2440,7 +2440,7 @@ across_chips = "n/a"
 [[upstream]]
 ref = "spawn#1579"
 role = "workaround"
-note = "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Never exercised: g6f was refused in every placement on three passes"
+note = "DetectGPUInstance misses g6f (and p5en, p6-b200, gr6): the auto-AMI would be the CPU image. The g6f specs pin placement.ami to the DLAMI (whose description lists G6f) and set resources.gpus: 1. Refused in every us-west-2 placement on three passes and a 48 h watch; on 2026-12-22 a cross-region watch landed it in us-east-2 on the launch path, with the DLAMI named by the launch config (b2x-g6f-*)"
 
 [[upstream]]
 ref = "spawn#1757"
@@ -2665,7 +2665,7 @@ note = "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measur
 [[upstream]]
 ref = "scttfrdmn/tach#8"
 role = "cited"
-note = "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics"
+note = "tach's device-only fallback (no DCGM profiling). Exercised on real hardware 2026-12-22 by the quarter-L4 (g6f.2xlarge, NVIDIA L4-6Q vGPU, GRID 580.196.11, DCGM 4.8): dcgmi profile -l -i 0 says Profiling is not supported for this group of GPUs or GPU, and tach 0.1.2 printed its fallback warning, wrote no *_active columns, recorded dcp false and gave the verdict oversized memory; device-level only, with no starved even idle (results/b2f-g6f/tach/, results/b2f-g6f-a1/ssm/). Two rough edges: the warning blames a non-datacenter GPU or a non-root host engine (neither applies; the vGPU is the cause), and with power blank in every sample energy reads 0.0 J rather than unavailable"
 
 [[upstream]]
 ref = "scttfrdmn/tach#6"
@@ -2745,3 +2745,202 @@ throughput = 39.538
 results = "results/b2f-g6f/gmx-g6f/smoke-check.txt"
 gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", dcgm_summary = "results/b2f-g6f/tach/gmx-g6f.annotated.summary.json" }
 note = "-update cpu as on every card. 0.245x the L4 on g6.2xlarge, 1.98x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 64% of its 1 Hz samples while the run advances at a steady rate (mean 18.1%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/gmx-g6f/util-g6f-M.csv but is not this row's util_series. Step 0, GPU vs CPU on this box: 4.077e-06 (reported, no control). staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected"
+
+# --- cross-region watch groups (#125, 2026-12-22): the RTX PRO 6000 (g7e.2xlarge) landed in us-east-2c ---
+[[series]]
+id = "b2x-mps-rtx6000-s"
+axis = "concurrent"
+held = ["image", "instance"]
+equal_work = "b2x-mps-rtx6000-same-work"
+attribution = "same-binary"
+verdict = { shape = "knee", at = 4, through = 8, on = "throughput" }
+note = "the RTX PRO 6000 (g7e.2xlarge, 8 vCPU), the 21,087-atom box: 2145.752, 2856.934, 3953.307, 4007.526 aggregate ns/day at N = 1, 2, 4, 8, about 1,250,000 steps per rung split evenly over its N jobs, 8/N threads each. The first MPS ladder under tach: sm_active 0.469, 0.671, 0.782, 0.859 by rung window"
+
+[[check]]
+id = "b2x-mps-rtx6000-same-work"
+claim = "every MPS rung's N jobs completed equal steps, and every rung about 1,250,000 in total"
+kind = "sentinel"
+bound = "N = 1: 1,250,001; N = 2: 630,001 per job; N = 4: 320,001; N = 8: 160,001, every job"
+observed = "1 of 1, 2 of 2, 4 of 4, 8 of 8 jobs at their step counts"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b2x-mps-rtx6000-n8-window"
+claim = "each MPS rung's sampling window is >= 60 s"
+kind = "band"
+bound = ">= 60 s"
+observed = "59.4 s at N = 8 (60 samples); N = 1, 2, 4: 107.1, 82.0, 63.3 s. The per-job steps were split from the solo rate, so the window shrank as packing raised the aggregate. The rung's eight jobs all completed; its throughput stands, its window is short by 0.6 s"
+outcome = "fail"
+across_chips = "n/a"
+
+[[run]]
+id = "b2x-rtx6000-s"
+in = ["b2-card-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2)"
+size = { atoms = 21087, steps = 1250000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 117.9
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 6.91
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 2159.242
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-S.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json" }
+note = "us-east-2c, landed 2026-12-22T22:38:42Z on the group's 25th poll, after 48 h of us-west-2 refusals; i-038acf232e42c3839. 2.80x the L4 on g6.2xlarge and 1.23x its $/ns. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.428, sm_occupancy 0.180, fp32_active 0.098, dram_active 0.000, 260.7 W, 12,151 J/ns. Over the container under tach (755.8 s: S, M, the four MPS rungs and step 0): verdict oversized memory (fp64_unused, memory_headroom), sm_active 0.407, busy_fraction 0.898, fb_used peak 4,673 of 97,887 MiB, coverage 1, no gaps, 195,438 J (counter); 13.44 ns over all of them, so $0.0525 per ns over the container. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b2x-rtx6000-m"
+in = ["b2-card-m"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2)"
+size = { atoms = 81743, steps = 400000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 287.1
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 7.59
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 255.644
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-M.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json" }
+note = "-update cpu as on every card. 1.58x the L4, 2.17x its $/ns. Step 0, GPU vs CPU on this box: 3.106e-06 (reported, no control). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.174, sm_occupancy 0.086, fp32_active 0.043, dram_active 0.001, 172.3 W, 61,481 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b2x-rtx6000-mpss-n1"
+in = ["b2x-mps-rtx6000-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on"
+size = { atoms = 21087, steps = 1250000 }
+concurrent = 1
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 107.1
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 7.64
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 2145.752
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n1.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json", mps_clients = 1 }
+note = "MPS rung N = 1, 1,250,000 steps per job. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.469, sm_occupancy 0.198, fp32_active 0.107, 275.8 W, 11,741 J/ns"
+
+[[run]]
+id = "b2x-rtx6000-mpss-n2"
+in = ["b2x-mps-rtx6000-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on"
+size = { atoms = 21087, steps = 630000 }
+concurrent = 2
+workers = 8
+ranks = 1
+threads_per_rank = 4
+wall_s = 82.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 7.56
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 2856.934
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n2.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json", mps_clients = 2 }
+note = "MPS rung N = 2, 630,000 steps per job. +33.1% over N = 1. tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.671, sm_occupancy 0.306, fp32_active 0.183, 352.1 W, 11,388 J/ns"
+
+[[run]]
+id = "b2x-rtx6000-mpss-n4"
+in = ["b2x-mps-rtx6000-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on"
+size = { atoms = 21087, steps = 320000 }
+concurrent = 4
+workers = 8
+ranks = 1
+threads_per_rank = 2
+wall_s = 63.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 7.35
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 3953.307
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n4.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json", mps_clients = 4 }
+note = "MPS rung N = 4, 320,000 steps per job. +38.4% over N = 2; $0.0204 per ns, below the L4's best MPS rung ($0.0271 at N = 2). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.782, sm_occupancy 0.365, fp32_active 0.196, 405.9 W, 9,925 J/ns"
+
+[[run]]
+id = "b2x-rtx6000-mpss-n8"
+in = ["b2x-mps-rtx6000-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2), MPS on"
+size = { atoms = 21087, steps = 160000 }
+concurrent = 8
+workers = 8
+ranks = 1
+threads_per_rank = 1
+wall_s = 59.4
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day summed over the N jobs"
+avg_cores = 7.61
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 4007.526
+results = "results/b2f-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2f-rtx6000/gmx-rtx6000/util-rtx6000-mpsS-n8.csv", dcgm_summary = "results/b2f-rtx6000/tach/gmx-rtx6000.annotated.summary.json", mps_clients = 8 }
+note = "MPS rung N = 8, 160,000 steps per job. +1.4% over N = 4 while sm_active rises 0.077 and J/ns 11%: the knee is N = 4. Its window is 59.4 s, under the 60 s bound (b2x-mps-rtx6000-n8-window, a recorded fail). tach slice of this run's window (tach_slice.py, results/b2f-rtx6000/tach/slices.txt): sm_active 0.859, sm_occupancy 0.420, fp32_active 0.241, 481.8 W, 10,990 J/ns"
+
+[[upstream]]
+ref = "lagotto#392"
+role = "workaround"
+note = "an --until-landed job that finishes within one poll is recorded landing_failed and launched again. watch_run.sh holds every exit to 480 s of uptime; the cross-region groups (--group refuses --until-landed, so --ttl 48h) keep the hold, since a group also releases its slot when a launch dies before the next poll"

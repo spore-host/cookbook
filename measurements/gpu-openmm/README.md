@@ -108,7 +108,8 @@ single point 7.025e-07 and 7.513e-07, and the bonded cross-code terms.
 
 1.49× and 1.58× faster, 54% and 64% dearer per ns. The RTX PRO 6000 and the quarter-L4 `g6f` were refused
 in every us-west-2 zone, twice each in B2 and once more in the follow-ups, then by a 48-hour hosted lagotto watch
-([gpu-gromacs](../gpu-gromacs/README.md#watch-outcomes-and-spend)).
+([gpu-gromacs](../gpu-gromacs/README.md#watch-outcomes-and-spend)). Both landed in us-east-2 on 2026-12-22 through cross-region watch groups
+([below](#the-rtx-pro-6000-and-the-quarter-l4-through-cross-region-watches--resultsb2f-rtx6000-resultsb2f-g6f)).
 
 ### The same binary CPU-only — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 
@@ -226,6 +227,39 @@ reads `status: PASS`. Every later task ran the stricter line.
 when no smoke check exists. The committed specs now require each leg's own `status: PASS`. That is stricter,
 so nothing is re-run. The bucket shows every B2 leg wrote its smoke check, and none was a false green
 ([gpu-gromacs](../gpu-gromacs/README.md), `results/b2-leg-status.txt` there).
+
+## The RTX PRO 6000 and the quarter-L4, through cross-region watches — `results/b2f-rtx6000/`, `results/b2f-g6f/`
+
+Both cards landed in us-east-2 on 2026-12-22, each through a lagotto watch group, with the B2 spec
+unchanged. Staging crossed regions
+([gpu-gromacs](../gpu-gromacs/README.md#cross-region-watch-groups-the-rtx-pro-6000-and-the-quarter-l4-125-2026-12-22)).
+
+**The RTX PRO 6000 (`g7e.2xlarge`, $3.3631/hr): every check held.** The checks were `testInstallation`
+(CPU vs CUDA 7.72479e-07), argon 6.66e-07, and the single points 7.524e-07 (JAC) and 5.992e-07 (ApoA1),
+with their controls at 1.876e-04 and 3.955e-04.
+
+| system | ns/day | plateau | HBM peak | $/ns | the L4's $/ns |
+|---|---|---|---|---|---|
+| JAC | **2321.070** | 94% | 587 MiB | 0.0348 | **0.0203** |
+| ApoA1 | **976.947** | 95% | 669 MiB | **0.0826** | 0.0920 |
+
+ApoA1 on this card is the cheapest ApoA1 nanosecond of the four cards measured, below the L40S's
+$0.0853. It is 3.83× the L4's speed at 0.90× its cost per ns. On JAC the L4 stays cheaper, by 1.71×.
+
+tach, over the container, gave `FP64 need unknown on this GPU; oversized memory`. The 225.4 s window
+covered testInstallation, argon, both systems and the single points, with coverage 1 and an
+`fb_used` peak of 1,235 of 97,887 MiB. Sliced per run, `sm_active` was 0.478 (JAC) and 0.687
+(ApoA1), and `sm_occupancy` was 0.074 and 0.160
+([`slices.txt`](results/b2f-rtx6000/tach/slices.txt)).
+
+**The quarter-L4 (`g6f.2xlarge`, $0.475/hr): failed, and the failure is recorded.** OpenMM's CUDA
+platform compiles its kernels at run time with the env's NVRTC 13.4. The DLAMI swaps in the GRID driver
+(580.196.11) for the vGPU, and that driver tops out at CUDA 13.0 (`cuDriverGetVersion` 13000). Every
+other card ran 620.70.10, which reports 13050. So `testInstallation` gives `CUDA - Error computing forces
+with CUDA platform: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)`, and both runs
+exit within 6 s. GROMACS and Amber are compiled ahead of time (CUDA 12.9 and 12.8), and both ran on the
+same box. A fix would mean re-locking the env against NVRTC ≤ 13.0, which would be a pin swap, so it
+was not tried. tach read the 52 s container device-only: `oversized memory; device-level only`.
 
 ## B1 (#125): the canary that never placed
 

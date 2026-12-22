@@ -919,3 +919,58 @@ throughput = 56.33
 results = "results/b2f-g6f/amber-g6f/smoke-check.txt"
 gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4-6Q", dcgm_summary = "results/b2f-g6f/tach/amber-g6f.annotated.summary.json" }
 note = "0.199x the L4 on g6.2xlarge, 2.44x its $/ns. nvidia-smi utilization.gpu on this time-sliced vGPU reads 0% in 63% of its 1 Hz samples while the run advances at a steady rate (mean 21.2%), so the plateau rule would derive 0; the series is committed at results/b2f-g6f/amber-g6f/util-g6f-M.csv but is not this row's util_series. Single points at the pinned grid: SPFP 1.020e-06 (JAC) and 1.403e-06 (FactorIX) from pmemd.MPI, DPFP 0.000e+00 for both. staging crossed regions: the bucket is in us-west-2, so stage-in (4.04 GB in 44 s) is not a staging-throughput number; the tool timings are unaffected"
+
+# --- cross-region watch groups (#125, 2026-12-22): the RTX PRO 6000 (g7e.2xlarge), us-east-2c, through gpu-gromacs/b2f-rtx6000.task.json ---
+[[run]]
+id = "b2x-rtx6000-s"
+in = ["b2-card-s"]
+instance = "g7e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)"
+size = { atoms = 23558, steps = 550000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 125.4
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 1582.51
+results = "results/b2f-rtx6000/amber-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b2f-rtx6000/amber-rtx6000/util-rtx6000-S.csv", dcgm_summary = "results/b2f-rtx6000/tach/amber-rtx6000.annotated.summary.json" }
+note = "us-east-2c, i-038acf232e42c3839. 1.78x the L4 on g6.2xlarge, 1.94x its $/ns. tach slice of this run (results/b2f-rtx6000/tach/slices.txt): sm_active 0.328, sm_occupancy 0.080, fp32_active 0.028, 194.1 W, 10,983 J/ns. Over the container (279.3 s: S, M and the single points): verdict oversized memory (fp64_unused, memory_headroom), sm_active 0.308, busy_fraction 0.725, fb_used peak 960 of 97,887 MiB, coverage 1, no gaps, 51,700 J (counter). staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b2x-rtx6000-m"
+in = ["b2-card-m"]
+instance = "g7e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-22"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "gpu-gromacs/b2f-rtx6000.task.json through watch group cookbook-125-b2f-rtx6000 (member w-79ad5d29, us-east-2) (one task for the three codes)"
+size = { atoms = 90906, steps = 200000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 82.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 845.29
+results = "results/b2f-rtx6000/amber-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b2f-rtx6000/amber-rtx6000/util-rtx6000-M.csv", dcgm_summary = "results/b2f-rtx6000/tach/amber-rtx6000.annotated.summary.json" }
+note = "2.99x the L4, 1.15x its $/ns: the fastest FactorIX of the five cards. Single points at the pinned grid: SPFP 1.403e-06 from pmemd.MPI, DPFP 0.000e+00, as on every card. tach slice: sm_active 0.534, sm_occupancy 0.201, dram_active 0.030, 285.6 W, 29,048 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
