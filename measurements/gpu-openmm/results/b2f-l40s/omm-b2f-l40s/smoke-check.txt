@@ -1,0 +1,25 @@
+status: PASS
+task: B2 OpenMM 8.6.1 comp-chem twin, b2f-l40s (CUDA), runs [M:250000] mps S [] argon 0 testInstallation 0 sp 1
+gpu: NVIDIA L40S  driver: 620.70.10  driver_cuda_ceiling: 13.5  hbm_total_mib: 46068  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13 cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050 
+memory_peak_bytes: 3877298176 (container-wide)
+--- rows ---
+b2f-l40s-M size=M steps=250000 N=1 ns_day=630.622 step_wall_s=137.0 wall_s=148.3 avg_cores=0.99 rc=0 T=302.86 plateau=95.0 mean=88.4 hbm_peak_mib=543 n=149 active=137
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+apoa1_pinned                       PASS  apoa1.pdb 900cdb7a... (openmm/openmm 8.6.1 examples/benchmarks, git blob 3c286590...)
+atoms-ApoA1-pdb                    PASS  apoa1.pdb ATOM/HETATM records 92224 want 92224
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L40S  46068 MiB
+cuda_versions                      ----  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13;cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050;
+b2f-l40s-M-completed               PASS  rc 0  250000 steps  ns/day 630.622 (stepping 137.0s; process 148.3s)  avg_cores 0.99  energies finite True
+b2f-l40s-M-platform                PASS  context platform CUDA want CUDA 
+b2f-l40s-M-atoms                   PASS  92224 want 92224
+b2f-l40s-M-temperature-band        PASS  T at the last step 302.86 K want 280..330 (a path band)
+b2f-l40s-M-energy-change           ----  2.485e-01 rel over 250000 steps (reported, not a conservation quantity: LangevinMiddleIntegrator, OpenMM's benchmark protocol)
+b2f-l40s-M-zero-periodicity        ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+b2f-l40s-M-window                  PASS  149 samples, 0 error lines, 148.3s process wall (want >= 60, 0, >= 60)
+b2f-l40s-M-util                    ----  plateau=95.0 mean=88.4 hbm_peak_mib=543 n=149 active=137
+sp-ApoA1-control-tol               PASS  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot 3.955e-04 (must exceed 1e-5)
+sp-ApoA1-cuda-vs-cpu               PASS  CUDA mixed -1361416.1063443357 vs CPU -1361416.8799638771 kJ/mol: 5.682e-07 want < 1e-5 (same binary)
+sp-ApoA1-vs-reference              ----  CUDA double -1361416.5055894367 (1.410e-07 from Reference), CUDA mixed 4.342e-07 from Reference, CPU 1.340e-07 from Reference
+sp-ApoA1-torsion-repair            ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}

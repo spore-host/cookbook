@@ -1,0 +1,4 @@
+{"leg": "w0-kill", "path": "lagotto watch -> spawn launch --command", "state": "killed", "reason": "pre-stop: the instance was stopped before the command finished (TTL or cost limit)",
+ "command_rc": null, "stage_in_rc": null, "stage_out_rc": 0,
+ "spec_sha256": "", "instance_id": "i-071dc6dc951b5c21c", "instance_type": "c7i.large", "az": "us-west-2a", "ami": "ami-08fbb02d44c187ac9",
+ "runner_started_at": "", "ended_at": "2026-12-20T19:57:44Z", "boot_to_runner_s": ""}

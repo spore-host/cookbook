@@ -1,0 +1,55 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.2 ── hpc profile, 140.4s, exit 0, g6.12xlarge
+GPU 0 (142 samples)
+  sm_active      mean 0.0865282  p50 0.014      p95 0.303      max 0.334
+  sm_occupancy   mean 0.0215563  p50 0.009      p95 0.1184     max 0.189
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0109718  p50 0.001      p95 0.086      max 0.087
+  fp32_active    mean 0.00744366 p50 0          p95 0.03755    max 0.084
+  power_w        mean 41.1135    p50 38.1405    p95 52.9005    max 61.269
+  sm_clock_mhz   mean 2037.99    p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 8113.38    p50 208        p95 21474      max 21480
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 24.8732    p50 0          p95 72         max 100
+  gpu_temp_c     mean 56.7254    p50 57         p95 58.95      max 60
+GPU 1 (142 samples)
+  sm_active      mean 0.0876268  p50 0.0135     p95 0.3108     max 0.354
+  sm_occupancy   mean 0.0217606  p50 0.0075     p95 0.12845    max 0.198
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0109577  p50 0.001      p95 0.086      max 0.087
+  fp32_active    mean 0.00759155 p50 0          p95 0.03375    max 0.086
+  power_w        mean 40.0527    p50 37.3855    p95 50.2939    max 63.384
+  sm_clock_mhz   mean 2038.1     p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 7963.92    p50 208        p95 21474      max 21480
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 27.7606    p50 0          p95 99.2       max 100
+  gpu_temp_c     mean 50.7746    p50 51         p95 53         max 54
+GPU 2 (142 samples)
+  sm_active      mean 0.0877254  p50 0.014      p95 0.28895    max 0.339
+  sm_occupancy   mean 0.0222042  p50 0.01       p95 0.13735    max 0.192
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0109437  p50 0.001      p95 0.08475    max 0.087
+  fp32_active    mean 0.00764789 p50 0          p95 0.0375     max 0.083
+  power_w        mean 41.1068    p50 38.0165    p95 55.4207    max 62.979
+  sm_clock_mhz   mean 2037.25    p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 8425.42    p50 208        p95 21474      max 21480
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 26.3944    p50 0          p95 75.85      max 100
+  gpu_temp_c     mean 58.4718    p50 58         p95 60         max 62
+GPU 3 (142 samples)
+  sm_active      mean 0.0874085  p50 0.014      p95 0.29765    max 0.342
+  sm_occupancy   mean 0.0217746  p50 0.009      p95 0.11       max 0.196
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0109577  p50 0.001      p95 0.086      max 0.087
+  fp32_active    mean 0.00748592 p50 0          p95 0.0385     max 0.085
+  power_w        mean 40.7344    p50 38.3015    p95 49.9693    max 62.45
+  sm_clock_mhz   mean 2038.84    p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 8274.7     p50 208        p95 21474      max 21480
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 28.0211    p50 0          p95 100        max 100
+  gpu_temp_c     mean 53.7465    p50 54         p95 55         max 57
+energy: 22869.7 J (counter)
+verdict (heuristic): underutilized
+  - SM active averaged 0.09: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 58% of samples; the other findings describe the rest.
+summary: /tmp/out/tach/relion-l4x4.csv.summary.json

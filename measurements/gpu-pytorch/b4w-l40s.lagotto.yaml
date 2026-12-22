@@ -1,0 +1,25 @@
+# #125 capacity-blocked leg, armed as a hosted `lagotto watch --action spawn` (lagotto spawn-config schema).
+# PyTorch+LAMMPS on the L40S, ~20 min (B4's L4 windows: LAMMPS 658 s, PyTorch 480 s); the L40S canary already ran
+# The poller launches this config (spawn launch --command); watch_run.sh then runs b4w-l40s.task.json, the
+# repo's task-run spec, unchanged: its inputs, command and output prefix. Both are checked against pins.
+# The cost cap is ~2x the estimate; the TTL is only a hang backstop (cost_limit is the spend guard).
+name: cookbook-b4w-l40s
+instance_type: g6e.2xlarge
+region: us-west-2
+ami: ami-08fbb02d44c187ac9
+volume_size: 100
+iam_role: cookbook-gpu-watch-instance
+ttl: 90m
+cost_limit: 1.50
+on_complete: terminate
+pre_stop: "[ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b4w-l40s"
+pre_stop_timeout: 5m
+tags:
+  project: cookbook
+  issue: "125"
+  leg: b4w-l40s
+command: |
+  set +e
+  aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
+  echo 'b71d62ab11e00891dd8589249cd894793b19c745496740953cdfb129e318664d  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; sleep 450; exit 3; }
+  bash /tmp/watch_run.sh run b4w-l40s 8e61221a88fa096c8bdf72683f8de2fdbac71d5d7590ee686bc777367a9c335e

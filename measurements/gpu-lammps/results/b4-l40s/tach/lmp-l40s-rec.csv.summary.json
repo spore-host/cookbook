@@ -1,0 +1,260 @@
+{
+  "tach_version": "0.1.2",
+  "label": "lmp-l40s-rec",
+  "profile": "hpc",
+  "command": [
+    "bash",
+    "-c",
+    "until [ -e '/tmp/tach-mark/lmp-l40s-rec.end' ]; do sleep 0.2; done"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-21T03:00:57Z",
+  "wall_seconds": 29.492884225,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "g6e.2xlarge",
+  "hostname": "cookbook-b4w-l40s",
+  "csv": "/tmp/out/tach/lmp-l40s-rec.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 31,
+      "fields": {
+        "dram_active": {
+          "n": 31,
+          "missing": 0,
+          "mean": 0.02612903225806453,
+          "p50": 0.031,
+          "p95": 0.0325,
+          "min": 0,
+          "max": 0.033
+        },
+        "fb_total_mib": {
+          "n": 31,
+          "missing": 0,
+          "mean": 46068,
+          "p50": 46068,
+          "p95": 46068,
+          "min": 46068,
+          "max": 46068
+        },
+        "fb_used_mib": {
+          "n": 31,
+          "missing": 0,
+          "mean": 1242.967741935484,
+          "p50": 1454,
+          "p95": 1456,
+          "min": 0,
+          "max": 1456
+        },
+        "fp32_active": {
+          "n": 31,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_temp_c": {
+          "n": 31,
+          "missing": 0,
+          "mean": 43.45161290322581,
+          "p50": 44,
+          "p95": 46,
+          "min": 39,
+          "max": 46
+        },
+        "gpu_util_pct": {
+          "n": 31,
+          "missing": 0,
+          "mean": 73.3225806451613,
+          "p50": 87,
+          "p95": 89,
+          "min": 0,
+          "max": 89
+        },
+        "power_w": {
+          "n": 31,
+          "missing": 0,
+          "mean": 131.1178709677419,
+          "p50": 146.468,
+          "p95": 151.27949999999998,
+          "min": 73.52,
+          "max": 152.558
+        },
+        "sm_active": {
+          "n": 31,
+          "missing": 0,
+          "mean": 0.48996774193548376,
+          "p50": 0.643,
+          "p95": 0.654,
+          "min": 0,
+          "max": 0.655
+        },
+        "sm_clock_mhz": {
+          "n": 31,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 31,
+          "missing": 0,
+          "mean": 0.17335483870967744,
+          "p50": 0.229,
+          "p95": 0.232,
+          "min": 0,
+          "max": 0.232
+        },
+        "tensor_active": {
+          "n": 31,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "busy_fraction": 0.7741935483870968,
+      "busy_fields": {
+        "dram_active": {
+          "n": 24,
+          "missing": 0,
+          "mean": 0.031166666666666686,
+          "p50": 0.032,
+          "p95": 0.03285,
+          "min": 0.021,
+          "max": 0.033
+        },
+        "fb_total_mib": {
+          "n": 24,
+          "missing": 0,
+          "mean": 46068,
+          "p50": 46068,
+          "p95": 46068,
+          "min": 46068,
+          "max": 46068
+        },
+        "fb_used_mib": {
+          "n": 24,
+          "missing": 0,
+          "mean": 1423.75,
+          "p50": 1454,
+          "p95": 1456,
+          "min": 720,
+          "max": 1456
+        },
+        "fp32_active": {
+          "n": 24,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_temp_c": {
+          "n": 24,
+          "missing": 0,
+          "mean": 44.416666666666664,
+          "p50": 45,
+          "p95": 46,
+          "min": 41,
+          "max": 46
+        },
+        "gpu_util_pct": {
+          "n": 24,
+          "missing": 0,
+          "mean": 85.16666666666667,
+          "p50": 88,
+          "p95": 89,
+          "min": 28,
+          "max": 89
+        },
+        "power_w": {
+          "n": 24,
+          "missing": 0,
+          "mean": 145.21399999999997,
+          "p50": 147.0635,
+          "p95": 151.52415,
+          "min": 100.618,
+          "max": 152.558
+        },
+        "sm_active": {
+          "n": 24,
+          "missing": 0,
+          "mean": 0.6295833333333333,
+          "p50": 0.6465000000000001,
+          "p95": 0.654,
+          "min": 0.22,
+          "max": 0.655
+        },
+        "sm_clock_mhz": {
+          "n": 24,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 24,
+          "missing": 0,
+          "mean": 0.2234583333333334,
+          "p50": 0.2295,
+          "p95": 0.232,
+          "min": 0.077,
+          "max": 0.232
+        },
+        "tensor_active": {
+          "n": 24,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "energy_joules": 3929.137,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 29,
+  "sample_coverage": 1,
+  "unsupported_fields": [
+    "fp64_active",
+    "tensor_imma_active",
+    "tensor_hmma_active"
+  ],
+  "work": 0.002,
+  "unit": "ns",
+  "price_per_hour": 2.2421,
+  "per_unit": {
+    "seconds": 14746.4421125,
+    "joules": 1964568.5,
+    "dollars": 9.184166072343404
+  },
+  "findings": [
+    {
+      "code": "fp64_unmeasured",
+      "text": "SMs active 0.63 but no measured pipe accounts for it (all below 0.10): this GPU's counters do not show FP64 work, so FP64 need cannot be judged here. Check the code's precision before choosing hardware."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 1.4 GiB of 45.0 GiB (3%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "FP64 need unknown on this GPU; oversized memory",
+  "notes": [
+    "unsupported on this GPU, not recorded: fp64_active, tensor_imma_active, tensor_hmma_active"
+  ]
+}

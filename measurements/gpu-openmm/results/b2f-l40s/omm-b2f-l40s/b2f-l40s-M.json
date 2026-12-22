@@ -1,0 +1,37 @@
+{
+ "system": "ApoA1",
+ "steps": 250000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA L40S",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 92224,
+ "n_constraints": 80690,
+ "setup_s": 10.599310103999997,
+ "wall_s": 137.007539098,
+ "ns_per_day": 630.6222312204222,
+ "etot_start_kj": -1062238.206704939,
+ "etot_end_kj": -798318.0241896155,
+ "drift_rel": 0.24845668405583285,
+ "temperature_end_k": 302.86394325788183,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "LangevinMiddleIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

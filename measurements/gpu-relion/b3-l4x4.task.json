@@ -3,7 +3,7 @@
   "command": [
     "bash",
     "-c",
-    "set +e\n# B3 (#125): a host command (no spec.container), so the pinned NGC RELION image runs under docker run\n# --privileged [--gpus all] (b2_host.sh, the B2 template; spawn#1758). Scripts are checked against their pins first.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n576eed5aa37705a4a8bd9c9415ca87168b4b1027015214b51a3b5a947a059d3f  /tmp/b3_host.sh\\n5e3d4604f5b4e93a4fd15840f6d17148fc6edf9a497daaf2a615cc361940a336  /tmp/b3_relion.sh\\nff0232fbcc650053a41c07462f673902d155d4add3eb07fb9f576e25da5fe920  /tmp/b3_report.py\\nc03ad339ec6ea6b6b0be9840f44d639fd720f522c6452532e8b1344a71217631  /tmp/check.py\\n14888e6794b7710d8ded0cc930d0e6e8ec7f330c896ed1c201919ce70e5e5769  /tmp/inputs.sha256\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\n. /tmp/b3_host.sh\nhost_setup\npull \"$RELION_IMG\"\nb3_leg l4x4 gpu 5 6 \"0:1:2:3\" \"0 1 2 3\" 2100\nhost_end\n# the task passes only on this leg's own status: OK; a missing smoke check fails it (a glob that matches nothing must not)\ngrep -h '^status:' /tmp/out/*/smoke-check.txt; grep -qx 'status: OK' /tmp/out/l4x4/smoke-check.txt\n"
+    "set +e\n# B3 (#125): a host command (no spec.container), so the pinned NGC RELION image runs under docker run\n# --privileged [--gpus all] (b2_host.sh, the B2 template; spawn#1758). Scripts are checked against their pins first.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n576eed5aa37705a4a8bd9c9415ca87168b4b1027015214b51a3b5a947a059d3f  /tmp/b3_host.sh\\n5e3d4604f5b4e93a4fd15840f6d17148fc6edf9a497daaf2a615cc361940a336  /tmp/b3_relion.sh\\nff0232fbcc650053a41c07462f673902d155d4add3eb07fb9f576e25da5fe920  /tmp/b3_report.py\\nc03ad339ec6ea6b6b0be9840f44d639fd720f522c6452532e8b1344a71217631  /tmp/check.py\\n14888e6794b7710d8ded0cc930d0e6e8ec7f330c896ed1c201919ce70e5e5769  /tmp/inputs.sha256\\n1b951e574930a3a31b71217fa887a018c927353bd68efe25fb4e4295dd7c9608  /tmp/tach_host.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\n. /tmp/b3_host.sh\n. /tmp/tach_host.sh\nhost_setup\ntach_setup b3-l4x4 4.6016   # tach (tach_host.sh) wraps each GPU container; the 1 Hz nvidia-smi series is unchanged\npull \"$RELION_IMG\"\nb3_leg l4x4 gpu 5 6 \"0:1:2:3\" \"0 1 2 3\" 2100\nhost_end\n# the task passes only on this leg's own status: OK; a missing smoke check fails it (a glob that matches nothing must not)\ngrep -h '^status:' /tmp/out/*/smoke-check.txt; grep -qx 'status: OK' /tmp/out/l4x4/smoke-check.txt\n"
   ],
   "resources": {
     "instance_type": "g6.12xlarge",
@@ -39,6 +39,14 @@
     {
       "source": "s3://${COOKBOOK_BUCKET}/inputs/relion-real/Tutorial5.0/",
       "destination": "/tmp/Tutorial5.0/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-watch/tach_host.sh",
+      "destination": "/tmp/tach_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/tach/0.1.2/tach_linux_amd64",
+      "destination": "/tmp/tach_linux_amd64"
     }
   ],
   "outputs": [

@@ -1,0 +1,15 @@
+build_selected                       ----  chosen by the image's entrypoint (nventry -build=gpu_native)
+binary_found                         PASS  relion_refine_mpi -> /usr/local/relion/sm60/bin/relion_refine_mpi (/usr/local/relion/sm60/bin/relion_refine_mpi)
+libs_resolve                         PASS  ldd relion_refine_mpi: every library found
+binary_sha256                        ----  83c20ead071c1e6a84adc55e56a8586972b4345c11fec847cb1598c912cca792
+cuda_runtime                         ----  /usr/local/cuda-12.3/targets/x86_64-linux/lib/libcudart.so.12.3.101 (the runtime the binary loads; not the driver's ceiling)
+driver_captured                      PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi banner, not the runtime)
+gpus_visible                         PASS  1 visible, 1 launched ( 1 NVIDIA L4;)
+inputs_pinned                        PASS  40 of 40 staged files match relion-real's pins
+cpu_kernels_in_build                 ----  no; used: no (relion-real's default path)
+refine_exit                          PASS  rc=0 (124 = stopped at R_TIMEOUT 4500 s; 99 = never started)
+precision_line                       ----  Precision: BASE=double, CUDA-ACC=single 
+gpu_threads_mapped                   PASS  12 'Thread t on follower f mapped to device d' lines, want 12 = 2 followers x 6 threads
+gpu_devices_as_launched              PASS  devices mapped {0} want {0} (--gpu "0:0")
+gpu_window_dev0                      PASS  235 samples on device 0, 0 NVML error lines, refinement 234.3 s
+gpu_persisted                        PASS  nvidia-smi -L after the run: 1 cards

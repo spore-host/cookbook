@@ -21,5 +21,5 @@ tags:
 command: |
   set +e
   aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
-  echo '69fa5c1706d51e781e2da3e4f5d2479be0b6174a1fb855d0029b5c6d3cad21c8  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; exit 3; }
-  bash /tmp/watch_run.sh run b3-l4x1 9e7ed8ad4f477c78f4757199a9854274a4d7714f226302d297f5fdecd354009e
+  echo 'b71d62ab11e00891dd8589249cd894793b19c745496740953cdfb129e318664d  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; sleep 450; exit 3; }
+  bash /tmp/watch_run.sh run b3-l4x1 a86c7f0d05eab8675b71dcf19143c6c306fdaa617f6274f78326aad331be4eda

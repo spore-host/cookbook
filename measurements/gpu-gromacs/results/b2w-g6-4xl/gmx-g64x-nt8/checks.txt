@@ -1,0 +1,16 @@
+tprs_pinned                        PASS  spc21087.tpr d29eee7c... (B1's staged box), benchMEM.tpr 5099268b... (the gromacs recipe's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+g64x-nt8-S-completed               PASS  rc 0 steps 1250001 want 1250001  ns/day 751.792  wall 289.0s avg_cores 7.87
+g64x-nt8-S-atoms                   PASS  out 21087 want 21087
+g64x-nt8-S-temperature-band        PASS  mean T 3.00025e+02 K want 280..330 (a path band)
+g64x-nt8-S-offload                 PASS  4 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the gpu
+g64x-nt8-S-window                  PASS  289 samples, 0 error lines, 289.0s (want >= 60, 0, >= 60)
+g64x-nt8-S-util                    ----  plateau=93.0 mean=90.5 hbm_peak_mib=218 n=289 active=285
+g64x-nt8-M-completed               PASS  rc 0 steps 400001 want 400001  ns/day 186.297  wall 381.7s avg_cores 7.80
+g64x-nt8-M-atoms                   PASS  out 81743 want 81743
+g64x-nt8-M-temperature-band        PASS  mean T 2.99977e+02 K want 280..330 (a path band)
+g64x-nt8-M-offload                 PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+g64x-nt8-M-window                  PASS  382 samples, 0 error lines, 381.7s (want >= 60, 0, >= 60)
+g64x-nt8-M-util                    ----  plateau=69.0 mean=66.2 hbm_peak_mib=250 n=382 active=376

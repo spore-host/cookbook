@@ -3,3 +3,11 @@ task_id	instance_id	usd_hr	spawn_started_at	spawn_ended_at	spawn_window_s	spawn_
 gpu-relion-b3-c8a-20261220080237	i-0f1ee5fdfc19cc705	3.4486	2026-12-20T08:02:58Z	2026-12-20T08:08:36Z	338	0.3238	2026-12-20T08:02:43Z	2026-12-20T08:09:12Z	389	0.3726	77d9344e-dafe-4baa-8ae3-e7973f5c30d0	7e2c7acc-a356-3837-ac9f-f5a473431af8
 gpu-relion-b3-c8a-20261220081021	i-06b857338e577f493	3.4486	2026-12-20T08:10:42Z	2026-12-20T08:16:22Z	340	0.3257	2026-12-20T08:10:27Z	2026-12-20T08:16:56Z	389	0.3726	4957888a-7893-4c6c-9e7e-07b0cfe02236	fe757dd7-53fc-35a8-980c-db6150e3a4b9
 # batch total (EC2 windows): $0.7452 of the $7 ceiling
+
+# --- hosted lagotto watches (#125, 2026-12-20): every instance a watch launched. ec2 window = describe-instances LaunchTime -> the
+# terminate time in its StateTransitionReason; usd = window x the rate spawn tagged at launch (spawn:price-per-hour), compute only.
+# The window includes the runner's hold to 480 s of uptime (gpu-gromacs/watch_run.sh) and spored's terminate tick.
+# leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
+b3-l4x1	w-52a44148	g6.4xlarge	i-0a7d4779584a2f671	us-west-2c	1.323200	2026-12-20T20:18:10Z	2026-12-20T20:27:24Z	554	0.2036
+b3-l4x4	w-55342c10	g6.12xlarge	i-0dd8a1962db48abef	us-west-2c	4.601600	2026-12-20T21:58:23Z	2026-12-20T22:07:43Z	560	0.7158
+# watch legs total: $0.9194 (b3-l4x1 0.2036 + b3-l4x4 0.7158) of the $6.25 ceiling; with the CPU tasks, B3 has spent $1.6646

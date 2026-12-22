@@ -1,0 +1,4 @@
+tach: dcgmi cannot read the GPUs, so nothing would be measured: dcgmi dmon: exit status 221: #Entity         155               
+ID               W                
+Error getting values information. Return -35: The specified group is empty, and this operation is incompatible with an empty group
+  Is nv-hostengine running? Start it with `sudo systemctl --now enable nvidia-dcgm` or `sudo nv-hostengine`.

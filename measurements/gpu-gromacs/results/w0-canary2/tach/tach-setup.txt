@@ -1,0 +1,12 @@
+tach_setup start 2026-12-20T20:07:29Z leg=w0-canary2 price_per_hour=0.0892
+tach 0.1.2 (commit 6c2b3c9, built 2026-12-20T19:31:14Z)
+sudo systemctl --now enable nvidia-dcgm rc=0; is-active: active
+$ dcgmi --version  rc=0
+$ dcgmi discovery -l  rc=0
+$ dcgmi profile -l -i 0  rc=223
+$ dcgmi dmon -e 1002,1003,1004,1005,1006,1007,1013,1014,250,252,155,156 -d 1000 -c 5  rc=221
+$ dcgmi dmon -e 1002,155,156,203,252 -c 3  rc=221
+dcgmi profile -l lists profiling metrics (1002 sm_active): 0
+tach --profile hpc -- sleep 30 rc=1
+no canary summary (FileNotFoundError)
+tach_setup end 2026-12-20T20:07:33Z TACH_OK=0 (no canary summary (FileNotFoundError))

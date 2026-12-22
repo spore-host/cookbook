@@ -1,0 +1,6 @@
+annotated lmp-l40s-rec.csv.summary.json
+annotated lmp-l40s-timed.csv.summary.json
+annotated torch-l40s-b16.csv.summary.json
+annotated torch-l40s-b32.csv.summary.json
+annotated torch-l40s-b64.csv.summary.json
+annotated torch-l40s-b8.csv.summary.json

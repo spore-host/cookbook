@@ -21730,6 +21730,24 @@
      "kind": "sentinel",
      "observed": "620.70.10; CUDA runtime 12.90; driver CUDA ceiling 13.5 ('CUDA UMD Version'), on every GPU row",
      "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "S: 1,250,001 steps and 21,087 atoms out; M: 400,001 steps and 81,743 atoms out; S 4 'on the GPU' lines, M 2",
+     "claim": "every g6.4xlarge row completed B2's steps on B2's atoms, on the GPU path GROMACS reports",
+     "id": "b2w-same-work",
+     "kind": "conservation",
+     "observed": "4 of 4 rows: 1250001 / 21087 and 400001 / 81743; 4 and 2 lines",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "status: PASS from each leg's smoke-check.txt, the spec's pass line",
+     "claim": "both watch containers' own smoke checks",
+     "id": "b2w-legs-pass",
+     "kind": "sentinel",
+     "observed": "status: PASS, 2 of 2 (every check row PASS, temperature 300.0 K in both sizes)",
+     "outcome": "pass"
     }
    ],
    "dataset": [
@@ -22992,7 +23010,8 @@
      "id": "b2-l4-s",
      "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
      "in": [
-      "b2-card-s"
+      "b2-card-s",
+      "b2w-host-s"
      ],
      "instance": "g6.2xlarge",
      "launch": "task",
@@ -23189,7 +23208,8 @@
      "id": "b2-l4-m",
      "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
      "in": [
-      "b2-card-m"
+      "b2-card-m",
+      "b2w-host-m"
      ],
      "instance": "g6.2xlarge",
      "launch": "task",
@@ -25135,6 +25155,322 @@
      "spawn_version": "0.179.0",
      "variant": "B2 follow-up task gpu-b2f-g6-4xl; placement.availability_zone = us-west-2d",
      "vcpus": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.87,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.423,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.986,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 218,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 90.5,
+      "util_peak_pct": 93.0,
+      "util_plateau_pct": 93.0,
+      "util_series": "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-S.csv"
+     },
+     "id": "b2w-nt8-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2w-threads-s",
+      "b2w-host-s"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-west-2a, landed on the watch's first poll. tach slice of this run's window (tach_slice.py, results/b2w-g6-4xl/tach/slices.txt): sm_active 0.804, sm_occupancy 0.536, fp32_active 0.245, dram_active 0.000, tensor_active 0.000, 71.6 W, 8,229 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 751.792,
+     "usd_hr": 1.3232,
+     "usd_per_result": 0.0422,
+     "usd_per_unit": 0.04224,
+     "util": {
+      "cpu": 0.492,
+      "gpu": 0.93,
+      "hbm": 0.009
+     },
+     "vcpus": 16,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 289.0,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 7.8,
+     "binding": "gpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.918,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.984,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 250,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 66.2,
+      "util_peak_pct": 70.0,
+      "util_plateau_pct": 69.0,
+      "util_series": "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-M.csv"
+     },
+     "id": "b2w-nt8-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2w-threads-m",
+      "b2w-host-m"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.463, sm_occupancy 0.320, fp32_active 0.119, dram_active 0.004, tensor_active 0.000, 70.3 W, 33,420 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 186.297,
+     "usd_hr": 1.3232,
+     "usd_per_result": 0.1705,
+     "usd_per_unit": 0.1705,
+     "util": {
+      "cpu": 0.487,
+      "gpu": 0.69,
+      "hbm": 0.011
+     },
+     "variant": "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)",
+     "vcpus": 16,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 381.7,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 15.75,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.345,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.986,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 218,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme",
+       "update"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 91.4,
+      "util_peak_pct": 94.0,
+      "util_plateau_pct": 93.0,
+      "util_series": "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-S.csv"
+     },
+     "id": "b2w-nt16-s",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2w-threads-s"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.814, sm_occupancy 0.543, fp32_active 0.248, dram_active 0.000, tensor_active 0.000, 71.5 W, 8,168 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 21087,
+      "steps": 1250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 16,
+     "throughput": 764.406,
+     "usd_hr": 1.3232,
+     "usd_per_result": 0.0415,
+     "usd_per_unit": 0.04154,
+     "util": {
+      "cpu": 0.984,
+      "gpu": 0.93,
+      "hbm": 0.009
+     },
+     "vcpus": 16,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 286.5,
+     "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 15.57,
+     "binding": "cpu",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 1.36,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.984,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 250,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "nonbonded",
+       "pme"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 68.6,
+      "util_peak_pct": 72.0,
+      "util_plateau_pct": 71.0,
+      "util_series": "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-M.csv"
+     },
+     "id": "b2w-nt16-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2w-threads-m"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.479, sm_occupancy 0.331, fp32_active 0.123, dram_active 0.004, tensor_active 0.000, 70.7 W, 32,917 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 81743,
+      "steps": 400000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 16,
+     "throughput": 190.454,
+     "usd_hr": 1.3232,
+     "usd_per_result": 0.1667,
+     "usd_per_unit": 0.1667,
+     "util": {
+      "cpu": 0.973,
+      "gpu": 0.71,
+      "hbm": 0.011
+     },
+     "variant": "-update cpu (benchMEM's coupled constraints exceed GPU LINCS)",
+     "vcpus": 16,
+     "wall_basis": "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day",
+     "wall_s": 373.3,
+     "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "wnc-b2f-rtx6000",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b2w-nocap-b2f-rtx6000-g7e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "a hosted lagotto watch (w-eaa6d849), --until-landed, us-west-2 only: armed 2026-12-20T20:17:22Z, 574 polls to 2026-12-22T20:03:18Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/watch-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "variant": "B2 follow-up task gpu-b2f-rtx6000 on the launch path (b2f-rtx6000.lagotto.yaml)",
+     "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "wnc-b2f-g6f",
+     "build": "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 6,
+     "id": "b2w-nocap-b2f-g6f-g6f.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6f.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "a hosted lagotto watch (w-71d37820), --until-landed, us-west-2 only: armed 2026-12-20T20:17:24Z, 574 polls to 2026-12-22T20:03:37Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g6f.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/watch-no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "variant": "B2 follow-up task gpu-b2f-g6f on the launch path (b2f-g6f.lagotto.yaml)",
+     "vcpus": 8
     }
    ],
    "schema": 2,
@@ -25830,6 +26166,160 @@
      ],
      "id": "b2-accelerator-m",
      "note": "B2: benchMEM at 70,000 steps, c8a.4xlarge CPU-only against the L4 (-update cpu): 2.43x"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "workers",
+     "curve": {
+      "cost_knee": {
+       "at": 16,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 8,
+        "compute_usd": 0.0422,
+        "efficiency": 1.0,
+        "id": "b2w-nt8-s",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 751.792,
+        "wall_s": 289.0
+       },
+       {
+        "axis": 16,
+        "compute_usd": 0.0415,
+        "efficiency": 0.508,
+        "id": "b2w-nt16-s",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "speedup": 1.017,
+        "throughput": 764.406,
+        "wall_s": 286.5
+       }
+      ]
+     },
+     "equal_work": "b2w-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2w-threads-s",
+     "note": "the L4 on g6.4xlarge (16 vCPU, 8 cores), S at 8 and 16 OpenMP threads"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "workers",
+     "curve": {
+      "cost_knee": {
+       "at": 16,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 8,
+        "compute_usd": 0.1705,
+        "efficiency": 1.0,
+        "id": "b2w-nt8-m",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 186.297,
+        "wall_s": 381.7
+       },
+       {
+        "axis": 16,
+        "compute_usd": 0.1667,
+        "efficiency": 0.511,
+        "id": "b2w-nt16-m",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "speedup": 1.022,
+        "throughput": 190.454,
+        "wall_s": 373.3
+       }
+      ]
+     },
+     "equal_work": "b2w-same-work",
+     "held": [
+      "image",
+      "instance",
+      "size"
+     ],
+     "id": "b2w-threads-m",
+     "note": "the L4 on g6.4xlarge, M (-update cpu) at 8 and 16 OpenMP threads"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "instance",
+     "curve": {
+      "points": [
+       {
+        "axis": "g6.2xlarge",
+        "compute_usd": 0.0304,
+        "id": "b2-l4-s",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 771.426,
+        "wall_s": 282.8
+       },
+       {
+        "axis": "g6.4xlarge",
+        "compute_usd": 0.0422,
+        "id": "b2w-nt8-s",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "throughput": 751.792,
+        "wall_s": 289.0
+       }
+      ]
+     },
+     "equal_work": "b2w-same-work",
+     "held": [
+      "image",
+      "size",
+      "workers",
+      "layout"
+     ],
+     "id": "b2w-host-s",
+     "note": "one L4 behind 8 vCPU (g6.2xlarge, 4 cores) and 16 vCPU (g6.4xlarge, 8 cores), S at 8 threads on both"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "instance",
+     "curve": {
+      "points": [
+       {
+        "axis": "g6.2xlarge",
+        "compute_usd": 0.1453,
+        "id": "b2-l4-m",
+        "instance": "g6.2xlarge",
+        "n": 1,
+        "throughput": 161.495,
+        "wall_s": 440.6
+       },
+       {
+        "axis": "g6.4xlarge",
+        "compute_usd": 0.1705,
+        "id": "b2w-nt8-m",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "throughput": 186.297,
+        "wall_s": 381.7
+       }
+      ]
+     },
+     "equal_work": "b2w-same-work",
+     "held": [
+      "image",
+      "size",
+      "workers",
+      "layout"
+     ],
+     "id": "b2w-host-m",
+     "note": "one L4 behind g6.2xlarge and g6.4xlarge, M (-update cpu) at 8 threads on both"
     }
    ],
    "status": "fail-reported",
@@ -25869,6 +26359,21 @@
      "note": "task run has no zone fallback. B2: unpinned requests were refused where a pinned zone then placed, three times (the suite's g6.2xlarge in us-west-2c, OpenMM's and the first GROMACS L4 task's in us-west-2a/2d after an unpinned refusal); every B2 task got one unpinned try and then one per zone",
      "ref": "spawn#1757",
      "role": "cited"
+    },
+    {
+     "note": "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measured: dcgmi version 4.8.0 on ami-08fbb02d44c187ac9). tach_host.sh records the maintainer's raw dcgmi canary and a 30 s tach canary on every leg and uses tach only if that canary passes",
+     "ref": "scttfrdmn/tach#76",
+     "role": "cited"
+    },
+    {
+     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
+     "ref": "scttfrdmn/tach#8",
+     "role": "cited"
+    },
+    {
+     "note": "tach lists a real HPC code (GROMACS) as unvalidated; the g6.4xlarge L4 rows are that evidence: GROMACS 2026.3 CUDA under tach 0.1.2 on DCGM 4.8, two 684-696 s containers, coverage 1, no gaps, verdict oversized memory only, sm_active 0.80 (S) and 0.46-0.48 (M, -update cpu) by run window",
+     "ref": "scttfrdmn/tach#6",
+     "role": "cited"
     }
    ],
    "workload": {
@@ -25905,7 +26410,7 @@
      "claim": "upstream's committed reference",
      "id": "b4-upstream-reference",
      "kind": "reference",
-     "observed": "2.89e-05; both PPPM parameters (also on the CPU twin: 2.89e-05)",
+     "observed": "2.89e-05 on the L4 and the L40S; both PPPM parameters (also on the CPU twin: 2.89e-05)",
      "outcome": "pass"
     },
     {
@@ -25914,7 +26419,7 @@
      "claim": "GPU vs CPU, same binary",
      "id": "b4-gpu-vs-cpu-same-binary",
      "kind": "band",
-     "observed": "1.204e-12 (E_vdwl)",
+     "observed": "1.204e-12 (E_vdwl) on the L4; 2.997e-12 (PotEng) on the L40S",
      "outcome": "pass"
     },
     {
@@ -25923,7 +26428,7 @@
      "claim": "its control",
      "id": "b4-control-pppm",
      "kind": "band",
-     "observed": "2.240e-01 (E_coul)",
+     "observed": "2.240e-01 (E_coul), on both boxes",
      "outcome": "pass"
     },
     {
@@ -25932,17 +26437,17 @@
      "claim": "GPU vs the CPU twin",
      "id": "b4-gpu-vs-cpu-twin",
      "kind": "band",
-     "observed": "6.531e-13; 2.690e-12",
+     "observed": "6.531e-13 (the L4 and the L40S); 2.690e-12",
      "outcome": "pass"
     },
     {
      "across_chips": "path",
-     "across_chips_evidence": "final T 299.8249 K on the L4, 299.9369 K on the c8a twin; a band, never asserted equal",
+     "across_chips_evidence": "final T 299.8249 K on the L4, 300.1657 K on the L40S, 299.9369 K on the c8a twin; a band, never asserted equal",
      "bound": "128,000 atoms, 1000 steps, ranks as launched, final T 280-330 K (a path band)",
      "claim": "the recipe's deck",
      "id": "b4-recipe-deck",
      "kind": "sentinel",
-     "observed": "L4: 128000, 1000, 1, 299.8249 K; c8a twin: 128000, 1000, 16, 299.9369 K",
+     "observed": "L4: 128000, 1000, 1, 299.8249 K; L40S: 128000, 1000, 1, 300.1657 K; c8a twin: 128000, 1000, 16, 299.9369 K",
      "outcome": "pass"
     },
     {
@@ -25951,7 +26456,7 @@
      "claim": "timed run",
      "id": "b4-same-work",
      "kind": "sentinel",
-     "observed": "7000 steps on the L4 (328 samples over 327.8 s) and on the c8a twin",
+     "observed": "7000 steps on the L4 (328 samples over 327.8 s), the L40S (171 over 170.1 s) and the c8a twin",
      "outcome": "pass"
     },
     {
@@ -25996,7 +26501,7 @@
      "claim": "every GPU box first ran the maintainer's canary",
      "id": "b4-tach-canary",
      "kind": "reported",
-     "observed": "L4: 31 rows, dcp true, sample_coverage 1; unsupported_fields fp64_active, tensor_imma_active, tensor_hmma_active",
+     "observed": "L4: 31 rows, dcp true, sample_coverage 1; unsupported_fields fp64_active, tensor_imma_active, tensor_hmma_active. L40S: not repeated; it ran on b2f-l40s (gpu-openmm): 31 rows, dcp true, sample_coverage 1, the same three unsupported",
      "outcome": "pass"
     }
    ],
@@ -26006,12 +26511,6 @@
      "note": "32,000 atoms, replicated 2x2x1 to 128,000 in the deck; its sha256 is re-checked in-task",
      "pins": "inputs.sha256",
      "tier": "versioned-release"
-    }
-   ],
-   "not_swept": [
-    {
-     "axis": "gpu_model",
-     "reason": "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has a row"
     }
    ],
    "owners": [],
@@ -26057,7 +26556,8 @@
      "id": "b4-l4-timed",
      "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
      "in": [
-      "b4-accelerator"
+      "b4-accelerator",
+      "b4-card"
      ],
      "instance": "g6.4xlarge",
      "launch": "task",
@@ -26149,6 +26649,137 @@
      "variant": "the recipe's deck verbatim, 1000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half",
      "vcpus": 16,
      "wall_s": 52.9,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 0.99,
+     "binding": "gpu",
+     "build": "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.548,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.977,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 1461,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "pair",
+       "kspace",
+       "neighbor"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 84.9,
+      "util_peak_pct": 90.0,
+      "util_plateau_pct": 88.0,
+      "util_series": "results/b4-l40s/lmp-l40s/util-timed.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-timed",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-card"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "us-west-2a, after 35 refusals (3 h 0 min). KOKKOS warns: running kernels compiled for compute capability 5.0 on device with compute capability 8.9. Loop: Pair 61.97%, Kspace 23.56%, Neigh 5.14%. tach 0.1.2 (hpc; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'FP64 need unknown on this GPU; oversized memory', findings fp64_unmeasured and memory_headroom (no fp64_unused on this double-precision run); busy_fraction 0.959; sm_active 0.617, sm_occupancy 0.219, dram_active 0.031, fp32 0, tensor 0, fp64_active unsupported on the L40S; fb_used peak 1460 MiB; sample_coverage 1, no sampling gaps; 25,299.039 J; per ns $7.568 and 1,807,074 J over its window",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/lmp-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 7.466,
+     "usd_hr": 2.2421,
+     "usd_per_result": 7.207,
+     "usd_per_unit": 7.207,
+     "util": {
+      "cpu": 0.124,
+      "gpu": 0.88,
+      "hbm": 0.032
+     },
+     "variant": "lmp -k on g 1 -sf kk -pk kokkos newton on neigh half",
+     "vcpus": 8,
+     "wall_s": 170.1,
+     "workers": 1
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 0.96,
+     "binding": "gpu",
+     "build": "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.548,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.871,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 1459,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "pair",
+       "kspace",
+       "neighbor"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 73.5,
+      "util_peak_pct": 89.0,
+      "util_plateau_pct": 88.0,
+      "util_series": "results/b4-l40s/lmp-l40s/util-rec.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-recipe",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "the recipe's own checks on the L40S (128,000 atoms, 1000 steps, 1 rank as launched, 300.1657 K). tach: busy_fraction 0.774, sm_active 0.490, 3,929.137 J, findings fp64_unmeasured and memory_headroom",
+     "price_source": "spawn",
+     "purpose": "diagnostic",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/lmp-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 128000,
+      "steps": 1000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 7.475,
+     "usd_hr": 2.2421,
+     "usd_per_result": 7.199,
+     "usd_per_unit": 7.199,
+     "util": {
+      "cpu": 0.12,
+      "gpu": 0.88,
+      "hbm": 0.032
+     },
+     "variant": "the recipe's deck verbatim, 1000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half",
+     "vcpus": 8,
+     "wall_s": 30.9,
      "workers": 1
     },
     {
@@ -26595,6 +27226,29 @@
      "spawn_version": "0.179.0",
      "variant": "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2d",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "wnc-rtx6000",
+     "build": "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b4w-nocap-rtx6000-g7e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "a hosted lagotto watch (w-50575e99), --until-landed, us-west-2 only: armed 2026-12-20T23:57:59Z, 530 polls to 2026-12-22T20:07:50Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "variant": "B4 task gpu-b4-rtx6000 on the launch path (b4-rtx6000.lagotto.yaml)",
+     "vcpus": 8
     }
    ],
    "schema": 2,
@@ -26635,6 +27289,44 @@
      ],
      "id": "b4-accelerator",
      "note": "B4: 7,000 steps of the recipe's deck on both boxes; the L4 is 0.88x the 16 Zen 5 cores"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L40S",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 8.379,
+        "id": "b4-l4-timed",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "throughput": 3.79,
+        "wall_s": 327.8
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 7.207,
+        "id": "b4-l40s-timed",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 7.466,
+        "wall_s": 170.1
+       }
+      ]
+     },
+     "equal_work": "b4-same-work",
+     "held": [
+      "image",
+      "layout",
+      "workers"
+     ],
+     "id": "b4-card",
+     "note": "the timed run (7,000 steps, 1 rank, KOKKOS) on the L4 (task run) and the L40S (a hosted lagotto watch); the RTX PRO 6000 has not landed"
     }
    ],
    "status": "fail-reported",
@@ -26780,7 +27472,7 @@
      "claim": "single point, same binary",
      "id": "b2f-sp-cuda-vs-cpu",
      "kind": "band",
-     "observed": "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500)",
+     "observed": "5.687e-07 (L4), 5.986e-07 (RTX PRO 4500), 5.682e-07 (L40S)",
      "outcome": "pass"
     },
     {
@@ -26789,7 +27481,7 @@
      "claim": "its control",
      "id": "b2f-sp-control",
      "kind": "band",
-     "observed": "3.955e-04 on both cards",
+     "observed": "3.955e-04 on all three cards",
      "outcome": "pass"
     },
     {
@@ -26807,7 +27499,7 @@
      "claim": "temperature",
      "id": "b2f-temperature",
      "kind": "band",
-     "observed": "300.01 K (L4), 301.63 K (RTX PRO 4500), 301.12 K (c8a)",
+     "observed": "300.01 K (L4), 301.63 K (RTX PRO 4500), 302.86 K (L40S), 301.12 K (c8a)",
      "outcome": "pass"
     },
     {
@@ -26816,7 +27508,7 @@
      "claim": "It runs 250,000 steps (1.0 ns) on every card.",
      "id": "b2f-same-work-m",
      "kind": "sentinel",
-     "observed": "250000 on the L4 and the RTX PRO 4500; 70000 on both comparator rows",
+     "observed": "250000 on the L4, the RTX PRO 4500 and the L40S; 70000 on both comparator rows",
      "outcome": "pass"
     },
     {
@@ -27770,6 +28462,71 @@
      "workers": 1
     },
     {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "avg_cores": 0.99,
+     "binding": "gpu",
+     "build": "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "effective_usd_hr": 2.36,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.919,
+      "count": 1,
+      "cuda": "13.4",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 543,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 88.4,
+      "util_peak_pct": 99.0,
+      "util_plateau_pct": 95.0,
+      "util_series": "results/b2f-l40s/omm-b2f-l40s/util-b2f-l40s-M.csv"
+     },
+     "id": "b2f-l40s-m",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b2f-card-m"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "the B2 follow-up spec through a hosted lagotto watch (b2f-l40s.lagotto.yaml): landed after 27 refusals, us-west-2a. The cheapest ApoA1 ns of the three cards. tach (DCGM 4.8, --profile hpc), sliced to this run's window (results/b2f-l40s/tach/slices.txt): sm_active 0.708, sm_occupancy 0.245, dram_active 0.065, fp32_active 0.108, tensor_active 0.000, 209.2 W, 30,849 J per ns. Over the container (183.8 s, with the single points): verdict oversized memory (memory_headroom only), sm_active 0.572 (0.761 busy), busy_fraction 0.751, fb_used peak 987 of 46,068 MiB, coverage 1, no gaps, 33,833 J (counter)",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b2f-l40s/omm-b2f-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "atoms": 92224,
+      "steps": 250000
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 1,
+     "throughput": 630.622,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0853,
+     "usd_per_unit": 0.08533,
+     "util": {
+      "cpu": 0.124,
+      "gpu": 0.95,
+      "hbm": 0.012
+     },
+     "vcpus": 8,
+     "wall_basis": "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps",
+     "wall_s": 148.3,
+     "workers": 1
+    },
+    {
      "arch": "amd",
      "avg_cores": 13.3,
      "binding": "cpu",
@@ -28322,7 +29079,7 @@
      "axis": "gpu_model",
      "curve": {
       "cost_knee": {
-       "at": "NVIDIA L4",
+       "at": "NVIDIA L40S",
        "on": "compute_usd"
       },
       "points": [
@@ -28334,6 +29091,15 @@
         "n": 1,
         "throughput": 255.039,
         "wall_s": 349.3
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.0853,
+        "id": "b2f-l40s-m",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 630.622,
+        "wall_s": 148.3
        },
        {
         "axis": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
@@ -28354,7 +29120,7 @@
       "workers"
      ],
      "id": "b2f-card-m",
-     "note": "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements"
+     "note": "B2 follow-up: ApoA1 (92,224 atoms) by OpenMM's apoa1pme protocol, 250,000 steps (4 fs, Langevin), CUDA mixed. The L40S was refused in 10 placements, then landed through a hosted lagotto watch"
     },
     {
      "attribution": "same-binary",
@@ -28437,7 +29203,7 @@
      "claim": "gradcheck + gradgradcheck, 7 cases; a 0.1%-wrong backward rejected",
      "id": "b4-autograd",
      "kind": "identity",
-     "observed": "7 of 7; rejected (L4 and c8a)",
+     "observed": "7 of 7; rejected (L4, L40S and c8a)",
      "outcome": "pass"
     },
     {
@@ -28455,7 +29221,7 @@
      "claim": "solve backward error; eigh; cholesky; lstsq (`gels`, the only CUDA driver)",
      "id": "b4-linalg",
      "kind": "identity",
-     "observed": "2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16",
+     "observed": "2.004e-16, 2.713e-15, 2.438e-16, 2.042e-16 (L4); 2.016e-16, 2.713e-15, 2.438e-16, 2.042e-16 (L40S)",
      "outcome": "pass"
     },
     {
@@ -28464,7 +29230,7 @@
      "claim": "svd: ‖USVᵀ−A‖/‖A‖, ‖UᵀU−I‖",
      "id": "b4-svd",
      "kind": "identity",
-     "observed": "failed both times: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; reported: gesvd 4.652e-15, gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15",
+     "observed": "failed both times on the L4: 1.010e-13 on the first run, then 9.270e-14 and 1.559e-13; and on the L40S: 9.270e-14 and 1.559e-13 again, to every printed digit; reported: gesvd 4.652e-15 (L4) and 3.389e-15 (L40S), gesvda 1.965e-15, gesvdj 9.270e-14 (the default's path); c8a 2.808e-15",
      "outcome": "fail"
     },
     {
@@ -28473,7 +29239,7 @@
      "claim": "logistic MLE vs statsmodels and sklearn; score equation",
      "id": "b4-logistic-xcode",
      "kind": "cross-code",
-     "observed": "3.545e-09; 5.090e-10 (L4 and c8a)",
+     "observed": "3.545e-09; 5.090e-10 (L4, L40S and c8a)",
      "outcome": "pass"
     },
     {
@@ -28482,7 +29248,7 @@
      "claim": "logistic: the card's optimum vs the same binary's CPU optimum",
      "id": "b4-logistic-gpu-vs-cpu",
      "kind": "band",
-     "observed": "5.551e-17",
+     "observed": "5.551e-17 (L4 and L40S)",
      "outcome": "pass"
     },
     {
@@ -28491,7 +29257,7 @@
      "claim": "OLS by LBFGS vs lstsq; MLP held-out MSE / σ²; the linear control",
      "id": "b4-ols-mlp",
      "kind": "band",
-     "observed": "3.822e-10; 1.1830; 17.43",
+     "observed": "3.822e-10; 1.1830; 17.43 (L4 and L40S)",
      "outcome": "pass"
     },
     {
@@ -28500,7 +29266,7 @@
      "claim": "same seed, deterministic algorithms, twice on the card",
      "id": "b4-determinism",
      "kind": "identity",
-     "observed": "identical; a different seed differs by 1.396",
+     "observed": "identical; a different seed differs by 1.396 (L4 and L40S)",
      "outcome": "pass"
     },
     {
@@ -28509,7 +29275,7 @@
      "claim": "offload: the device torch used; kernels in torch.profiler's list",
      "id": "b4-offload",
      "kind": "offload",
-     "observed": "NVIDIA L4, sm_89; 10 CUDA kernels incl. cutlass_80_tensorop_d884gemm, getrf, pytorch_flash::flash_fwd_kernel",
+     "observed": "NVIDIA L4 and NVIDIA L40S, sm_89; 10 CUDA kernels incl. cutlass_80_tensorop_d884gemm, getrf, pytorch_flash::flash_fwd_kernel on each",
      "outcome": "pass"
     },
     {
@@ -28527,7 +29293,7 @@
      "claim": "Every rung used the same 86,628,864 parameters",
      "id": "b4-same-model",
      "kind": "sentinel",
-     "observed": "86628864 at batch 8, 16, 32 on the L4 and batch 8 on c8a",
+     "observed": "86628864 at batch 8, 16, 32 on the L4, 8 to 64 on the L40S, and batch 8 on c8a",
      "outcome": "pass"
     },
     {
@@ -28536,7 +29302,7 @@
      "claim": "Each rung's loss fell",
      "id": "b4-trains",
      "kind": "sentinel",
-     "observed": "6.8 -> 0.0036, 0.024, 0.0118 on the L4; 6.8008 -> 4.3795 on c8a",
+     "observed": "6.8 -> 0.0036, 0.024, 0.0118 on the L4; 6.8 -> 0.0027, 0.0004, 0.0001, 0.0016 on the L40S; 6.8008 -> 4.3795 on c8a",
      "outcome": "pass"
     },
     {
@@ -28545,7 +29311,7 @@
      "claim": "Each rung is its own process and its own ≥ 60 s window",
      "id": "b4-window",
      "kind": "sentinel",
-     "observed": "70, 70 and 72 samples over 69.6, 70.0 and 71.6 s",
+     "observed": "70, 70 and 72 samples over 69.6, 70.0 and 71.6 s (L4); 70, 70, 70 and 71 over 69.1, 69.4, 69.6 and 70.4 s (L40S)",
      "outcome": "pass"
     },
     {
@@ -28554,7 +29320,7 @@
      "claim": "On the L4 the canary gave 31 rows",
      "id": "b4-tach-canary",
      "kind": "reported",
-     "observed": "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported",
+     "observed": "31 rows, dcp true, sample_coverage 1 on both L4 boxes; fp64_active, tensor_imma_active, tensor_hmma_active unsupported. L40S: not repeated; it ran on b2f-l40s (gpu-openmm), 31 rows, dcp true, sample_coverage 1, the same three unsupported",
      "outcome": "pass"
     }
    ],
@@ -28563,12 +29329,6 @@
      "id": "none: b4_ladder.py's planted successor permutation and the recipe's identities, synthesised from fixed seeds",
      "tier": "built",
      "unpinned": "nothing is staged; the data is generated in-task from the seeds in b4_ladder.py (20261220) and b4_torch.py (20261016), which the task pins by sha256"
-    }
-   ],
-   "not_swept": [
-    {
-     "axis": "gpu_model",
-     "reason": "the L40S (g6e.2xlarge) and RTX PRO 6000 (g7e.2xlarge) tasks were refused in every us-west-2 zone on 2026-12-20, so only the L4 has rows"
     }
    ],
    "owners": [],
@@ -28613,7 +29373,8 @@
      "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
      "in": [
       "b4-batch-l4",
-      "b4-accelerator-b8"
+      "b4-accelerator-b8",
+      "b4-card-b8"
      ],
      "instance": "g6.4xlarge",
      "launch": "task",
@@ -28839,6 +29600,329 @@
      "variant": "resources.instance_type g6.4xlarge (g6.2xlarge refused)",
      "vcpus": 16,
      "workers": 16
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.265,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.929,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 5225,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 92.1,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 99.0,
+      "util_series": "results/b4-l40s/torch-l40s/util-b8.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-b8",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-batch-l40s",
+      "b4-card-b8"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.801, sm_occupancy 0.372, dram_active 0.550, fp32 0.016, tensor 0.302; fb_used peak 5224 MiB; sample_coverage 1, no sampling gaps; 20,928.844 J; per Mtok $0.004537 and 2,202 J over the whole rung process",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/torch-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "batch": 8,
+      "parameters": 86628864
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 525.938,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0043,
+     "usd_per_unit": 0.004263,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 0.99,
+      "hbm": 0.113
+     },
+     "vcpus": 8,
+     "wall_s": 69.1,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.242,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.929,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 8095,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 92.9,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b4-l40s/torch-l40s/util-b16.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-b16",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-batch-l40s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.819, sm_occupancy 0.409, dram_active 0.627, fp32 0.016, tensor 0.316; fb_used peak 8094 MiB; sample_coverage 1, no sampling gaps; 21,809.707 J; per Mtok $0.004379 and 2,215 J",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/torch-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "batch": 16,
+      "parameters": 86628864
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 544.648,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0041,
+     "usd_per_unit": 0.004117,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 1.0,
+      "hbm": 0.176
+     },
+     "vcpus": 8,
+     "wall_s": 69.4,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.242,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.943,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 13613,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 94.3,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b4-l40s/torch-l40s/util-b32.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-b32",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-batch-l40s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.85); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.852, sm_occupancy 0.467, dram_active 0.678, fp32 0.015, tensor 0.301; fb_used peak 13612 MiB; sample_coverage 1, no sampling gaps; 22,039.176 J; per Mtok $0.004474 and 2,280 J",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/torch-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "batch": 32,
+      "parameters": 86628864
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 534.795,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0042,
+     "usd_per_unit": 0.004192,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 1.0,
+      "hbm": 0.295
+     },
+     "vcpus": 8,
+     "wall_s": 69.6,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 1.0,
+     "binding": "gpu",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.242,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.986,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 24719,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 23284 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 93.7,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 100.0,
+      "util_series": "results/b4-l40s/torch-l40s/util-b64.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-b64",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-batch-l40s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.88); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.876, sm_occupancy 0.488, dram_active 0.684, fp32 0.015, tensor 0.311; fb_used peak 24718 MiB; sample_coverage 1, no sampling gaps; 22,487.222 J; per Mtok $0.004450 and 2,288 J",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/torch-l40s/smoke-check.txt",
+     "run_outcome": "completed",
+     "size": {
+      "batch": 64,
+      "parameters": 86628864
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "throughput": 542.787,
+     "usd_hr": 2.2421,
+     "usd_per_result": 0.0041,
+     "usd_per_unit": 0.004131,
+     "util": {
+      "cpu": 0.125,
+      "gpu": 1.0,
+      "hbm": 0.537
+     },
+     "vcpus": 8,
+     "wall_s": 70.4,
+     "workers": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "binding": "hbm",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-21",
+     "date_source": "run",
+     "effective_usd_hr": 2.29,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.2,
+      "count": 1,
+      "cuda": "12.9",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 45113,
+      "mem_mib": 46068,
+      "model": "NVIDIA L40S",
+      "offload": [
+       "all"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "b4_ladder.py's JSON: CUDA out of memory with 44,485 MiB allocated on the NVIDIA L40S",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 20.0,
+      "util_peak_pct": 100.0,
+      "util_series": "results/b4-l40s/torch-l40s/util-b128.csv"
+     },
+     "host": "results/b4-l40s/host.txt",
+     "id": "b4-l40s-b128",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "in": [
+      "b4-batch-l40s"
+     ],
+     "instance": "g6e.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "the wall: out of memory at batch 128 in its first steps (Tried to allocate 512.00 MiB; 394.38 MiB free of 44.44 GiB), recorded and not retried. tach: starved over its 4.5 s, fb_used peak 45114 MiB",
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 1,
+     "region": "us-west-2",
+     "results": "results/b4-l40s/torch-l40s/smoke-check.txt",
+     "run_outcome": "failed",
+     "size": {
+      "batch": 128,
+      "parameters": 86628864
+     },
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 8,
+     "usd_hr": 2.2421,
+     "util": {
+      "hbm": 0.979
+     },
+     "vcpus": 8,
+     "workers": 8
     },
     {
      "arch": "amd",
@@ -29276,6 +30360,29 @@
      "spawn_version": "0.179.0",
      "variant": "B4 task gpu-b4-rtx6000; placement.availability_zone us-west-2d",
      "vcpus": 8
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "wnc-rtx6000",
+     "build": "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline",
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-22",
+     "date_source": "run",
+     "generation": 7,
+     "id": "b4w-nocap-rtx6000-g7e.2xlarge",
+     "image": "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+     "instance": "g7e.2xlarge",
+     "launch": "launch",
+     "n": 0,
+     "note": "a hosted lagotto watch (w-50575e99), --until-landed, us-west-2 only: armed 2026-12-20T23:57:59Z, 530 polls to 2026-12-22T20:07:50Z, each over every us-west-2 zone with a default subnet, 0 matches; disarmed at the 48 h deadline. Last error: capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap",
+     "purpose": "primary",
+     "region": "us-west-2",
+     "results": "results/no-capacity.txt",
+     "run_outcome": "no-capacity",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "variant": "B4 task gpu-b4-rtx6000 on the launch path (b4-rtx6000.lagotto.yaml)",
+     "vcpus": 8
     }
    ],
    "schema": 2,
@@ -29372,6 +30479,109 @@
      ],
      "id": "b4-accelerator-b8",
      "note": "B4: batch 8 on both, 37.7x"
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "size",
+     "curve": {
+      "cost_knee": {
+       "at": 16,
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": 8,
+        "compute_usd": 0.0043,
+        "id": "b4-l40s-b8",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "throughput": 525.938,
+        "wall_s": 69.1
+       },
+       {
+        "axis": 16,
+        "compute_usd": 0.0041,
+        "id": "b4-l40s-b16",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "speedup": 1.036,
+        "throughput": 544.648,
+        "wall_s": 69.4
+       },
+       {
+        "axis": 32,
+        "compute_usd": 0.0042,
+        "id": "b4-l40s-b32",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "speedup": 1.017,
+        "throughput": 534.795,
+        "wall_s": 69.6
+       },
+       {
+        "axis": 64,
+        "compute_usd": 0.0041,
+        "id": "b4-l40s-b64",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "speedup": 1.032,
+        "throughput": 542.787,
+        "wall_s": 70.4
+       }
+      ]
+     },
+     "equal_work": "none: each rung is a different batch size, timed for >= 65 s; every rung trains the same model (b4-same-model)",
+     "held": [
+      "image",
+      "instance"
+     ],
+     "id": "b4-batch-l40s",
+     "note": "the L40S through a hosted lagotto watch: 525.938, 544.648, 534.795, 542.787 Mtok/hr at batch 8, 16, 32, 64 (flat at a 99-100% plateau); batch 128 out of memory",
+     "size_key": "batch",
+     "verdict": {
+      "at": 64,
+      "on": "throughput",
+      "shape": "wall",
+      "through": 128
+     }
+    },
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_model",
+     "curve": {
+      "cost_knee": {
+       "at": "NVIDIA L40S",
+       "on": "compute_usd"
+      },
+      "points": [
+       {
+        "axis": "NVIDIA L4",
+        "compute_usd": 0.0082,
+        "id": "b4-l4-b8",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "throughput": 160.849,
+        "wall_s": 69.6
+       },
+       {
+        "axis": "NVIDIA L40S",
+        "compute_usd": 0.0043,
+        "id": "b4-l40s-b8",
+        "instance": "g6e.2xlarge",
+        "n": 1,
+        "throughput": 525.938,
+        "wall_s": 69.1
+       }
+      ]
+     },
+     "equal_work": "b4-same-model",
+     "held": [
+      "image",
+      "size"
+     ],
+     "id": "b4-card-b8",
+     "note": "batch 8 on the L4 (task run, g6.4xlarge, 16 threads) and the L40S (a hosted lagotto watch, g6e.2xlarge, 8 threads); one host core busy on both"
     }
    ],
    "status": "fail-reported",
@@ -29508,6 +30718,90 @@
      "kind": "reported",
      "observed": "nvml init failed: NVML Not Initialized; Please double check that GPU passthrough is enabled",
      "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "40 of 40 pins; 4,452 = 4,452 in and out; converged with RELION_JOB_EXIT_SUCCESS",
+     "claim": "every leg refines the same 4,452 particles from relion-real's 40 pinned inputs, seed 1697716706, to convergence",
+     "id": "b3-same-work",
+     "kind": "conservation",
+     "observed": "c8a.16xlarge, 1×L4 and 4×L4: 40 of 40, 4,452, converged, each",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "3 × 6 from run.out; converged; 4,452 of 4,452 in the depositors' halves; their half-maps through this build max|diff| ≤ 1e-6; our resolution > 2.489 Å and ≤ 4.0 Å",
+     "claim": "1×L4: relion-real's check.py, every assertion",
+     "id": "b3-l4x1-relion-real",
+     "kind": "reference",
+     "observed": "3 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); 0.000e+00, 3.153109 Å, −31.39202; 3.18464 Å",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "followers × threads 'mapped to device' lines (2 × 6 = 12), naming exactly the launched devices {0}",
+     "claim": "1×L4: the offload, in RELION's own words",
+     "id": "b3-l4x1-offload",
+     "kind": "offload",
+     "observed": "12 lines, devices {0}",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "≥ 60 samples, 0 NVML errors; nvidia-smi -L lists 1 card after the run",
+     "claim": "1×L4: a 1 Hz nvidia-smi series over the refinement, and the card still visible after it",
+     "id": "b3-l4x1-gpu-window",
+     "kind": "sentinel",
+     "observed": "235 samples, 0 errors, refinement 234.3 s; 1 card",
+     "outcome": "pass"
+    },
+    {
+     "claim": "1×L4 against the depositors' 4-GPU run and the CPU leg: the refinement is a path",
+     "id": "b3-l4x1-path",
+     "kind": "reported",
+     "observed": "16 iterations (theirs 16); 3.18464 Å masked, 3.793783 Å unmasked (theirs 3.153109, 3.793783); B −33.24317; corrected FSC max|diff| 0.0073 at 3.122 Å; map-to-map FSC ≥ 0.879 to Nyquist; run_data.star f6cd6006…",
+     "outcome": "reported"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "5 × 6 from run.out; converged; 4,452 of 4,452 in the depositors' halves; their half-maps through this build max|diff| ≤ 1e-6; our resolution > 2.489 Å and ≤ 4.0 Å",
+     "claim": "4×L4: relion-real's check.py, every assertion",
+     "id": "b3-l4x4-relion-real",
+     "kind": "reference",
+     "observed": "5 × 6; converged; 4,452 of 4,452 (2,220 / 2,232); 0.000e+00, 3.153109 Å, −31.39202; 3.153109 Å",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "followers × threads 'mapped to device' lines (4 × 6 = 24), naming exactly the launched devices {0 1 2 3}",
+     "claim": "4×L4: the offload, in RELION's own words",
+     "id": "b3-l4x4-offload",
+     "kind": "offload",
+     "observed": "24 lines, devices {0 1 2 3}",
+     "outcome": "pass"
+    },
+    {
+     "across_chips": "n/a",
+     "bound": "≥ 60 samples per device, 0 NVML errors; nvidia-smi -L lists 4 cards after the run",
+     "claim": "4×L4: a 1 Hz nvidia-smi series per device, and the cards still visible after the run",
+     "id": "b3-l4x4-gpu-window",
+     "kind": "sentinel",
+     "observed": "110 samples on each of 4 devices, 0 errors, refinement 109.8 s; 4 cards",
+     "outcome": "pass"
+    },
+    {
+     "claim": "4×L4 against the depositors' 4-GPU run: the refinement is a path",
+     "id": "b3-l4x4-path",
+     "kind": "reported",
+     "observed": "15 iterations (theirs 16); 3.153109 Å masked, 3.793783 Å unmasked (theirs the same); B −31.50038; corrected FSC max|diff| 0.0229 at 2.508 Å; map-to-map FSC ≥ 0.706 to Nyquist; run_data.star b66092ee…",
+     "outcome": "reported"
+    },
+    {
+     "claim": "On the L4 the entrypoint hands over the sm60 build",
+     "id": "b3-nventry-gpu",
+     "kind": "reported",
+     "observed": "nventry -build=gpu_native put /usr/local/relion/sm60/bin first on PATH on an sm_89 card, on 1 and on 4 L4s; binary 83c20ead…",
+     "outcome": "reported"
     }
    ],
    "cross_code": [
@@ -29525,16 +30819,6 @@
      "note": "the 40 files relion-real extracted and pinned, re-checked in-task; also holds the depositors' own output for this job, the reference",
      "pins": "../relion-real/inputs.sha256",
      "tier": "versioned-release"
-    }
-   ],
-   "not_swept": [
-    {
-     "axis": "gpu_count",
-     "reason": "1×L4 (g6.4xlarge) and 4×L4 (g6.12xlarge) were refused in every us-west-2 zone on 2026-12-20, so there is no 1×L4-against-4×L4 scaling here"
-    },
-    {
-     "axis": "accelerator",
-     "reason": "no GPU leg was placed, so the same-digest CPU leg has no GPU row to pair with"
     }
    ],
    "owners": [],
@@ -29563,6 +30847,9 @@
      "host": "results/b3-c8a/host.txt",
      "id": "b3-c8a",
      "image": "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c",
+     "in": [
+      "b3-accelerator"
+     ],
      "instance": "c8a.16xlarge",
      "launch": "task",
      "n": 1,
@@ -29852,9 +31139,250 @@
      "spawn_version": "0.179.0",
      "variant": "4xL4, the depositors' 5 ranks x 6 threads, --gpu 0:1:2:3; AZ us-west-2d",
      "vcpus": 48
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 9.96,
+     "billed_basis": "ec2",
+     "billed_s": 554,
+     "billed_usd": 0.2036,
+     "bind": "--bind-to none",
+     "binding": "gpu",
+     "build": "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm60 build the entrypoint chose on the L4 (sm_89), binary 83c20ead...",
+     "compute_usd": 0.0861,
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "ec2_s": 554,
+     "effective_usd_hr": 1.408,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.923,
+      "count": 1,
+      "cuda": "12.3",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 20388,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "expectation"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "run.out: 'Follower 1 will distribute threads over devices 0' and 12 'Thread t on follower f mapped to device 0' lines = 2 followers x 6 threads; Precision: BASE=double, CUDA-ACC=single",
+      "runtime": "docker-privileged",
+      "util_mean_pct": 71.0,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 94.0,
+      "util_series": "results/b3-l4x1/l4x1/util-l4x1.csv"
+     },
+     "host": "results/b3-l4x1/host.txt",
+     "id": "b3-l4x1",
+     "image": "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c",
+     "in": [
+      "b3-accelerator",
+      "b3-gpu-count"
+     ],
+     "instance": "g6.4xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "landed on the watch's first poll (us-west-2c). 1.14x faster than the same digest CPU-only on c8a.16xlarge (266.0 s), at 0.34x the compute $/result. tach (DCGM 4.8, --profile hpc, the whole container, 260.8 s): sm_active mean 0.200 (0.274 over busy samples), sm_occupancy 0.050, dram_active 0.019, fp32_active 0.018, tensor_active 0.000, fp64 unsupported on the L4; busy_fraction 0.725; fb_used peak 20,387 of 23,034 MiB; sample_coverage 1, no gaps; 11,934 J (counter), so $0.0958 and 11,934 J per refinement; verdict underutilized (starved). The billed window holds 111 s of the runner's minimum-uptime hold",
+     "peak_gib": 7.3,
+     "peak_kind": "cgroup-memory.peak",
+     "phase_s": {
+      "acquire": 41.3,
+      "boot": 36,
+      "pull": 14,
+      "source": "results/b3-l4x1/launch-phases.txt",
+      "stage_in": 8.4,
+      "stage_out": 1.2,
+      "tool": 234.3
+     },
+     "phase_total_s": 293.90000000000003,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 3,
+     "region": "us-west-2",
+     "results": "results/b3-l4x1/",
+     "run_outcome": "completed",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 6,
+     "tmpfs_peak_gib": 3.12,
+     "usd_hr": 1.3232,
+     "util": {
+      "cpu": 0.623,
+      "gpu": 0.94,
+      "hbm": 0.885
+     },
+     "vcpus": 16,
+     "wall_s": 234.3,
+     "workers": 18
+    },
+    {
+     "ami": "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)",
+     "attempt": "a1",
+     "avg_cores": 13.33,
+     "billed_basis": "ec2",
+     "billed_s": 560,
+     "billed_usd": 0.7158,
+     "bind": "--bind-to none",
+     "binding": "hbm",
+     "build": "NGC hpc/relion:5.0.0 (RELION 5.0-beta-3-commit-6331fe, CUDA 12.3), the sm60 build the entrypoint chose on the L4 (sm_89), binary 83c20ead...",
+     "compute_usd": 0.1404,
+     "concurrent": 1,
+     "data_path": "stage-default",
+     "date": "2026-12-20",
+     "date_source": "run",
+     "ec2_s": 560,
+     "effective_usd_hr": 4.932,
+     "generation": 6,
+     "gpu": {
+      "active_fraction": 0.827,
+      "count": 4,
+      "cuda": "12.3",
+      "driver": "620.70.10",
+      "hbm_peak_mib": 85924,
+      "mem_mib": 23034,
+      "model": "NVIDIA L4",
+      "offload": [
+       "expectation"
+      ],
+      "offload_basis": "log",
+      "offload_evidence": "run.out: 'Follower f will distribute threads over devices f-1' for followers 1-4 and 24 'Thread t on follower f mapped to device d' lines = 4 followers x 6 threads over devices 0-3; Precision: BASE=double, CUDA-ACC=single",
+      "per_device_plateau_pct": [
+       44.0,
+       45.5,
+       49.0,
+       44.0
+      ],
+      "runtime": "docker-privileged",
+      "util_mean_pct": 32.6,
+      "util_peak_pct": 100.0,
+      "util_plateau_pct": 44.0,
+      "util_series": "results/b3-l4x4/l4x4/util-l4x4.csv"
+     },
+     "host": "results/b3-l4x4/host.txt",
+     "id": "b3-l4x4",
+     "image": "nvcr.io/hpc/relion@sha256:cfdff40e27784912dd7c758be53e4f7e58e80fe318cf363a1b4faefde1a4df4c",
+     "in": [
+      "b3-gpu-count"
+     ],
+     "instance": "g6.12xlarge",
+     "launch": "launch",
+     "n": 1,
+     "note": "the depositors' shape, landed after 20 refusals (1 h 41 min) in us-west-2c. 2.13x faster than 1xL4 (234.3 s) at 1.63x its compute $/result; 2.42x faster than the same digest CPU-only on c8a.16xlarge at 0.55x its compute $/result. tach (DCGM 4.8, the whole container, 140.4 s, 4 GPUs): sm_active mean 0.087-0.088 per card (0.198-0.203 over busy samples), sm_occupancy 0.022, dram_active 0.011, fp32_active 0.007-0.008, tensor_active 0.000; busy_fraction 0.42-0.43; fb_used peak 21,480 MiB per card; sample_coverage 1, no gaps; 22,870 J (counter, 4 cards), so $0.1795 and 22,870 J per refinement; verdict underutilized (starved, idle in 58% of samples). The billed window holds 228 s of the runner's minimum-uptime hold ($0.29)",
+     "peak_gib": 11.13,
+     "peak_kind": "cgroup-memory.peak",
+     "phase_s": {
+      "acquire": 6057.0,
+      "boot": 33,
+      "pull": 13,
+      "source": "results/b3-l4x4/launch-phases.txt",
+      "stage_in": 8.2,
+      "stage_out": 1.2,
+      "tool": 109.8
+     },
+     "phase_total_s": 165.2,
+     "price_source": "spawn",
+     "purpose": "primary",
+     "ranks": 5,
+     "region": "us-west-2",
+     "results": "results/b3-l4x4/",
+     "run_outcome": "completed",
+     "spawn_version": "lagotto 0.78.0 hosted poller; spored 0.161.0",
+     "threads_per_rank": 6,
+     "tmpfs_peak_gib": 2.93,
+     "usd_hr": 4.6016,
+     "util": {
+      "cpu": 0.278,
+      "gpu": 0.44,
+      "hbm": 0.933
+     },
+     "vcpus": 48,
+     "wall_s": 109.8,
+     "workers": 30
     }
    ],
    "schema": 2,
+   "series": [
+    {
+     "attribution": "same-binary",
+     "axis": "gpu_count",
+     "curve": {
+      "cost_knee": {
+       "at": 1,
+       "on": "billed_usd"
+      },
+      "points": [
+       {
+        "axis": 1,
+        "billed_usd": 0.2036,
+        "compute_usd": 0.0861,
+        "id": "b3-l4x1",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "speedup": 1.0,
+        "wall_s": 234.3
+       },
+       {
+        "axis": 4,
+        "billed_usd": 0.7158,
+        "compute_usd": 0.1404,
+        "id": "b3-l4x4",
+        "instance": "g6.12xlarge",
+        "n": 1,
+        "speedup": 2.134,
+        "wall_s": 109.8
+       }
+      ]
+     },
+     "equal_work": "b3-same-work",
+     "held": [
+      "image",
+      "size"
+     ],
+     "id": "b3-gpu-count",
+     "note": "the pre-registered layouts: 1xL4 at 3 ranks x 6 threads (two followers on one card), 4xL4 at the depositors' 5 x 6 (one follower per card), so layout moves with the card count"
+    },
+    {
+     "attribution": "same-version-other-build",
+     "attribution_note": "one NGC digest (5.0-beta-3) on both boxes: the CPU leg runs the sm86 build's binary CPU-only (entrypoint bypassed), the L4 leg the sm60 build the entrypoint chose (83c20ead...), with CUDA-ACC=single",
+     "axis": "accelerator",
+     "curve": {
+      "cost_knee": {
+       "at": "GPU NVIDIA L4",
+       "on": "billed_usd"
+      },
+      "points": [
+       {
+        "axis": "CPU c8a.16xlarge",
+        "billed_usd": 0.3257,
+        "compute_usd": 0.2548,
+        "id": "b3-c8a",
+        "instance": "c8a.16xlarge",
+        "n": 1,
+        "wall_s": 266.0
+       },
+       {
+        "axis": "GPU NVIDIA L4",
+        "billed_usd": 0.2036,
+        "compute_usd": 0.0861,
+        "id": "b3-l4x1",
+        "instance": "g6.4xlarge",
+        "n": 1,
+        "wall_s": 234.3
+       }
+      ]
+     },
+     "equal_work": "b3-same-work",
+     "held": [
+      "size"
+     ],
+     "id": "b3-accelerator",
+     "note": "relion-real's Refine3D/job019 to convergence: the same-digest CPU leg (c8a.16xlarge, 9 x 8) against 1xL4 (g6.4xlarge, 3 x 6, --gpu 0:0)"
+    }
+   ],
    "status": "fail-reported",
    "timing": {
     "billed_basis": "spawn-task",
@@ -89726,8 +91254,23 @@
    ]
   },
   {
+   "ref": "scttfrdmn/tach#6",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "tach lists a real HPC code (GROMACS) as unvalidated; the g6.4xlarge L4 rows are that evidence: GROMACS 2026.3 CUDA under tach 0.1.2 on DCGM 4.8, two 684-696 s containers, coverage 1, no gaps, verdict oversized memory only, sm_active 0.80 (S) and 0.46-0.48 (M, -update cpu) by run window",
+     "role": "cited"
+    }
+   ]
+  },
+  {
    "ref": "scttfrdmn/tach#76",
    "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "DCGM 4.8 is not yet validated by tach, and the DLAMI ships 4.8.0 (measured: dcgmi version 4.8.0 on ami-08fbb02d44c187ac9). tach_host.sh records the maintainer's raw dcgmi canary and a 30 s tach canary on every leg and uses tach only if that canary passes",
+     "role": "cited"
+    },
     {
      "measurement": "measurements/gpu-lammps",
      "note": "DCGM 4.8 is not yet validated by tach; the DLAMI ships 4.8.0, so each GPU box ran the maintainer's canary first",
@@ -89736,6 +91279,16 @@
     {
      "measurement": "measurements/gpu-pytorch",
      "note": "DCGM 4.8 is not yet validated by tach; the DLAMI ships 4.8.0, so each GPU box ran the maintainer's canary first",
+     "role": "cited"
+    }
+   ]
+  },
+  {
+   "ref": "scttfrdmn/tach#8",
+   "uses": [
+    {
+     "measurement": "measurements/gpu-gromacs",
+     "note": "tach's device-only fallback (no DCGM profiling) is unvalidated; the quarter-L4 (g6f vGPU) is expected to exercise it, and the tach gate allows dcp false only where dcgmi profile -l lists no profiling metrics",
      "role": "cited"
     }
    ]

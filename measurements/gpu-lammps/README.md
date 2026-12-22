@@ -4,7 +4,9 @@
 > slower than the same version's CPU build on 16 Zen 5 cores (4.296), and at $8.38 per ns against
 > $4.82.** The GPU reproduces the CPU's step-0 energies to 1.204e-12 in every term and upstream's
 > committed reference to 2.89e-05. It ran only after `cuda-cudart` was added to the env and KOKKOS was
-> given half neighbour lists, and its KOKKOS kernels are compiled for compute capability 5.0.
+> given half neighbour lists, and its KOKKOS kernels are compiled for compute capability 5.0. The L40S
+> (placed by a hosted lagotto watch) runs 7.466 ns/day, 1.74× the CPU build, and still costs more per ns
+> ($7.207 against $4.82).
 
 ## December 2026, B4 (#125)
 
@@ -66,20 +68,42 @@ The CPU reference on this box ran on **one** rank, not the box's 16: GNU `nproc`
 count, and the c8a run below has 16 ranks. `pair_modify table 0` is reported: it moves `Press` by
 2.287e-05 on the CPU, and the GPU agrees with the CPU at table 0 to 1.513e-12.
 
-### The card ladder: only the L4 placed
+### The card ladder: the L4, then the L40S through a watch
 
 | card | instance | ns/day | plateau | HBM peak | $/hr | $/ns |
 |---|---|---|---|---|---|---|
 | L4 | `g6.4xlarge` | 3.790 | 94% | 1,050 MiB (5% of 23,034) | 1.3232 | 8.379 |
-| L40S | `g6e.2xlarge` | refused: one unpinned try and one per zone, 21:37–21:38Z | | | 2.2421 | |
-| RTX PRO 6000 | `g7e.2xlarge` | refused: one unpinned try and one per zone, 21:39Z | | | 3.3631 | |
+| L40S | `g6e.2xlarge` | **7.466** | 88.0% | 1,461 MiB (3% of 46,068) | 2.2421 | **7.207** |
+| RTX PRO 6000 | `g7e.2xlarge` | refused (21:39Z), then a hosted lagotto watch: 530 polls to 2026-12-22T20:07Z, never landed | | | 3.3631 | |
 
 The L40S and RTX PRO 6000 tasks carried both codes
 ([`b4-l40s.task.json`](../gpu-pytorch/b4-l40s.task.json), [`b4-rtx6000.task.json`](../gpu-pytorch/b4-rtx6000.task.json)),
-at the L4's 7,000 steps, so that they can go to a lagotto watch unchanged. The timed run spends 74% of
-its loop in `Pair`, 14% in `Kspace` and 5% in `Neigh`, on one host core (avg_cores 1.00). The 7,000 steps
+at the L4's 7,000 steps, so that they can go to a lagotto watch unchanged. On the L4 the timed run
+spends 74% of its loop in `Pair`, 14% in `Kspace` and 5% in `Neigh`, on one host core (avg_cores 1.00). The 7,000 steps
 come from the L4's own 1000-step rate (3.859 ns/day × 300 s, rounded up), so a card up to 5.4× faster
 still has a window over 60 s. The $/ns uses the rate spawn printed for `g6.4xlarge`.
+
+**The L40S, `results/b4-l40s/`.** Its watch ([`b4w-l40s.lagotto.yaml`](../gpu-pytorch/b4w-l40s.lagotto.yaml),
+on the launch path in [gpu-gromacs](../gpu-gromacs/README.md#hosted-lagotto-watches-for-the-capacity-blocked-legs-125-2026-12-20))
+was refused 35 times and landed at 02:57:54Z on 2026-12-21 in us-west-2a, 3 h 0 min after arming. The
+LAMMPS leg passed (`status: PASS`). The PyTorch leg in the same task failed its SVD identity
+([gpu-pytorch](../gpu-pytorch/README.md)). The instance terminated itself. Every check above holds on
+the L40S:
+
+| check | L40S |
+|---|---|
+| upstream's committed reference, step 0 of the 32,000 atoms, < 1e-4 | 2.89e-05; PPPM grid 25 32 32, G 0.24883488 |
+| GPU vs CPU, same binary, 128,000 atoms at step 0, < 1e-8 | **2.997e-12** (PotEng) |
+| its control (PPPM 1e-5 vs 1e-4, CPU styles), > 1e-8 | 2.240e-01 (E_coul) |
+| GPU vs lammps-real's AMD values, 32,000 atoms, < 1e-8 | 6.531e-13 |
+| the recipe's deck | 128000, 1000, 1, 300.1657 K |
+| timed run | 7000 steps, 171 samples over 170.1 s, 300.8964 K |
+
+The L40S is 1.97× the L4 and 14% cheaper per ns, so for LAMMPS the bigger card is the cheaper GPU
+nanosecond. Both are dearer than the CPU twin. The loop is 62% `Pair`, 24% `Kspace` and 5% `Neigh`, so
+the FFT's share grows on the faster card (KISS FFT, no cuFFT). The kernels are still compute
+capability 5.0 code on an 8.9 card. The task, both codes, billed 855 s, **$0.5325** at $2.24208/hr
+([`billed-windows.txt`](results/billed-windows.txt)); B4 has now spent $1.9890 of $7.20.
 
 ### CPU legs on `c8a.4xlarge` — `results/b4-c8a/`, `results/b4-c8a-twin/`
 
@@ -115,15 +139,19 @@ maintainer's canary: `dcgmi --version`,
 `dcgmi profile -l -i 0`, a raw 5-sample `dcgmi dmon` and `tach --profile hpc -- sleep 30`. On the L4 it
 gave 31 rows, `dcp: true` and `sample_coverage` 1. `unsupported_fields` listed `fp64_active`,
 `tensor_imma_active` and `tensor_hmma_active`, and the raw dmon with those fields answered `Error
-setting watches. Result: -6: Feature not supported`.
+setting watches. Result: -6: Feature not supported`. The L40S box did not repeat the canary: it had
+already run on that card type's first landing ([gpu-openmm](../gpu-openmm/README.md), the same three
+fields unsupported), one canary per card ([`b4_watch.sh`](../gpu-pytorch/b4_watch.sh)).
 
 | window | verdict, findings | busy_fraction | sm_active | sm_occupancy | dram_active | fp32 / fp64 / tensor | fb_used peak | coverage, gaps | energy | per ns |
 |---|---|---|---|---|---|---|---|---|---|---|
 | L4 timed, 7,000 steps | `FP64 need unknown on this GPU; oversized memory`; `fp64_unmeasured`, `memory_headroom` | 0.973 | 0.802 | 0.305 | 0.051 | 0 / unsupported / 0 | 1,050 MiB | 1, none | 23,046.949 J | $8.597, 1,646,211 J |
 | L4 recipe deck, 1000 steps | the same | 0.852 | 0.692 | 0.263 | 0.047 | 0 / unsupported / 0 | 1,044 MiB | 1, none | 3,301.482 J | — |
+| L40S timed, 7,000 steps | the same | 0.959 | 0.617 | 0.219 | 0.031 | 0 / unsupported / 0 | 1,460 MiB | 1, none | 25,299.039 J | $7.568, 1,807,074 J |
+| L40S recipe deck, 1000 steps | the same | 0.774 | 0.490 | 0.173 | 0.026 | 0 / unsupported / 0 | 1,456 MiB | 1, none | 3,929.137 J | $9.184 |
 
-The SMs are busy (0.80) with no FP32 or tensor activity and almost no DRAM traffic. That is a
-double-precision code on an FP64-poor card. The L4 cannot count FP64 work, so tach says `fp64_unmeasured` rather than `fp64_required`. tach's per-ns figure
+The SMs are busy (0.80 on the L4, 0.62 on the L40S) with no FP32 or tensor activity and almost no DRAM traffic. That is a
+double-precision code on an FP64-poor card. Neither Ada card can count FP64 work, so tach says `fp64_unmeasured` rather than `fp64_required`. It does not say `fp64_unused`, which would be a tach bug on this double-precision code. tach's per-ns figure
 ($8.597) times the whole tool window. The table's $8.379 uses LAMMPS' own loop time. The diagnostic's
 four short windows read `starved`, as JIT-then-stop runs should. a2 died before its first window. The 1000-step
 window was not annotated with its work: the script wrote it under the wrong name, which was fixed for

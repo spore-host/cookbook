@@ -1,0 +1,13 @@
+level=info msg="Setting CUDA_MODULE_LOADING=LAZY. Please see https://docs.nvidia.com for more information."
+level=warning msg="Host GPU architecture(sm89) not available in container, using sm60"
+b3_relion start 2026-12-20T20:20:09Z tag=l4x1 mode=gpu np=3 nt=6 gpu='0:0' build='nventry'
+refine start 2026-12-20T20:20:13Z
+refine end 2026-12-20T20:24:07Z rc=0
+refine_exit	0
+refine_wall_s	234.3
+avg_cores	9.96
+peak_mem_current_gib	6.79
+tmpfs_peak_gib	3.12
+cgroup_peak_gib	7.30
+ Auto-refine: Iteration= 16
+b3_relion end 2026-12-20T20:24:22Z

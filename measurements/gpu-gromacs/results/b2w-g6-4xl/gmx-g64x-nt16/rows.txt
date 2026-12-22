@@ -1,0 +1,2 @@
+g64x-nt16-S size=S steps=1250000 N=1 ntomp=16 ns_day=764.406 wall_s=286.5 avg_cores=15.75 rc=0 plateau=93.0 mean=91.4 hbm_peak_mib=218 n=287 active=283
+g64x-nt16-M size=M steps=400000 N=1 ntomp=16 ns_day=190.454 wall_s=373.3 avg_cores=15.57 rc=0 plateau=71.0 mean=68.6 hbm_peak_mib=250 n=374 active=368

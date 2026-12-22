@@ -1,0 +1,47 @@
+{
+ "watch_id": "AIDA5W47QM5ACINTQRCOL/w-50575e99",
+ "user_id": "arn:aws:iam::942542972736:user/scofri",
+ "owner_id": "AIDA5W47QM5ACINTQRCOL",
+ "status": "active",
+ "service": "ec2",
+ "instance_type_pattern": "g7e.2xlarge",
+ "regions": [
+  "us-west-2"
+ ],
+ "spot": false,
+ "action": "spawn",
+ "notify_channels": [
+  {
+   "type": "sns",
+   "target": "arn:aws:sns:us-west-2:942542972736:lagotto-capacity-alerts"
+  }
+ ],
+ "created_at": "2026-12-20T23:57:59.441076Z",
+ "updated_at": "2026-12-22T20:07:32Z",
+ "expires_at": "2026-12-22T20:57:59.441076Z",
+ "ttl_timestamp": 1805749079,
+ "last_polled_at": "2026-12-22T20:07:50Z",
+ "match_count": 0,
+ "attempts": 530,
+ "last_attempt_at": "2026-12-22T20:07:50Z",
+ "last_error": "capacity: InsufficientInstanceCapacity: EC2 suggests us-west-2a, us-west-2b, us-west-2c; We currently do not have sufficient g7e.2xlarge capacity in the Availability Zone you requested (us-west-2d). Our system will be working on provisioning additional cap",
+ "last_error_at": "2026-12-22T20:07:50Z",
+ "quota_capped_at": "0001-01-01T00:00:00Z",
+ "until_landed": true,
+ "remind_every_seconds": 54000,
+ "remind_pause_after": 2,
+ "reminder_window": 1797973079,
+ "reminders_sent": 2,
+ "lease_expires_at": "0001-01-01T00:00:00Z",
+ "exposure": {
+  "kind": "unknown",
+  "count": 1,
+  "unpriced": [
+   "g7e.2xlarge in us-west-2"
+  ],
+  "summary": "if this lands: cost unknown: no on-demand price for g7e.2xlarge in us-west-2, so lagotto cannot say what the instance would cost",
+  "details": [
+   "price source: the static price list (collected 2026-10-07) has no entry for g7e.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d"
+  ]
+ }
+}

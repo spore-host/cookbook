@@ -1,0 +1,32 @@
+Precision: BASE=double, CUDA-ACC=single 
+ + Number of MPI processes                 = 5
+ + Number of threads per MPI process       = 6
+ uniqueHost d2d987925166 has 4 ranks.
+ Follower 1 will distribute threads over devices  0
+ Thread 0 on follower 1 mapped to device 0
+ Thread 1 on follower 1 mapped to device 0
+ Thread 2 on follower 1 mapped to device 0
+ Thread 3 on follower 1 mapped to device 0
+ Thread 4 on follower 1 mapped to device 0
+ Thread 5 on follower 1 mapped to device 0
+ Follower 2 will distribute threads over devices  1
+ Thread 0 on follower 2 mapped to device 1
+ Thread 1 on follower 2 mapped to device 1
+ Thread 2 on follower 2 mapped to device 1
+ Thread 3 on follower 2 mapped to device 1
+ Thread 4 on follower 2 mapped to device 1
+ Thread 5 on follower 2 mapped to device 1
+ Follower 3 will distribute threads over devices  2
+ Thread 0 on follower 3 mapped to device 2
+ Thread 1 on follower 3 mapped to device 2
+ Thread 2 on follower 3 mapped to device 2
+ Thread 3 on follower 3 mapped to device 2
+ Thread 4 on follower 3 mapped to device 2
+ Thread 5 on follower 3 mapped to device 2
+ Follower 4 will distribute threads over devices  3
+ Thread 0 on follower 4 mapped to device 3
+ Thread 1 on follower 4 mapped to device 3
+ Thread 2 on follower 4 mapped to device 3
+ Thread 3 on follower 4 mapped to device 3
+ Thread 4 on follower 4 mapped to device 3
+ Thread 5 on follower 4 mapped to device 3

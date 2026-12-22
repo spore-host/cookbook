@@ -1,0 +1,4 @@
+{"leg": "b2f-l40s", "path": "lagotto watch -> spawn launch --command", "state": "completed", "reason": "the spec's own pass line succeeded",
+ "command_rc": 0, "stage_in_rc": 0, "stage_out_rc": 0,
+ "spec_sha256": "be96265ce8caeb2a0e42443f36d2d23b6b5001b47939bb15122af4a08ae5d9ce", "instance_id": "i-003f1ff73be3d93d3", "instance_type": "g6e.2xlarge", "az": "us-west-2a", "ami": "ami-08fbb02d44c187ac9",
+ "runner_started_at": "2026-12-20T22:33:16Z", "ended_at": "2026-12-20T22:37:26Z", "boot_to_runner_s": "34"}

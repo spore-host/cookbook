@@ -1,0 +1,4 @@
+util-g64x-nt8-S.csv window 288.1 s, 288 tach samples: sm_active 0.804 sm_occupancy 0.536 dram 0.000 fp32 0.245 tensor 0.000 power 71.6 W fb_peak 218 MiB; energy 20573 J (power integral); per ns 8229 J, $0.0424 (window x $1.3232/hr)
+util-g64x-nt8-M.csv window 381.1 s, 381 tach samples: sm_active 0.463 sm_occupancy 0.320 dram 0.004 fp32 0.119 tensor 0.000 power 70.3 W fb_peak 250 MiB; energy 26736 J (power integral); per ns 33420 J, $0.1751 (window x $1.3232/hr)
+util-g64x-nt16-S.csv window 286.1 s, 286 tach samples: sm_active 0.814 sm_occupancy 0.543 dram 0.000 fp32 0.248 tensor 0.000 power 71.5 W fb_peak 218 MiB; energy 20420 J (power integral); per ns 8168 J, $0.0421 (window x $1.3232/hr)
+util-g64x-nt16-M.csv window 373.1 s, 373 tach samples: sm_active 0.479 sm_occupancy 0.331 dram 0.004 fp32 0.123 tensor 0.000 power 70.7 W fb_peak 250 MiB; energy 26333 J (power integral); per ns 32917 J, $0.1714 (window x $1.3232/hr)

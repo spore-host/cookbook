@@ -1,0 +1,54 @@
+docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72: Pulling from mambaorg/micromamba
+27ee9a825048: Pulling fs layer
+43eb92a52a5b: Pulling fs layer
+24664316e3b7: Pulling fs layer
+735a0857426a: Pulling fs layer
+b8b0dbcf9378: Pulling fs layer
+6d8b0e92b654: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+94a4cb413f98: Pulling fs layer
+bc4055ced891: Pulling fs layer
+5ef3277704a5: Pulling fs layer
+f8668246d5af: Pulling fs layer
+b8b0dbcf9378: Waiting
+6d8b0e92b654: Waiting
+4f4fb700ef54: Waiting
+94a4cb413f98: Waiting
+bc4055ced891: Waiting
+5ef3277704a5: Waiting
+f8668246d5af: Waiting
+735a0857426a: Waiting
+24664316e3b7: Verifying Checksum
+24664316e3b7: Download complete
+43eb92a52a5b: Verifying Checksum
+43eb92a52a5b: Download complete
+27ee9a825048: Verifying Checksum
+27ee9a825048: Download complete
+735a0857426a: Verifying Checksum
+735a0857426a: Download complete
+b8b0dbcf9378: Verifying Checksum
+b8b0dbcf9378: Download complete
+6d8b0e92b654: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+94a4cb413f98: Verifying Checksum
+94a4cb413f98: Download complete
+bc4055ced891: Download complete
+5ef3277704a5: Verifying Checksum
+5ef3277704a5: Download complete
+f8668246d5af: Verifying Checksum
+f8668246d5af: Download complete
+27ee9a825048: Pull complete
+43eb92a52a5b: Pull complete
+24664316e3b7: Pull complete
+735a0857426a: Pull complete
+b8b0dbcf9378: Pull complete
+6d8b0e92b654: Pull complete
+4f4fb700ef54: Pull complete
+94a4cb413f98: Pull complete
+bc4055ced891: Pull complete
+5ef3277704a5: Pull complete
+f8668246d5af: Pull complete
+Digest: sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
+Status: Downloaded newer image for mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
+docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
