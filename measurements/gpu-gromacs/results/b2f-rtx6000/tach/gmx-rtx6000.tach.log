@@ -1,0 +1,22 @@
+
+── tach 0.1.2 ── hpc profile, 755.8s, exit 1, g7e.2xlarge
+GPU 0 (756 samples)
+  sm_active      mean 0.407338   p50 0.494      p95 0.926      max 0.984
+  sm_occupancy   mean 0.186555   p50 0.2        p95 0.453      max 0.483
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.00109669 p50 0          p95 0.008      max 0.032
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.102441   p50 0.109      p95 0.2633     max 0.282
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 258.698    p50 270.62     p95 514.365    max 536.982
+  sm_clock_mhz   mean 2234.2     p50 2317       p95 2407       max 2422
+  fb_used_mib    mean 1054.88    p50 620        p95 4673       max 4673
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 54.504     p50 72         p95 98         max 100
+  gpu_temp_c     mean 42.1958    p50 41         p95 60         max 63
+energy: 195438.4 J (counter)
+verdict (heuristic): oversized memory
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+  - Peak memory 4.6 GiB of 95.6 GiB (5%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/gmx-rtx6000.csv.summary.json

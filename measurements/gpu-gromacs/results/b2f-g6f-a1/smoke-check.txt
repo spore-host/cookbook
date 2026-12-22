@@ -1,0 +1,1 @@
+status: FAIL reason: no GPU visible on the host after host_setup (nvidia-smi -L)

@@ -1,0 +1,6 @@
+rows_per_entity {('GPU', '0'): 32}
+dcp True  sample_coverage 1  samples_expected 30  sampling_gaps None
+unsupported_fields None
+verdict underutilized; oversized memory  findings ['starved', 'fp64_unused', 'memory_headroom']
+notes None
+TACH_USE=1

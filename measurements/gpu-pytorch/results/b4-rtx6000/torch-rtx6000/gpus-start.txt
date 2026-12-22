@@ -1,0 +1,1 @@
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-3204549d-3d8a-bc0f-2747-15c7ce86eed1)

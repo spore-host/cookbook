@@ -1,0 +1,55 @@
+{
+ "system": "JAC",
+ "cuda_mixed": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cuda_double": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cpu": {
+  "epot_kj": -305870.35649782454,
+  "s": 0.12889598899982957,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "reference": {
+  "epot_kj": -305870.30414167105,
+  "s": 1.089821977000156,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  },
+  "by_force_kj": {
+   "HarmonicBondForce": 1919.3342976978734,
+   "HarmonicAngleForce": 5191.680814813224,
+   "PeriodicTorsionForce": 4223.832483567274,
+   "NonbondedForce": -317205.1517377494,
+   "CMMotionRemover": 0.0
+  }
+ },
+ "cuda_mixed_tol5e-3": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cpu_tol5e-3": {
+  "epot_kj": -305927.3978801108,
+  "s": 0.1119878639997296,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

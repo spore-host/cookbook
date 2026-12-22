@@ -265,7 +265,29 @@ On JAC the bigger cards are 1.30× and 1.45× faster and 76–78% dearer per ns.
 the atoms, the L40S is 2.14× the L4 and only 7% dearer per ns, and the RTX PRO 4500 1.89× and 37%
 dearer: the larger system closes most of the gap, and the L4 is still the cheaper nanosecond. The RTX
 PRO 6000 and the quarter-L4 `g6f` were refused in every us-west-2 zone, twice each in B2 and once more in
-the follow-ups ([gpu-gromacs](../gpu-gromacs/README.md)).
+the follow-ups. Both landed in us-east-2 on 2026-12-22 through cross-region watch groups (below).
+
+### The RTX PRO 6000 and the quarter-L4, through cross-region watches — `results/b2f-rtx6000/`, `results/b2f-g6f/`
+
+Both cards were landed in us-east-2 by a lagotto watch group, with the B2 specs unchanged. Their
+staging crossed regions ([gpu-gromacs](../gpu-gromacs/README.md#cross-region-watch-groups-the-rtx-pro-6000-and-the-quarter-l4-125-2026-12-22)).
+Every check held on both. The grid-pinned single points were SPFP 1.020e-06 (JAC) and 1.403e-06
+(FactorIX) from `pmemd.MPI`, and DPFP 0, as on the other three cards.
+
+| card | instance | JAC ns/day | plateau | $/ns | FactorIX ns/day | plateau | $/ns | HBM JAC / FactorIX |
+|---|---|---|---|---|---|---|---|---|
+| RTX PRO 6000 | `g7e.2xlarge`, $3.3631/hr | **1582.51** | 79% | 0.0510 | **845.29** | 83% | 0.0955 | 755 / 961 MiB |
+| ¼ L4 (`L4-6Q` vGPU) | `g6f.2xlarge`, $0.475/hr | 133.64 | — | 0.0853 | 56.33 | — | 0.2024 | 322 / 528 MiB |
+
+- **The RTX PRO 6000** is the fastest card for both systems: 1.78× the L4 on JAC and 2.99× on
+  FactorIX. The L4 is still the cheaper nanosecond, by 1.94× and 1.15×.
+- **The quarter-L4** runs at 0.15× and 0.20× of the L4's speed for half the hourly price, so it costs
+  3.2× and 2.4× the L4 per ns. It is still cheaper per ns than the CPU leg below.
+- **The quarter-L4 has no plateau.** On a time-sliced vGPU, `utilization.gpu` reads 0% in 63% of
+  samples while the run advances steadily (mean 19.8% and 21.2%), so no plateau is derived for it.
+- **tach.** On the RTX PRO 6000, tach read `sm_active` 0.328 over the JAC run and 0.534 over
+  FactorIX ([`slices.txt`](results/b2f-rtx6000/tach/slices.txt)). It reported fp64_unused and
+  memory_headroom over the container. On the vGPU it could read only device-level fields.
 
 ### The CPU leg: pmemd.MPI from the same tree — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 

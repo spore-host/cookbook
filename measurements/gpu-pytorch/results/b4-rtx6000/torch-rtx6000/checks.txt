@@ -1,0 +1,49 @@
+same_build                         PASS  libtorch-2.14.1-cuda129_generic_hca2a637_200.json pytorch-2.14.1-cuda129_generic_py314_h176d184_200.json want pytorch-2.14.1-cuda129_generic_py314_h176d184_200
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA RTX PRO 6000 Blackwell Server Edition  97887 MiB
+identities                         FAIL  rc 1, 38.0s; 2 failed: svd: ||U S V' - A|| / ||A|| = 1.036e-13, bound 1e-13;svd: ||U'U - I|| = 1.444e-13, bound 1e-13;
+id:autograd_cases_passing          ----  7 of 7
+id:svd:_||U_S_V                    ----  1.036e-13 (bound 1e-13)
+id:observed:_svd_driver_gesvd,     ----  3.866e-15
+id:observed:_svd_driver_gesvdj     ----  1.036e-13
+id:observed:_svd_driver_gesvda     ----  2.347e-15
+id:logistic:_torch_vs_statsmodels  ----  3.545e-09 (bound 1e-06)
+id:logistic:_cuda_optimum_vs       ----  6.939e-17 (bound 1e-06)
+id:determinism:_same_seed          ----  True
+id:torch.version.cuda              ----  12.9
+id:device_name                     ----  NVIDIA RTX PRO 6000 Blackwell Server Edition
+id:arch_list                       ----  sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 compute_120
+id:lstsq_driver                    ----  gels
+offload                            PASS  torch.cuda.get_device_name 'NVIDIA RTX PRO 6000 Blackwell Server Edition' (nvidia-smi 'NVIDIA RTX PRO 6000 Blackwell Server Edition'); torch.version.cuda 12.9; 10 CUDA kernels profiled, top: void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_nn_align1>(cutlass_80_tensor;void kernel<getrf_wo_pivot_params_<double, 0, 256, 1, 64, 64, 64, 16, 1, 1> >(int, int, vo;
+ident-util                         ----  plateau=21.0 mean=7.3 hbm_peak_mib=1239 n=39 active=15
+b8-completed                       PASS  rc 0 status ok; 1959 timed steps, 246892.3 tokens/s (888.812 Mtok/hr); wall 83.6s avg_cores 1.00
+b8-same-model                      PASS  parameters 86628864 want 86628864 (every rung, every card)
+b8-trains                          PASS  loss first 5 steps 6.8008, last 10% 0.0032 (ln V = 6.9315), finite True
+b8-window                          PASS  84 samples, 0 error lines, 83.6s (want >= 60, 0, >= 60)
+b8-util                            ----  plateau=99.0 mean=77.5 hbm_peak_mib=5447 n=84 active=66; torch max_memory_allocated 4300 MiB, reserved 4678 MiB
+b16-completed                      PASS  rc 0 status ok; 1162 timed steps, 292782.5 tokens/s (1054.017 Mtok/hr); wall 76.0s avg_cores 1.00
+b16-same-model                     PASS  parameters 86628864 want 86628864 (every rung, every card)
+b16-trains                         PASS  loss first 5 steps 6.7002, last 10% 0.0025 (ln V = 6.9315), finite True
+b16-window                         PASS  76 samples, 0 error lines, 76.0s (want >= 60, 0, >= 60)
+b16-util                           ----  plateau=99.0 mean=84.8 hbm_peak_mib=8305 n=76 active=65; torch max_memory_allocated 7003 MiB, reserved 7536 MiB
+b32-completed                      PASS  rc 0 status ok; 573 timed steps, 288704.6 tokens/s (1039.336 Mtok/hr); wall 68.9s avg_cores 1.00
+b32-same-model                     PASS  parameters 86628864 want 86628864 (every rung, every card)
+b32-trains                         PASS  loss first 5 steps 6.5971, last 10% 0.0 (ln V = 6.9315), finite True
+b32-window                         PASS  69 samples, 0 error lines, 68.9s (want >= 60, 0, >= 60)
+b32-util                           ----  plateau=100.0 mean=95.3 hbm_peak_mib=13863 n=69 active=66; torch max_memory_allocated 12446 MiB, reserved 13094 MiB
+b64-completed                      PASS  rc 0 status ok; 299 timed steps, 301336.0 tokens/s (1084.81 Mtok/hr); wall 69.4s avg_cores 1.00
+b64-same-model                     PASS  parameters 86628864 want 86628864 (every rung, every card)
+b64-trains                         PASS  loss first 5 steps 6.5703, last 10% 0.0 (ln V = 6.9315), finite True
+b64-window                         PASS  70 samples, 0 error lines, 69.4s (want >= 60, 0, >= 60)
+b64-util                           ----  plateau=100.0 mean=95.2 hbm_peak_mib=24909 n=70 active=67; torch max_memory_allocated 23285 MiB, reserved 24140 MiB
+b128-completed                     PASS  rc 0 status ok; 154 timed steps, 309290.1 tokens/s (1113.444 Mtok/hr); wall 70.2s avg_cores 1.00
+b128-same-model                    PASS  parameters 86628864 want 86628864 (every rung, every card)
+b128-trains                        PASS  loss first 5 steps 6.5385, last 10% 0.0013 (ln V = 6.9315), finite True
+b128-window                        PASS  71 samples, 0 error lines, 70.2s (want >= 60, 0, >= 60)
+b128-util                          ----  plateau=100.0 mean=93.3 hbm_peak_mib=47611 n=71 active=66; torch max_memory_allocated 45178 MiB, reserved 46842 MiB
+b256-completed                     PASS  rc 0 status ok; 78 timed steps, 314184.9 tokens/s (1131.066 Mtok/hr); wall 71.6s avg_cores 1.00
+b256-same-model                    PASS  parameters 86628864 want 86628864 (every rung, every card)
+b256-trains                        PASS  loss first 5 steps 6.54, last 10% 0.011 (ln V = 6.9315), finite True
+b256-window                        PASS  72 samples, 0 error lines, 71.6s (want >= 60, 0, >= 60)
+b256-util                          ----  plateau=100.0 mean=94.2 hbm_peak_mib=92627 n=72 active=69; torch max_memory_allocated 89115 MiB, reserved 91858 MiB
+b512-wall                          ----  out of memory at batch 512: CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 95.03 GiB of which 1.66 GiB is free. Including non-PyTorch memory, this process ha | max_memory_allocated_mib 95925 (the wall: recorded, not retried)
+ladder                             ----  b8 status=ok;b16 status=ok;b32 status=ok;b64 status=ok;b128 status=ok;b256 status=ok;b512 status=oom; wall at batch 512

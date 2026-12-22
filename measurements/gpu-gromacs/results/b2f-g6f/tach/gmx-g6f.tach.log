@@ -1,0 +1,16 @@
+tach: DCGM profiling fields are unavailable (needs a datacenter GPU and nv-hostengine running as root).
+tach: Recording device-level metrics only: utilization, memory, power, clocks, energy.
+
+── tach 0.1.2 ── hpc profile, 3064.4s, exit 0, g6f.2xlarge
+GPU 0 (3059 samples)
+  power_w        n/a (3059 blank)
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 224.903    p50 245        p95 245        max 245
+  fb_total_mib   mean 6144       p50 6144       p95 6144       max 6144
+  gpu_util_pct   mean 19.0311    p50 0          p95 84         max 92
+  gpu_temp_c     n/a (3059 blank)
+energy: 0.0 J (power-integral)
+verdict (heuristic): oversized memory; device-level only
+  - Device-level metrics only. Run nv-hostengine as root on a datacenter GPU for SM, pipe and DRAM activity.
+  - Peak memory 0.2 GiB of 6.0 GiB (4%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/gmx-g6f.csv.summary.json

@@ -1,0 +1,2 @@
+g6f-S size=S steps=1250000 N=1 ntomp=8 ns_day=179.375 wall_s=1217.0 avg_cores=6.29 rc=0 plateau=0.0 mean=21.8 hbm_peak_mib=214 n=1204 active=1165
+g6f-M size=M steps=400000 N=1 ntomp=8 ns_day=39.538 wall_s=1762.0 avg_cores=7.52 rc=0 plateau=0.0 mean=18.1 hbm_peak_mib=246 n=1743 active=1726

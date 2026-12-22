@@ -9,6 +9,11 @@
 > 771.426 ns/day at a 90% plateau ($0.0304/ns) and an RTX PRO 4500 at 1578.424 ($0.0383/ns); the GPU
 > step-0 potential is still 1.258e-5 from the CPU's, against a 1e-5 bound, a property of the build's
 > float32 short-range kernels against its CPU path.**
+>
+> **Cross-region watches (2026-12-22) landed the last two cards in us-east-2.** The RTX PRO 6000 runs the box at
+> 2159.242 ns/day alone, but packing four MPS jobs makes it the cheapest nanosecond measured for that box ($0.0204).
+> The quarter-L4 (`g6f`) runs at a quarter of the L4's speed for half its price. DCGM cannot profile that vGPU,
+> so tach falls back to device-only metrics there.
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
@@ -697,3 +702,156 @@ us-west-2 refused every poll. So the RTX PRO 6000 was obtainable that night, in 
 of $6.25. B4 $0.5325 of its $5.74**, both codes in one task. Every instance terminated itself. Each
 watch leg's first landing on a card was also its tach canary. Only the L40S landed twice, and its second
 landing did not repeat the canary.
+
+## Cross-region watch groups: the RTX PRO 6000 and the quarter-L4 (#125, 2026-12-22)
+
+After 48 hours of us-west-2 refusals, Scott approved us-east-1 and us-east-2 for these two cards only.
+Each of the three legs left (`b2f-rtx6000`, `b2f-g6f`, and B4's `b4-rtx6000` in
+[gpu-pytorch](../gpu-pytorch/README.md)) became a lagotto watch group (lagotto 0.78.0) with one member
+per region. The first member to land wins. Each member uses its region's copy of the same DLAMI build,
+20261215: `ami-08fbb02d44c187ac9`, `ami-0357de377c971b7e8` and `ami-050e00dacdde7bbc9`. All three were
+checked for owner 898082745236, x86_64 and the image name.
+
+- **One table holds a whole group.** A group is a single item in the watches table, and a member claims
+  it before it launches (lagotto `pkg/watcher/group.go`). Members stored in different regions' tables
+  could therefore not exclude each other. All twelve members (nine, then three for `g6f`'s second attempt) live in us-west-2's table and pick their
+  region with `--regions`. us-west-2's poller launches into us-east-1 and us-east-2, because its
+  `ec2:RunInstances` grant is not region-scoped. Another session's `g7e` group in this account works
+  the same way. The pollers deployed in us-east-1 and us-east-2 poll empty tables.
+- **`--group` refuses `--until-landed`**, so each member carries `--ttl 48h` instead. The runner still
+  holds every exit to 480 s of uptime (lagotto#392), because a group also releases its slot when a
+  launch dies before the next poll.
+- **How the configs were made.** The us-west-2 member is the committed config, unchanged.
+  [`stage-watch.sh`](stage-watch.sh) derives the two east members: the same spec with `placement.ami`
+  set to the region's AMI, so that `watch_run.sh`'s box check holds, and the config with region, AMI,
+  name and leg rewritten. [`results/watch-xregion/`](results/watch-xregion/) holds the derived configs,
+  the arm log with each config's sha256, the staged shas and all twelve dry runs.
+- **Staging crossed regions.** The bucket stays in us-west-2, so an east box stages its inputs
+  cross-region: 4.04 GB in 40–45 s for each B2 leg, at about $0.02/GB. No staging throughput is read
+  from these rows. Tool timings are unaffected.
+- **Two gaps.** `watch_run.sh` reads its tags from us-west-2, so `launch-instance-tags.txt` is empty on an
+  east box. The tags were read in us-east-2 instead (`instance-tags-read-in-us-east-2.txt`). The dry
+  runs also warn that no out-of-band TTL reaper covers us-east-1 or us-east-2, so only spored enforces
+  the TTL and cost limit there. Every east instance's termination was checked in its own region.
+
+| leg | card | group | landed | where | EC2 window | $ | cap |
+|---|---|---|---|---|---|---|---|
+| `b2f-g6f` a1 | ¼ L4, `g6f.2xlarge` | `cookbook-125-b2f-g6f` | first poll, 20:38:13Z; **failed before any code** (below) | us-east-2a | 577 s | 0.0761 | 1.60 |
+| `b2f-g6f` a2 | ¼ L4, `g6f.2xlarge` | `cookbook-125-b2f-g6f-a2` | first poll, 20:50:43Z, after us-west-2 and us-east-1 refused | us-east-2a | 6,157 s | 0.8124 | 1.60 |
+| `b2f-rtx6000` | RTX PRO 6000, `g7e.2xlarge` | `cookbook-125-b2f-rtx6000` | 25th poll, 22:38:42Z | us-east-2c | 1,546 s | 1.4443 | 3.70 |
+| `b4-rtx6000` ([gpu-pytorch](../gpu-pytorch/README.md), [gpu-lammps](../gpu-lammps/README.md)) | RTX PRO 6000, `g7e.2xlarge` | `cookbook-125-b4-rtx6000` | 32nd poll, 23:13:24Z | us-east-2c | 1,060 s | 0.9902 | 2.25 |
+
+Prices are spawn's live on-demand rates, $0.475/hr (`g6f.2xlarge`) and $3.3631/hr (`g7e.2xlarge`),
+the same in all three regions. Every landing self-terminated
+([`billed-windows.txt`](results/billed-windows.txt)), and each group cancelled its other members on the
+next poll. Every landing was in us-east-2, even though us-east-1 and us-west-2 were polled in the same
+sweeps. The groups' status and match history were exported before teardown
+([`watch-xregion/`](results/watch-xregion/)). No watch is left armed.
+
+**Spend.** The B2 legs cost **$2.3328** of their $7.89 ceiling: $0.8885 for `g6f` and $1.4443 for the
+RTX PRO 6000. The B4 leg cost **$0.9902** of $5.21. Each figure is compute only. Cross-region transfer
+adds about $0.02/GB on top: 4.04 GB for each of the three B2 landings and 6.04 GB for B4's, about
+$0.36 in all.
+
+### `g6f` a1: the GPU guard ran before the DLAMI swapped drivers — `results/b2f-g6f-a1/`
+
+The spec's fail-fast `nvidia-smi -L` guard failed with no GPU visible, so no code ran. This was
+diagnosed live over SSM, read-only ([`ssm/`](results/b2f-g6f-a1/ssm/)):
+
+1. The DLAMI boots the open `nvidia.ko` (620.70.10), which refuses the card: `The NVIDIA vGPU
+   0000:31:00.0 (PCI ID: 10de:27b8) installed in this system is not supported by open nvidia.ko`.
+2. Its `nvidia-kmod-load.service` then swaps in the GRID driver (`nvidia-open-grid` 580.196.11). It
+   finished 2 min 44 s after launch, 41 s after the command had started.
+3. After the swap the card is an `NVIDIA L4-6Q` (6,144 MiB, licensed RTX Virtual Workstation). DCGM
+   had started before the swap and still listed 0 GPUs until it was restarted.
+
+The a2 spec ([`b2f-g6f.task.json`](b2f-g6f.task.json)) waits for the loader first, with
+`sudo systemctl start nvidia-kmod-load.service` (a no-op once it has finished). It then restarts
+`nvidia-dcgm` and writes under `g6f/a2/`, beside a1's outputs. Nothing else changed. In a2 the wait
+returned 12 s after the command started, and DCGM saw the GPU.
+
+### `g6f` a2: Amber and GROMACS pass; OpenMM cannot load its kernels — `results/b2f-g6f/`
+
+| code | S ns/day | $/ns | M ns/day | $/ns | the L4 on `g6.2xlarge` ($/ns S / M) | outcome |
+|---|---|---|---|---|---|---|
+| GROMACS (S 21k, M benchMEM `-update cpu`) | 179.375 | 0.0636 | 39.538 | 0.2883 | 0.0304 / 0.1453 | `status: PASS` |
+| Amber (JAC, FactorIX; [gpu-amber](../gpu-amber/README.md)) | 133.64 | 0.0853 | 56.33 | 0.2024 | 0.0263 / 0.0830 | `status: PASS` |
+| OpenMM (JAC, ApoA1; [gpu-openmm](../gpu-openmm/README.md)) | — | — | — | — | 0.0203 / 0.0920 | **FAIL**: `CUDA_ERROR_UNSUPPORTED_PTX_VERSION` |
+
+- **A quarter of the card runs at 0.15–0.25 of its speed and costs half as much per hour.** That makes
+  it 2.0–3.2× the full L4's $/ns in all four measured pairs. It is still cheaper per ns than the
+  `c8a.4xlarge` CPU leg in all four pairs ($0.0850, $0.3104, $0.2419, $1.0705).
+- **Every check held** for GROMACS and Amber. Amber's single points at the pinned grid were SPFP
+  1.020e-06 and 1.403e-06 from `pmemd.MPI`, DPFP 0. GROMACS step 0, GPU vs CPU, was 4.077e-06
+  (reported).
+- **OpenMM** compiles its kernels at run time with the env's NVRTC 13.4. The GRID driver tops out at
+  CUDA 13.0 (`cuDriverGetVersion` 13000), against 13050 under the 620.70.10 driver every other card
+  ran, so the module is refused. GROMACS (CUDA 12.9) and Amber (CUDA 12.8) are compiled ahead of time
+  and ran on the same box. The fail is recorded. Fixing it would mean re-locking the env against an
+  older NVRTC.
+- **`utilization.gpu` on a time-sliced vGPU is not a busy fraction.** It reads 0% in 63–64% of 1 Hz
+  samples while the run advances at a steady rate (means 18.1–21.8%), so the plateau rule would derive
+  0. The series are committed but are not the rows' `util_series`.
+
+**tach on the vGPU: the device-only fallback, validated on real hardware (tach#8).** On the restarted
+host engine, `dcgmi discovery -l` lists `1 GPU found (Active)` (`NVIDIA L4-6Q`). `dcgmi profile -l -i 0`
+fails with `Profiling is not supported for this group of GPUs or GPU`. The raw
+`dcgmi dmon -e 1002,155,156,203,252 -c 3` fails with `-36: Profiling is not supported`: field 1002
+alone sinks the watch. Without 1002 the same dmon prints rows, with power (155) and energy (156) `N/A`
+([`tach/dcgm-raw/`](results/b2f-g6f/tach/dcgm-raw/), [`ssm/3-*`](results/b2f-g6f-a1/ssm/)). tach 0.1.2
+behaves as tach#8 asks:
+
+- it prints the fallback warning;
+- its CSV has no `*_active` columns;
+- it records `dcp: false`;
+- its verdict is `oversized memory; device-level only` with no `starved`, even on an idle 30 s canary.
+
+Its warning blames the wrong thing: "needs a datacenter GPU and nv-hostengine running as root". The
+L4 is a datacenter GPU and the host engine runs as root; the cause is the vGPU. Power is blank in every
+sample, yet tach reports `energy 0.0 J (power-integral)`, a zero rather than "unavailable". Over the
+GROMACS container (3,064 s, coverage 0.998), `gpu_util_pct` averaged 19.0 and `fb_used` peaked at
+245 MiB of 6,144.
+
+### The RTX PRO 6000 — `results/b2f-rtx6000/`
+
+Amber and OpenMM passed. GROMACS failed one check: the N = 8 MPS rung's sampling window was 59.4 s,
+under the 60 s bound (below). DCGM 4.8's canary was clean on this card: every raw `dcgmi` read
+returned rc 0, and tach's 30 s canary had `dcp: true` and coverage 1.
+
+| code | S ns/day | plateau | $/ns | M ns/day | plateau | $/ns | vs the L4: speed S / M, $/ns S / M |
+|---|---|---|---|---|---|---|---|
+| GROMACS | 2159.242 | 73% | 0.0374 | 255.644 | 31% | 0.3157 | 2.80× / 1.58×, 1.23× / 2.17× |
+| Amber | 1582.51 | 79% | 0.0510 | **845.29** | 83% | 0.0955 | 1.78× / 2.99×, 1.94× / 1.15× |
+| OpenMM | 2321.070 | 94% | 0.0348 | 976.947 | 95% | **0.0826** | 2.01× / 3.83×, 1.71× / **0.90×** |
+
+**Unpacked, the L4 is still the cheaper ns in five of these six pairs.** OpenMM's ApoA1 is the
+exception: at $0.0826 it is the cheapest ApoA1 ns of the four cards, below the L40S's $0.0853. The
+RTX PRO 6000 is also the fastest FactorIX of the five cards. HBM peaks were 587, 755 and 587 MiB for
+S, and 621, 961 and 669 MiB for M, of 97,887 MiB.
+
+**MPS packing: N = 4 is the knee, and it makes this the cheapest GROMACS S nanosecond in the batch.**
+The ladder covers the 21,087-atom box with about 1,250,000 steps per rung, split evenly over N jobs at
+8/N threads.
+
+| N | aggregate ns/day | plateau | $/ns | tach sm_active / sm_occupancy | power | J per ns |
+|---|---|---|---|---|---|---|
+| 1 | 2145.752 | 74% | 0.0376 | 0.469 / 0.198 | 275.8 W | 11,741 |
+| 2 | 2856.934 | 88% | 0.0283 | 0.671 / 0.306 | 352.1 W | 11,388 |
+| 4 | 3953.307 | 96% | **0.0204** | 0.782 / 0.365 | 405.9 W | **9,925** |
+| 8 | 4007.526 | 98% | **0.0201** | 0.859 / 0.420 | 481.8 W | 10,990 |
+
+- At N = 4 the card does 1.84× its solo rate, at $0.0204 per ns. That is below the L4's best MPS rung
+  ($0.0271 at N = 2) and its solo $0.0304.
+- From N = 4 to N = 8, `sm_active` rises by 0.077 and power by 76 W, yet throughput gains only 1.4% and
+  energy per ns rises 11%. DCGM sees the SMs filling while the work does not grow, a contention signal
+  that `utilization.gpu`, already at 96–98%, cannot show.
+- These are the first tach readings under MPS. They were sliced per rung from the container's 1 Hz
+  series ([`tach/slices.txt`](results/b2f-rtx6000/tach/slices.txt)).
+- **The recorded fail.** The per-job steps were split from the solo rate, so the window shrank as
+  packing raised the aggregate. All eight jobs completed at N = 8, but the window was 0.6 s short. The
+  bound is kept.
+
+Over the whole GROMACS container under tach (755.8 s, 13.44 ns across S, M and the ladder), the verdict
+was `oversized memory` with `fp64_unused` and `memory_headroom`. `fb_used` peaked at 4,673 MiB, and
+the energy counter read 195,438 J. Solo S keeps only 43% of the SMs active, against the L4's 80%: a
+21k-atom box is too small for this card unless it is packed.

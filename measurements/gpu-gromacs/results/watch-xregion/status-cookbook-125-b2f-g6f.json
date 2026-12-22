@@ -1,0 +1,173 @@
+{
+  "group": {
+    "name": "cookbook-125-b2f-g6f",
+    "owner": "arn:aws:iam::942542972736:user/scofri",
+    "state": "landed",
+    "members": [
+      "AIDA5W47QM5ACINTQRCOL/w-6f937767",
+      "AIDA5W47QM5ACINTQRCOL/w-a7b4cb3a",
+      "AIDA5W47QM5ACINTQRCOL/w-f9564d6b"
+    ],
+    "winner_watch": "AIDA5W47QM5ACINTQRCOL/w-f9564d6b",
+    "winner_instance_id": "i-0cbe93af71bfd01e4",
+    "winner_type": "g6f.2xlarge",
+    "winner_region": "us-east-2",
+    "winner_az": "us-east-2a",
+    "ended_at": "2026-12-22T20:42:46.108115995Z",
+    "created_at": "2026-12-22T20:37:51.26224Z",
+    "updated_at": "2026-12-22T20:42:46.108115995Z"
+  },
+  "members": [
+    {
+      "watch_id": "AIDA5W47QM5ACINTQRCOL/w-6f937767",
+      "user_id": "arn:aws:iam::942542972736:user/scofri",
+      "owner_id": "AIDA5W47QM5ACINTQRCOL",
+      "status": "cancelled",
+      "service": "ec2",
+      "instance_type_pattern": "g6f.2xlarge",
+      "regions": [
+        "us-east-1"
+      ],
+      "spot": false,
+      "action": "spawn",
+      "notify_channels": [
+        {
+          "type": "sns",
+          "target": "arn:aws:sns:us-east-1:942542972736:lagotto-capacity-alerts"
+        }
+      ],
+      "launch_config_json": "eyJuYW1lIjoiY29va2Jvb2stYjJmLWc2Zi11cy1lYXN0LTEiLCJpbnN0YW5jZXR5cGUiOiJnNmYuMnhsYXJnZSIsInJlZ2lvbiI6InVzLWVhc3QtMSIsImFtaSI6ImFtaS0wMzU3ZGUzNzdjOTcxYjdlOCIsInNwb3QiOmZhbHNlLCJ0dGwiOiI1aCIsImlkbGV0aW1lb3V0IjoiIiwib25jb21wbGV0ZSI6InRlcm1pbmF0ZSIsInByZXN0b3AiOiJbIC1mIC90bXAvd2F0Y2hfcnVuLnNoIF0gXHUwMDI2XHUwMDI2IGJhc2ggL3RtcC93YXRjaF9ydW4uc2ggcHJlc3RvcCBiMmYtZzZmLnVzLWVhc3QtMSIsInByZXN0b3B0aW1lb3V0IjoiNW0iLCJjb21tYW5kIjoic2V0ICtlXG5hd3MgczMgY3AgLS1vbmx5LXNob3ctZXJyb3JzIC0tcmVnaW9uIHVzLXdlc3QtMiBzMzovL2Nvb2tib29rLTk0MjU0Mjk3MjczNi11cy13ZXN0LTIvaW5wdXRzL2dwdS13YXRjaC93YXRjaF9ydW4uc2ggL3RtcC93YXRjaF9ydW4uc2hcbmVjaG8gJ2I3MWQ2MmFiMTFlMDA4OTFkZDg1ODkyNDljZDg5NDc5M2IxOWM3NDU0OTY3NDA5NTNjZGZiMTI5ZTMxODY2NGQgIC90bXAvd2F0Y2hfcnVuLnNoJyB8IHNoYTI1NnN1bSAtYyAtLXF1aWV0IHx8IHsgZWNobyAnd2F0Y2hfcnVuLnNoIG1pc3Npbmcgb3Igbm90IGl0cyBwaW4nOyBzbGVlcCA0NTA7IGV4aXQgMzsgfVxuYmFzaCAvdG1wL3dhdGNoX3J1bi5zaCBydW4gYjJmLWc2Zi51cy1lYXN0LTEgYmVkNTNiNjNmOTBjYWUzNDYxNTNjMDBmNWQyNGQ2N2VlM2E4MzNiNTQzNGMwNzViODI2YjQ1ZDAxNzZiYTFhNlxuIiwiaWFtcG9saWN5IjpudWxsLCJlZnNpZCI6IiIsImZzeGlkIjoiIiwiY29zdGxpbWl0IjoxLjYsImtleW5hbWUiOiIiLCJzZXNzaW9udGltZW91dCI6IiIsImZzeGNyZWF0ZSI6ZmFsc2UsImZzeGxpZmVjeWNsZSI6IiIsImZzeHMzYnVja2V0IjoiIiwiZnN4aW1wb3J0cGF0aCI6IiIsImZzeGV4cG9ydHBhdGgiOiIiLCJmc3htb3VudHBvaW50IjoiIiwiZnN4c3RvcmFnZWNhcGFjaXR5IjowLCJyZXNlcnZhdGlvbmlkIjoiIiwiY2FwYWNpdHlibG9jayI6ZmFsc2UsInVzZXJkYXRhIjoiIiwidXNlcmRhdGFmaWxlIjoiIiwiaWFtcm9sZSI6ImNvb2tib29rLWdwdS13YXRjaC1pbnN0YW5jZSIsImlhbXBvbGljeWZpbGUiOiIiLCJpYW1wb2xpY3lkb2N1bWVudCI6IiIsInRhZ3MiOnsiaXNzdWUiOiIxMjUiLCJsZWciOiJiMmYtZzZmLnVzLWVhc3QtMSIsInByb2plY3QiOiJjb29rYm9vayJ9LCJ2b2x1bWVzaXplIjoxMjAsInNwb3RtYXhwcmljZSI6IiIsImNvbXBsZXRpb25maWxlIjoiIn0=",
+      "created_at": "2026-12-22T20:37:52.067985Z",
+      "updated_at": "2026-12-22T20:42:46Z",
+      "expires_at": "2026-12-24T20:37:52.067985Z",
+      "ttl_timestamp": 1805748166,
+      "last_polled_at": "2026-12-22T20:38:14Z",
+      "match_count": 0,
+      "quota_capped_at": "0001-01-01T00:00:00Z",
+      "group": "cookbook-125-b2f-g6f",
+      "group_on_extra": "terminate",
+      "cancelled_reason": "group cookbook-125-b2f-g6f landed by w-f9564d6b (i-0cbe93af71bfd01e4, g6f.2xlarge, us-east-2a)",
+      "lease_expires_at": "0001-01-01T00:00:00Z",
+      "exposure": {
+        "kind": "unknown",
+        "count": 1,
+        "unpriced": [
+          "g6f.2xlarge in us-east-1"
+        ],
+        "summary": "if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-east-1, so lagotto cannot say what the instance would cost",
+        "details": [
+          "price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d"
+        ]
+      }
+    },
+    {
+      "watch_id": "AIDA5W47QM5ACINTQRCOL/w-a7b4cb3a",
+      "user_id": "arn:aws:iam::942542972736:user/scofri",
+      "owner_id": "AIDA5W47QM5ACINTQRCOL",
+      "status": "cancelled",
+      "service": "ec2",
+      "instance_type_pattern": "g6f.2xlarge",
+      "regions": [
+        "us-west-2"
+      ],
+      "spot": false,
+      "action": "spawn",
+      "notify_channels": [
+        {
+          "type": "sns",
+          "target": "arn:aws:sns:us-west-2:942542972736:lagotto-capacity-alerts"
+        }
+      ],
+      "launch_config_json": "eyJuYW1lIjoiY29va2Jvb2stYjJmLWc2ZiIsImluc3RhbmNldHlwZSI6Imc2Zi4yeGxhcmdlIiwicmVnaW9uIjoidXMtd2VzdC0yIiwiYW1pIjoiYW1pLTA4ZmJiMDJkNDRjMTg3YWM5Iiwic3BvdCI6ZmFsc2UsInR0bCI6IjVoIiwiaWRsZXRpbWVvdXQiOiIiLCJvbmNvbXBsZXRlIjoidGVybWluYXRlIiwicHJlc3RvcCI6IlsgLWYgL3RtcC93YXRjaF9ydW4uc2ggXSBcdTAwMjZcdTAwMjYgYmFzaCAvdG1wL3dhdGNoX3J1bi5zaCBwcmVzdG9wIGIyZi1nNmYiLCJwcmVzdG9wdGltZW91dCI6IjVtIiwiY29tbWFuZCI6InNldCArZVxuYXdzIHMzIGNwIC0tb25seS1zaG93LWVycm9ycyAtLXJlZ2lvbiB1cy13ZXN0LTIgczM6Ly9jb29rYm9vay05NDI1NDI5NzI3MzYtdXMtd2VzdC0yL2lucHV0cy9ncHUtd2F0Y2gvd2F0Y2hfcnVuLnNoIC90bXAvd2F0Y2hfcnVuLnNoXG5lY2hvICdiNzFkNjJhYjExZTAwODkxZGQ4NTg5MjQ5Y2Q4OTQ3OTNiMTljNzQ1NDk2NzQwOTUzY2RmYjEyOWUzMTg2NjRkICAvdG1wL3dhdGNoX3J1bi5zaCcgfCBzaGEyNTZzdW0gLWMgLS1xdWlldCB8fCB7IGVjaG8gJ3dhdGNoX3J1bi5zaCBtaXNzaW5nIG9yIG5vdCBpdHMgcGluJzsgc2xlZXAgNDUwOyBleGl0IDM7IH1cbmJhc2ggL3RtcC93YXRjaF9ydW4uc2ggcnVuIGIyZi1nNmYgNGY3MzVhNmI0NzBlOGJmMGI0ZWViMDVhODUzYzM3MTI1ZWUyYWI2ZWIwZGI3N2Q0ZmY4ZTQ3MmRjMDkyMjIxZFxuIiwiaWFtcG9saWN5IjpudWxsLCJlZnNpZCI6IiIsImZzeGlkIjoiIiwiY29zdGxpbWl0IjoxLjYsImtleW5hbWUiOiIiLCJzZXNzaW9udGltZW91dCI6IiIsImZzeGNyZWF0ZSI6ZmFsc2UsImZzeGxpZmVjeWNsZSI6IiIsImZzeHMzYnVja2V0IjoiIiwiZnN4aW1wb3J0cGF0aCI6IiIsImZzeGV4cG9ydHBhdGgiOiIiLCJmc3htb3VudHBvaW50IjoiIiwiZnN4c3RvcmFnZWNhcGFjaXR5IjowLCJyZXNlcnZhdGlvbmlkIjoiIiwiY2FwYWNpdHlibG9jayI6ZmFsc2UsInVzZXJkYXRhIjoiIiwidXNlcmRhdGFmaWxlIjoiIiwiaWFtcm9sZSI6ImNvb2tib29rLWdwdS13YXRjaC1pbnN0YW5jZSIsImlhbXBvbGljeWZpbGUiOiIiLCJpYW1wb2xpY3lkb2N1bWVudCI6IiIsInRhZ3MiOnsiaXNzdWUiOiIxMjUiLCJsZWciOiJiMmYtZzZmIiwicHJvamVjdCI6ImNvb2tib29rIn0sInZvbHVtZXNpemUiOjEyMCwic3BvdG1heHByaWNlIjoiIiwiY29tcGxldGlvbmZpbGUiOiIifQ==",
+      "created_at": "2026-12-22T20:37:49.694225Z",
+      "updated_at": "2026-12-22T20:42:46Z",
+      "expires_at": "2026-12-24T20:37:49.694225Z",
+      "ttl_timestamp": 1805748166,
+      "last_polled_at": "2026-12-22T20:38:14Z",
+      "match_count": 0,
+      "quota_capped_at": "0001-01-01T00:00:00Z",
+      "group": "cookbook-125-b2f-g6f",
+      "group_on_extra": "terminate",
+      "cancelled_reason": "group cookbook-125-b2f-g6f landed by w-f9564d6b (i-0cbe93af71bfd01e4, g6f.2xlarge, us-east-2a)",
+      "lease_expires_at": "0001-01-01T00:00:00Z",
+      "exposure": {
+        "kind": "unknown",
+        "count": 1,
+        "unpriced": [
+          "g6f.2xlarge in us-west-2"
+        ],
+        "summary": "if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-west-2, so lagotto cannot say what the instance would cost",
+        "details": [
+          "price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d"
+        ]
+      }
+    },
+    {
+      "watch_id": "AIDA5W47QM5ACINTQRCOL/w-f9564d6b",
+      "user_id": "arn:aws:iam::942542972736:user/scofri",
+      "owner_id": "AIDA5W47QM5ACINTQRCOL",
+      "status": "matched",
+      "service": "ec2",
+      "instance_type_pattern": "g6f.2xlarge",
+      "regions": [
+        "us-east-2"
+      ],
+      "spot": false,
+      "action": "spawn",
+      "notify_channels": [
+        {
+          "type": "sns",
+          "target": "arn:aws:sns:us-east-2:942542972736:lagotto-capacity-alerts"
+        }
+      ],
+      "launch_config_json": "eyJuYW1lIjoiY29va2Jvb2stYjJmLWc2Zi11cy1lYXN0LTIiLCJpbnN0YW5jZXR5cGUiOiJnNmYuMnhsYXJnZSIsInJlZ2lvbiI6InVzLWVhc3QtMiIsImFtaSI6ImFtaS0wNTBlMDBkYWNkZGU3YmJjOSIsInNwb3QiOmZhbHNlLCJ0dGwiOiI1aCIsImlkbGV0aW1lb3V0IjoiIiwib25jb21wbGV0ZSI6InRlcm1pbmF0ZSIsInByZXN0b3AiOiJbIC1mIC90bXAvd2F0Y2hfcnVuLnNoIF0gXHUwMDI2XHUwMDI2IGJhc2ggL3RtcC93YXRjaF9ydW4uc2ggcHJlc3RvcCBiMmYtZzZmLnVzLWVhc3QtMiIsInByZXN0b3B0aW1lb3V0IjoiNW0iLCJjb21tYW5kIjoic2V0ICtlXG5hd3MgczMgY3AgLS1vbmx5LXNob3ctZXJyb3JzIC0tcmVnaW9uIHVzLXdlc3QtMiBzMzovL2Nvb2tib29rLTk0MjU0Mjk3MjczNi11cy13ZXN0LTIvaW5wdXRzL2dwdS13YXRjaC93YXRjaF9ydW4uc2ggL3RtcC93YXRjaF9ydW4uc2hcbmVjaG8gJ2I3MWQ2MmFiMTFlMDA4OTFkZDg1ODkyNDljZDg5NDc5M2IxOWM3NDU0OTY3NDA5NTNjZGZiMTI5ZTMxODY2NGQgIC90bXAvd2F0Y2hfcnVuLnNoJyB8IHNoYTI1NnN1bSAtYyAtLXF1aWV0IHx8IHsgZWNobyAnd2F0Y2hfcnVuLnNoIG1pc3Npbmcgb3Igbm90IGl0cyBwaW4nOyBzbGVlcCA0NTA7IGV4aXQgMzsgfVxuYmFzaCAvdG1wL3dhdGNoX3J1bi5zaCBydW4gYjJmLWc2Zi51cy1lYXN0LTIgZDZjMGI1MDU3MmY4MGFlNjlkZjBhM2ViZjQ2OWI3MDFiYjUxZjU5MTA1NDhmYmM0YWYxNmEyYzAwNjFiYzI0MFxuIiwiaWFtcG9saWN5IjpudWxsLCJlZnNpZCI6IiIsImZzeGlkIjoiIiwiY29zdGxpbWl0IjoxLjYsImtleW5hbWUiOiIiLCJzZXNzaW9udGltZW91dCI6IiIsImZzeGNyZWF0ZSI6ZmFsc2UsImZzeGxpZmVjeWNsZSI6IiIsImZzeHMzYnVja2V0IjoiIiwiZnN4aW1wb3J0cGF0aCI6IiIsImZzeGV4cG9ydHBhdGgiOiIiLCJmc3htb3VudHBvaW50IjoiIiwiZnN4c3RvcmFnZWNhcGFjaXR5IjowLCJyZXNlcnZhdGlvbmlkIjoiIiwiY2FwYWNpdHlibG9jayI6ZmFsc2UsInVzZXJkYXRhIjoiIiwidXNlcmRhdGFmaWxlIjoiIiwiaWFtcm9sZSI6ImNvb2tib29rLWdwdS13YXRjaC1pbnN0YW5jZSIsImlhbXBvbGljeWZpbGUiOiIiLCJpYW1wb2xpY3lkb2N1bWVudCI6IiIsInRhZ3MiOnsiaXNzdWUiOiIxMjUiLCJsZWciOiJiMmYtZzZmLnVzLWVhc3QtMiIsInByb2plY3QiOiJjb29rYm9vayJ9LCJ2b2x1bWVzaXplIjoxMjAsInNwb3RtYXhwcmljZSI6IiIsImNvbXBsZXRpb25maWxlIjoiIn0=",
+      "created_at": "2026-12-22T20:37:54.493182Z",
+      "updated_at": "2026-12-22T20:42:46Z",
+      "expires_at": "2026-12-24T20:37:54.493182Z",
+      "ttl_timestamp": 1805748166,
+      "last_polled_at": "2026-12-22T20:38:14Z",
+      "match_count": 1,
+      "last_match": {
+        "watch_id": "AIDA5W47QM5ACINTQRCOL/w-f9564d6b",
+        "user_id": "arn:aws:iam::942542972736:user/scofri",
+        "region": "us-east-2",
+        "availability_zone": "us-east-2a",
+        "candidate_azs": [
+          "us-east-2a",
+          "us-east-2b",
+          "us-east-2c"
+        ],
+        "instance_type": "g6f.2xlarge",
+        "vcpus": 8,
+        "price": 0,
+        "is_spot": false,
+        "matched_at": "2026-12-22T20:38:11.904710772Z",
+        "action_taken": "spawned",
+        "instance_id": "i-0cbe93af71bfd01e4",
+        "landed_at": "2026-12-22T20:42:46.108115995Z",
+        "instance_state": "running",
+        "spored_confirmed_at": "2026-12-22T20:42:46.108115995Z",
+        "ttl_timestamp": 0
+      },
+      "attempts": 1,
+      "last_attempt_at": "2026-12-22T20:38:14Z",
+      "quota_capped_at": "0001-01-01T00:00:00Z",
+      "group": "cookbook-125-b2f-g6f",
+      "group_on_extra": "terminate",
+      "lease_expires_at": "0001-01-01T00:00:00Z",
+      "wait_to_acquire_seconds": 17.411528772,
+      "exposure": {
+        "kind": "unknown",
+        "count": 1,
+        "unpriced": [
+          "g6f.2xlarge in us-east-2"
+        ],
+        "summary": "if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-east-2, so lagotto cannot say what the instance would cost",
+        "details": [
+          "price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d"
+        ]
+      }
+    }
+  ],
+  "exposure": {}
+}

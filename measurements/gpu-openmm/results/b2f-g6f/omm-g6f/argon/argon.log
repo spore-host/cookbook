@@ -1,0 +1,14 @@
+openmm 8.6.1.dev-b399af4 platforms Reference,CPU,CUDA plugin_load_failures ['Error loading library /var/tmp/env/lib/plugins/libOpenMMHIP.so: libhiprtc.so.6: cannot open shared object file: No such ', 'Error loading library /var/tmp/env/lib/plugins/libOpenMMRPMDHIP.so: libhiprtc.so.6: cannot open shared object file: No s', 'Error loading library /var/tmp/env/lib/plugins/libOpenMMDrudeHIP.so: libhiprtc.so.6: cannot open shared object file: No ', 'Error loading library /var/tmp/env/lib/plugins/libOpenMMAmoebaHIP.so: libhiprtc.so.6: cannot open shared object file: No']
+Traceback (most recent call last):
+  File "/tmp/b2_omm.py", line 249, in <module>
+    argon(sys.argv[2])
+    ~~~~~^^^^^^^^^^^^^
+  File "/tmp/b2_omm.py", line 222, in argon
+    sim = app.Simulation(top, system, mm.VerletIntegrator(1 * unit.femtosecond), plat, {"Precision": prec})
+  File "/var/tmp/env/lib/python3.13/site-packages/openmm/app/simulation.py", line 105, in __init__
+    self.context = mm.Context(self.system, self.integrator, platform, platformProperties)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/env/lib/python3.13/site-packages/openmm/openmm.py", line 6108, in __init__
+    _openmm.Context_swiginit(self, _openmm.new_Context(*args))
+                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^
+openmm.OpenMMException: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)

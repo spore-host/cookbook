@@ -1,0 +1,37 @@
+{
+ "system": "ApoA1",
+ "steps": 250000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 92224,
+ "n_constraints": 80690,
+ "setup_s": 6.24742322599991,
+ "wall_s": 88.43880202499986,
+ "ns_per_day": 976.9467476004081,
+ "etot_start_kj": -1062425.9540730738,
+ "etot_end_kj": -800731.8511023853,
+ "drift_rel": 0.2463174981441475,
+ "temperature_end_k": 299.0337029576636,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "LangevinMiddleIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

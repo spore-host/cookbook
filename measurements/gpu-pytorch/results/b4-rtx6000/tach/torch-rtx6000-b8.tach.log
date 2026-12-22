@@ -1,0 +1,23 @@
+
+── tach 0.1.2 ── triage profile, 84.0s, exit 0, g7e.2xlarge
+GPU 0 (85 samples)
+  sm_active      mean 0.577729   p50 0.754      p95 0.755      max 0.756
+  sm_occupancy   mean 0.172024   p50 0.225      p95 0.225      max 0.225
+  tensor_active  mean 0.246506   p50 0.321      p95 0.326      max 0.329
+  dram_active    mean 0.311906   p50 0.407      p95 0.41       max 0.451
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.0124824  p50 0.016      p95 0.017      max 0.017
+  tensor_hmma_active mean 0.246506   p50 0.321      p95 0.326      max 0.329
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 352.726    p50 431.68     p95 454.99     max 463.219
+  sm_clock_mhz   mean 2331.12    p50 2355       p95 2362       max 2430
+  fb_used_mib    mean 4557.74    p50 5446       p95 5446       max 5446
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 75.7059    p50 99         p95 99         max 99
+  gpu_temp_c     mean 44.6235    p50 48         p95 54         max 54
+energy: 29888.9 J (counter)
+verdict (heuristic): occupancy-limited; oversized memory
+  - SMs active (0.74) but occupancy low (0.22) and no compute pipe saturated: small kernels or small batches. Larger batches, fused kernels, or several jobs per GPU (MPS/MIG).
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+  - Peak memory 5.3 GiB of 95.6 GiB (6%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/torch-rtx6000-b8.csv.summary.json

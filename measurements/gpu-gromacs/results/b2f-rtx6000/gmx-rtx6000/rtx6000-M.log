@@ -1,0 +1,630 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Copyright 1991-2026 The GROMACS Authors.
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+                         Current GROMACS contributors:
+       Mark Abraham           Andrey Alekseenko           Brian Andrews       
+        Paul Bauer              Cathrine Bergh              Hugh Bird         
+      Eliane Briand               Ania Brown                Yiqi Chen         
+      Mahesh Doijade            Giacomo Fiorin          Stefan Fleischmann    
+      Sergey Gorelov         Gilles Gouaillardet            Alan Gray         
+   Farzaneh Jalalypour         Petter Johansson          Carsten Kutzner      
+    Grzegorz Łazarski         Justin A. Lemkul          Magnus Lundborg      
+        Julio Maia               Pascal Merz             Vedran Miletić      
+      Dmitry Morozov           Lukas Müllender           Szilárd Páll      
+ Andrea Pasquadibisceglie     Michele Pellegrino         Nicola Piasentin     
+     Daniele Rapetti         Muhammad Umair Sadiq         Hubert Santuz       
+      Michael Shirts           Tatiana Shugaeva          Alexey Shvetsov      
+     Bálint Soproni            Philip Turner            Alessandra Villa     
+        Yang Zhang        
+
+                         Previous GROMACS contributors:
+        Emile Apol             Rossen Apostolov           James Barnett       
+      Vladimir Basov        Herman J.C. Berendsen          Par Bjelkmar       
+      Christian Blau          Viacheslav Bolnykh            Kevin Boyd        
+    Aldert van Buuren          Carlo Camilloni           Rudi van Drunen      
+      Anton Feenstra           Oliver Fleetwood            Vytas Gapsys       
+       Gaurav Garg             Gerrit Groenhof            Bert de Groot       
+      Anca Hamuraru           Vincent Hindriksen          Victor Holanda      
+     M. Eric Irrgang           Aleksei Iupinov              Joe Jordan        
+    Christoph Junghans        Prashanth Kanduri        Dimitrios Karkoulis    
+       Peter Kasson             Sebastian Kehl           Sebastian Keller     
+        Jiri Kraus               Per Larsson              Viveca Lindahl      
+      Erik Marklund           Pieter Meulenhoff           Teemu Murtola       
+       Julien Nabet              Sander Pronk             Roland Schulz       
+      Alfons Sijbers         David van der Spoel          Peter Tieleman      
+      Carsten Uphoff             Jon Vincent             Teemu Virolainen     
+    Christian Wennberg     Sebastian Wingbermühle         Maarten Wolf       
+      Artem Zhmurov       
+
+                  Coordinated by the GROMACS project leaders:
+                           Berk Hess and Erik Lindahl
+
+GROMACS:      gmx mdrun, version 2026.3-conda_forge
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-rtx6000
+Process ID:   1057
+Command line:
+  gmx_mpi mdrun -s /tmp/benchMEM.tpr -deffnm rtx6000-M -nsteps 400000 -ntomp 8 -nb gpu -pme gpu -update cpu -resethway
+
+GROMACS version:     2026.3-conda_forge
+Precision:           mixed
+Memory model:        64 bit
+MPI library:         MPI
+MPI version:         Open MPI v5.0.11, package: Open MPI rattler@cd3627747249 Distribution, ident: 5.0.11, repo rev: v5.0.11rc1, Sep 16, 2026
+OpenMP support:      enabled (GMX_OPENMP_MAX_THREADS = 128)
+GPU support:         CUDA
+NBNxM GPU setup:     super-cluster 2x2x2 / cluster 8 (cluster-pair splitting on)
+SIMD instructions:   AVX2_256
+CPU FFT library:     fftw-3.3.11-sse2-avx
+GPU FFT library:     cuFFT
+Multi-GPU FFT:       none
+RDTSCP:              disabled
+TNG support:         enabled
+Hwloc support:       disabled
+Tracing support:     disabled
+Colvars support:     enabled (version 2025-10-13)
+CP2K support:        disabled
+Torch support:       disabled
+Plumed support:      enabled
+C compiler:          /home/conda/feedstock_root/build_artifacts/gromacs_1785262693257/_build_env/bin/x86_64-conda-linux-gnu-cc GNU 14.3.0
+C compiler flags:    -fexcess-precision=fast -funroll-all-loops -mavx2 -mfma -Wno-missing-field-initializers -pthread -O3 -DNDEBUG
+C++ compiler:        /home/conda/feedstock_root/build_artifacts/gromacs_1785262693257/_build_env/bin/x86_64-conda-linux-gnu-c++ GNU 14.3.0
+C++ compiler flags:  -fexcess-precision=fast -funroll-all-loops -mavx2 -mfma -Wno-missing-field-initializers -Wno-stringop-truncation -pthread -Wno-old-style-cast -Wno-cast-qual -Wno-suggest-override -Wno-suggest-destructor-override -Wno-zero-as-null-pointer-constant -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+BLAS library:        Internal
+LAPACK library:      Internal
+CUDA compiler:       /var/tmp/env/bin/nvcc (NVIDIA 12.9.86)
+CUDA compiler flags:  -O3 -DNDEBUG -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -use_fast_math -static-global-template-stub=false -Xptxas=-warn-double-usage -Xptxas=-Werror -diag-suppress=177 -O3 -DNDEBUG
+CUDA targets:        50;52-real;60-real;61-real;70-real;75-real;80-real;86-real;89-real;90-real;120
+CUDA driver:         13.50
+CUDA runtime:        12.90
+NVSHMEM:             disabled
+
+
+Running on 1 node with total 4 cores, 8 processing units, 1 compatible GPU
+Hardware detected on host 3c12e8d759bf (the node of MPI rank 0):
+  CPU info:
+    Vendor: Intel
+    Brand:  Intel(R) Xeon(R) Platinum 8559C
+    Family: 6   Model: 207   Stepping: 2
+    Features: aes apic avx avx2 avx512f avx512cd avx512bw avx512vl avx512bf16 avx512secondFMA clfsh cmov cx8 cx16 f16c fma htt intel lahf mmx msr nonstop_tsc pcid pclmuldq pdcm pdpe1gb popcnt pse rdrnd rdtscp sha sse2 sse3 sse4.1 sse4.2 ssse3 tdt x2apic
+    Number of AVX-512 FMA units: 2
+  Hardware topology: Basic
+    Packages, cores, and logical processors:
+    [indices refer to OS logical processors]
+      Package  0: [   0   4] [   1   5] [   2   6] [   3   7]
+    CPU limit set by OS: -1   Recommended max number of threads: 8
+  GPU info:
+    Number of GPUs detected: 1
+    #0: NVIDIA NVIDIA RTX PRO 6000 Blackwell Server Edition, compute cap.: 12.0, ECC: yes, stat: compatible
+
+Likely fastest SIMD instructions supported by all nodes: AVX_512
+SIMD instructions selected at compile time:              AVX2_256
+Merely a note: it is unfortunately hard to know for sure which SIMD
+instructions will perform best on this hardware. For non-GPU runs
+on Intel CPUs with dual AVX-512 units, using AVX-512 can be good,
+while AVX2 is often better for runs also using a GPU. Typically
+this is just a few percent, so don't worry unless you are tuning.
+
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX (2015)
+https://doi.org/10.1016/j.softx.2015.06.001
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale (2015)
+https://doi.org/10.1007/978-3-319-15976-8_1
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics (2013)
+https://doi.org/10.1093/bioinformatics/btt055
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess, C. Kutzner, D. van der Spoel, E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. (2008)
+https://doi.org/10.1021/ct700301q
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark, H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. (2005)
+https://doi.org/10.1002/jcc.20291
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl, B. Hess, D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. (2001)
+https://doi.org/10.1007/s008940100045
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. (1995)
+https://doi.org/10.1016/0010-4655(95)00042-E
+-------- -------- --- Thank You --- -------- --------
+
+Input Parameters:
+   integrator                     = md
+   tinit                          = 0
+   dt                             = 0.002
+   nsteps                         = 10000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   mass-repartition-factor        = 1
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = 1993
+   emtol                          = 1e-06
+   emstep                         = 0.01
+   niter                          = 100
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 0
+   nstcalcenergy                  = 100
+   nstenergy                      = 0
+   nstxout-compressed             = 0
+   compressed-x-precision         = 1000
+   cutoff-scheme                  = Verlet
+   nstlist                        = 10
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   verlet-buffer-pressure-tolerance = -1
+   rlist                          = 1
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1
+   epsilon-r                      = 1
+   epsilon-rf                     = 1
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 1.2
+   rvdw                           = 1
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.12
+   fourier-nx                     = 96
+   fourier-ny                     = 96
+   fourier-nz                     = 80
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 1e-05
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = constant
+   ensemble-temperature           = 300
+   tcoupl                         = Berendsen
+   nsttcouple                     = 10
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = Berendsen
+   pcoupltype                     = Isotropic
+   nstpcouple                     = 10
+   tau-p                          = 1
+   compressibility (3x3):
+      compressibility[    0]={ 4.50000e-05,  0.00000e+00,  0.00000e+00}
+      compressibility[    1]={ 0.00000e+00,  4.50000e-05,  0.00000e+00}
+      compressibility[    2]={ 0.00000e+00,  0.00000e+00,  4.50000e-05}
+   ref-p (3x3):
+      ref-p[    0]={ 1.00000e+00,  0.00000e+00,  0.00000e+00}
+      ref-p[    1]={ 0.00000e+00,  1.00000e+00,  0.00000e+00}
+      ref-p[    2]={ 0.00000e+00,  0.00000e+00,  1.00000e+00}
+   refcoord-scaling               = No
+   posres-com (0x3):
+   posres-comB (0x3):
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Equal
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 1.25
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+grpopts:
+   nrdf:      163634
+   ref-t:         300
+   tau-t:         0.1
+annealing:          No
+annealing-npoints:           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+
+The -nsteps functionality is deprecated, and may be removed in a future version. Consider using gmx convert-tpr -nsteps or changing the appropriate .mdp file field.
+
+Overriding nsteps with value passed on the command line: 400000 steps, 800 ps
+Changing nstlist from 10 to 100, rlist from 1 to 1.133
+
+
+Update groups can not be used for this system because there are three or more consecutively coupled constraints
+
+GPU-aware MPI was not detected, will not use direct GPU communication. Check the GROMACS install guide for recommendations for GPU-aware support. If you are certain about GPU-aware support in your MPI library, you can force its use by setting the GMX_FORCE_GPU_AWARE_MPI environment variable.
+
+Local state does not use filler particles
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the CPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI process
+Using 8 OpenMP threads 
+
+System total charge: 0.000
+Will do PME sum in reciprocal space for electrostatic interactions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen 
+A smooth particle mesh Ewald method
+J. Chem. Phys. (1995)
+https://doi.org/10.1063/1.470117
+-------- -------- --- Thank You --- -------- --------
+
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+Initialized non-bonded Coulomb Ewald tables, spacing: 9.33e-04 size: 1073
+
+Generated table with 1066 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1066 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1066 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+
+
+Using GPU 8x4 nonbonded short-range kernels
+
+NBNxM GPU setup: super-cluster 2x2x2
+
+Using a dual 8x4 pair-list setup updated with dynamic, rolling pruning:
+  outer list: updated every 100 steps, buffer 0.133 nm, rlist 1.133 nm
+  inner list: updated every  14 steps, buffer 0.002 nm, rlist 1.002 nm
+At tolerance 0.005 kJ/mol/ps per atom, equivalent classical 1x1 list would be:
+  outer list: updated every 100 steps, buffer 0.282 nm, rlist 1.282 nm
+  inner list: updated every  14 steps, buffer 0.055 nm, rlist 1.055 nm
+
+The average pressure is off by at most 2.22 bar due to missing LJ interactions
+
+Using full Lennard-Jones parameter combination matrix
+Removing pbc first time
+
+Pinning threads with an auto-selected logical cpu stride of 1
+
+Initializing LINear Constraint Solver
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess, H. Bekker, H. J. C. Berendsen, J. G. E. M. Fraaije
+LINCS: A Linear Constraint Solver for molecular simulations
+J. Comp. Chem. (1997)
+https://doi.org/10.1002/(sici)1096-987x(199709)18:12<1463::aid-jcc4>3.0.co;2-h
+-------- -------- --- Thank You --- -------- --------
+
+The number of constraints is 22285
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Miyamoto, P. A. Kollman
+SETTLE: An Analytical Version of the SHAKE and RATTLE Algorithms for Rigid
+Water Models
+J. Comp. Chem. (1992)
+https://doi.org/10.1002/jcc.540130805
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, J. P. M. Postma, A. DiNola and J. R. Haak
+Molecular dynamics with coupling to an external bath
+J. Chem. Phys. (1984)
+https://doi.org/10.1063/1.448118
+-------- -------- --- Thank You --- -------- --------
+
+There are: 81743 Atoms
+
+Constraining the starting coordinates (step 0)
+
+Constraining the coordinates at t0-dt (step 0)
+Center of mass motion removal mode is Linear
+We have the following groups for center of mass motion removal:
+  0:  rest
+RMS relative constraint deviation after constraining: 6.73e-06
+Initial temperature: 301.849 K
+
+Started mdrun on rank 0 Tue Dec 22 22:44:12 2026
+
+
+The -resethway functionality is deprecated, and may be removed in a future version.
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+          Angle    Proper Dih. Ryckaert-Bell.  Improper Dih.          LJ-14
+    5.36318e+04    1.72954e+04    1.37537e+04    5.80913e+03    2.73783e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    9.80265e+04    4.92494e+04   -1.56493e+06    1.19682e+04   -1.28782e+06
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    2.05439e+05   -1.08238e+06   -1.08242e+06    3.01998e+02    4.12987e+02
+   Constr. rmsd
+    1.53751e-05
+
+
+step 7600: timed with pme grid 96 96 80, coulomb cutoff 1.000: 161.1 M-cycles
+step 7800: timed with pme grid 84 80 80, coulomb cutoff 1.070: 163.8 M-cycles
+step 8000: timed with pme grid 80 72 72, coulomb cutoff 1.179: 161.6 M-cycles
+step 8200: timed with pme grid 72 64 60, coulomb cutoff 1.327: 163.9 M-cycles
+step 8400: timed with pme grid 64 60 56, coulomb cutoff 1.421: 167.2 M-cycles
+step 8600: timed with pme grid 56 52 52, coulomb cutoff 1.632: 173.0 M-cycles
+step 8600: the maximum allowed grid scaling limits the PME load balancing to a coulomb cut-off of 1.658
+step 8800: timed with pme grid 56 52 48, coulomb cutoff 1.658: 175.7 M-cycles
+step 9000: timed with pme grid 56 52 52, coulomb cutoff 1.632: 167.8 M-cycles
+step 9200: timed with pme grid 56 56 52, coulomb cutoff 1.605: 166.0 M-cycles
+step 9400: timed with pme grid 60 56 52, coulomb cutoff 1.531: 166.0 M-cycles
+step 9600: timed with pme grid 60 56 56, coulomb cutoff 1.515: 164.1 M-cycles
+step 9800: timed with pme grid 60 60 56, coulomb cutoff 1.498: 164.8 M-cycles
+step 10000: timed with pme grid 64 60 56, coulomb cutoff 1.421: 163.9 M-cycles
+step 10200: timed with pme grid 64 60 60, coulomb cutoff 1.414: 165.3 M-cycles
+step 10400: timed with pme grid 64 64 60, coulomb cutoff 1.405: 163.6 M-cycles
+step 10600: timed with pme grid 72 64 60, coulomb cutoff 1.327: 162.6 M-cycles
+step 10800: timed with pme grid 72 72 64, coulomb cutoff 1.249: 162.7 M-cycles
+step 11000: timed with pme grid 80 72 72, coulomb cutoff 1.179: 163.2 M-cycles
+step 11200: timed with pme grid 80 80 72, coulomb cutoff 1.124: 164.8 M-cycles
+step 11400: timed with pme grid 84 80 72, coulomb cutoff 1.105: 161.7 M-cycles
+step 11600: timed with pme grid 84 80 80, coulomb cutoff 1.070: 160.9 M-cycles
+step 11800: timed with pme grid 96 80 80, coulomb cutoff 1.061: 161.0 M-cycles
+step 12000: timed with pme grid 96 84 80, coulomb cutoff 1.010: 161.6 M-cycles
+step 12200: timed with pme grid 96 96 80, coulomb cutoff 1.000: 162.2 M-cycles
+step 12400: timed with pme grid 56 52 48, coulomb cutoff 1.658: 167.7 M-cycles
+step 12600: timed with pme grid 56 52 52, coulomb cutoff 1.632: 170.0 M-cycles
+step 12800: timed with pme grid 56 56 52, coulomb cutoff 1.605: 166.0 M-cycles
+step 13000: timed with pme grid 60 56 52, coulomb cutoff 1.531: 166.3 M-cycles
+step 13200: timed with pme grid 60 56 56, coulomb cutoff 1.515: 164.3 M-cycles
+step 13400: timed with pme grid 60 60 56, coulomb cutoff 1.498: 164.5 M-cycles
+step 13600: timed with pme grid 64 60 56, coulomb cutoff 1.421: 163.2 M-cycles
+step 13800: timed with pme grid 64 60 60, coulomb cutoff 1.414: 163.2 M-cycles
+step 14000: timed with pme grid 64 64 60, coulomb cutoff 1.405: 163.8 M-cycles
+step 14200: timed with pme grid 72 64 60, coulomb cutoff 1.327: 163.3 M-cycles
+step 14400: timed with pme grid 72 72 64, coulomb cutoff 1.249: 162.0 M-cycles
+step 14600: timed with pme grid 80 72 72, coulomb cutoff 1.179: 161.7 M-cycles
+step 14800: timed with pme grid 80 80 72, coulomb cutoff 1.124: 161.2 M-cycles
+step 15000: timed with pme grid 84 80 72, coulomb cutoff 1.105: 161.5 M-cycles
+step 15200: timed with pme grid 84 80 80, coulomb cutoff 1.070: 161.0 M-cycles
+step 15400: timed with pme grid 96 80 80, coulomb cutoff 1.061: 160.7 M-cycles
+step 15600: timed with pme grid 96 84 80, coulomb cutoff 1.010: 160.7 M-cycles
+step 15800: timed with pme grid 96 96 80, coulomb cutoff 1.000: 160.8 M-cycles
+step 16000: timed with pme grid 56 52 48, coulomb cutoff 1.658: 168.5 M-cycles
+step 16200: timed with pme grid 56 52 52, coulomb cutoff 1.632: 168.5 M-cycles
+step 16400: timed with pme grid 56 56 52, coulomb cutoff 1.605: 166.8 M-cycles
+step 16600: timed with pme grid 60 56 52, coulomb cutoff 1.531: 166.3 M-cycles
+step 16800: timed with pme grid 60 56 56, coulomb cutoff 1.515: 165.6 M-cycles
+step 17000: timed with pme grid 60 60 56, coulomb cutoff 1.498: 165.6 M-cycles
+step 17200: timed with pme grid 64 60 56, coulomb cutoff 1.421: 162.9 M-cycles
+step 17400: timed with pme grid 64 60 60, coulomb cutoff 1.414: 163.2 M-cycles
+step 17600: timed with pme grid 64 64 60, coulomb cutoff 1.405: 163.1 M-cycles
+step 17800: timed with pme grid 72 64 60, coulomb cutoff 1.327: 162.2 M-cycles
+step 18000: timed with pme grid 72 72 64, coulomb cutoff 1.249: 162.8 M-cycles
+step 18200: timed with pme grid 80 72 72, coulomb cutoff 1.179: 162.5 M-cycles
+step 18400: timed with pme grid 80 80 72, coulomb cutoff 1.124: 160.7 M-cycles
+step 18600: timed with pme grid 84 80 72, coulomb cutoff 1.105: 161.0 M-cycles
+step 18800: timed with pme grid 84 80 80, coulomb cutoff 1.070: 160.5 M-cycles
+step 19000: timed with pme grid 96 80 80, coulomb cutoff 1.061: 160.1 M-cycles
+step 19200: timed with pme grid 96 84 80, coulomb cutoff 1.010: 160.7 M-cycles
+step 19400: timed with pme grid 96 96 80, coulomb cutoff 1.000: 160.5 M-cycles
+              optimal pme grid 96 80 80, coulomb cutoff 1.061
+
+step 200000: resetting all time and cycle counters
+Restarted time on rank 0 Tue Dec 22 22:46:39 2026
+
+           Step           Time
+         400000      800.00000
+
+Writing checkpoint, step 400000 at Tue Dec 22 22:48:54 2026
+
+
+   Energies (kJ/mol)
+          Angle    Proper Dih. Ryckaert-Bell.  Improper Dih.          LJ-14
+    5.27325e+04    1.77570e+04    1.36370e+04    5.78548e+03    2.63005e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    9.56166e+04    4.80424e+04   -1.56413e+06    9.50931e+03   -1.29475e+06
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    2.03955e+05   -1.09079e+06   -1.11669e+06    2.99817e+02   -3.07998e+01
+   Constr. rmsd
+    1.62656e-05
+
+
+Energy conservation over simulation part #1 of length 800 ps, time 0 to 800 ps
+  Conserved energy drift: -5.24e-04 kJ/mol/ps per atom
+
+
+	<======  ###############  ==>
+	<====  A V E R A G E S  ====>
+	<==  ###############  ======>
+
+	Statistics over 400001 steps using 4001 frames
+
+   Energies (kJ/mol)
+          Angle    Proper Dih. Ryckaert-Bell.  Improper Dih.          LJ-14
+    5.20364e+04    1.77389e+04    1.37303e+04    5.80264e+03    2.61316e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    9.70459e+04    4.73750e+04   -1.56338e+06    9.28941e+03   -1.29423e+06
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    2.04080e+05   -1.09015e+06   -1.09970e+06    3.00001e+02    1.32234e+00
+   Constr. rmsd
+    0.00000e+00
+
+          Box-X          Box-Y          Box-Z
+    1.07857e+01    1.01815e+01    9.54951e+00
+
+   Total Virial (kJ/mol)
+    6.89314e+04   -2.33566e+02    6.81273e+01
+   -2.33681e+02    6.91733e+04    1.22447e+02
+    6.64248e+01    1.20816e+02    6.58501e+04
+
+   Pressure (bar)
+   -3.62378e+00    6.53964e+00   -3.26637e-01
+    6.54329e+00   -1.06664e+01   -9.58237e-01
+   -2.72720e-01   -9.06608e-01    1.82572e+01
+
+
+       P P   -   P M E   L O A D   B A L A N C I N G
+
+ PP/PME load balancing changed the cut-off and PME settings:
+           particle-particle                    PME
+            rcoulomb  rlist            grid      spacing   1/beta
+   initial  1.000 nm  1.002 nm      96  96  80   0.119 nm  0.320 nm
+   final    1.061 nm  1.063 nm      96  80  80   0.127 nm  0.340 nm
+ cost-ratio           1.19             0.83
+ (note that these numbers concern only part of the total PP and PME load)
+
+
+	M E G A - F L O P S   A C C O U N T I N G
+
+ NB=Group-cutoff nonbonded kernels    NxN=N-by-N cluster Verlet kernels
+ RF=Reaction-Field  VdW=Van der Waals  QSTab=quadratic-spline table
+ W3=SPC/TIP3p  W4=TIP4p (single or pairs)
+ V&F=Potential and force  V=Potential only  F=Force only
+
+ Computing:                               M-Number         M-Flops  % Flops
+-----------------------------------------------------------------------------
+ Pair Search distance check           15406.261984      138656.358     0.0
+ NxN Ewald Elec. + LJ [F]          14685044.577984   969212942.147    97.9
+ NxN Ewald Elec. + LJ [V&F]          148408.035328    15879659.780     1.6
+ 1,4 nonbonded interactions            4631.223156      416810.084     0.0
+ Shift-X                                163.567743         981.406     0.0
+ Angles                                5672.228361      952934.365     0.1
+ Propers                               2222.211111      508886.344     0.1
+ Impropers                             1092.805464      227303.537     0.0
+ RB-Dihedrals                          1246.606233      307911.740     0.0
+ Virial                                1635.841788       29445.152     0.0
+ Stop-CM                                163.567743        1635.677     0.0
+ P-Coupling                            1634.941743        9809.650     0.0
+ Calc-Ekin                             3269.801743       88284.647     0.0
+ Lincs                                 4457.022285      267421.337     0.0
+ Lincs-Mat                            68066.740332      272266.961     0.0
+ Constraint-V                         20775.503877      186979.535     0.0
+ Constraint-Vir                        1631.921592       39166.118     0.0
+ Settle                                3953.819769     1462913.315     0.1
+-----------------------------------------------------------------------------
+ Total                                               990004008.154   100.0
+-----------------------------------------------------------------------------
+
+
+      R E A L   C Y C L E   A N D   T I M E   A C C O U N T I N G
+
+On 1 MPI rank, each using 8 OpenMP threads
+
+ Activity:              Num   Num      Call    Wall time         Giga-Cycles
+                        Ranks Threads  Count      (s)         total sum    %
+--------------------------------------------------------------------------------
+ Neighbor search           1    8       2001       8.640        165.896   6.4
+ Launch PP GPU ops.        1    8     398001       6.238        119.779   4.6
+ Force                     1    8     200001      48.226        925.944  35.7
+ PME GPU mesh              1    8     200001       8.091        155.339   6.0
+ Wait GPU NB local         1    8     200001       0.077          1.474   0.1
+ Wait GPU state copy       1    8     180000       9.701        186.255   7.2
+ NB X/F buffer ops.        1    8      20001       1.312         25.195   1.0
+ Write traj.               1    8          1       0.067          1.284   0.0
+ Update                    1    8     200001       7.794        149.648   5.8
+ Constraints               1    8     200001      39.045        749.666  28.9
+ Kinetic energy            1    8      40001       3.192         61.287   2.4
+ Rest                                              2.805         53.858   2.1
+--------------------------------------------------------------------------------
+ Total                                           135.189       2595.623 100.0
+--------------------------------------------------------------------------------
+ Breakdown of PME mesh activities
+--------------------------------------------------------------------------------
+ Wait PME GPU gather       1    8     200001       0.087          1.677   0.1
+ Reduce GPU PME F          1    8     200001       0.209          4.016   0.2
+ Launch PME GPU ops.       1    8    1600008       7.522        144.417   5.6
+--------------------------------------------------------------------------------
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     1081.424      135.189      799.9
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:      255.644        0.094        0.676          120.932 
+Finished mdrun on rank 0 Tue Dec 22 22:48:54 2026
+

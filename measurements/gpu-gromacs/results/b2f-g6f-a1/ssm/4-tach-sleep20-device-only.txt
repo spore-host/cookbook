@@ -1,0 +1,127 @@
+Success	=== dmon-device-only
+#Entity         155               156                     203               252               
+ID               W                 mJ                                                         
+GPU 0           N/A               N/A                     0                 0                 
+GPU 0           N/A               N/A                     0                 0                 
+GPU 0           N/A               N/A                     0                 0                 
+3f620de46693ab4ea64033f3000416fdc441cb18c92822e98a8773c31b047f7a  /tmp/tach_linux_amd64
+tach 0.1.2 (commit 6c2b3c9, built 2026-12-20T19:31:14Z)
+tach rc=0
+tach: DCGM profiling fields are unavailable (needs a datacenter GPU and nv-hostengine running as root).
+tach: Recording device-level metrics only: utilization, memory, power, clocks, energy.
+
+── tach 0.1.2 ── hpc profile, 20.0s, exit 0, g6f.2xlarge
+GPU 0 (21 samples)
+  power_w        n/a (21 blank)
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 0          p50 0          p95 0          max 0
+  fb_total_mib   mean 6144       p50 6144       p95 6144       max 6144
+  gpu_util_pct   mean 0          p50 0          p95 0          max 0
+  gpu_temp_c     n/a (21 blank)
+energy: 0.0 J (power-integral)
+verdict (heuristic): oversized memory; device-level only
+  - Device-level metrics only. Run nv-hostengine as root on a datacenter GPU for SM, pipe and DRAM activity.
+  - Peak memory 0.0 GiB of 6.0 GiB (0%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/tt/sleep20.csv.summary.json
+timestamp,elapsed_s,entity_type,entity_id,power_w,sm_clock_mhz,fb_used_mib,fb_total_mib,gpu_util_pct,gpu_temp_c
+2026-12-22T20:43:19.883788328Z,0.016,GPU,0,,2040,0,6144,0,
+2026-12-22T20:43:20.886994272Z,1.019,GPU,0,,2040,0,6144,0,
+22 /tmp/tt/sleep20.csv
+{
+  "tach_version": "0.1.2",
+  "label": "g6f-a1-ssm",
+  "profile": "hpc",
+  "command": [
+    "sleep",
+    "20"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-22T20:43:19Z",
+  "wall_seconds": 20.017211328,
+  "interval_ms": 1000,
+  "dcp": false,
+  "instance_type": "g6f.2xlarge",
+  "hostname": "cookbook-b2f-g6f-us-east-2",
+  "csv": "/tmp/tt/sleep20.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 21,
+      "fields": {
+        "fb_total_mib": {
+          "n": 21,
+          "missing": 0,
+          "mean": 6144,
+          "p50": 6144,
+          "p95": 6144,
+          "min": 6144,
+          "max": 6144
+        },
+        "fb_used_mib": {
+          "n": 21,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_temp_c": {
+          "n": 0,
+          "missing": 21,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_util_pct": {
+          "n": 21,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "power_w": {
+          "n": 0,
+          "missing": 21,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "sm_clock_mhz": {
+          "n": 21,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        }
+      }
+    }
+  ],
+  "energy_joules": 0,
+  "energy_method": "power-integral",
+  "energy_note": "energy counter unavailable; integrated sampled power",
+  "samples_expected": 20,
+  "sample_coverage": 1,
+  "price_per_hour": 0.475,
+  "findings": [
+    {
+      "code": "no_dcp",
+      "text": "Device-level metrics only. Run nv-hostengine as root on a datacenter GPU for SM, pipe and DRAM activity."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 0.0 GiB of 6.0 GiB (0%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "oversized memory; device-level only"
+}
+	

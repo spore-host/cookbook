@@ -11,3 +11,8 @@ gpu-pytorch-b4-l4id-20261220213104	torch	g6.2xlarge	i-056ae3dffd489ae00	0.9776	2
 # leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd
 b4w-l40s	w-ae499c09	g6e.2xlarge	i-0e8a52a828ec8dca1	us-west-2a	2.242080	2026-12-21T02:57:56Z	2026-12-21T03:12:11Z	855	0.5325
 # B4 total over every launched task: $1.9890 ($1.4565 + this $0.5325) of the $7.20 ceiling
+# --- cross-region watch group cookbook-125-b4-rtx6000 (#125, armed 2026-12-22T20:37:56Z; members in us-west-2, us-east-1, us-east-2):
+# launched by us-west-2's poller into us-east-2, read back in us-east-2. Compute only: the box also staged its 6.04 GB of inputs
+# across regions (~$0.02/GB inter-region transfer, ~$0.12).
+b4-rtx6000.us-east-2	w-8a30bf05	g7e.2xlarge	i-034efcf49d5394b03	us-east-2c	3.363120	2026-12-22T23:13:34Z	2026-12-22T23:31:14Z	1060	0.9902
+# B4 total over every launched task: $2.9792 ($1.9890 + this $0.9902) of the $7.20 ceiling; the watch legs' $5.21 ceiling carries this $0.9902

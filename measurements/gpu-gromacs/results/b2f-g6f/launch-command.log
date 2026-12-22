@@ -1,0 +1,4 @@
+status: PASS
+status: PASS
+status: FAIL: testinstall_cuda_forces argon g6f-S-completed g6f-S-platform g6f-S-atoms g6f-S-temperature-band g6f-S-window g6f-M-completed g6f-M-platform g6f-M-atoms g6f-M-temperature-band g6f-M-window sp
+leg omm-g6f: no status: PASS

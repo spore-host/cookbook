@@ -1,0 +1,4 @@
+#Entity         1002         155               156                     203               252               
+ID                            W                 mJ                                                         
+Error setting watches. Result: -36: Profiling is not supported for this group of GPUs or GPU
+

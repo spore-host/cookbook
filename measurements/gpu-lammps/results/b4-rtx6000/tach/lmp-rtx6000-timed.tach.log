@@ -1,0 +1,22 @@
+
+── tach 0.1.2 ── hpc profile, 134.8s, exit 0, g7e.2xlarge
+GPU 0 (136 samples)
+  sm_active      mean 0.511346   p50 0.542      p95 0.549      max 0.551
+  sm_occupancy   mean 0.128441   p50 0.136      p95 0.138      max 0.138
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0156912  p50 0.016      p95 0.017      max 0.018
+  fp64_active    mean 0.00564706 p50 0.006      p95 0.006      max 0.006
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 213.635    p50 221.875    p95 225.678    max 226.545
+  sm_clock_mhz   mean 2325.6     p50 2347       p95 2347       max 2362
+  fb_used_mib    mean 1651.16    p50 1716       p95 1718       max 1720
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 84.0074    p50 89         p95 90         max 90
+  gpu_temp_c     mean 37.7868    p50 39         p95 39         max 40
+energy: 28943.0 J (counter)
+verdict (heuristic): FP64 need unknown on this GPU; oversized memory
+  - SMs active 0.54 but no measured pipe accounts for it (all below 0.10): this GPU's counters do not show FP64 work, so FP64 need cannot be judged here. Check the code's precision before choosing hardware.
+  - Peak memory 1.7 GiB of 95.6 GiB (2%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/lmp-rtx6000-timed.csv.summary.json

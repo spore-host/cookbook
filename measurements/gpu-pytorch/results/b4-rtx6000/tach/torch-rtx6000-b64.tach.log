@@ -1,0 +1,21 @@
+
+── tach 0.1.2 ── triage profile, 69.7s, exit 0, g7e.2xlarge
+GPU 0 (71 samples)
+  sm_active      mean 0.849423   p50 0.918      p95 0.92       max 0.92
+  sm_occupancy   mean 0.313718   p50 0.336      p95 0.336      max 0.337
+  tensor_active  mean 0.361676   p50 0.387      p95 0.395      max 0.398
+  dram_active    mean 0.626028   p50 0.669      p95 0.67       max 0.736
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.0173662  p50 0.019      p95 0.019      max 0.019
+  tensor_hmma_active mean 0.361676   p50 0.387      p95 0.395      max 0.398
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 494.39     p50 526.896    p95 530.004    max 530.815
+  sm_clock_mhz   mean 2381.06    p50 2377       p95 2426       max 2430
+  fb_used_mib    mean 23166.5    p50 24908      p95 24908      max 24908
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 91.5493    p50 100        p95 100        max 100
+  gpu_temp_c     mean 59.507     p50 61         p95 62         max 63
+energy: 34952.5 J (counter)
+verdict (heuristic): busy (SM active 0.85); no bottleneck flagged
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+summary: /tmp/out/tach/torch-rtx6000-b64.csv.summary.json
