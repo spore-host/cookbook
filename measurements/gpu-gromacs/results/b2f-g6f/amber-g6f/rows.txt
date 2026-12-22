@@ -1,0 +1,2 @@
+g6f-S size=S nstlim=550000 N=1 ns_day=133.64 wall_s=1427.8 avg_cores=0.99 rc=0 T=295.49 plateau=0.0 mean=19.8 hbm_peak_mib=322 n=1417 active=1402
+g6f-M size=M nstlim=200000 N=1 ns_day=56.33 wall_s=1228.8 avg_cores=1.00 rc=0 T=301.44 plateau=0.0 mean=21.2 hbm_peak_mib=528 n=1219 active=1195

@@ -1,0 +1,48 @@
+{
+ "system": "ApoA1",
+ "cuda_mixed": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cuda_double": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cpu": {
+  "epot_kj": -1361416.8804521584,
+  "s": 0.8748736259999532,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "reference": {
+  "epot_kj": -1361416.6974980922,
+  "s": 3.782556189999923,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_mixed_tol5e-3": {
+  "error": "Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)"
+ },
+ "cpu_tol5e-3": {
+  "epot_kj": -1361953.473335432,
+  "s": 0.7781418190002114,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

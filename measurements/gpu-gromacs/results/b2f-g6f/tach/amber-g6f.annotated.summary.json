@@ -1,0 +1,149 @@
+{
+  "tach_version": "0.1.2",
+  "label": "b2f-g6f/amber-g6f",
+  "profile": "hpc",
+  "command": [
+    "bash",
+    "-c",
+    ": \u003e \"$1\"; log=$2; shift 2; exec \"$@\" \u003e \"$log\" 2\u003e\u00261",
+    "tach-run",
+    "/tmp/out/tach/amber-g6f.started",
+    "/tmp/out/amber-g6f.container.log",
+    "sudo",
+    "docker",
+    "run",
+    "--rm",
+    "--privileged",
+    "--gpus",
+    "all",
+    "-e",
+    "NVIDIA_VISIBLE_DEVICES=all",
+    "-e",
+    "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+    "--user",
+    "0:0",
+    "--shm-size=8g",
+    "-e",
+    "OMPI_MCA_plm_rsh_agent=false",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "TMPDIR=/tmp",
+    "-e",
+    "LC_ALL=C",
+    "-e",
+    "B2_NAME=amber-g6f",
+    "-v",
+    "/tmp:/tmp",
+    "-v",
+    "/tmp/amber-tree:/amber",
+    "-e",
+    "A_TAG=g6f",
+    "-e",
+    "A_MODE=gpu",
+    "-e",
+    "A_RUNS=S:550000 M:200000",
+    "-e",
+    "A_SP=1",
+    "-e",
+    "A_NP=auto",
+    "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e",
+    "bash",
+    "-c",
+    ". /tmp/b2_amber.sh"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-22T20:54:27Z",
+  "wall_seconds": 2726.237634421,
+  "interval_ms": 1000,
+  "dcp": false,
+  "instance_type": "g6f.2xlarge",
+  "hostname": "cookbook-b2f-g6f-us-east-2",
+  "csv": "/tmp/out/tach/amber-g6f.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 2725,
+      "fields": {
+        "fb_total_mib": {
+          "n": 2725,
+          "missing": 0,
+          "mean": 6144,
+          "p50": 6144,
+          "p95": 6144,
+          "min": 6144,
+          "max": 6144
+        },
+        "fb_used_mib": {
+          "n": 2725,
+          "missing": 0,
+          "mean": 405.7816513761468,
+          "p50": 321,
+          "p95": 527,
+          "min": 0,
+          "max": 567
+        },
+        "gpu_temp_c": {
+          "n": 0,
+          "missing": 2725,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_util_pct": {
+          "n": 2725,
+          "missing": 0,
+          "mean": 19.89981651376147,
+          "p50": 0,
+          "p95": 87,
+          "min": 0,
+          "max": 87
+        },
+        "power_w": {
+          "n": 0,
+          "missing": 2725,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "sm_clock_mhz": {
+          "n": 2725,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        }
+      }
+    }
+  ],
+  "energy_joules": 0,
+  "energy_method": "power-integral",
+  "energy_note": "energy counter unavailable; integrated sampled power",
+  "samples_expected": 2726,
+  "sample_coverage": 0.9996331621423331,
+  "work": 3,
+  "unit": "ns",
+  "price_per_hour": 0.475,
+  "per_unit": {
+    "seconds": 908.7458781403334,
+    "dollars": 0.11990397003240509
+  },
+  "findings": [
+    {
+      "code": "no_dcp",
+      "text": "Device-level metrics only. Run nv-hostengine as root on a datacenter GPU for SM, pipe and DRAM activity."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 0.6 GiB of 6.0 GiB (9%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "oversized memory; device-level only"
+}

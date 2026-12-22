@@ -1,0 +1,43 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-g6f
+Command line:
+  gmx_mpi mdrun -s /tmp/spc21087.tpr -deffnm g6f-S -nsteps 1250000 -ntomp 8 -nb gpu -pme gpu -update gpu -resethway
+
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file /tmp/spc21087.tpr, VERSION 2026.3-conda_forge (single precision)
+
+Overriding nsteps with value passed on the command line: 1250000 steps, 2.5e+03 ps
+Changing nstlist from 10 to 100, rlist from 1 to 1.168
+
+
+GPU-aware MPI was not detected, will not use direct GPU communication. Check the GROMACS install guide for recommendations for GPU-aware support. If you are certain about GPU-aware support in your MPI library, you can force its use by setting the GMX_FORCE_GPU_AWARE_MPI environment variable.
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI process
+Using 8 OpenMP threads 
+
+starting mdrun 'water in water'
+1250000 steps,   2500.0 ps.
+
+step 625000: resetting all time and cycle counters
+
+Writing final coordinates.
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     4816.692      602.090      800.0
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:      179.375        0.134        0.963           21.889 
+
+GROMACS reminds you: "Correctomundo" (Pulp Fiction)
+

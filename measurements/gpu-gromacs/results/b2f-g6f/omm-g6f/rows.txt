@@ -1,0 +1,2 @@
+g6f-S size=S steps=550000 N=1 ns_day= step_wall_s= wall_s=1.2 avg_cores=1.58 rc=1 T= plateau=nan mean=0.0 hbm_peak_mib=188 n=2 active=2
+g6f-M size=M steps=250000 N=1 ns_day= step_wall_s= wall_s=6.0 avg_cores=1.12 rc=1 T= plateau=0.0 mean=0.0 hbm_peak_mib=0 n=6 active=6

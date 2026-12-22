@@ -1,0 +1,63 @@
+x86 env twin: 228 packages installed offline in 8s
+status: FAIL: testinstall_cuda_forces argon g6f-S-completed g6f-S-platform g6f-S-atoms g6f-S-temperature-band g6f-S-window g6f-M-completed g6f-M-platform g6f-M-atoms g6f-M-temperature-band g6f-M-window sp
+task: B2 OpenMM 8.6.1 comp-chem twin, g6f (CUDA), runs [S:550000 M:250000] mps S [] argon 1 testInstallation 1 sp 1
+gpu: NVIDIA L4-6Q  driver: 580.196.11  driver_cuda_ceiling: 13.0  hbm_total_mib: 6144  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13 cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13000 
+memory_peak_bytes: 3733475328 (container-wide)
+--- rows ---
+g6f-S size=S steps=550000 N=1 ns_day= step_wall_s= wall_s=1.2 avg_cores=1.58 rc=1 T= plateau=nan mean=0.0 hbm_peak_mib=188 n=2 active=2
+g6f-M size=M steps=250000 N=1 ns_day= step_wall_s= wall_s=6.0 avg_cores=1.12 rc=1 T= plateau=0.0 mean=0.0 hbm_peak_mib=0 n=6 active=6
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+apoa1_pinned                       PASS  apoa1.pdb 900cdb7a... (openmm/openmm 8.6.1 examples/benchmarks, git blob 3c286590...)
+atoms-ApoA1-pdb                    PASS  apoa1.pdb ATOM/HETATM records 92224 want 92224
+driver_captured                    PASS  driver 580.196.11  driver_cuda_ceiling 13.0 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4-6Q  6144 MiB
+cuda_versions                      ----  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13;cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13000;
+testinstall_cuda_forces            FAIL  3 CUDA - Error computing forces with CUDA platform
+testinstall_within_tol             PASS  rc 0; Reference vs. CPU: 6.29365e-06;
+argon_ran                          FAIL  argon.json unreadable: [Errno 2] No such file or directory: '/tmp/out/omm-g6f/argon/argon.json'
+g6f-S-completed                    FAIL  rc 1  550000 steps  ns/day  (stepping s; process 1.2s)  avg_cores 1.58  energies finite 
+g6f-S-platform                     FAIL  context platform  want CUDA 
+g6f-S-atoms                        FAIL   want 23558
+g6f-S-temperature-band             FAIL  T at the last step  K want 280..330 (a path band)
+g6f-S-nve-drift                    ----   rel over 550000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+g6f-S-zero-periodicity             ----   (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+g6f-S-window                       FAIL  2 samples, 0 error lines, 1.2s process wall (want >= 60, 0, >= 60)
+g6f-S-util                         ----  plateau=nan mean=0.0 hbm_peak_mib=188 n=2 active=2
+g6f-M-completed                    FAIL  rc 1  250000 steps  ns/day  (stepping s; process 6.0s)  avg_cores 1.12  energies finite 
+g6f-M-platform                     FAIL  context platform  want CUDA 
+g6f-M-atoms                        FAIL   want 92224
+g6f-M-temperature-band             FAIL  T at the last step  K want 280..330 (a path band)
+g6f-M-energy-change                ----   rel over 250000 steps (reported, not a conservation quantity: LangevinMiddleIntegrator, OpenMM's benchmark protocol)
+g6f-M-zero-periodicity             ----   (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+g6f-M-window                       FAIL  6 samples, 0 error lines, 6.0s process wall (want >= 60, 0, >= 60)
+g6f-M-util                         ----  plateau=0.0 mean=0.0 hbm_peak_mib=0 n=6 active=6
+sp-JAC-control-tol                 FAIL  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot nan (must exceed 1e-5)
+sp-JAC-cuda-vs-cpu                 FAIL  CUDA mixed None vs CPU -305870.35649782454 kJ/mol: nan want < 1e-5 (same binary)
+sp-JAC-vs-reference                ----  CUDA double None (nan from Reference), CUDA mixed nan from Reference, CPU 1.712e-07 from Reference
+xcode-JAC-bond                     PASS  OpenMM Reference 458.7319 vs pmemd.MPI 458.7319 kcal/mol: 1.46e-08 want < 1e-6
+xcode-JAC-angle                    PASS  OpenMM Reference 1240.8415 vs pmemd.MPI 1240.8415 kcal/mol: 4.08e-09 want < 1e-6
+xcode-JAC-periodictorsion          PASS  OpenMM Reference 1009.5202 vs pmemd.MPI 1009.5200 kcal/mol: 1.90e-07 want < 1e-6
+sp-JAC-torsion-repair              ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}
+sp-ApoA1-control-tol               FAIL  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot nan (must exceed 1e-5)
+sp-ApoA1-cuda-vs-cpu               FAIL  CUDA mixed None vs CPU -1361416.8804521584 kJ/mol: nan want < 1e-5 (same binary)
+sp-ApoA1-vs-reference              ----  CUDA double None (nan from Reference), CUDA mixed nan from Reference, CPU 1.344e-07 from Reference
+sp-ApoA1-torsion-repair            ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}
+--- testInstallation ---
+
+OpenMM Version: 8.6.1
+Git Revision: b399af4725573963b46d6c1083fdcf7a37615857
+
+There are 3 Platforms available:
+
+1 Reference - Successfully computed forces
+2 CPU - Successfully computed forces
+3 CUDA - Error computing forces with CUDA platform
+
+CUDA platform error: Error loading CUDA module: CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222)
+
+Median difference in forces between platforms:
+
+Reference vs. CPU: 6.29365e-06
+
+All differences are within tolerance.

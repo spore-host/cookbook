@@ -1,0 +1,57 @@
+status: PASS
+task: B2 Amber 26 pmemd (cuda_SPFP), g6f, runs [S:550000 M:200000] mps S [] sp 1 cold 0
+gpu: NVIDIA L4-6Q  driver: 580.196.11  driver_cuda_ceiling: 13.0  cuda_runtime: 12.8 (the pinned runtime image; build CUDA 12.8)  hbm_total_mib: 6144
+memory_peak_bytes: 1002594304 (container-wide)
+--- rows ---
+g6f-S size=S nstlim=550000 N=1 ns_day=133.64 wall_s=1427.8 avg_cores=0.99 rc=0 T=295.49 plateau=0.0 mean=19.8 hbm_peak_mib=322 n=1417 active=1402
+g6f-M size=M nstlim=200000 N=1 ns_day=56.33 wall_s=1228.8 avg_cores=1.00 rc=0 T=301.44 plateau=0.0 mean=21.2 hbm_peak_mib=528 n=1219 active=1195
+--- checks ---
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+driver_captured                    PASS  driver 580.196.11  driver_cuda_ceiling 13.0 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4-6Q  6144 MiB
+g6f-S-completed                    PASS  rc 0 last NSTEP 550000 want 550000  ns/day 133.64  wall 1427.8s avg_cores 0.99
+g6f-S-io-guard                     PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+g6f-S-temperature-band             PASS  mean TEMP(K) 295.49 want 280..330 (a path band)
+g6f-S-offload                      PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4-6Q
+g6f-S-window                       PASS  1417 samples, 0 error lines, 1427.8s (want >= 60, 0, >= 60)
+g6f-S-util                         ----  plateau=0.0 mean=19.8 hbm_peak_mib=322 n=1417 active=1402
+g6f-M-completed                    PASS  rc 0 last NSTEP 200000 want 200000  ns/day 56.33  wall 1228.8s avg_cores 1.00
+g6f-M-io-guard                     PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+g6f-M-temperature-band             PASS  mean TEMP(K) 301.44 want 280..330 (a path band)
+g6f-M-offload                      PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4-6Q
+g6f-M-window                       PASS  1219 samples, 0 error lines, 1228.8s (want >= 60, 0, >= 60)
+g6f-M-util                         ----  plateau=0.0 mean=21.2 hbm_peak_mib=528 n=1219 active=1195
+sp-JAC-coarse-grid                 ----  CPU EPtot at the pinned grid -72570.7638, at 0.75x the grid -72570.1443: 8.536e-06 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-JAC-control-cut8                PASS  CPU EPtot at cut 9 A -72570.7638, at cut 8 A -72340.0875: 3.179e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-JAC-o5-cpu                      ----  order 5 on pmemd.MPI: SUM -72570.8032 (compare sander's committed single point term by term)
+sp-JAC-spfp-vs-cpu                 PASS  grid pinned: SPFP -72570.6898 vs pmemd.MPI -72570.7638 kcal/mol: 1.020e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-JAC-dpfp-vs-cpu                 PASS  grid pinned: DPFP -72570.7638 vs pmemd.MPI -72570.7638 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.020e-06 away
+sp-JAC-default-grids               ----  o4 at each binary's own grid: SPFP 1.020e-06, DPFP 0.000e+00 from pmemd.MPI (reported: a grid difference is a method difference)
+sp-FactorIX-coarse-grid            ----  CPU EPtot at the pinned grid -278037.5430, at 0.75x the grid -278034.9741: 9.239e-06 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-FactorIX-control-cut8           PASS  CPU EPtot at cut 9 A -278037.5430, at cut 8 A -277229.1336: 2.908e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-FactorIX-o5-cpu                 ----  order 5 on pmemd.MPI: SUM -278037.7119 (compare sander's committed single point term by term)
+sp-FactorIX-spfp-vs-cpu            PASS  grid pinned: SPFP -278037.1528 vs pmemd.MPI -278037.5430 kcal/mol: 1.403e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-FactorIX-dpfp-vs-cpu            PASS  grid pinned: DPFP -278037.5430 vs pmemd.MPI -278037.5430 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.403e-06 away
+sp-FactorIX-default-grids          ----  o4 at each binary's own grid: SPFP 1.793e-06, DPFP 3.902e-07 from pmemd.MPI (reported: a grid difference is a method difference)
+--- single points (kcal/mol; SUM = sum of the printed terms) ---
+JAC o4 mpi rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.9344;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.7638
+JAC o4 spfp rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5203;VDWAALS=9072.6749;EEL=-91601.8661;HBOND=0.0000;1-4 VDW=551.7170;1-4 EEL=6697.6907;RESTRAINT=0.0000;SUM=-72570.6898
+JAC o4 dpfp rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.9344;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.7638
+JAC o4g mpi rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.9344;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.7638
+JAC o4g spfp rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5203;VDWAALS=9072.6749;EEL=-91601.8661;HBOND=0.0000;1-4 VDW=551.7170;1-4 EEL=6697.6907;RESTRAINT=0.0000;SUM=-72570.6898
+JAC o4g dpfp rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.9344;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.7638
+JAC o5 mpi rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=5 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.9738;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.8032
+JAC ctl mpi rc=0 nfft=NFFT1_=_48_NFFT2_=_48_NFFT3_=_48 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9072.6691;EEL=-91601.3149;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72570.1443
+JAC ctl2 mpi rc=0 nfft=NFFT1_=_64_NFFT2_=_64_NFFT3_=_64 order=4 BOND=458.7319;ANGLE=1240.8415;DIHED=1009.5200;VDWAALS=9302.7745;EEL=-91601.3635;HBOND=0.0000;1-4 VDW=551.7171;1-4 EEL=6697.6910;RESTRAINT=0.0000;SUM=-72340.0875
+FactorIX o4 mpi rc=0 nfft=NFFT1_=_144_NFFT2_=_90_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348370.7434;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278037.5772
+FactorIX o4 spfp rc=0 nfft=NFFT1_=_144_NFFT2_=_84_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7847;VDWAALS=38668.8440;EEL=-348370.2921;HBOND=0.0000;1-4 VDW=1316.2270;1-4 EEL=15112.9747;RESTRAINT=0.0000;SUM=-278037.0786
+FactorIX o4 dpfp rc=0 nfft=NFFT1_=_144_NFFT2_=_84_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348370.6349;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278037.4687
+FactorIX o4g mpi rc=0 nfft=NFFT1_=_144_NFFT2_=_96_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348370.7092;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278037.5430
+FactorIX o4g spfp rc=0 nfft=NFFT1_=_144_NFFT2_=_96_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7847;VDWAALS=38668.8440;EEL=-348370.3663;HBOND=0.0000;1-4 VDW=1316.2270;1-4 EEL=15112.9747;RESTRAINT=0.0000;SUM=-278037.1528
+FactorIX o4g dpfp rc=0 nfft=NFFT1_=_144_NFFT2_=_96_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348370.7092;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278037.5430
+FactorIX o5 mpi rc=0 nfft=NFFT1_=_144_NFFT2_=_90_NFFT3_=_80 order=5 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348370.8781;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278037.7119
+FactorIX ctl mpi rc=0 nfft=NFFT1_=_108_NFFT2_=_64_NFFT3_=_60 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=38668.7970;EEL=-348368.1403;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-278034.9741
+FactorIX ctl2 mpi rc=0 nfft=NFFT1_=_144_NFFT2_=_96_NFFT3_=_80 order=4 BOND=1107.1363;ANGLE=2925.2468;DIHED=11202.7843;VDWAALS=39474.4293;EEL=-348367.9321;HBOND=0.0000;1-4 VDW=1316.2272;1-4 EEL=15112.9746;RESTRAINT=0.0000;SUM=-277229.1336
