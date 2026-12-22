@@ -2488,7 +2488,7 @@ usd_hr = 1.3232
 price_source = "spawn"
 throughput = 751.792
 results = "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-S.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-S.csv", dcgm_summary = "results/b2w-g6-4xl/tach/gmx-g64x-nt8.annotated.summary.json" }
 note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window (tach_slice.py, results/b2w-g6-4xl/tach/slices.txt): sm_active 0.804, sm_occupancy 0.536, fp32_active 0.245, dram_active 0.000, tensor_active 0.000, 71.6 W, 8,229 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container"
 
 [[run]]
@@ -2515,7 +2515,7 @@ usd_hr = 1.3232
 price_source = "spawn"
 throughput = 186.297
 results = "results/b2w-g6-4xl/gmx-g64x-nt8/smoke-check.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-M.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt8/util-g64x-nt8-M.csv", dcgm_summary = "results/b2w-g6-4xl/tach/gmx-g64x-nt8.annotated.summary.json" }
 note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.463, sm_occupancy 0.320, fp32_active 0.119, dram_active 0.004, tensor_active 0.000, 70.3 W, 33,420 J/ns. Over the container under tach (696.0 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.587, busy_fraction 0.950, fb_used peak 250 MiB, coverage 1, no gaps, 48,290 J (counter); 3.3 ns, so 14,633 J and $0.0775 per ns over the container"
 
 [[run]]
@@ -2541,7 +2541,7 @@ usd_hr = 1.3232
 price_source = "spawn"
 throughput = 764.406
 results = "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-S.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme", "update"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PP task will update and constrain coordinates on the GPU; PME tasks will do all aspects on the GPU; Updating coordinates on the GPU.", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-S.csv", dcgm_summary = "results/b2w-g6-4xl/tach/gmx-g64x-nt16.annotated.summary.json" }
 note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.814, sm_occupancy 0.543, fp32_active 0.248, dram_active 0.000, tensor_active 0.000, 71.5 W, 8,168 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container"
 
 [[run]]
@@ -2568,7 +2568,7 @@ usd_hr = 1.3232
 price_source = "spawn"
 throughput = 190.454
 results = "results/b2w-g6-4xl/gmx-g64x-nt16/smoke-check.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-M.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b2w-g6-4xl/gmx-g64x-nt16/util-g64x-nt16-M.csv", dcgm_summary = "results/b2w-g6-4xl/tach/gmx-g64x-nt16.annotated.summary.json" }
 note = "us-west-2a, landed on the watch's first poll. tach slice of this run's window: sm_active 0.479, sm_occupancy 0.331, fp32_active 0.123, dram_active 0.004, tensor_active 0.000, 70.7 W, 32,917 J/ns. Over the container under tach (683.6 s, S then M): verdict oversized memory (memory_headroom only), sm_active 0.603, busy_fraction 0.953, fb_used peak 250 MiB, coverage 1, no gaps, 47,760 J (counter); 3.3 ns, so 14,473 J and $0.0761 per ns over the container"
 
 [[series]]

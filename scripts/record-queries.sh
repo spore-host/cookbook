@@ -1,5 +1,5 @@
 #!/bin/sh
-# Twelve worked queries over catalog/record.json -- the format is practices/measurement-record.md.
+# Thirteen worked queries over catalog/record.json -- the format is practices/measurement-record.md.
 # Run from the repo root: sh scripts/record-queries.sh. `A` keeps the rows that may answer "which box".
 R=catalog/record.json
 A='def ok: select(.purpose != "diagnostic" and .run_outcome == "completed" and (.superseded_by | not));'
@@ -38,3 +38,11 @@ jq -r "$M"' | .run[]? | select(.n > 1) | "\($m) \(.instance) \(.id // "") n=\(.n
 jq -r "$A $M"' | .run[]? | ok | select(.billed_s and .wall_s) | [((.billed_s - .wall_s) / .billed_s * 100 | round), $m, .instance, .billed_basis] | @tsv' $R | sort -gr | head -8
 # Q12 recorded capacity trouble or failed rungs
 jq -r "$M"' | .run[]? | select((.run_outcome // "completed") != "completed") | "\($m) \(.instance) \(.date) \(.run_outcome)"' $R
+# Q13 cards tach (DCGM) calls oversized (memory_headroom) or starved, by finding code, with the row's $/unit;
+#     tach's own $/unit is beside it, over tach's whole window (a container or process), so never the row's
+jq -r "$A $M"' | .throughput_unit as $u | .run[]? | ok
+  | select(.gpu.dcgm.findings // [] | index("starved") or index("memory_headroom")) | .gpu as $g
+  | [$m, .id, "\($g.count)x \($g.model)", ($g.dcgm.findings | join(",")),
+     "$\(.usd_per_unit // .compute_usd) per \($u // "result" | split("/")[0])",
+     "tach $\($g.dcgm.per_unit.dollars // "-") per \($g.dcgm.unit // "-")",
+     "fb_used \($g.dcgm.gpus | map(.fb_used_peak_mib) | max) of \($g.mem_mib) MiB"] | @tsv' $R
