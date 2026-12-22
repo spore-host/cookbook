@@ -87,7 +87,7 @@ data_path = "stage-crt"
 throughput = 160.849
 results = "results/b4-l4/torch-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b8.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b8.csv", dcgm_summary = "results/b4-l4/tach/torch-l4-b8.csv.summary.json" }
 note = "tach 0.1.2 (triage): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.868, sm_occupancy 0.439, dram_active 0.634, fp32 0.019, tensor 0.366 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 4830 MiB; sample_coverage 1, no sampling gaps; 4,846.035 J; per Mtok $0.00877 and 1,666 J over the whole rung process"
 
 [[run]]
@@ -118,7 +118,7 @@ data_path = "stage-crt"
 throughput = 162.737
 results = "results/b4-l4/torch-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 7004 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b16.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 7004 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b16.csv", dcgm_summary = "results/b4-l4/tach/torch-l4-b16.csv.summary.json" }
 note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.89); no bottleneck flagged', findings none; busy_fraction 0.944; sm_active 0.889, sm_occupancy 0.443, dram_active 0.655, fp32 0.020, tensor 0.395 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 7656 MiB; sample_coverage 1, no sampling gaps; 4,881.037 J; per Mtok $0.00865 and 1,655 J over the whole rung process"
 
 [[run]]
@@ -149,7 +149,7 @@ data_path = "stage-crt"
 throughput = 163.335
 results = "results/b4-l4/torch-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b32.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L4, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l4id/torch-l4id/kernels.txt)", util_series = "results/b4-l4/torch-l4/util-b32.csv", dcgm_summary = "results/b4-l4/tach/torch-l4-b32.csv.summary.json" }
 note = "tach 0.1.2 (triage): verdict 'busy (SM active 0.90); no bottleneck flagged', findings none; busy_fraction 0.945; sm_active 0.903, sm_occupancy 0.434, dram_active 0.637, fp32 0.021, tensor 0.428 (fp64_active, tensor_imma and tensor_hmma unsupported on the L4); fb_used peak 13330 MiB; sample_coverage 1, no sampling gaps; 5,008.378 J; per Mtok $0.00881 and 1,680 J over the whole rung process"
 
 [[run]]
@@ -176,7 +176,7 @@ usd_hr = 1.3232
 price_source = "spawn"
 results = "results/b4-l4/torch-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free (torch.cuda.max_memory_allocated 22259 MiB)", util_series = "results/b4-l4/torch-l4/util-b64.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 68.19 MiB is free (torch.cuda.max_memory_allocated 22259 MiB)", util_series = "results/b4-l4/torch-l4/util-b64.csv", dcgm_summary = "results/b4-l4/tach/torch-l4-b64.csv.summary.json" }
 note = "the wall: out of memory at batch 64 in its first steps, recorded and not retried. tach: starved over its 4.5 s, fb_used peak 22546 MiB"
 
 # --- the L40S through a hosted lagotto watch (b4w-l40s: b4-l40s without the canary its card already ran), 2026-12-21 ---
@@ -205,7 +205,7 @@ price_source = "spawn"
 throughput = 525.938
 results = "results/b4-l40s/torch-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b8.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b8.csv", dcgm_summary = "results/b4-l40s/tach/torch-l40s-b8.csv.summary.json" }
 note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.801, sm_occupancy 0.372, dram_active 0.550, fp32 0.016, tensor 0.302; fb_used peak 5224 MiB; sample_coverage 1, no sampling gaps; 20,928.844 J; per Mtok $0.004537 and 2,202 J over the whole rung process"
 
 [[run]]
@@ -233,7 +233,7 @@ price_source = "spawn"
 throughput = 544.648
 results = "results/b4-l40s/torch-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b16.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b16.csv", dcgm_summary = "results/b4-l40s/tach/torch-l40s-b16.csv.summary.json" }
 note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'oversized memory', findings memory_headroom; busy_fraction 0.944; sm_active 0.819, sm_occupancy 0.409, dram_active 0.627, fp32 0.016, tensor 0.316; fb_used peak 8094 MiB; sample_coverage 1, no sampling gaps; 21,809.707 J; per Mtok $0.004379 and 2,215 J"
 
 [[run]]
@@ -261,7 +261,7 @@ price_source = "spawn"
 throughput = 534.795
 results = "results/b4-l40s/torch-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b32.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 12447 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b32.csv", dcgm_summary = "results/b4-l40s/tach/torch-l40s-b32.csv.summary.json" }
 note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.85); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.852, sm_occupancy 0.467, dram_active 0.678, fp32 0.015, tensor 0.301; fb_used peak 13612 MiB; sample_coverage 1, no sampling gaps; 22,039.176 J; per Mtok $0.004474 and 2,280 J"
 
 [[run]]
@@ -289,7 +289,7 @@ price_source = "spawn"
 throughput = 542.787
 results = "results/b4-l40s/torch-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 23284 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b64.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA L40S, torch.cuda.max_memory_allocated 23284 MiB; torch.profiler on this card listed cutlass_80_tensorop_d884gemm and pytorch_flash::flash_fwd_kernel (results/b4-l40s/torch-l40s/kernels.txt)", util_series = "results/b4-l40s/torch-l40s/util-b64.csv", dcgm_summary = "results/b4-l40s/tach/torch-l40s-b64.csv.summary.json" }
 note = "tach 0.1.2 (triage; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'busy (SM active 0.88); no bottleneck flagged', no findings; busy_fraction 0.944; sm_active 0.876, sm_occupancy 0.488, dram_active 0.684, fp32 0.015, tensor 0.311; fb_used peak 24718 MiB; sample_coverage 1, no sampling gaps; 22,487.222 J; per Mtok $0.004450 and 2,288 J"
 
 [[run]]
@@ -315,7 +315,7 @@ usd_hr = 2.2421
 price_source = "spawn"
 results = "results/b4-l40s/torch-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory with 44,485 MiB allocated on the NVIDIA L40S", util_series = "results/b4-l40s/torch-l40s/util-b128.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory with 44,485 MiB allocated on the NVIDIA L40S", util_series = "results/b4-l40s/torch-l40s/util-b128.csv", dcgm_summary = "results/b4-l40s/tach/torch-l40s-b128.csv.summary.json" }
 note = "the wall: out of memory at batch 128 in its first steps (Tried to allocate 512.00 MiB; 394.38 MiB free of 44.44 GiB), recorded and not retried. tach: starved over its 4.5 s, fb_used peak 45114 MiB"
 
 [[run]]

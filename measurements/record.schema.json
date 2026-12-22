@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "measurements/<dir>/record.toml",
   "title": "Measurement record v2: the authored half of catalog/record.json, with performance as data",
-  "description": "One per measurements/<dir>/. TOML so stdlib tomllib reads it (CI is stdlib-only, python 3.12). Carries ONLY what no artifact already says. Everything derivable (owner recipe, tool, version, pins, verified dates, spec resources/lifecycle, staging, chip/arch/vendor from the instance name, threads_per_core and OpenBLAS corename from a host file, reverse cross-code links, overall status) is computed by gen_catalog.py and must NOT be authored here. v2 adds performance fields to the SAME record: no second file. New fields are optional except where a v1 field was ambiguous (billed_basis on any row with billed_s or overhead_s). Every derived quantity (vcpus, physical cores, utilisation ratios, binding resource, effective $/hr, $/result from throughput, series curves, cost knee, n and spread per configuration, pipeline totals) is computed by gen_catalog.py and must NOT be authored. So is the GPU utilisation plateau (from gpu.util_series).",
+  "description": "One per measurements/<dir>/. TOML so stdlib tomllib reads it (CI is stdlib-only, python 3.12). Carries ONLY what no artifact already says. Everything derivable (owner recipe, tool, version, pins, verified dates, spec resources/lifecycle, staging, chip/arch/vendor from the instance name, threads_per_core and OpenBLAS corename from a host file, reverse cross-code links, overall status) is computed by gen_catalog.py and must NOT be authored here. v2 adds performance fields to the SAME record: no second file. New fields are optional except where a v1 field was ambiguous (billed_basis on any row with billed_s or overhead_s). Every derived quantity (vcpus, physical cores, utilisation ratios, binding resource, effective $/hr, $/result from throughput, series curves, cost knee, n and spread per configuration, pipeline totals) is computed by gen_catalog.py and must NOT be authored. So are the GPU utilisation plateau (from gpu.util_series) and the tach reading (gpu.dcgm, from gpu.dcgm_summary).",
   "type": "object",
   "required": [
     "schema",
@@ -468,7 +468,7 @@
               "model",
               "count"
             ],
-            "description": "Present iff the row used an accelerator. The card view; the row's avg_cores / peak_gib stay the system view, so a GPU row shows all four rented resources. The utilisation summary is derived from util_series (see there); the plateau is never authored.",
+            "description": "Present iff the row used an accelerator. The card view; the row's avg_cores / peak_gib stay the system view, so a GPU row shows all four rented resources. The utilisation summary is derived from util_series and the DCGM reading from dcgm_summary (see there); neither is authored.",
             "properties": {
               "model": {
                 "type": "string",
@@ -511,6 +511,10 @@
               "util_series": {
                 "type": "string",
                 "description": "Path to the committed 1 Hz nvidia-smi / DCGM CSV (a utilization.gpu column, % values; a memory.used column in MiB if present). gen_catalog derives util_plateau_pct (median over the active window: first to last sample >= half the series' 90th-percentile sample, given only with >= 5 samples), util_mean_pct, util_peak_pct, active_fraction and, when memory.used is present, hbm_peak_mib. None of those is authored."
+              },
+              "dcgm_summary": {
+                "type": "string",
+                "description": "Path to the committed tach *.summary.json (DCGM) of the window that held this run; prefer the *.annotated.summary.json where tach annotate added the work. A path only: nothing it contains is typed into the record. gen_catalog copies gpu.dcgm from it (tach_version, profile, verdict, finding codes, wall_seconds, sample_coverage, energy_joules / energy_method, work / unit / per_unit, unsupported_fields; per GPU busy_fraction, the busy-sample means of sm_active, sm_occupancy, dram_active, fp32_active, fp64_active and tensor_active, and the whole-run fb_used peak), null where tach recorded nothing. tach's window can be wider than the row's (a container running S then M, a whole process with its start-up), so two rows may share one summary and per_unit is not the row's $/unit."
               },
               "hbm_peak_mib": {
                 "type": "integer",

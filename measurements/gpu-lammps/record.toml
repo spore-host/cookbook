@@ -66,7 +66,7 @@ data_path = "stage-crt"
 throughput = 3.790
 results = "results/b4-l4/lmp-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l4/lmp-l4/util-timed.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l4/lmp-l4/util-timed.csv", dcgm_summary = "results/b4-l4/tach/lmp-l4-timed.csv.summary.json" }
 note = "KOKKOS warns: running kernels compiled for compute capability 5.0 on device with compute capability 8.9; PPPM's FFT is KISS (no cuFFT). Loop: Pair 74.09%, Kspace 14.15%, Neigh 4.93%. tach 0.1.2 (hpc): verdict 'FP64 need unknown on this GPU; oversized memory', findings fp64_unmeasured and memory_headroom; busy_fraction 0.973; sm_active 0.802, sm_occupancy 0.305, dram_active 0.051, fp32 0, tensor 0, fp64_active unsupported on the L4; fb_used peak 1050 MiB; sample_coverage 1, no sampling gaps; 23,046.949 J; per ns $8.597 and 1,646,211 J over its window"
 
 [[run]]
@@ -94,7 +94,7 @@ price_source = "spawn"
 throughput = 3.859
 results = "results/b4-l4/lmp-l4/smoke-check.txt"
 host = "results/b4-l4/host.txt"
-gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l4/lmp-l4/util-rec.csv" }
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l4/lmp-l4/util-rec.csv", dcgm_summary = "results/b4-l4/tach/lmp-l4-rec.csv.summary.json" }
 note = "the recipe's own checks on the GPU (128,000 atoms, 1000 steps, 1 rank as launched, 299.8249 K); it sizes the timed run. tach: busy_fraction 0.852, sm_active 0.692, 3,301.482 J; its work was not annotated (a file-name slip, fixed after this run)"
 
 # --- the L40S through a hosted lagotto watch (b4w-l40s: b4-l40s without the canary its card already ran), 2026-12-21 ---
@@ -123,7 +123,7 @@ price_source = "spawn"
 throughput = 7.466
 results = "results/b4-l40s/lmp-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l40s/lmp-l40s/util-timed.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; (1) pair lj/charmm/coul/long/kk, perpetual, attributes: half, newton on, kokkos_device; PPPM Kokkos initialization", util_series = "results/b4-l40s/lmp-l40s/util-timed.csv", dcgm_summary = "results/b4-l40s/tach/lmp-l40s-timed.csv.summary.json" }
 note = "us-west-2a, after 35 refusals (3 h 0 min). KOKKOS warns: running kernels compiled for compute capability 5.0 on device with compute capability 8.9. Loop: Pair 61.97%, Kspace 23.56%, Neigh 5.14%. tach 0.1.2 (hpc; the L40S's DCGM 4.8 canary ran on b2f-l40s, not repeated): verdict 'FP64 need unknown on this GPU; oversized memory', findings fp64_unmeasured and memory_headroom (no fp64_unused on this double-precision run); busy_fraction 0.959; sm_active 0.617, sm_occupancy 0.219, dram_active 0.031, fp32 0, tensor 0, fp64_active unsupported on the L40S; fb_used peak 1460 MiB; sample_coverage 1, no sampling gaps; 25,299.039 J; per ns $7.568 and 1,807,074 J over its window"
 
 [[run]]
@@ -151,7 +151,7 @@ price_source = "spawn"
 throughput = 7.475
 results = "results/b4-l40s/lmp-l40s/smoke-check.txt"
 host = "results/b4-l40s/host.txt"
-gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l40s/lmp-l40s/util-rec.csv" }
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-l40s/lmp-l40s/util-rec.csv", dcgm_summary = "results/b4-l40s/tach/lmp-l40s-rec.csv.summary.json" }
 note = "the recipe's own checks on the L40S (128,000 atoms, 1000 steps, 1 rank as launched, 300.1657 K). tach: busy_fraction 0.774, sm_active 0.490, 3,929.137 J, findings fp64_unmeasured and memory_headroom"
 
 [[run]]

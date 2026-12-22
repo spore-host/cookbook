@@ -21,9 +21,9 @@ measurement's README. The record summarises that page and never replaces it.
 | `status` (`fail-reported` if any check failed), reverse cross-code links, the trap and upstream indexes | derived from the records |
 | result unit, datasets, runs, checks, cross-code links, traps, upstream refs | authored in `measurements/<dir>/record.toml`, format in [`record.schema.json`](../measurements/record.schema.json) |
 | schema 2, authored: `workload.size`, `timing` (what wall and billed time), per run `throughput`, layout (`ranks`, `threads_per_rank`, `concurrent`), `avg_cores`, `tmpfs_peak_gib`, `data_path`, `variant` / `task` / `attempt`, `superseded_by`; `[[series]]` (axis, `held`, `equal_work`, attribution, verdict; `axis = "parameter"` sweeps a method setting, which gets no cost knee, and `verdict.on = "answer"` judges the result rather than time) and `[[not_swept]]` (axis, the README's reason) | the README and `results/`; billed windows from spawn's completion records in `results/billed-windows.txt` |
-| schema 2, derived: `n` and `wall_spread` per configuration, `usd_per_unit` ($ per throughput unit; `usd_per_result` when the rate's unit is the result), `util` and `effective_usd_hr`, pipeline `results[]` (sum of tasks), each series' `curve` (speedup, efficiency, cost knee), the GPU plateau | `gen_catalog.py`, never authored |
+| schema 2, derived: `n` and `wall_spread` per configuration, `usd_per_unit` ($ per throughput unit; `usd_per_result` when the rate's unit is the result), `util` and `effective_usd_hr`, pipeline `results[]` (sum of tasks), each series' `curve` (speedup, efficiency, cost knee), the GPU plateau, the tach reading `gpu.dcgm` | `gen_catalog.py`, never authored |
 
-Three of those are decisions, not conventions. **Throughput** is recorded only where a rate is the
+Four of those are decisions, not conventions. **Throughput** is recorded only where a rate is the
 tool's natural unit (ns/day, reads/s). **The GPU plateau** is computed from the committed 1 Hz
 `gpu.util_series` CSV, never typed: the active window runs from the first to the last sample at or
 above half the series' 90th-percentile sample, and the plateau is that window's median, given only
@@ -32,7 +32,10 @@ the series *maximum* made one startup sample a 53% "plateau" for PME on the CPU,
 value is 11%. **The speed knee** is the author's `verdict.at`, confined to the series' rungs; only the
 cost knee (the cheapest rung) is derived. A GPU row quotes the tool's log in `offload_evidence`, or
 says in `offload_evidence_absent` why only the launch flags survive; `offload_basis` then reads
-`flags`, an assertion rather than a proof.
+`flags`, an assertion rather than a proof. **The tach reading** is copied from the committed tach
+summary `gpu.dcgm_summary` names (verdict, finding codes, per-GPU busy-sample means, `fb_used` peak,
+coverage, energy, `per_unit`), `null` where tach recorded nothing. tach wraps a container or process,
+so two rows can share one summary and its `per_unit` is never the row's $/unit.
 
 ## How to update it
 
@@ -47,7 +50,8 @@ says in `offload_evidence_absent` why only the launch flags survive; `offload_ba
    every billed figure names its `billed_basis`; rows with one configuration key are marked repeats;
    each series' `held` dimensions really are equal across its members, its `equal_work` names a
    passing check, and `verdict.through` is the top rung; a GPU row quotes its offload evidence or
-   says why there is none.
+   says why there is none; a tach summary parses, names its `tach_version`, carries the row's price
+   and unit, and is the verdict the README quotes (it warns below 0.9 `sample_coverage`).
 3. `make catalog` regenerates `record.json`, and `make check` fails while it is stale.
 
 If a record check fails, the record and the README disagree. Correct whichever one is wrong. A
@@ -77,6 +81,6 @@ README number can only change with a run behind it.
 
 ## Queries
 
-[`scripts/record-queries.sh`](../scripts/record-queries.sh) holds twelve worked `jq` questions
-(cheapest box per result, where the knee is, idle rented capacity, capacity trouble), run from the
-repo root.
+[`scripts/record-queries.sh`](../scripts/record-queries.sh) holds thirteen worked `jq` questions
+(cheapest box per result, where the knee is, idle rented capacity, capacity trouble, the cards tach
+calls oversized or starved), run from the repo root.
