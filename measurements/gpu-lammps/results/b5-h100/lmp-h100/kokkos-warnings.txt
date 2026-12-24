@@ -1,0 +1,2 @@
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 5.0 on device with compute capability 9.0 , this will likely reduce potential performance.
+WARNING: Using default KISS FFT with Kokkos GPU backends may give suboptimal performance (src/KOKKOS/pppm_kokkos.cpp:110)

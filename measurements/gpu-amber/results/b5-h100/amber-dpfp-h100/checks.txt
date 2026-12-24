@@ -1,0 +1,14 @@
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+atoms-Cellulose                    PASS  prmtop NATOM 408609 want 408609 (suite README)
+atoms-STMV                         PASS  prmtop NATOM 1067095 want 1067095 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA H100 80GB HBM3  81559 MiB
+dpfp-h100-XL-completed             PASS  rc 0 last NSTEP 10000 want 10000  ns/day 39.06  wall 96.0s avg_cores 1.00
+dpfp-h100-XL-io-guard              PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+dpfp-h100-XL-temperature-band      PASS  mean TEMP(K) 311.18 want 280..330 (a path band)
+dpfp-h100-XL-offload               PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA H100 80GB HBM3
+dpfp-h100-XL-window                PASS  96 samples, 0 error lines, 96.0s (want >= 60, 0, >= 60)
+dpfp-h100-XL-util                  ----  plateau=99.0 mean=90.6 hbm_peak_mib=4531 n=96 active=88

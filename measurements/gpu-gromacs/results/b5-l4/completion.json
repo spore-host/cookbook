@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-b5-l4",
+  "run_id": "27355cc5-3968-46c1-9e73-2972c8207caf",
+  "exit_code": 1,
+  "state": "failed",
+  "started_at": "2026-12-24T00:18:16Z",
+  "ended_at": "2026-12-24T00:51:11Z",
+  "cost_estimate": 0.536322,
+  "instance_type": "g6.2xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-b5-l4/command.log"],
+  "retry_class": "app_error"
+}

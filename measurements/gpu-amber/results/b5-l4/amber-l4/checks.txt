@@ -1,0 +1,32 @@
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+atoms-Cellulose                    PASS  prmtop NATOM 408609 want 408609 (suite README)
+atoms-STMV                         PASS  prmtop NATOM 1067095 want 1067095 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+l4-L-completed                     PASS  rc 0 last NSTEP 50000 want 50000  ns/day 57.06  wall 306.2s avg_cores 1.00
+l4-L-io-guard                      PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-L-temperature-band              PASS  mean TEMP(K) 318.63 want 280..330 (a path band)
+l4-L-offload                       PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-L-window                        PASS  307 samples, 0 error lines, 306.2s (want >= 60, 0, >= 60)
+l4-L-util                          ----  plateau=99.0 mean=97.7 hbm_peak_mib=1514 n=307 active=303
+l4-XL-completed                    PASS  rc 0 last NSTEP 20000 want 20000  ns/day 18.49  wall 381.3s avg_cores 1.00
+l4-XL-io-guard                     PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-XL-temperature-band             PASS  mean TEMP(K) 310.71 want 280..330 (a path band)
+l4-XL-offload                      PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-XL-window                       PASS  382 samples, 0 error lines, 381.3s (want >= 60, 0, >= 60)
+l4-XL-util                         ----  plateau=100.0 mean=97.7 hbm_peak_mib=3706 n=382 active=373
+sp-Cellulose-coarse-grid           ----  CPU EPtot at the pinned grid -705443.0116, at 0.75x the grid -705434.7399: 1.173e-05 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-Cellulose-control-cut8          PASS  CPU EPtot at cut 9 A -705443.0116, at cut 8 A -700062.8898: 7.627e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-Cellulose-o5-cpu                ----  order 5 on pmemd.MPI: SUM -705443.3875 (compare sander's committed single point term by term)
+sp-Cellulose-spfp-vs-cpu           PASS  grid pinned: SPFP -705441.8893 vs pmemd.MPI -705443.0116 kcal/mol: 1.591e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-Cellulose-dpfp-vs-cpu           PASS  grid pinned: DPFP -705443.0116 vs pmemd.MPI -705443.0116 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.591e-06 away
+sp-Cellulose-default-grids         ----  o4 at each binary's own grid: SPFP 1.712e-06, DPFP 1.226e-07 from pmemd.MPI (reported: a grid difference is a method difference)
+sp-STMV-coarse-grid                ----  CPU EPtot at the pinned grid -3330158.3067, at 0.75x the grid -3330141.5106: 5.044e-06 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-STMV-control-cut8               PASS  CPU EPtot at cut 9 A -3330158.3067, at cut 8 A -3318422.9939: 3.524e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-STMV-o5-cpu                     ----  order 5 on pmemd.MPI: SUM -3330158.6643 (compare sander's committed single point term by term)
+sp-STMV-spfp-vs-cpu                PASS  grid pinned: SPFP -3330155.8278 vs pmemd.MPI -3330158.3067 kcal/mol: 7.444e-07 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-STMV-dpfp-vs-cpu                PASS  grid pinned: DPFP -3330158.3067 vs pmemd.MPI -3330158.3067 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 7.444e-07 away
+sp-STMV-default-grids              ----  o4 at each binary's own grid: SPFP 8.502e-07, DPFP 1.052e-07 from pmemd.MPI (reported: a grid difference is a method difference)

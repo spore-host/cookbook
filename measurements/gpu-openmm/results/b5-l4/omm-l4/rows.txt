@@ -1,0 +1,1 @@
+l4-XL size=XL steps=20000 N=1 ns_day=17.896 step_wall_s=386.2 wall_s=419.9 avg_cores=1.00 rc=0 T=310.43 plateau=100.0 mean=90.9 hbm_peak_mib=918 n=420 active=386

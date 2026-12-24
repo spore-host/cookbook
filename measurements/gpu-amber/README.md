@@ -8,6 +8,11 @@
 > own rules, runs the Amber20 suite's JAC at 891.53 ns/day on an L4 ($0.0263/ns) and 1294.68 on an
 > RTX PRO 4500 ($0.0467/ns), packs 33% more onto one L4 from a 92% plateau, and starts cold in 3 s.**
 > With FactorIX's PME grid pinned, DPFP on the L4 equals `pmemd.MPI` in every digit (the follow-up).
+>
+> **B5 (2026-12-24): at Cellulose (409k atoms) and STMV (1.07M) the bigger cards become the cheaper nanosecond.**
+> The L40S's $/ns falls from 1.76× the L4's at JAC to 0.60× at STMV, and the RTX PRO 6000 runs STMV at 115.48 ns/day
+> for $0.6990, the cheapest. The H100 is not the cheapest even on Spot, but it runs DPFP at 0.42× its SPFP rate, and
+> tach reads that as FP64-bound.
 
 Amber 26 `pmemd.cuda_SPFP`, built from Scott's licensed source in `nvidia/cuda:12.8.1-devel` and
 run natively on the Deep Learning Base OSS Nvidia Driver AMI (Amazon Linux 2023), through `spawn
@@ -308,3 +313,61 @@ and picks its own PME grid, so this is `same-version-other-build`. Its single po
 when no smoke check exists. The committed specs now require each leg's own `status: PASS`. That is stricter,
 so nothing is re-run. The bucket shows every B2 leg wrote its smoke check, and none was a false green
 ([gpu-gromacs](../gpu-gromacs/README.md), `results/b2-leg-status.txt` there).
+
+## B5 (#125, 2026-12-24): Cellulose and STMV, where the bigger card starts to pay
+
+The suite's two large systems by their own NVE `mdin.GPU` (4 fs, SHAKE, 9 Å), with `nstlim` set and the I/O
+guard on: Cellulose (408,609 atoms) at 50,000 steps and STMV (1,067,095) at 20,000, `pmemd.cuda_SPFP`, the
+same B2 tree and runtime image. [`b2_amber.sh`](b2_amber.sh) gains the two sizes, `A_PREC` (the timed runs'
+binary) and `A_SP_SYSTEMS`; the single points pin a grid both builds accept (Cellulose 288×128×128, STMV
+240×240×240). One spec per card carries all three MD codes ([gpu-gromacs](../gpu-gromacs/README.md#b5-125-2026-12-24-benchrib-the-large-size-on-five-cards-and-a-64-vcpu-cpu-leg)).
+
+| card | instance | Cellulose ns/day | plateau | $/ns | STMV ns/day | plateau | $/ns | HBM Cellulose / STMV |
+|---|---|---|---|---|---|---|---|---|
+| — (`pmemd.MPI`, 64 ranks) | `c8a.16xlarge`, $3.4486/hr | — | — | — | 3.27 | — | 25.3108 | — |
+| L4 | `g6.2xlarge`, $0.9776/hr | 57.06 | 99% | 0.4112 | 18.49 | 100% | 1.2689 | 1,514 / 3,706 MiB |
+| L40S | `g6e.2xlarge`, $2.2421/hr | 188.71 | 98% | **0.2852** | 71.13 | 99% | **0.7565** | 1,791 / 3,983 MiB |
+| RTX PRO 6000 | `g7e.2xlarge`, $3.3631/hr | **277.29** | 95% | 0.2911 | **115.48** | 97% | **0.6990** | 1,943 / 4,135 MiB |
+| H100 | `p5.4xlarge`, Spot $4.8312/hr ($6.88 on demand) | 242.81 | 96% | 0.4775 (0.6800) | 93.50 | 98% | 1.2401 (1.7660) | 1,901 / 4,093 MiB |
+| H100, `pmemd.cuda_DPFP` | the same box, 10,000 steps | — | — | — | 39.06 | 99% | 2.9685 (4.2273) | — / 4,531 MiB |
+
+- **The bigger card becomes the cheaper Amber nanosecond between 91k and 409k atoms.** The L40S's $/ns against
+  the L4's: 1.76× at JAC, 1.07× at FactorIX, **0.69×** at Cellulose and **0.60×** at STMV. Its speed multiple
+  climbs with size, 1.30×, 2.14×, 3.31×, 3.85×, while both cards stay at 98–100% plateaus. A small system
+  cannot use the bigger card; a large one can, and then its hourly premium buys more than it costs.
+- **The RTX PRO 6000 is the fastest Amber card at this size and the cheapest STMV ns:** 4.86× (Cellulose) and
+  6.25× (STMV) the L4, 1.14× and 1.24× the H100, at $0.6990 per STMV ns, 0.92× the L40S's and 0.55× the L4's.
+  On Cellulose the L40S stays the cheaper ns by 2% ($0.2852 against $0.2911).
+- **The H100 is not the cheapest ns, even on Spot.** It runs Cellulose 4.26× and STMV 5.06×
+  the L4, and 1.29–1.31× the L40S. On Spot its STMV nanosecond ($1.24) about equals the L4's ($1.27); at the
+  on-demand rate it is 1.39× the L4's and 2.33× the L40S's.
+- **Double precision is where the H100 differs.** `pmemd.cuda_DPFP` runs STMV at 39.06 ns/day, 0.418× its SPFP
+  rate, a 2.4× cost for full double precision on a 1:2-FP64 card. tach reads it `FP64-bound hardware choice;
+  oversized memory` (`fp64_required`): busy-sample `fp64_active` 0.434 with `tensor_active` 0, the FP64 pipe as
+  tach#50 expects for real FP64 work. The SPFP container on the same card reads `fp64_unused`. DPFP was not timed
+  on the 1:64-FP64 cards; their DPFP single points are below.
+- **The CPU leg.** 64 ranks run STMV at 3.27 ns/day (`Running AMBER/MPI version on 64 MPI task`, 4,000 steps,
+  sized from the canary's 1.38 at 16 ranks). The L4 is 5.65× faster at 1/19.9 the cost per ns; the L40S
+  21.75× faster at 1/33.5. The CPU code path is double precision: `same-version-other-build`.
+- **Every check held** on both cards and on the CPU leg: NSTEP, one restart and no trajectory, the offload
+  block, the windows (95–381 s), 310–319 K.
+- **The fixed points hold at a million atoms.** Grid pinned, SPFP is 1.591e-06 (Cellulose) and 7.444e-07
+  (STMV) from `pmemd.MPI`, and DPFP 0, against bounds of 1e-5 and 1e-8, on every card that ran them. STMV's SPFP single point is −3330155.8278 kcal/mol on the L4, the L40S and the H100
+  alike, to every printed digit: SPFP accumulates forces in fixed point, so the sum does not depend on the card. The registered control (cut 8 Å) moves
+  the CPU EPtot 7.627e-03 and 3.524e-03. At each binary's own grid DPFP is 1.226e-07 and 1.052e-07 away,
+  because the two builds pick different grids (Cellulose 270×125×125 against 256×128×128; STMV 240×225×225
+  against 224×224×240): a method difference, reported as in B2. The coarse-grid control is 1.173e-05 and
+  5.044e-06, reported.
+- **tach v0.1.3** (`--profile hpc`, sliced per run): on the L4 `sm_active` 0.942 / 0.957 with `sm_occupancy`
+  0.652 / 0.690 and DRAM 0.348 / 0.466; on the L40S 0.817 / 0.869. The L4 container reads `oversized memory`
+  (B2's quarter-L4 container, device-only, read `oversized memory; device-level only`). The RTX PRO 6000's slices
+  are 0.708 / 0.823, and its container reads `fp64_unmeasured` as the L40S's does, although this card does count
+  FP64 (`fp64_active` 0.002): SPFP is not FP64 work, and tach's rule for `fp64_unmeasured` is about busy SMs that no
+  counted pipe explains. On the H100, SPFP's
+  slices are 0.733 / 0.827 `sm_active`, 429 / 490 W, and DPFP's 0.877 at 517.8 W; the DPFP container's verdict
+  is `FP64-bound hardware choice; oversized memory`.
+  The L40S container reads `FP64 need unknown on this GPU; oversized memory` (`fp64_unmeasured`): busy SMs,
+  every measured pipe under 0.10 (`fp32_active` 0.094), and no `fp64_active` on Ada, so tach says it cannot
+  tell rather than calling the work FP32. Which instructions the SMs are busy with is not measured here
+  (SPFP's integer fixed-point accumulation is one untested candidate).
+

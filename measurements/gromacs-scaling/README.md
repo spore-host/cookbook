@@ -65,8 +65,13 @@ Same launch, same ladder. `benchSMALL.tpr` has 20,028 atoms (its provenance was 
 | efficiency vs 8 | 100% | 96% | 89% | 83% | 77% | 71% | 53% |
 
 **benchRIB (2M atoms) produced no result at any core count.** Each `run.log` stops after the
-citation banner, before the tpr is read, so `ns_per_day=NA` on all seven rungs. The cause was
-not established. A truncated download and a setup hang are both open.
+citation banner, before the tpr is read, so `ns_per_day=NA` on all seven rungs. **The cause, found
+2026-12-23 ($0): the staged `benchRIB.tpr` is not a tpr.** It is mpinat's `benchRIB.zip` under a
+`.tpr` name: the same 57,476,346 bytes, sha256 `39acb014a79e…` for both the S3 copy and a fresh
+download of `https://www.mpinat.mpg.de/benchRIB`, starting with the zip signature `PK\x03\x04`. The tpr
+inside it is 119,739,352 bytes, sha256 `d8ad9ec4395d…`, written by GROMACS 4.6.2. Neither a truncated
+download nor a setup hang was involved. B5 of #125 runs the unzipped tpr
+([gpu-gromacs](../gpu-gromacs/README.md)).
 
 ## What is pinned, and what was lost
 
@@ -74,7 +79,7 @@ not established. A truncated download and a setup hang are both open.
 |---|---|
 | benchMEM.tpr | sha256 `5099268bf3a3…`, the [gromacs recipe](../../recipes/gromacs/README.md)'s pin (S3 copy re-hashed 2026-10-24) |
 | benchSMALL.tpr | sha256 `9a0317e8a99d0acb6a2df77a585c2813bd421d31297b2bbf1efae1917c8a8cdf` (S3 copy) |
-| benchRIB.tpr | 57,476,346 bytes, S3 ETag `f3e3e13573a1fac14577bd64f2c287fb-7`; not re-hashed |
+| benchRIB.tpr | 57,476,346 bytes, S3 ETag `f3e3e13573a1fac14577bd64f2c287fb-7`: the zip, sha256 `39acb014a79ed9a9ff2ad6294a2c09f9b85ea6986dfc204a3639814503eeb60a` (re-hashed 2026-12-23), not the tpr inside it |
 | image | not recorded in the logs. The recipe's pin on the run date was `quay.io/aarchsci/md@sha256:1ee941664add…` |
 | specs | **not kept**. The session wrote them to `/tmp`. Each `run.log` holds the `mdrun` command line |
 

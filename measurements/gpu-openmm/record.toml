@@ -118,7 +118,7 @@ note = "ApoA1, 92,224 atoms, OpenMM's own benchmark input at the tag matching th
 
 [[run]]
 id = "b2-l4-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -168,7 +168,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2-l40s-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -396,7 +396,7 @@ note = "refused at 2026-12-20T03:20:00Z: InsufficientInstanceCapacity: operation
 # --- B2 follow-ups (#125): ApoA1 (92,224 atoms, OpenMM's own benchmark input), the M size --------------------------
 [[run]]
 id = "b2f-l4-m"
-in = ["b2f-card-m"]
+in = ["b2f-card-m", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -472,7 +472,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2f-l40s-m"
-in = ["b2f-card-m"]
+in = ["b2f-card-m", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -1032,7 +1032,7 @@ across_chips = "n/a"
 # --- cross-region watch groups (#125, 2026-12-22): the RTX PRO 6000 (g7e.2xlarge), us-east-2c, through gpu-gromacs/b2f-rtx6000.task.json ---
 [[run]]
 id = "b2x-rtx6000-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -1059,7 +1059,7 @@ note = "us-east-2c, i-038acf232e42c3839. 2.01x the L4 on g6.2xlarge, 1.71x its $
 
 [[run]]
 id = "b2x-rtx6000-m"
-in = ["b2f-card-m"]
+in = ["b2f-card-m", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
@@ -1083,3 +1083,229 @@ throughput = 976.947
 results = "results/b2f-rtx6000/omm-rtx6000/smoke-check.txt"
 gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b2f-rtx6000/omm-rtx6000/util-rtx6000-M.csv", dcgm_summary = "results/b2f-rtx6000/tach/omm-rtx6000.annotated.summary.json" }
 note = "ApoA1: the cheapest ApoA1 ns of the four cards ($0.0826, against the L40S's $0.0853 and the L4's $0.0920). Single point 5.992e-07 from the CPU platform (control 3.955e-04). tach slice: sm_active 0.687, sm_occupancy 0.160, dram_active 0.017, fp32_active 0.106, 302.0 W, 28,480 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+# === B5 (#125) begin: large and XL sizes ===
+# UTC dates. Prices are the on-demand rates spawn printed (results/b5-billed-windows.txt in gpu-gromacs). $/ns, plateau, HBM
+# peak and the tach readings are derived, never authored. The size series join B2's S and M rows of the same card.
+[[series]]
+id = "b5-card-xl"
+axis = "gpu_model"
+held = ["image", "size"]
+equal_work = "b5-omm-same-work"
+attribution = "same-binary"
+note = "B5: the suite's STMV (1,067,095 atoms) by openmm-mdanalysis-real's production protocol, 20,000 steps (4 fs), CUDA mixed precision"
+
+[[series]]
+id = "b5-size-l4"
+axis = "size"
+size_key = "atoms"
+held = ["instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L4: 1156.426, 255.039, 17.896 ns/day at JAC, ApoA1, STMV. image is not held only because B2's JAC rows and its ApoA1 rows describe the one comp-chem lock in two strings"
+
+[[series]]
+id = "b5-size-l40s"
+axis = "size"
+size_key = "atoms"
+held = ["instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L40S: 1720.085, 630.622, 68.53 ns/day; per ns 1.54x, 0.93x and 0.60x the L4's: the L40S is the cheaper OpenMM ns from ~92k atoms up"
+
+[[series]]
+id = "b5-size-rtx6000"
+axis = "size"
+size_key = "atoms"
+held = ["instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one RTX PRO 6000 (B2 in us-east-2, B5 in us-west-2): 2321.07, 976.947, 112.944 ns/day; per ns 1.71x, 0.90x and 0.55x the L4's: the cheapest STMV ns"
+
+[[check]]
+id = "b5-omm-same-work"
+claim = "STMV runs 20,000 steps on every card"
+kind = "sentinel"
+bound = "20,000 timed steps, energies finite"
+observed = "L4, L40S, RTX PRO 6000, H100"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-omm-platform"
+claim = "the context runs on the CUDA platform"
+kind = "offload"
+bound = "context.getPlatform().getName() == CUDA"
+observed = "CUDA on every GPU row"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-omm-stmv-loads"
+claim = "OpenMM reads the suite's STMV prmtop with no repair"
+kind = "sentinel"
+bound = "1,067,095 particles; torsions with periodicity <= 0: 0"
+observed = "1067095; n 0 (the canary on the CPU platform and every card)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-sp-cuda-vs-cpu"
+claim = "single point CUDA mixed vs the CPU platform (same binary) < 1e-5"
+kind = "band"
+bound = "|dE|/|E| < 1e-5"
+observed = "STMV 9.820e-07 (L4, L40S, H100), 1.020e-06 (RTX PRO 6000, whose host's CPU platform gives a slightly different reference energy)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-sp-control-tol"
+claim = "the registered control: ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot past the 1e-5 bound"
+kind = "band"
+bound = "> 1e-5"
+observed = "STMV 2.426e-07 on the L4, the L40S, the RTX PRO 6000 and the H100, against 1.876e-04 (JAC) and 3.955e-04 (ApoA1): at a million atoms this control no longer moves the total energy enough to show the bound can see a method change. Kept as a recorded fail"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-omm-window"
+claim = "each GPU run's window >= 60 samples and >= 60 s, 0 NVML errors"
+kind = "band"
+bound = ">= 60, >= 60 s, 0"
+observed = "L4 420 / 419.9 s, L40S 135 / 134.4 s, RTX PRO 6000 89 / 89.0 s, H100 133 / 132.6 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[run]]
+id = "b5-canary-xl"
+purpose = "diagnostic"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+variant = "B5 canary task gpu-b5-canary: the first x86 run of benchRIB and of STMV in pmemd.MPI and OpenMM, short"
+size = { atoms = 1067095, steps = 20 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 33.0
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 5.93
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 0.98
+results = "results/b5-canary/omm-canary/smoke-check.txt"
+note = "STMV's first OpenMM run, 20 steps on the CPU platform at 16 threads: the System loads (1,067,095 particles; no periodicity <= 0 to repair), energies finite, T 315.01 K at the last step. A load check, not a rate"
+
+[[run]]
+id = "b5-l4-xl"
+in = ["b5-card-xl", "b5-size-l4"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 419.9
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.0
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 17.896
+results = "results/b5-l4/omm-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L4; Precision mixed (the run's JSON)", util_series = "results/b5-l4/omm-l4/util-l4-XL.csv", dcgm_summary = "results/b5-l4/tach/omm-l4.annotated.summary.json" }
+note = "STMV from the suite's prmtop (the bytes Amber runs), 20,000 steps, a 100% plateau, 918 MiB. tach slice: sm_active 0.868, sm_occupancy 0.476, dram_active 0.433, fp32_active 0.169, 67.7 W. Single point CUDA mixed vs the CPU platform 9.820e-07 (pass); the tolerance control moved Epot only 2.426e-07 (a recorded fail, b5-sp-control-tol)"
+
+[[run]]
+id = "b5-l40s-xl"
+in = ["b5-card-xl", "b5-size-l40s"]
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-l40s.task.json through hosted lagotto watch w-8a7ce897 (us-west-2)"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 134.4
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.0
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 68.53
+results = "results/b5-l40s/omm-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA L40S; Precision mixed (the run's JSON)", util_series = "results/b5-l40s/omm-l40s/util-l40s-XL.csv", dcgm_summary = "results/b5-l40s/tach/omm-l40s.annotated.summary.json" }
+note = "3.83x the L4 at 0.60x its $/ns. A 100% plateau, 1,163 MiB. tach slice: sm_active 0.664, sm_occupancy 0.343, fp32_active 0.112, 244.3 W. Single point 9.820e-07 from the CPU platform; the tolerance control again 2.426e-07 (b5-sp-control-tol)"
+
+[[run]]
+id = "b5-h100-xl"
+in = ["b5-card-xl"]
+instance = "p5.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2), cross-region approved 2026-12-24"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 132.6
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.01
+usd_hr = 4.8312
+price_source = "pricing-api"
+price_basis = "spot"
+throughput = 70.048
+results = "results/b5-h100/omm-h100/smoke-check.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA H100 80GB HBM3; Precision mixed (the run's JSON)", util_series = "results/b5-h100/omm-h100/util-h100-XL.csv", dcgm_summary = "results/b5-h100/tach/omm-h100.annotated.summary.json" }
+note = "3.91x the L4 and 1.02x the L40S; per ns $1.6553 on Spot, $2.3572 at the on-demand rate, against the L40S's $0.7852. A 100% plateau, 1,257 MiB. Single point 9.820e-07 from the CPU platform; the tolerance control again 2.426e-07 (b5-sp-control-tol). tach slice: sm_active 0.649, sm_occupancy 0.272, fp32_active 0.134, 385.6 W; container verdict oversized memory (fp64_unused). staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-rtx6000-xl"
+in = ["b5-card-xl", "b5-size-rtx6000"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge openmm 8.6.1 py313h85d92b1_0 (CUDA 13.4 platform; reports 8.6.1.dev-b399af4, the 8.6.1 tag commit), envs-x86_64/comp-chem-1243f25ebfec.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-rtx6000.task.json through watch group cookbook-125-b5-rtx6000 (member w-57c1ba0e, us-west-2)"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 89.0
+wall_basis = "date +%s.%N around the tool process (System build and 10 warm-up steps included); throughput is the tool's own ns/day over the timed steps"
+avg_cores = 1.01
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 112.944
+results = "results/b5-rtx6000/omm-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "13.4", runtime = "docker-privileged", offload = ["all"], offload_evidence = "context.getPlatform().getName() == CUDA; DeviceName NVIDIA RTX PRO 6000 Blackwell Server Edition; Precision mixed (the run's JSON)", util_series = "results/b5-rtx6000/omm-rtx6000/util-rtx6000-XL.csv", dcgm_summary = "results/b5-rtx6000/tach/omm-rtx6000.annotated.summary.json" }
+note = "the fastest STMV and the cheapest OpenMM STMV ns: 112.944 ns/day, 6.31x the L4, 1.65x the L40S, at $0.7147 per ns (0.91x the L40S's, 0.55x the L4's). A 100% plateau, 1,287 MiB. Single point 1.020e-06 from the CPU platform (pass); the tolerance control again 2.426e-07 (b5-sp-control-tol). tach slice: sm_active 0.593, sm_occupancy 0.220, fp32_active 0.107, 332.1 W; over the container verdict underutilized; oversized memory (starved, fp64_unused, memory_headroom)"
+# === B5 (#125) end ===

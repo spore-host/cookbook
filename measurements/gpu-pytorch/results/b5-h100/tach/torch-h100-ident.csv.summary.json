@@ -1,0 +1,175 @@
+{
+  "tach_version": "0.1.3",
+  "label": "torch-h100-ident",
+  "profile": "triage",
+  "command": [
+    "bash",
+    "-c",
+    "until [ -e '/tmp/tach-mark/torch-h100-ident.end' ]; do sleep 0.2; done"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-24T02:20:29Z",
+  "wall_seconds": 31.722510995,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "p5.4xlarge",
+  "hostname": "cookbook-b5-h100-us-east-2",
+  "csv": "/tmp/out/tach/torch-h100-ident.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 33,
+      "fields": {
+        "dram_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.00009375,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0.003
+        },
+        "fb_total_mib": {
+          "n": 33,
+          "missing": 0,
+          "mean": 81559,
+          "p50": 81559,
+          "p95": 81559,
+          "min": 81559,
+          "max": 81559
+        },
+        "fb_used_mib": {
+          "n": 33,
+          "missing": 0,
+          "mean": 802.8484848484849,
+          "p50": 962,
+          "p95": 962,
+          "min": 0,
+          "max": 1168
+        },
+        "fp32_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.00075,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0.024
+        },
+        "fp64_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.00003125,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0.001
+        },
+        "gpu_temp_c": {
+          "n": 33,
+          "missing": 0,
+          "mean": 33.84848484848485,
+          "p50": 34,
+          "p95": 34,
+          "min": 33,
+          "max": 34
+        },
+        "gpu_util_pct": {
+          "n": 33,
+          "missing": 0,
+          "mean": 9.636363636363637,
+          "p50": 17,
+          "p95": 18,
+          "min": 0,
+          "max": 19
+        },
+        "power_w": {
+          "n": 33,
+          "missing": 0,
+          "mean": 126.41051515151517,
+          "p50": 125.681,
+          "p95": 128.9272,
+          "min": 124.233,
+          "max": 144.136
+        },
+        "sm_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.002875,
+          "p50": 0.003,
+          "p95": 0.0038999999999999985,
+          "min": 0,
+          "max": 0.036
+        },
+        "sm_clock_mhz": {
+          "n": 33,
+          "missing": 0,
+          "mean": 1830,
+          "p50": 1830,
+          "p95": 1830,
+          "min": 1830,
+          "max": 1830
+        },
+        "sm_occupancy": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.0001875,
+          "p50": 0,
+          "p95": 0.0004499999999999993,
+          "min": 0,
+          "max": 0.005
+        },
+        "tensor_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.00015625,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0.005
+        },
+        "tensor_hmma_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0.0000625,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0.002
+        },
+        "tensor_imma_active": {
+          "n": 32,
+          "missing": 1,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "busy_fraction": 0
+    }
+  ],
+  "energy_joules": 4002.977,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 31,
+  "sample_coverage": 1,
+  "price_per_hour": 6.88,
+  "findings": [
+    {
+      "code": "starved",
+      "text": "SM active averaged 0.00: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware."
+    },
+    {
+      "code": "fp64_unused",
+      "text": "FP64 active 0.000: the code does not need an FP64-class GPU."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 1.1 GiB of 79.6 GiB (1%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "underutilized; oversized memory"
+}

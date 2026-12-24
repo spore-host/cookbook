@@ -1,0 +1,2 @@
+l4-L size=L nstlim=50000 N=1 ns_day=57.06 wall_s=306.2 avg_cores=1.00 rc=0 T=318.63 bin=SPFP plateau=99.0 mean=97.7 hbm_peak_mib=1514 n=307 active=303
+l4-XL size=XL nstlim=20000 N=1 ns_day=18.49 wall_s=381.3 avg_cores=1.00 rc=0 T=310.71 bin=SPFP plateau=100.0 mean=97.7 hbm_peak_mib=3706 n=382 active=373

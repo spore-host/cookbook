@@ -1,0 +1,23 @@
+
+── tach 0.1.3 ── hpc profile, 198.1s, exit 1, g7e.2xlarge
+GPU 0 (199 samples)
+  sm_active      mean 0.267551   p50 0          p95 0.88015    max 0.885
+  sm_occupancy   mean 0.0992879  p50 0          p95 0.32715    max 0.329
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0583485  p50 0          p95 0.19615    max 0.203
+  fp64_active    mean 0.000323232 p50 0          p95 0.001      max 0.002
+  fp32_active    mean 0.0478737  p50 0          p95 0.159      max 0.165
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 190.926    p50 86.243     p95 473.571    max 478.008
+  sm_clock_mhz   mean 1907.08    p50 2332       p95 2407       max 2422
+  fb_used_mib    mean 751.09     p50 558        p95 1286       max 1989
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 28.6935    p50 0          p95 100        max 100
+  gpu_temp_c     mean 36.7236    p50 31         p95 56         max 57
+energy: 37926.9 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.27: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 68% of samples; the other findings describe the rest.
+  - FP64 active 0.001: the code does not need an FP64-class GPU.
+  - Peak memory 1.9 GiB of 95.6 GiB (2%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/omm-rtx6000.csv.summary.json

@@ -1,0 +1,555 @@
+##### dry-b5-l40s
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-l40s
+Instance:     g6e.2xlarge in us-west-2
+AMI:          ami-08fbb02d44c187ac9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=3h idle=- on-complete=terminate
+Rate:         $2.2421/hr on-demand (live)
+Max cost:     ~$6.73 (rate × ttl, compute only)
+Cost limit:   $1.90 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-l40s
+DNS:          cookbook-b5-l40s
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  120 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-l40s
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-west-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-west-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+rc=0
+##### dry-b5-rtx6000
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-rtx6000
+Instance:     g7e.2xlarge in us-west-2
+AMI:          ami-08fbb02d44c187ac9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=3h idle=- on-complete=terminate
+Rate:         $3.3631/hr on-demand (live)
+Max cost:     ~$10.09 (rate × ttl, compute only)
+Cost limit:   $2.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-rtx6000
+DNS:          cookbook-b5-rtx6000
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  120 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-rtx6000
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-west-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-west-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+rc=0
+##### dry-b5-rtx6000.us-east-1
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-rtx6000-us-east-1
+Instance:     g7e.2xlarge in us-east-1
+AMI:          ami-0357de377c971b7e8  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=3h idle=- on-complete=terminate
+Rate:         $3.3631/hr on-demand (live)
+Max cost:     ~$10.09 (rate × ttl, compute only)
+Cost limit:   $2.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-rtx6000.us-east-1
+DNS:          cookbook-b5-rtx6000-us-east-1
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  120 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-rtx6000.us-east-1
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-1
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-1
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-rtx6000.us-east-2
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-rtx6000-us-east-2
+Instance:     g7e.2xlarge in us-east-2
+AMI:          ami-050e00dacdde7bbc9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=3h idle=- on-complete=terminate
+Rate:         $3.3631/hr on-demand (live)
+Max cost:     ~$10.09 (rate × ttl, compute only)
+Cost limit:   $2.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-rtx6000.us-east-2
+DNS:          cookbook-b5-rtx6000-us-east-2
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  120 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-rtx6000.us-east-2
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-g6f
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-g6f
+Instance:     g6f.2xlarge in us-west-2
+AMI:          ami-08fbb02d44c187ac9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=5h idle=- on-complete=terminate
+Rate:         $0.4750/hr on-demand (live)
+Max cost:     ~$2.38 (rate × ttl, compute only)
+Cost limit:   $0.80 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-g6f
+DNS:          cookbook-b5-g6f
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  100 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-g6f
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-west-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-west-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+rc=0
+##### dry-b5-g6f.us-east-1
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-g6f-us-east-1
+Instance:     g6f.2xlarge in us-east-1
+AMI:          ami-0357de377c971b7e8  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=5h idle=- on-complete=terminate
+Rate:         $0.4750/hr on-demand (live)
+Max cost:     ~$2.38 (rate × ttl, compute only)
+Cost limit:   $0.80 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-g6f.us-east-1
+DNS:          cookbook-b5-g6f-us-east-1
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  100 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-g6f.us-east-1
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-1
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-1
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-g6f.us-east-2
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-g6f-us-east-2
+Instance:     g6f.2xlarge in us-east-2
+AMI:          ami-050e00dacdde7bbc9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=5h idle=- on-complete=terminate
+Rate:         $0.4750/hr on-demand (live)
+Max cost:     ~$2.38 (rate × ttl, compute only)
+Cost limit:   $0.80 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-g6f.us-east-2
+DNS:          cookbook-b5-g6f-us-east-2
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  100 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-g6f.us-east-2
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-h100
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100
+Instance:     p5.4xlarge in us-west-2
+AMI:          ami-08fbb02d44c187ac9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100
+DNS:          cookbook-b5-h100
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-west-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-west-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+rc=0
+##### dry-b5-h100 (spot)
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100-spot
+Instance:     p5.4xlarge in us-west-2
+AMI:          ami-08fbb02d44c187ac9  (linux)
+Purchase:     spot
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100
+DNS:          cookbook-b5-h100-spot
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-west-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-west-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+rc=0
+##### dry-b5-h100.us-east-1
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100-us-east-1
+Instance:     p5.4xlarge in us-east-1
+AMI:          ami-0357de377c971b7e8  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100.us-east-1
+DNS:          cookbook-b5-h100-us-east-1
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100.us-east-1
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-1
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-1
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-h100.us-east-1 (spot)
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100-us-east-1-spot
+Instance:     p5.4xlarge in us-east-1
+AMI:          ami-0357de377c971b7e8  (linux)
+Purchase:     spot
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100.us-east-1
+DNS:          cookbook-b5-h100-us-east-1-spot
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100.us-east-1
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-1
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-1
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-h100.us-east-2
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100-us-east-2
+Instance:     p5.4xlarge in us-east-2
+AMI:          ami-050e00dacdde7bbc9  (linux)
+Purchase:     on-demand
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100.us-east-2
+DNS:          cookbook-b5-h100-us-east-2
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100.us-east-2
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0
+##### dry-b5-h100.us-east-2 (spot)
+DRY RUN — nothing will be launched.
+
+Name:         cookbook-b5-h100-us-east-2-spot
+Instance:     p5.4xlarge in us-east-2
+AMI:          ami-050e00dacdde7bbc9  (linux)
+Purchase:     spot
+Lifetime:     ttl=4h idle=- on-complete=terminate
+Rate:         $6.8800/hr on-demand (live)
+Max cost:     ~$27.52 (rate × ttl, compute only)
+Cost limit:   $9.50 total (compute + storage; spored terminates the instance when compute + EBS + public IPv4 reaches it, but storage that outlives the instance is only reclaimed by the reaper)
+Pre-stop:     [ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100.us-east-2
+DNS:          cookbook-b5-h100-us-east-2-spot
+SSH key:      would resolve/create+import spawn's managed keypair (not done in --dry-run)
+IAM profile:  cookbook-gpu-watch-instance
+Security grp: use the account/VPC default security group
+Root volume:  200 GiB
+User data:    spored's own bootstrap script only (no --user-data/--user-data-file given; not sized here — needs a resolved SSH key)
+Tags:
+  issue=125
+  leg=b5-h100.us-east-2
+  project=cookbook
+
+Re-run without --dry-run (or --print-config) to launch.
+
+Account readiness:
+  ✓ AWS credentials: account 942542972736
+  ✓ region: us-east-2
+  ✓ permissions boundary: not needed: --instance-profile names an existing profile, so the launch creates and updates no role
+  ✓ VPC Block Public Access: off in us-east-2
+A dry run cannot prove:
+  - that EC2 has capacity for the type in the AZ when it launches (or Spot capacity, for --spot)
+  - the IAM writes the launch makes (the spored role, the security group, the key pair, RunInstances itself); spawn doctor checks RunInstances with a DryRun
+  - that the instance's traffic gets through what spawn does not read: service control policies, network ACLs, security groups, DNS and proxies
+  - that the AMI boots and the bootstrap completes
+
+Ready to launch
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+
+rc=0

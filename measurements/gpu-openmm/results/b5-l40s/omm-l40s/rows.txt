@@ -1,0 +1,1 @@
+l40s-XL size=XL steps=20000 N=1 ns_day=68.530 step_wall_s=100.9 wall_s=134.4 avg_cores=1.00 rc=0 T=310.29 plateau=100.0 mean=71.2 hbm_peak_mib=1163 n=135 active=99

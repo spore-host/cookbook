@@ -1,0 +1,1 @@
+h100-L size=L steps=8000 N=1 ntomp=16 ns_day=14.635 wall_s=254.3 avg_cores=10.78 rc=0 plateau=50.0 mean=36.5 hbm_peak_mib=1439 n=255 active=206

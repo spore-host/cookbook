@@ -1,0 +1,168 @@
+### b5-l40s b78ed3cf40cd475a64880d22dd8b16663c794780ca8f007ad6f6b144f67396b4 2026-12-24T00:53:34Z
+Created watch w-8a7ce897
+  Pattern:  g6e.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Exposure: if this lands: cost unknown: no on-demand price for g6e.2xlarge in us-west-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g6e.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: b5-l40s.lagotto.yaml
+  Expires:  2026-12-26T00:53:34Z
+rc=0
+### b5-h100 on-demand 0bad1becf0e6882cdbb91fa98938bb03b0e7beb92f29728a86d842c7da175f5a 2026-12-24T00:53:36Z
+Created watch w-91e2cb68
+  Pattern:  p5.4xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-west-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: b5-h100.lagotto.yaml
+  Expires:  2026-12-26T00:53:36Z
+rc=0
+### b5-h100 spot 0bad1becf0e6882cdbb91fa98938bb03b0e7beb92f29728a86d842c7da175f5a 2026-12-24T00:53:38Z
+Created watch w-dd5ebb8c
+  Pattern:  p5.4xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     true
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-west-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: b5-h100.lagotto.yaml
+  Expires:  2026-12-26T00:53:38Z
+rc=0
+### b5-rtx6000 us-west-2 d27b1ca8007b380a95dc0928f92e86d1ca98f3d24055adfa4816a179a5778678 2026-12-24T00:53:40Z
+Created watch w-57c1ba0e
+  Pattern:  g7e.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-rtx6000 (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g7e.2xlarge in us-west-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g7e.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: b5-rtx6000.lagotto.yaml
+  Expires:  2026-12-26T00:53:41Z
+rc=0
+### b5-rtx6000 us-east-1 f45e9c36080b25e023c2cf8f3b1d87f7459da25ec48c603096dacc6567224ca7 2026-12-24T00:53:43Z
+Created watch w-642a90af
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-rtx6000 (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g7e.2xlarge in us-east-1, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g7e.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-rtx6000.us-east-1.lagotto.yaml
+  Expires:  2026-12-26T00:53:43Z
+rc=0
+### b5-rtx6000 us-east-2 c28e33a76a69efef11306a7dcfa5bfcca3697b7751184df80e70ab52216512d2 2026-12-24T00:53:45Z
+Created watch w-b4061183
+  Pattern:  g7e.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-rtx6000 (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g7e.2xlarge in us-east-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g7e.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-rtx6000.us-east-2.lagotto.yaml
+  Expires:  2026-12-26T00:53:45Z
+rc=0
+### b5-g6f us-west-2 a99fadd948e70ed20fd24f073dc59d8fc978a035c1cc36fc8307fffb91e459db 2026-12-24T00:53:48Z
+Created watch w-776c653d
+  Pattern:  g6f.2xlarge
+  Regions:  [us-west-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-g6f (1 member(s), new; the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-west-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: b5-g6f.lagotto.yaml
+  Expires:  2026-12-26T00:53:48Z
+rc=0
+### b5-g6f us-east-1 03c19f505e8583569122720ba7875f8224db66d400b3513ed67ece32bd1f01df 2026-12-24T00:53:50Z
+Created watch w-f06156e8
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-g6f (2 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-east-1, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-g6f.us-east-1.lagotto.yaml
+  Expires:  2026-12-26T00:53:50Z
+rc=0
+### b5-g6f us-east-2 38509250f890063afc7577ecc0d8aeeef0735c8f10c27b7ec7850b530f71b06b 2026-12-24T00:53:52Z
+Created watch w-ec56561a
+  Pattern:  g6f.2xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-g6f (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for g6f.2xlarge in us-east-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for g6f.2xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-g6f.us-east-2.lagotto.yaml
+  Expires:  2026-12-26T00:53:52Z
+rc=0
+### b5-h100 us-east-1 on-demand (cross-region approved 2026-12-24) dc231ff7fd96d4ed20db1a958ab9292124df2714a48dfe68c37466482271d25a 2026-12-24T01:53:02Z
+Created watch w-2f0a09a8
+  Pattern:  p5.4xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (3 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-east-1, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-h100.us-east-1.lagotto.yaml
+  Expires:  2026-12-26T01:53:03Z
+rc=0
+### b5-h100 us-east-1 spot dc231ff7fd96d4ed20db1a958ab9292124df2714a48dfe68c37466482271d25a 2026-12-24T01:53:05Z
+Created watch w-6c4e1746
+  Pattern:  p5.4xlarge
+  Regions:  [us-east-1]
+  AZs:      all in region
+  Spot:     true
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (4 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-east-1, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-h100.us-east-1.lagotto.yaml
+  Expires:  2026-12-26T01:53:05Z
+rc=0
+### b5-h100 us-east-2 on-demand 2a70883370e670b96cbf3e7ad370f20613b10f5fa7bfd114f175a4cbb08491b9 2026-12-24T01:53:07Z
+Created watch w-0a502bd1
+  Pattern:  p5.4xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     false
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (5 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-east-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-h100.us-east-2.lagotto.yaml
+  Expires:  2026-12-26T01:53:07Z
+rc=0
+### b5-h100 us-east-2 spot 2a70883370e670b96cbf3e7ad370f20613b10f5fa7bfd114f175a4cbb08491b9 2026-12-24T01:53:10Z
+Created watch w-14a51eba
+  Pattern:  p5.4xlarge
+  Regions:  [us-east-2]
+  AZs:      all in region
+  Spot:     true
+  Action:   spawn
+  Group:    cookbook-125-b5-h100 (6 member(s); the first to land cancels the rest; an extra landing is terminated)
+  Exposure: if this lands: cost unknown: no on-demand price for p5.4xlarge in us-east-2, so lagotto cannot say what the instance would cost
+              price source: the static price list (collected 2026-10-07) has no entry for p5.4xlarge there, and the lagotto CLI does not query the live AWS Price List (that would need pricing:GetProducts, which lagotto does not ask you for). The list has no GPU or accelerator family newer than p4d
+  Spawn config: /Users/scttfrdmn/.xtmp/b5/cfg/b5-h100.us-east-2.lagotto.yaml
+  Expires:  2026-12-26T01:53:10Z
+rc=0

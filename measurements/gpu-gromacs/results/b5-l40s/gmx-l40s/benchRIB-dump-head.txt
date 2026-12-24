@@ -1,0 +1,700 @@
+/tmp/benchRIB.tpr:
+inputrec:
+   integrator                     = md
+   tinit                          = 0
+   dt                             = 0.004
+   nsteps                         = 10000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   mass-repartition-factor        = 1
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = 14771
+   emtol                          = 1e-05
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 0
+   nstcalcenergy                  = 100
+   nstenergy                      = 500
+   nstxout-compressed             = 0
+   compressed-x-precision         = 1000
+   cutoff-scheme                  = Verlet
+   nstlist                        = 25
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   verlet-buffer-pressure-tolerance = -1
+   rlist                          = 1.041
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1
+   epsilon-r                      = 1
+   epsilon-rf                     = inf
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 0
+   rvdw                           = 1
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.135
+   fourier-nx                     = 240
+   fourier-ny                     = 240
+   fourier-nz                     = 240
+   pme-order                      = 4
+   ewald-rtol                     = 1e-06
+   ewald-rtol-lj                  = 1e-06
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = constant
+   ensemble-temperature           = 300
+   tcoupl                         = V-rescale
+   nsttcouple                     = 25
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = Berendsen
+   pcoupltype                     = Isotropic
+   nstpcouple                     = 25
+   tau-p                          = 1
+   compressibility (3x3):
+      compressibility[    0]={ 4.50000e-05,  0.00000e+00,  0.00000e+00}
+      compressibility[    1]={ 0.00000e+00,  4.50000e-05,  0.00000e+00}
+      compressibility[    2]={ 0.00000e+00,  0.00000e+00,  4.50000e-05}
+   ref-p (3x3):
+      ref-p[    0]={ 1.00000e+00,  0.00000e+00,  0.00000e+00}
+      ref-p[    1]={ 0.00000e+00,  1.00000e+00,  0.00000e+00}
+      ref-p[    2]={ 0.00000e+00,  0.00000e+00,  1.00000e+00}
+   refcoord-scaling               = No
+   posres-com (0x3):
+   posres-comB (0x3):
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 6
+   lincs-iter                     = 2
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Equal
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+       x:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       y:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       z:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+     density-guided-simulation:
+       active                     = false
+       group                      = protein
+       similarity-measure         = inner-product
+       atom-spreading-weight      = unity
+       force-constant             = 1e+09
+       gaussian-transform-spreading-width = 0.2
+       gaussian-transform-spreading-range-in-multiples-of-width = 4
+       reference-density-filename = reference.mrc
+       nst                        = 1
+       normalize-densities        = true
+       adaptive-force-scaling     = false
+       adaptive-force-scaling-time-constant = 4
+       shift-vector               = 
+       transformation-matrix      = 
+     qmmm-cp2k:
+       active                     = false
+       qmgroup                    = System
+       qmmethod                   = PBE
+       qmfilenames                = 
+       qmcharge                   = 0
+       qmmultiplicity             = 1
+     colvars:
+       active                     = false
+       configfile                 = 
+       seed                       = -1
+     nnpot:
+       active                     = false
+       modelfile                  = model.pt
+       input-group                = System
+       link-type                  = H
+       link-distance              = 0.1
+       pair-cutoff                = 0
+       embedding                  = mechanical
+       nnp-charge                 = 0
+       model-input1               = 
+       model-input2               = 
+       model-input3               = 
+       model-input4               = 
+       model-input5               = 
+       model-input6               = 
+       model-input7               = 
+       model-input8               = 
+       model-input9               = 
+   fast-multipole-method:
+     fmm:
+       backend                    = inactive
+       exafmm-order               = 6
+       exafmm-direct-range        = 2
+       exafmm-direct-provider     = GROMACS
+       exafmm-tree-type           = uniform
+       exafmm-tree-depth          = 0
+       exafmm-max-particles-per-cell = 0
+       fmsolvr-order              = 8
+       fmsolvr-direct-range       = 1
+       fmsolvr-direct-provider    = FMM
+       fmsolvr-dipole-compensation = true
+       fmsolvr-tree-depth         = 3
+       fmsolvr-sparse             = false
+grpopts:
+   nrdf:      292326  3.76895e+06
+   ref-t:         300         300
+   tau-t:         0.1         0.1
+annealing:          No          No
+annealing-npoints:           0           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+header:
+   bIr    = present
+   bBox   = present
+   bTop   = present
+   bX     = present
+   bV     = present
+   bF     = not present
+   natoms = 2136412
+   lambda = 0.000000e+00
+   buffer size = 0
+topology:
+   name="Protein"
+   #atoms                         = 2136412
+   #molblock                      = 63
+   molblock (0):
+      moltype              = 0 "Protein_C"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (1):
+      moltype              = 1 "Protein_D"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (2):
+      moltype              = 2 "Protein_E"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (3):
+      moltype              = 3 "Protein_F"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (4):
+      moltype              = 4 "Protein_G"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (5):
+      moltype              = 5 "Protein_H"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (6):
+      moltype              = 6 "Protein_I"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (7):
+      moltype              = 7 "Protein_J"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (8):
+      moltype              = 8 "Protein_K"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (9):
+      moltype              = 9 "Protein_L"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (10):
+      moltype              = 10 "Protein_M"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (11):
+      moltype              = 11 "Protein_N"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (12):
+      moltype              = 12 "Protein_O"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (13):
+      moltype              = 13 "Protein_P"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (14):
+      moltype              = 14 "Protein_Q"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (15):
+      moltype              = 15 "Protein_R"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (16):
+      moltype              = 16 "Protein_S"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (17):
+      moltype              = 17 "Protein_T"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (18):
+      moltype              = 18 "Protein_U"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (19):
+      moltype              = 19 "Protein_V"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (20):
+      moltype              = 20 "Protein_W"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (21):
+      moltype              = 21 "Protein_X"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (22):
+      moltype              = 22 "Protein_Y"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (23):
+      moltype              = 23 "Protein_Z"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (24):
+      moltype              = 24 "Protein_0"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (25):
+      moltype              = 25 "Protein_1"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (26):
+      moltype              = 26 "Protein_2"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (27):
+      moltype              = 27 "Protein_3"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (28):
+      moltype              = 28 "Protein_4"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (29):
+      moltype              = 29 "Protein_A"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (30):
+      moltype              = 30 "Protein_B"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (31):
+      moltype              = 31 "Protein_5"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (32):
+      moltype              = 32 "30S_B"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (33):
+      moltype              = 33 "30S_C"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (34):
+      moltype              = 34 "30S_D"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (35):
+      moltype              = 35 "30S_E"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (36):
+      moltype              = 36 "30S_F"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (37):
+      moltype              = 37 "30S_G"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (38):
+      moltype              = 38 "30S_H"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (39):
+      moltype              = 39 "30S_I"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (40):
+      moltype              = 40 "30S_J"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (41):
+      moltype              = 41 "30S_K"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (42):
+      moltype              = 42 "30S_L"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (43):
+      moltype              = 43 "30S_M"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (44):
+      moltype              = 44 "30S_N"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (45):
+      moltype              = 45 "30S_O"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (46):
+      moltype              = 46 "30S_P"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (47):
+      moltype              = 47 "30S_Q"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (48):
+      moltype              = 48 "30S_R"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (49):
+      moltype              = 49 "30S_S"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (50):
+      moltype              = 50 "30S_T"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (51):
+      moltype              = 51 "30S_U"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (52):
+      moltype              = 52 "30S_A"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (53):
+      moltype              = 53 "30S_1"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (54):
+      moltype              = 54 "30S_2"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (55):
+      moltype              = 55 "30S_3"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (56):
+      moltype              = 56 "Mg+"
+      #molecules                     = 179
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (57):
+      moltype              = 57 "Zn+"
+      #molecules                     = 1
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (58):
+      moltype              = 58 "SOL"
+      #molecules                     = 624079
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (59):
+      moltype              = 59 "KJ"
+      #molecules                     = 5759
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (60):
+      moltype              = 60 "ClJ"
+      #molecules                     = 1949
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (61):
+      moltype              = 56 "Mg+"
+      #molecules                     = 91
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   molblock (62):
+      moltype              = 60 "ClJ"
+      #molecules                     = 182
+      #posres_xA                     = 0
+      #posres_xB                     = 0
+   bIntermolecularInteractions    = false
+   ffparams:
+      atnr=22
+      ntypes=11228
+         functype[0]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[1]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[2]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[3]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[4]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[5]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[6]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[7]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[8]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[9]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[10]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[11]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[12]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[13]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[14]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[15]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[16]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[17]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[18]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[19]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[20]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[21]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[22]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[23]=LJ_SR, c6= 3.35274590e-03, c12= 3.95094276e-06
+         functype[24]=LJ_SR, c6= 8.76987397e-05, c12= 8.89530316e-09
+         functype[25]=LJ_SR, c6= 3.08322744e-03, c12= 4.16510693e-06
+         functype[26]=LJ_SR, c6= 2.70185672e-04, c12= 8.44303685e-08
+         functype[27]=LJ_SR, c6= 5.69574069e-04, c12= 3.75210078e-07
+         functype[28]=LJ_SR, c6= 2.73366901e-03, c12= 3.69289137e-06
+         functype[29]=LJ_SR, c6= 2.83348933e-03, c12= 2.53896906e-06
+         functype[30]=LJ_SR, c6= 4.73845692e-04, c12= 2.59685635e-07
+         functype[31]=LJ_SR, c6= 5.39413886e-03, c12= 8.43331054e-06
+         functype[32]=LJ_SR, c6= 3.14098387e-03, c12= 3.11696795e-06
+         functype[33]=LJ_SR, c6= 4.39451600e-04, c12= 2.28507432e-07
+         functype[34]=LJ_SR, c6= 4.82531235e-04, c12= 2.75504760e-07
+         functype[35]=LJ_SR, c6= 5.29074110e-04, c12= 3.31215972e-07
+         functype[36]=LJ_SR, c6= 2.64974870e-03, c12= 2.46779337e-06
+         functype[37]=LJ_SR, c6= 3.91917943e-04, c12= 1.77649653e-07
+         functype[38]=LJ_SR, c6= 5.63292578e-03, c12= 1.02819849e-05
+         functype[39]=LJ_SR, c6= 1.04738842e-03, c12= 1.68074166e-07
+         functype[40]=LJ_SR, c6= 2.41083500e-04, c12= 7.53362244e-08
+         functype[41]=LJ_SR, c6= 2.96468404e-03, c12= 3.23005452e-06
+         functype[42]=LJ_SR, c6= 3.59998643e-03, c12= 2.86510067e-06
+         functype[43]=LJ_SR, c6= 3.39359278e-03, c12= 1.47602304e-05
+         functype[44]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[45]=LJ_SR, c6= 8.76987397e-05, c12= 8.89530316e-09
+         functype[46]=LJ_SR, c6= 3.92294794e-07, c12= 5.85698102e-13
+         functype[47]=LJ_SR, c6= 8.63071400e-05, c12= 1.07394778e-08
+         functype[48]=LJ_SR, c6= 3.17116360e-06, c12= 3.82724234e-11
+         functype[49]=LJ_SR, c6= 1.08556287e-05, c12= 4.48496101e-10
+         functype[50]=LJ_SR, c6= 7.65221412e-05, c12= 9.52189794e-09
+         functype[51]=LJ_SR, c6= 6.42265586e-05, c12= 4.29257740e-09
+         functype[52]=LJ_SR, c6= 8.08551067e-06, c12= 2.48807586e-10
+         functype[53]=LJ_SR, c6= 1.61949531e-04, c12= 2.50142733e-08
+         functype[54]=LJ_SR, c6= 7.51872285e-05, c12= 5.87710902e-09
+         functype[55]=LJ_SR, c6= 7.25809969e-06, c12= 2.05115619e-10
+         functype[56]=LJ_SR, c6= 8.44298393e-06, c12= 2.77552259e-10
+         functype[57]=LJ_SR, c6= 9.78485605e-06, c12= 3.72787828e-10
+         functype[58]=LJ_SR, c6= 6.13238881e-05, c12= 4.34944081e-09
+         functype[59]=LJ_SR, c6= 5.93132017e-06, c12= 1.33891009e-10
+         functype[60]=LJ_SR, c6= 1.81663389e-04, c12= 3.51899239e-08
+         functype[61]=LJ_SR, c6= 7.23381072e-06, c12= 2.63811889e-11
+         functype[62]=LJ_SR, c6= 2.82959195e-06, c12= 3.41500335e-11
+         functype[63]=LJ_SR, c6= 7.45070574e-05, c12= 6.71308964e-09
+         functype[64]=LJ_SR, c6= 7.64518118e-05, c12= 4.25195212e-09
+         functype[65]=LJ_SR, c6= 1.56198264e-04, c12= 1.02896536e-07
+         functype[66]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[67]=LJ_SR, c6= 3.08322744e-03, c12= 4.16510693e-06
+         functype[68]=LJ_SR, c6= 8.63071400e-05, c12= 1.07394778e-08
+         functype[69]=LJ_SR, c6= 2.82676704e-03, c12= 4.36426080e-06
+         functype[70]=LJ_SR, c6= 2.56891100e-04, c12= 9.51453956e-08
+         functype[71]=LJ_SR, c6= 5.31028840e-04, c12= 4.06561213e-07
+         functype[72]=LJ_SR, c6= 2.50628474e-03, c12= 3.86946658e-06
+         functype[73]=LJ_SR, c6= 2.62219529e-03, c12= 2.71056524e-06
+         functype[74]=LJ_SR, c6= 4.43824916e-04, c12= 2.83996542e-07
+         functype[75]=LJ_SR, c6= 4.92976559e-03, c12= 8.78055653e-06
+         functype[76]=LJ_SR, c6= 2.89984094e-03, c12= 3.31180581e-06
+         functype[77]=LJ_SR, c6= 4.12164052e-04, c12= 2.50572867e-07
+         functype[78]=LJ_SR, c6= 4.51489992e-04, c12= 3.00669996e-07
+         functype[79]=LJ_SR, c6= 4.93894273e-04, c12= 3.59800595e-07
+         functype[80]=LJ_SR, c6= 2.44993577e-03, c12= 2.62981052e-06
+         functype[81]=LJ_SR, c6= 3.68896319e-04, c12= 1.96199679e-07
+         functype[82]=LJ_SR, c6= 5.13109704e-03, c12= 1.06351836e-05
+         functype[83]=LJ_SR, c6= 1.01561553e-03, c12= 1.96997050e-07
+         functype[84]=LJ_SR, c6= 2.29220910e-04, c12= 8.48971240e-08
+         functype[85]=LJ_SR, c6= 2.73120962e-03, c12= 3.41726559e-06
+         functype[86]=LJ_SR, c6= 3.34093301e-03, c12= 3.07602113e-06
+         functype[87]=LJ_SR, c6= 3.03925923e-03, c12= 1.47579067e-05
+         functype[88]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[89]=LJ_SR, c6= 2.70185672e-04, c12= 8.44303685e-08
+         functype[90]=LJ_SR, c6= 3.17116360e-06, c12= 3.82724234e-11
+         functype[91]=LJ_SR, c6= 2.56891100e-04, c12= 9.51453956e-08
+         functype[92]=LJ_SR, c6= 1.48957070e-05, c12= 8.44444126e-10
+         functype[93]=LJ_SR, c6= 3.93821792e-05, c12= 5.90266502e-09
+         functype[94]=LJ_SR, c6= 2.27766286e-04, c12= 8.43583692e-08
+         functype[95]=LJ_SR, c6= 2.12945597e-04, c12= 4.71874166e-08
+         functype[96]=LJ_SR, c6= 3.10867872e-05, c12= 3.67790420e-09
+         functype[97]=LJ_SR, c6= 4.65276098e-04, c12= 2.06466709e-07
+         functype[98]=LJ_SR, c6= 2.42388909e-04, c12= 6.10802857e-08
+         functype[99]=LJ_SR, c6= 2.83901936e-05, c12= 3.13826476e-09
+         functype[100]=LJ_SR, c6= 3.20347499e-05, c12= 3.99572420e-09
+         functype[101]=LJ_SR, c6= 3.60611084e-05, c12= 5.06326892e-09
+         functype[102]=LJ_SR, c6= 2.01154922e-04, c12= 4.67988741e-08
+         functype[103]=LJ_SR, c6= 2.43016348e-05, c12= 2.24760321e-09
+         functype[104]=LJ_SR, c6= 5.03483752e-04, c12= 2.70305264e-07
+         functype[105]=LJ_SR, c6= 4.55788140e-05, c12= 1.04733622e-09
+         functype[106]=LJ_SR, c6= 1.32912637e-05, c12= 7.53487606e-10
+         functype[107]=LJ_SR, c6= 2.34280014e-04, c12= 6.63740209e-08
+         functype[108]=LJ_SR, c6= 2.62165267e-04, c12= 4.99992012e-08
+         functype[109]=LJ_SR, c6= 3.63207946e-04, c12= 5.56364000e-07
+         functype[110]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[111]=LJ_SR, c6= 5.69574069e-04, c12= 3.75210078e-07
+         functype[112]=LJ_SR, c6= 1.08556287e-05, c12= 4.48496101e-10
+         functype[113]=LJ_SR, c6= 5.31028840e-04, c12= 4.06561213e-07
+         functype[114]=LJ_SR, c6= 3.93821792e-05, c12= 5.90266502e-09
+         functype[115]=LJ_SR, c6= 9.09000737e-05, c12= 3.14468487e-08
+         functype[116]=LJ_SR, c6= 4.70823928e-04, c12= 3.60467681e-07
+         functype[117]=LJ_SR, c6= 4.67791950e-04, c12= 2.27716413e-07
+         functype[118]=LJ_SR, c6= 7.40353134e-05, c12= 2.08605879e-08
+         functype[119]=LJ_SR, c6= 9.42432031e-04, c12= 8.47088131e-07
+         functype[120]=LJ_SR, c6= 5.24200674e-04, c12= 2.85674020e-07
+         functype[121]=LJ_SR, c6= 6.82375685e-05, c12= 1.81300894e-08
+         functype[122]=LJ_SR, c6= 7.57540474e-05, c12= 2.23441887e-08
+         functype[123]=LJ_SR, c6= 8.39481290e-05, c12= 2.74394178e-08
+         functype[124]=LJ_SR, c6= 4.39262803e-04, c12= 2.23163369e-07
+         functype[125]=LJ_SR, c6= 5.98627485e-05, c12= 1.36383562e-08
+         functype[126]=LJ_SR, c6= 9.98784322e-04, c12= 1.06371897e-06
+         functype[127]=LJ_SR, c6= 1.39174066e-04, c12= 9.76509984e-09
+         functype[128]=LJ_SR, c6= 3.51402559e-05, c12= 5.26687893e-09
+         functype[129]=LJ_SR, c6= 4.99614747e-04, c12= 3.01854868e-07
+         functype[130]=LJ_SR, c6= 5.86757204e-04, c12= 2.50454946e-07
+         functype[131]=LJ_SR, c6= 6.48894813e-04, c12= 1.77581194e-06
+         functype[132]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[133]=LJ_SR, c6= 2.73366901e-03, c12= 3.69289137e-06
+         functype[134]=LJ_SR, c6= 7.65221412e-05, c12= 9.52189794e-09
+         functype[135]=LJ_SR, c6= 2.50628474e-03, c12= 3.86946658e-06
+         functype[136]=LJ_SR, c6= 2.27766286e-04, c12= 8.43583692e-08
+         functype[137]=LJ_SR, c6= 4.70823928e-04, c12= 3.60467681e-07
+         functype[138]=LJ_SR, c6= 2.22213683e-03, c12= 3.43076886e-06
+         functype[139]=LJ_SR, c6= 2.32490594e-03, c12= 2.40325721e-06
+         functype[140]=LJ_SR, c6= 3.93506663e-04, c12= 2.51798667e-07
+         functype[141]=LJ_SR, c6= 4.37085750e-03, c12= 7.78506819e-06
+         functype[142]=LJ_SR, c6= 2.57107406e-03, c12= 2.93633275e-06
+         functype[143]=LJ_SR, c6= 3.65435291e-04, c12= 2.22164374e-07
+         functype[144]=LJ_SR, c6= 4.00302699e-04, c12= 2.66581793e-07
+         functype[145]=LJ_SR, c6= 4.37899434e-04, c12= 3.19008478e-07
+         functype[146]=LJ_SR, c6= 2.17217649e-03, c12= 2.33165792e-06
+         functype[147]=LJ_SR, c6= 3.27073009e-04, c12= 1.73955712e-07
+         functype[148]=LJ_SR, c6= 4.54936316e-03, c12= 9.42942825e-06
+         functype[149]=LJ_SR, c6= 9.00470943e-04, c12= 1.74662659e-07
+         functype[150]=LJ_SR, c6= 2.03233183e-04, c12= 7.52719842e-08
+         functype[151]=LJ_SR, c6= 2.42156116e-03, c12= 3.02983585e-06
+         functype[152]=LJ_SR, c6= 2.96215736e-03, c12= 2.72727971e-06
+         functype[153]=LJ_SR, c6= 2.69468571e-03, c12= 1.30847411e-05
+         functype[154]=LJ_SR, c6= 0.00000000e+00, c12= 0.00000000e+00
+         functype[155]=LJ_SR, c6= 2.83348933e-03, c12= 2.53896906e-06

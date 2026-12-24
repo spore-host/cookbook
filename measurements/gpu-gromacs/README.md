@@ -14,6 +14,11 @@
 > 2159.242 ns/day alone, but packing four MPS jobs makes it the cheapest nanosecond measured for that box ($0.0204).
 > The quarter-L4 (`g6f`) runs at a quarter of the L4's speed for half its price. DCGM cannot profile that vGPU,
 > so tach falls back to device-only metrics there.
+>
+> **B5 (2026-12-24), benchRIB at 2.1M atoms: the L4 is still the cheapest nanosecond ($2.65), and a 64-vCPU CPU box
+> runs faster than it (10.228 against 8.852 ns/day).** The RTX PRO 6000 is the fastest card (24.256), the H100
+> the dearest per ns. The update runs on the host for this topology, so the big cards read `starved`. September's
+> benchRIB never ran because the staged "tpr" was the mpinat zip.
 
 The data behind [Do you need a GPU, and which one](../../patterns/gpu-tradeoff.md). 2026-09-15 to
 -21. The GPU rows use NGC `nvcr.io/hpc/gromacs@sha256:d1ed1e13321d…` (GROMACS 2023.2, `avx2_256`),
@@ -855,3 +860,122 @@ Over the whole GROMACS container under tach (755.8 s, 13.44 ns across S, M and t
 was `oversized memory` with `fp64_unused` and `memory_headroom`. `fb_used` peaked at 4,673 MiB, and
 the energy counter read 195,438 J. Solo S keeps only 43% of the SMs active, against the L4's 80%: a
 21k-atom box is too small for this card unless it is packed.
+
+## B5 (#125, 2026-12-24): benchRIB, the large size, on five cards and a 64-vCPU CPU leg
+
+B5 runs the large and extra-large systems: GROMACS's benchRIB (2,136,412 atoms) here, Amber's Cellulose
+(408,609) and STMV (1,067,095) in [gpu-amber](../gpu-amber/README.md), and OpenMM's STMV in
+[gpu-openmm](../gpu-openmm/README.md). One spec per card carries all three codes, so each box boots once.
+The B2 scripts were extended rather than copied, with every new setting defaulting to B2's behaviour:
+[`b2_gmx.sh`](b2_gmx.sh) gains L, MPI ranks (`G_NP`), a per-run timeout and the memory wall;
+[`tach_host.sh`](tach_host.sh) pins tach v0.1.3 (`106d91c3…`) and takes a profile. [`stage-b5.sh`](stage-b5.sh)
+stages them under `inputs/gpu-b5/` and the watch legs through [`stage-watch.sh`](stage-watch.sh), now
+parametrized; [`watch_run.sh`](watch_run.sh) is unchanged. The canary, the CPU leg and the L4 ran by direct
+`spawn task run`. The L40S, RTX PRO 6000, quarter-L4 and H100 went straight to hosted lagotto watches.
+
+### benchRIB, and why September never read it
+
+A fresh download of `https://www.mpinat.mpg.de/benchRIB` is a 57,476,346-byte zip, sha256 `39acb014a79e…`.
+**The September bucket copy that every arm64 rung was given as `benchRIB.tpr` has the same sha256: it was the zip
+itself** (signature `PK\x03\x04`), which is why each `run.log` there stops before the tpr is read
+([gromacs-scaling](../gromacs-scaling/README.md)). The tpr inside it is 119,739,352 bytes, sha256
+`d8ad9ec4395d…`, written by GROMACS 4.6.2; B5 stages that one to `inputs/gromacs/benchRIB.tpr` and pins it in
+[`b2_gmx.sh`](b2_gmx.sh). This build reads it: `gmx dump` gives natoms = 2136412, dt = 0.004 (4 fs, virtual
+sites) and nsteps = 10000.
+
+**The GPU update is refused for this topology**, as for benchMEM: "Virtual sites are not supported", plus
+non-connecting, coupled and triangle constraints. The L4 leg fell back to `-update cpu` by itself
+(`l4-L.update-gpu-refused.out`); the later cards pass `G_UPDATE_L=cpu` from the start. Every card therefore
+runs nonbonded and PME on the GPU and the update on the host.
+
+### The canary — [`b5-canary.task.json`](b5-canary.task.json), `results/b5-canary/`
+
+`c8a.4xlarge`, CPU only, $0.1504. The three new code paths once each, cheaply: benchRIB for 400 steps at 4
+ranks × 4 threads (`status: PASS`, 3.457 ns/day, 2,136,412 atoms out, 303.7 K), STMV for 1,000 steps in
+`pmemd.MPI` at 16 ranks (1.38 ns/day) and for 20 steps in OpenMM's CPU platform (the System loads with no
+torsion to repair). It sized the 64-vCPU leg below.
+
+### The card ladder at 2.1M atoms — 8,000 steps (32 ps) on every member
+
+| card | instance | $/hr | ns/day | plateau | HBM peak | $/ns | vs the L4: speed, $/ns |
+|---|---|---|---|---|---|---|---|
+| — (64 AMD vCPU, 16 ranks × 4 threads, the same binary CPU-only) | `c8a.16xlarge` | 3.4486 | 10.228 | — | — | 8.0921 | 1.16×, 3.05× |
+| L4 | `g6.2xlarge` | 0.9776 | 8.852 | 61% | 1,064 MiB | **2.6505** | — |
+| L40S | `g6e.2xlarge` | 2.2421 | 13.307 | 41% | 1,343 MiB | 4.0438 | 1.50×, 1.53× |
+| ¼ L4 (`L4-6Q` vGPU) | `g6f.2xlarge` | 0.475 | 3.052 | — | 1,061 of 6,144 MiB | 3.7353 | 0.345×, 1.41× |
+| RTX PRO 6000 | `g7e.2xlarge` | 3.3631 | **24.256** | 34.5% | 1,433 MiB | 3.3276 | 2.74×, 1.26× |
+| H100 (16 vCPU, 16 threads) | `p5.4xlarge`, Spot | 4.8312 (6.88 on demand) | **14.635** | 50% | 1,439 MiB | 7.9227 (11.2825 on demand) | 1.65×, 2.99× (4.26×) |
+
+- **The L4 is the cheapest benchRIB nanosecond, and a 64-vCPU CPU box is faster than it.** The c8a.16xlarge
+  runs 1.16× the L4's rate for 3.05× its cost per ns. The CPU leg is the same `gmx_mpi` as every GPU row,
+  so this is `same-binary`; md.log confirms 16 MPI processes × 4 OpenMP threads.
+- **No size here makes the L40S the cheaper GROMACS ns:** 1.25×, 2.05× and 1.53× the L4's $/ns at S, M and L.
+  With the update on the CPU, the 8-vCPU host is part of every step, and tach reads the L40S as `starved`
+  (below).
+- **The RTX PRO 6000 is the fastest benchRIB, on an 8-vCPU host:** 24.256 ns/day, 2.74× the L4, 1.82× the L40S and
+  1.66× the H100, at 1.26× the L4's $/ns. Of the bigger cards it comes closest to the L4 per ns, and it is the only
+  GPU here faster than the 64-vCPU CPU box by more than 1.5× (2.37×).
+- **The H100 is the dearest benchRIB nanosecond:** 14.635 ns/day, 1.10× the L40S, at 2.99× the
+  L4's $/ns on Spot and 4.26× at the on-demand rate, where it also costs more per ns than the 64-vCPU CPU box
+  ($11.28 against $8.09). It ran 16 threads on its 16 vCPUs, so its host is twice the .2xlarge cards'; tach
+  still reads it `starved`, its SMs 17% active.
+- **The quarter-L4 has no memory wall at this size.** benchRIB peaks at 1,061 MiB on its 6 GiB, as on the full
+  L4 (1,064). The pre-registered out-of-memory outcome did not occur ([`b5-memory-wall`](record.toml)). It runs
+  0.345× the L4 for 0.49× its price, so 1.41× its $/ns: closer than at S (2.09×) and M (1.98×), and still
+  cheaper per ns than the 64-vCPU CPU leg (0.46×).
+- `utilization.gpu` on the vGPU is not a busy fraction (plateau rule 0, mean 21.6%), as in B2, so that row has
+  no plateau.
+
+**tach v0.1.3 (`--profile hpc`), sliced to each run's window ([`tach_slice.py`](tach_slice.py)):**
+
+| card | sm_active | sm_occupancy | fp32_active | dram_active | power | container verdict |
+|---|---|---|---|---|---|---|
+| L4 | 0.376 | 0.288 | 0.100 | 0.189 | 58.9 W | `oversized memory` |
+| L40S | 0.166 | 0.125 | 0.047 | 0.047 | 119.5 W | `underutilized; oversized memory` (`starved`, `memory_headroom`) |
+| ¼ L4 | — | — | — | — | — | `oversized memory; device-level only` (`dcp` false, energy `none`) |
+| RTX PRO 6000 | 0.151 | 0.084 | 0.045 | 0.031 | 161.3 W | `underutilized; oversized memory` (`starved`, `fp64_unused`, `memory_headroom`) |
+| H100 | 0.172 | 0.102 | 0.058 | 0.031 | 194.8 W | `underutilized; oversized memory` (`starved`, `fp64_unused`, `memory_headroom`) |
+
+The big cards' SMs are 15–17% active over the benchRIB run: a 2.1M-atom system with the update on the host leaves
+them waiting on it. All three read `starved`, the H100 with twice the host threads too. That is why the cards that
+run Amber and OpenMM 3.3–6.3× the L4 at this size are 1.50–2.74× here, and why the L4 stays the cheapest GROMACS ns.
+
+### Size moves the crossover for Amber and OpenMM, not for GROMACS
+
+The cheapest nanosecond at each size, one job per card, at on-demand rates. The H100's Spot rate is in brackets; it
+never changes the order. S and M are B2's rows; L and XL are B5's.
+
+| code | S (21–24k atoms) | M (82–92k) | L (409k–2.1M) | XL (1.07M) |
+|---|---|---|---|---|
+| GROMACS | L4 $0.0304 | L4 $0.1453 | L4 $2.6505 (benchRIB; next RTX PRO 6000 $3.3276, 64-vCPU CPU $8.0921) | — |
+| Amber | L4 $0.0263 | L4 $0.0830 (L40S $0.0890) | **L40S** $0.2852 (RTX PRO 6000 $0.2911, L4 $0.4112) | **RTX PRO 6000** $0.6990 (L40S $0.7565, L4 $1.2689, H100 $1.7660 [Spot $1.2401]) |
+| OpenMM | L4 $0.0203 | **RTX PRO 6000** $0.0826 (L40S $0.0853, L4 $0.0920) | — | **RTX PRO 6000** $0.7147 (L40S $0.7852, L4 $1.3110, H100 $2.3572 [Spot $1.6553]) |
+
+**Utilisation rising with size moves the crossover only where the code can use the bigger card.** Amber and
+OpenMM hold every card at 95–100% at L and XL, and the bigger cards' speed multiple over the L4 grows from 1.3–2.0×
+at S to 3.8–6.3× at XL, so the premium per hour buys more than it costs from ~90k atoms (OpenMM) or ~400k (Amber).
+GROMACS at M and L runs its update on the 8-vCPU host (the GPU update is refused for both topologies), so the
+bigger cards wait on it: their plateaus fall to 34–50% and tach reads them `starved`. Memory never binds an MD job
+here: STMV peaks at 4.1 GB and benchRIB at 1.4 GB, so even the quarter-L4's 6 GiB holds benchRIB.
+
+### Acquisition and spend
+
+All four watches were armed at 00:53Z on 2026-12-24 ([`watch-b5/arm.txt`](results/watch-b5/arm.txt), dry runs and
+derived configs beside it). Every landing self-terminated, every group cancelled its other members, and no watch is
+left armed. The match history and the groups' status were exported before teardown ([`watch-b5/`](results/watch-b5/)).
+
+| leg | card | watch | landed | where | EC2 window | $ |
+|---|---|---|---|---|---|---|
+| canary (`task run`) | — | — | placed first try | us-west-2c | 628 s | 0.1504 |
+| CPU legs (`task run`) | — | — | placed first try | us-west-2d | 929 s | 0.8899 |
+| L4 (`task run`) | L4, `g6.2xlarge` | — | placed first try | us-west-2d | 2,130 s | 0.5784 |
+| `b5-g6f` | ¼ L4 | group `cookbook-125-b5-g6f`, 3 regions | 1 min after arming | us-east-2a | 1,296 s | 0.1710 |
+| `b5-l40s` | L40S | `w-8a7ce897`, us-west-2 | 7 min after arming | us-west-2c | 1,183 s | 0.7368 |
+| `b5-h100` | H100, `p5.4xlarge` | group `cookbook-125-b5-h100`, 6 members | **Spot**, 3 min after the group gained its east members, after 1 h of us-west-2 refusals (on-demand and Spot) | us-east-2b | 1,908 s | 2.5605 at $4.8312/hr Spot (3.6464 at on-demand) |
+| `b5-rtx6000` | RTX PRO 6000 | group `cookbook-125-b5-rtx6000`, 3 regions | 1 h 35 min after arming | us-west-2d | 860 s | 0.8034 |
+
+**Spend: $5.8904 compute of the $21.30 ceiling**, plus about $0.25 of inter-region transfer for the two east
+landings, which staged 2.73 GB (`g6f`) and 9.6 GB (H100) from the us-west-2 bucket
+([`b5-billed-windows.txt`](results/b5-billed-windows.txt)). Scott approved cross-region members for the H100 after its
+us-west-2 pair had found nothing for an hour. The four east members joined the existing group at 01:53Z, so one
+landing still won. No B5 leg went unrun, so there is no no-capacity row.

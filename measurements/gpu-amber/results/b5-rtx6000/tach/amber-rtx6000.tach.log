@@ -1,0 +1,22 @@
+
+── tach 0.1.3 ── hpc profile, 242.6s, exit 0, g7e.2xlarge
+GPU 0 (244 samples)
+  sm_active      mean 0.42707    p50 0.596      p95 0.916      max 0.917
+  sm_occupancy   mean 0.212856   p50 0.283      p95 0.477      max 0.477
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.123872   p50 0.145      p95 0.303      max 0.323
+  fp64_active    mean 0.000942387 p50 0.001      p95 0.002      max 0.002
+  fp32_active    mean 0.0492305  p50 0.068      p95 0.104      max 0.106
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 249.649    p50 298.137    p95 485.515    max 487.524
+  sm_clock_mhz   mean 1702.07    p50 2325       p95 2415       max 2422
+  fb_used_mib    mean 1641.7     p50 1942       p95 4134       max 4134
+  fb_total_mib   mean 97887      p50 97887      p95 97887      max 97887
+  gpu_util_pct   mean 47.041     p50 37         p95 97         max 97
+  gpu_temp_c     mean 41.1762    p50 42.5       p95 58         max 59
+energy: 60829.0 J (counter)
+verdict (heuristic): FP64 need unknown on this GPU; oversized memory
+  - SMs active 0.82 but no measured pipe accounts for it (all below 0.10): this GPU's counters do not show FP64 work, so FP64 need cannot be judged here. Check the code's precision before choosing hardware.
+  - Peak memory 4.0 GiB of 95.6 GiB (4%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/amber-rtx6000.csv.summary.json

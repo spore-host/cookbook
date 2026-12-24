@@ -1,0 +1,1 @@
+canary-XL size=XL steps=20 N=1 ns_day=0.980 step_wall_s=7.1 wall_s=33.0 avg_cores=5.93 rc=0 T=315.01 

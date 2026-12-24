@@ -1,0 +1,29 @@
+{
+ "system": "STMV",
+ "steps": 20,
+ "platform": "CPU",
+ "properties": {
+  "Threads": "16",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 1067095,
+ "n_constraints": 978008,
+ "setup_s": 24.334702588000027,
+ "wall_s": 7.0534579789999725,
+ "ns_per_day": 0.979944875347506,
+ "etot_start_kj": -10957917.084073056,
+ "etot_end_kj": -10957299.523718154,
+ "drift_rel": 5.635745828001198e-05,
+ "temperature_end_k": 315.00566630913363,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "VerletIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

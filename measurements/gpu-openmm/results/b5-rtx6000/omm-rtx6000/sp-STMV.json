@@ -1,0 +1,51 @@
+{
+ "system": "STMV",
+ "cuda_mixed": {
+  "epot_kj": -14039336.702635765,
+  "s": 4.565215635000072,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_double": {
+  "epot_kj": -14039345.28848344,
+  "s": 6.1929641890000084,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cpu": {
+  "epot_kj": -14039351.02239148,
+  "s": 10.55657828099993,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ },
+ "cuda_mixed_tol5e-3": {
+  "epot_kj": -14039340.108274423,
+  "s": 3.983042460999968,
+  "zero_periodicity_torsions": {
+   "n": 0,
+   "n_negative": 0,
+   "n_zero": 0,
+   "n_zero_nonzero_k": 0,
+   "periodicities": [],
+   "max_abs_k_kj": 0.0
+  }
+ }
+}

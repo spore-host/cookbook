@@ -642,7 +642,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c8/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c16"
@@ -659,7 +659,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c16/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c32"
@@ -676,7 +676,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c32/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c48"
@@ -693,7 +693,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c48/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c64"
@@ -710,7 +710,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c64/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c96"
@@ -727,7 +727,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c96/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[run]]
 id = "rib-c192"
@@ -744,7 +744,7 @@ size = { tpr_bytes = 57476346 }
 simd_path = "ARM_NEON_ASIMD"
 run_outcome = "failed"
 results = "results/size-benchRIB/c192/timing.txt"
-note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause not established: a truncated download and a setup hang are both open"
+note = "run.log stops after the citation banner, before the tpr is read; ns_per_day=NA. Cause (found 2026-12-23): the staged benchRIB.tpr is mpinat's benchRIB.zip under a .tpr name (sha256 39acb014... for the S3 copy and a fresh download; zip signature PK 03 04), not the 119,739,352-byte tpr inside it"
 
 [[dataset]]
 id = "benchMEM.tpr (81,743 atoms), the gromacs recipe's input"

@@ -1,0 +1,37 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+status: PASS
+task: B2 Amber 26 pmemd (MPI x 64), c8a16, runs [XL:4000] mps S [] sp 0 [JAC FactorIX] cold 0
+memory_peak_bytes: 37644058624 (container-wide)
+--- rows ---
+c8a16-XL size=XL nstlim=4000 N=1 ns_day=3.27 wall_s=428.1 avg_cores=63.87 rc=0 T=311.82 
+--- checks ---
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+atoms-Cellulose                    PASS  prmtop NATOM 408609 want 408609 (suite README)
+atoms-STMV                         PASS  prmtop NATOM 1067095 want 1067095 (suite README)
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+c8a16-XL-completed                 PASS  rc 0 last NSTEP 4000 want 4000  ns/day 3.27  wall 428.1s avg_cores 63.87
+c8a16-XL-io-guard                  PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+c8a16-XL-temperature-band          PASS  mean TEMP(K) 311.82 want 280..330 (a path band)
+c8a16-XL-mpi-ranks                 PASS  | Running AMBER/MPI version on 64 MPI task want 64

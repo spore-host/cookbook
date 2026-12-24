@@ -1,0 +1,7 @@
+| GPU (CUDA) Version of PMEMD in use: NVIDIA GPU IN USE.
+|                    Version 18.0.0
+| Version 18 performance extensions by:
+|   CUDA Capable Devices Detected:      1
+|                CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition
+|     CUDA Device Global Mem Size:  97311 MB
+| Version =    1.000 Date = 11/05/15 Time = 13:28:17

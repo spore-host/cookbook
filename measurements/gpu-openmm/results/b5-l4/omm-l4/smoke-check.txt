@@ -1,0 +1,23 @@
+status: FAIL: sp
+task: B2 OpenMM 8.6.1 comp-chem twin, l4 (CUDA), runs [XL:20000] mps S [] argon 0 testInstallation 0 sp 1
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  hbm_total_mib: 23034  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13 cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050 
+memory_peak_bytes: 11711901696 (container-wide)
+--- rows ---
+l4-XL size=XL steps=20000 N=1 ns_day=17.896 step_wall_s=386.2 wall_s=419.9 avg_cores=1.00 rc=0 T=310.43 plateau=100.0 mean=90.9 hbm_peak_mib=918 n=420 active=386
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+cuda_versions                      ----  nvrtc (env, the runtime compiler the CUDA platform uses): 13.4 /var/tmp/env/lib/libnvrtc.so.13;cuDriverGetVersion (host libcuda, the driver CUDA ceiling): 13050;
+l4-XL-completed                    PASS  rc 0  20000 steps  ns/day 17.896 (stepping 386.2s; process 419.9s)  avg_cores 1.00  energies finite True
+l4-XL-platform                     PASS  context platform CUDA want CUDA 
+l4-XL-atoms                        PASS  1067095 want 1067095
+l4-XL-temperature-band             PASS  T at the last step 310.43 K want 280..330 (a path band)
+l4-XL-nve-drift                    ----  3.740e-04 rel over 20000 steps (reported: the suite's own README says this protocol has bad energy conservation)
+l4-XL-zero-periodicity             ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)
+l4-XL-window                       PASS  420 samples, 0 error lines, 419.9s process wall (want >= 60, 0, >= 60)
+l4-XL-util                         ----  plateau=100.0 mean=90.9 hbm_peak_mib=918 n=420 active=386
+sp-STMV-control-tol                FAIL  CUDA ewaldErrorTolerance 5e-4 -> 5e-3 moves Epot 2.426e-07 (must exceed 1e-5)
+sp-STMV-cuda-vs-cpu                PASS  CUDA mixed -14039336.7029154 vs CPU -14039350.48891877 kJ/mol: 9.820e-07 want < 1e-5 (same binary)
+sp-STMV-vs-reference               ----  CUDA double -14039345.288483463 (nan from Reference), CUDA mixed nan from Reference, CPU nan from Reference
+sp-STMV-torsion-repair             ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0}

@@ -1,0 +1,1 @@
+dpfp-h100-XL size=XL nstlim=10000 N=1 ns_day=39.06 wall_s=96.0 avg_cores=1.00 rc=0 T=311.18 bin=DPFP plateau=99.0 mean=90.6 hbm_peak_mib=4531 n=96 active=88

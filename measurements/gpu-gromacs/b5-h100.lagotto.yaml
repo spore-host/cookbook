@@ -1,0 +1,25 @@
+# #125 B5 leg, armed as a hosted `lagotto watch --action spawn` (lagotto spawn-config schema).
+# the H100, one landing: Amber SPFP + DPFP, LAMMPS, OpenMM, GROMACS, PyTorch, then tach#50 on the FP64 work; est ~40 min, $4.59 on demand (a Spot member in the same group)
+# The poller launches this config (spawn launch --command); watch_run.sh then runs b5-h100.task.json, the
+# repo's task-run spec, unchanged: its inputs, command and output prefix. Both are checked against pins.
+# The cost cap is ~2x the estimate; the TTL is only a hang backstop (cost_limit is the spend guard).
+name: cookbook-b5-h100
+instance_type: p5.4xlarge
+region: us-west-2
+ami: ami-08fbb02d44c187ac9
+volume_size: 200
+iam_role: cookbook-gpu-watch-instance
+ttl: 4h
+cost_limit: 9.50
+on_complete: terminate
+pre_stop: "[ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-h100"
+pre_stop_timeout: 5m
+tags:
+  project: cookbook
+  issue: "125"
+  leg: b5-h100
+command: |
+  set +e
+  aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
+  echo 'b71d62ab11e00891dd8589249cd894793b19c745496740953cdfb129e318664d  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; sleep 450; exit 3; }
+  bash /tmp/watch_run.sh run b5-h100 89a78b45070db97a523774aa7ef52bb945fe1ecda47fddedfc02319a0b1dab0b

@@ -700,3 +700,87 @@ results = "results/b4-rtx6000/lmp-rtx6000/smoke-check.txt"
 host = "results/b4-rtx6000/host.txt"
 gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; pair lj/charmm/coul/long/kk", util_series = "results/b4-rtx6000/lmp-rtx6000/util-rec.csv", dcgm_summary = "results/b4-rtx6000/tach/lmp-rtx6000-rec.csv.summary.json" }
 note = "the recipe's own checks on the RTX PRO 6000 (128,000 atoms, 1000 steps, 1 rank as launched, 300.6994 K). tach: busy_fraction 0.731, sm_active 0.385, findings fp64_unmeasured and memory_headroom"
+
+# === B5 (#125) begin: large and XL sizes ===
+# UTC dates. The H100 ran on Spot in us-east-2b at $4.8312/hr (EC2 spot price history; price_basis spot); its $/ns at the
+# on-demand $6.88 is in the README. Derived values as elsewhere in this record.
+[[check]]
+id = "b5-tach-fp64-lammps"
+claim = "tach reads LAMMPS (KOKKOS, double) on the H100 as fp64_required, from fp64_active (tach#50's expectation)"
+kind = "reported"
+bound = "findings contain fp64_required and neither fp64_unused nor fp64_unmeasured (results/b5-h100/tach50/smoke-check.txt)"
+observed = "fp64_unmeasured and memory_headroom: busy-sample fp64_active 0.029 (measured, below the 0.05 for fp64_required), every pipe under 0.10 at sm_active 0.554 and sm_occupancy 0.145. tach v0.1.3 summary.go:273 sets 'unattributed' from busy SMs and idle pipes without asking whether fp64_active is supported, so on an H100 it prints 'this GPU's counters do not show FP64 work' (summary.go:325) and suppresses low_occupancy (summary.go:312), whose condition (sm_active >= 0.50, occupancy < 0.25, no pipe >= 0.40) this window meets. A tach bug by tach#50's own rule; and LAMMPS's double precision does not keep the FP64 pipe busy, so the expectation was not met either"
+outcome = "fail"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-lmp-h100-checks"
+claim = "every B4 LAMMPS check on the H100"
+kind = "sentinel"
+bound = "status: PASS from lmp-h100's own smoke check"
+observed = "status: PASS (KOKKOS canary, step-0 energies GPU vs CPU styles, upstream reference, recipe deck, timed run)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[upstream]]
+ref = "scttfrdmn/tach#50"
+role = "cited"
+note = "tach's FP64 findings (fp64_required from fp64_active plus FP64 on tensor cores; fp64_unmeasured when FP64 cannot be observed). B5's H100 is the real-workload check: Amber DPFP read fp64_required from fp64_active 0.434; LAMMPS KOKKOS double read fp64_unmeasured on a GPU that counts FP64 (fp64_active 0.029), whose text and low_occupancy suppression are wrong there (tach v0.1.3 summary.go:273, :312, :325). The synthetic matmul trio was not run: the tach maintainer ran it on an H100 with DCGM 4.8.0"
+
+[[run]]
+id = "b5-h100-timed"
+in = ["b4-card"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+variant = "the timed run, 7,000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half; b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { atoms = 128000, steps = 7000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 110.8
+avg_cores = 0.99
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 11.909
+results = "results/b5-h100/lmp-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; 2 /kk lines (smoke check)", util_series = "results/b5-h100/lmp-h100/util-timed.csv", dcgm_summary = "results/b5-h100/tach/lmp-h100-timed.annotated.summary.json" }
+note = "7,000 steps, B4's timed run: 11.909 ns/day, 3.14x the L4 (g6.4xlarge, 3.790) and 1.60x the L40S (7.466); per ns $9.736 on Spot and $13.865 at the on-demand rate, dearer than the L40S ($7.207) and than the c8a CPU twin ($4.817), which stays the cheapest LAMMPS ns. A 79% plateau, 1,631 MiB. Loop: Pair 47.49%, Kspace 35.93%, Neigh 4.70%. tach v0.1.3 (hpc, this window): verdict FP64 need unknown on this GPU; oversized memory (fp64_unmeasured, memory_headroom); busy-sample sm_active 0.554, sm_occupancy 0.145, fp64_active 0.029, fp32 0, tensor 0, dram 0.013. The FP64 pipe IS measured on the H100 and reads 0.029: KOKKOS double does not keep it busy, so fp64_required did not fire, and tach's fp64_unmeasured text ('this GPU's counters do not show FP64 work') is wrong for this card (b5-tach-fp64-lammps). staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-recipe"
+purpose = "diagnostic"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge lammps 2025.07.22 cuda129_py314_h1d14a1a_mpi_openmpi_6 (KOKKOS on CUDA, Kokkos 4.6.2, Kokkos_ARCH_MAXWELL50), envs-x86_64/md-f7ed8789d24e-cuda129-lammps.linux-64.lock installed offline (cuda-cudart 12.9.79 added)"
+variant = "the recipe's deck verbatim, 1000 steps; lmp -k on g 1 -sf kk -pk kokkos newton on neigh half; b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { atoms = 128000, steps = 1000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 23.7
+avg_cores = 0.95
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 11.859
+results = "results/b5-h100/lmp-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["pair", "kspace", "neighbor"], offload_evidence = "KOKKOS mode with Kokkos version 4.6.2 is enabled; will use up to 1 GPU(s) per node; 2 /kk lines (smoke check)", util_series = "results/b5-h100/lmp-h100/util-rec.csv", dcgm_summary = "results/b5-h100/tach/lmp-h100-rec.annotated.summary.json" }
+note = "the recipe's deck, verbatim: 1,000 steps, 11.859 ns/day. tach (hpc, this window): fp64_unmeasured, memory_headroom; fp64_active 0.018 (whole window). staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+# === B5 (#125) end ===

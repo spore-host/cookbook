@@ -1,0 +1,2 @@
+util-l4-L.csv window 306.1 s, 306 tach samples: sm_active 0.942 sm_occupancy 0.652 dram 0.348 fp32 0.119 tensor 0.000 power 71.5 W fb_peak 1514 MiB; energy 21832 J (power integral); per ns 109161 J, $0.4156 (window x $0.9776/hr)
+util-l4-XL.csv window 381.1 s, 381 tach samples: sm_active 0.957 sm_occupancy 0.690 dram 0.466 fp32 0.109 tensor 0.000 power 70.9 W fb_peak 3706 MiB; energy 26960 J (power integral); per ns 336997 J, $1.2936 (window x $0.9776/hr)

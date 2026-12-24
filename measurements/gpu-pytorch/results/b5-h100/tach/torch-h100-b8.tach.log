@@ -1,0 +1,22 @@
+
+── tach 0.1.3 ── triage profile, 69.6s, exit 0, p5.4xlarge
+GPU 0 (71 samples)
+  sm_active      mean 0.720535   p50 0.786      p95 0.787      max 0.787
+  sm_occupancy   mean 0.327225   p50 0.357      p95 0.357      max 0.358
+  tensor_active  mean 0.212282   p50 0.232      p95 0.232      max 0.232
+  dram_active    mean 0.393197   p50 0.429      p95 0.43       max 0.43
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.038507   p50 0.042      p95 0.042      max 0.042
+  tensor_hmma_active mean 0.212282   p50 0.232      p95 0.232      max 0.232
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 572.251    p50 611.776    p95 627.275    max 629.555
+  sm_clock_mhz   mean 1830       p50 1830       p95 1830       max 1830
+  fb_used_mib    mean 5121.79    p50 5496       p95 5496       max 5496
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 90.8169    p50 99         p95 99         max 99
+  gpu_temp_c     mean 54.0141    p50 55         p95 61         max 61
+energy: 40451.5 J (counter)
+verdict (heuristic): oversized memory
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+  - Peak memory 5.4 GiB of 79.6 GiB (7%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/torch-h100-b8.csv.summary.json

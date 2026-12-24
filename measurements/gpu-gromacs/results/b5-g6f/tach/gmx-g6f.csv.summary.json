@@ -1,0 +1,146 @@
+{
+  "tach_version": "0.1.3",
+  "label": "b5-g6f/gmx-g6f",
+  "profile": "hpc",
+  "command": [
+    "bash",
+    "-c",
+    ": \u003e \"$1\"; log=$2; shift 2; exec \"$@\" \u003e \"$log\" 2\u003e\u00261",
+    "tach-run",
+    "/tmp/out/tach/gmx-g6f.started",
+    "/tmp/out/gmx-g6f.container.log",
+    "sudo",
+    "docker",
+    "run",
+    "--rm",
+    "--privileged",
+    "--gpus",
+    "all",
+    "-e",
+    "NVIDIA_VISIBLE_DEVICES=all",
+    "-e",
+    "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+    "--user",
+    "1000:1000",
+    "--shm-size=8g",
+    "-e",
+    "OMPI_MCA_plm_rsh_agent=false",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "TMPDIR=/tmp",
+    "-e",
+    "LC_ALL=C",
+    "-e",
+    "B2_NAME=gmx-g6f",
+    "-v",
+    "/tmp:/tmp",
+    "-v",
+    "/tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro",
+    "-v",
+    "/tmp/xenv-md.lock:/tmp/xenv.lock:ro",
+    "-e",
+    "G_TAG=g6f",
+    "-e",
+    "G_MODE=gpu",
+    "-e",
+    "G_NT=8",
+    "-e",
+    "G_RUNS=L:8000",
+    "-e",
+    "G_TIMEOUT=9000",
+    "-e",
+    "G_UPDATE_L=cpu",
+    "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+    "bash",
+    "-c",
+    ". /tmp/xenv-install.sh; . /tmp/b2_gmx.sh"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-24T00:58:35Z",
+  "wall_seconds": 1039.064816995,
+  "interval_ms": 1000,
+  "dcp": false,
+  "instance_type": "g6f.2xlarge",
+  "hostname": "cookbook-b5-g6f-us-east-2",
+  "csv": "/tmp/out/tach/gmx-g6f.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 1038,
+      "fields": {
+        "fb_total_mib": {
+          "n": 1038,
+          "missing": 0,
+          "mean": 6144,
+          "p50": 6144,
+          "p95": 6144,
+          "min": 6144,
+          "max": 6144
+        },
+        "fb_used_mib": {
+          "n": 1038,
+          "missing": 0,
+          "mean": 878.266859344894,
+          "p50": 992,
+          "p95": 992,
+          "min": 0,
+          "max": 1060
+        },
+        "gpu_temp_c": {
+          "n": 0,
+          "missing": 1038,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "gpu_util_pct": {
+          "n": 1038,
+          "missing": 0,
+          "mean": 20.214836223506744,
+          "p50": 0,
+          "p95": 95,
+          "min": 0,
+          "max": 100
+        },
+        "power_w": {
+          "n": 0,
+          "missing": 1038,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "sm_clock_mhz": {
+          "n": 1038,
+          "missing": 0,
+          "mean": 2040,
+          "p50": 2040,
+          "p95": 2040,
+          "min": 2040,
+          "max": 2040
+        }
+      }
+    }
+  ],
+  "energy_joules": 0,
+  "energy_method": "none",
+  "samples_expected": 1039,
+  "sample_coverage": 0.9990375360923965,
+  "price_per_hour": 0.475,
+  "findings": [
+    {
+      "code": "no_dcp",
+      "text": "Device-level metrics only: DCGM does not profile this GPU (vGPU guests and some GPUs), so SM, pipe and DRAM activity and the bottleneck findings are unavailable."
+    },
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 1.0 GiB of 6.0 GiB (17%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "oversized memory; device-level only"
+}

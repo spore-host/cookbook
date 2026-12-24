@@ -10,7 +10,10 @@
 # the same DLAMI build (20261215, owner 898082745236), so watch_run.sh's box check holds there. Its command,
 # inputs and output prefix are unchanged, and the bucket stays where it is, so those legs stage cross-region.
 # With a second argument, the leg's lagotto config is written there per region, region/ami/name/leg rewritten.
-# Usage: stage-watch.sh <bucket> [config-out-dir]
+# B5 (#125) reuses it for its own legs through three overrides: LEGS (the specs staged under inputs/gpu-watch/), XLEGS (the
+# legs also staged per east region, with their configs derived) and SHARED (the shared scripts staged beside them; B5
+# stages only watch_run.sh there, unchanged, and its own scripts under inputs/gpu-b5/ with stage-b5.sh).
+# Usage: [LEGS=... XLEGS=... SHARED=...] stage-watch.sh <bucket> [config-out-dir]
 set -euo pipefail
 B="${1:?pass your bucket}"
 CO="${2:-}"
@@ -20,18 +23,18 @@ stage() {  # LOCAL KEY
   aws s3 cp "$1" "s3://$B/inputs/gpu-watch/$2" --only-show-errors
   printf '%s  %s\n' "$(shasum -a 256 "$1" | cut -c1-64)" "$2"
 }
-stage "$M/gpu-gromacs/watch_run.sh" watch_run.sh
-stage "$M/gpu-gromacs/tach_host.sh" tach_host.sh
-stage "$M/gpu-pytorch/b4_watch.sh" b4_watch.sh
-for s in gpu-gromacs/w0-canary gpu-gromacs/w0-kill gpu-gromacs/w0-canary2 gpu-gromacs/b2w-g6-4xl gpu-gromacs/b2f-rtx6000 \
+for f in ${SHARED:-gpu-gromacs/watch_run.sh gpu-gromacs/tach_host.sh gpu-pytorch/b4_watch.sh}; do
+  stage "$M/$f" "${f#*/}"
+done
+for s in ${LEGS:-gpu-gromacs/w0-canary gpu-gromacs/w0-kill gpu-gromacs/w0-canary2 gpu-gromacs/b2w-g6-4xl gpu-gromacs/b2f-rtx6000 \
          gpu-gromacs/b2f-g6f gpu-openmm/b2f-l40s gpu-relion/b3-l4x1 gpu-relion/b3-l4x4 \
-         gpu-pytorch/b4w-l40s gpu-pytorch/b4-rtx6000; do
+         gpu-pytorch/b4w-l40s gpu-pytorch/b4-rtx6000}; do
   leg=${s#*/}
   sed "s|\${COOKBOOK_BUCKET}|$B|g" "$M/$s.task.json" > "$T/$leg.task.json"
   stage "$T/$leg.task.json" "$leg.task.json"
 done
 W2_AMI=ami-08fbb02d44c187ac9   # the specs' placement.ami (us-west-2)
-for s in gpu-gromacs/b2f-rtx6000 gpu-gromacs/b2f-g6f gpu-pytorch/b4-rtx6000; do
+for s in ${XLEGS:-gpu-gromacs/b2f-rtx6000 gpu-gromacs/b2f-g6f gpu-pytorch/b4-rtx6000}; do
   leg=${s#*/}
   for ra in us-east-1:ami-0357de377c971b7e8 us-east-2:ami-050e00dacdde7bbc9; do
     r=${ra%%:*} a=${ra#*:} x=$leg.${ra%%:*}

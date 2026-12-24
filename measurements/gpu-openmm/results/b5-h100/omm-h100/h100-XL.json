@@ -1,0 +1,37 @@
+{
+ "system": "STMV",
+ "steps": 20000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA H100 80GB HBM3",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 1067095,
+ "n_constraints": 978008,
+ "setup_s": 32.005137208000065,
+ "wall_s": 98.67450263799992,
+ "ns_per_day": 70.04849089898694,
+ "etot_start_kj": -10957904.748483518,
+ "etot_end_kj": -10953719.415475268,
+ "drift_rel": 0.00038194646735083515,
+ "temperature_end_k": 310.3094549376725,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "VerletIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

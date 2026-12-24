@@ -1,0 +1,2 @@
+util-rtx6000-L.csv window 69.0 s, 69 tach samples: sm_active 0.708 sm_occupancy 0.336 dram 0.174 fp32 0.083 tensor 0.000 power 376.1 W fb_peak 1942 MiB; energy 25734 J (power integral); per ns 128671 J, $0.3224 (window x $3.3631/hr)
+util-rtx6000-XL.csv window 65.0 s, 65 tach samples: sm_active 0.823 sm_occupancy 0.428 dram 0.273 fp32 0.093 tensor 0.000 power 444.4 W fb_peak 4134 MiB; energy 28614 J (power integral); per ns 357670 J, $0.7591 (window x $3.3631/hr)

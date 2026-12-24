@@ -1,0 +1,59 @@
+status: PASS
+task: B2 Amber 26 pmemd (cuda_SPFP), l4, runs [L:50000 XL:20000] mps S [] sp 1 [Cellulose STMV] cold 0
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime: 12.8 (the pinned runtime image; build CUDA 12.8)  hbm_total_mib: 23034
+memory_peak_bytes: 6273449984 (container-wide)
+--- rows ---
+l4-L size=L nstlim=50000 N=1 ns_day=57.06 wall_s=306.2 avg_cores=1.00 rc=0 T=318.63 bin=SPFP plateau=99.0 mean=97.7 hbm_peak_mib=1514 n=307 active=303
+l4-XL size=XL nstlim=20000 N=1 ns_day=18.49 wall_s=381.3 avg_cores=1.00 rc=0 T=310.71 bin=SPFP plateau=100.0 mean=97.7 hbm_peak_mib=3706 n=382 active=373
+--- checks ---
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+atoms-Cellulose                    PASS  prmtop NATOM 408609 want 408609 (suite README)
+atoms-STMV                         PASS  prmtop NATOM 1067095 want 1067095 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+l4-L-completed                     PASS  rc 0 last NSTEP 50000 want 50000  ns/day 57.06  wall 306.2s avg_cores 1.00
+l4-L-io-guard                      PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-L-temperature-band              PASS  mean TEMP(K) 318.63 want 280..330 (a path band)
+l4-L-offload                       PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-L-window                        PASS  307 samples, 0 error lines, 306.2s (want >= 60, 0, >= 60)
+l4-L-util                          ----  plateau=99.0 mean=97.7 hbm_peak_mib=1514 n=307 active=303
+l4-XL-completed                    PASS  rc 0 last NSTEP 20000 want 20000  ns/day 18.49  wall 381.3s avg_cores 1.00
+l4-XL-io-guard                     PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+l4-XL-temperature-band             PASS  mean TEMP(K) 310.71 want 280..330 (a path band)
+l4-XL-offload                      PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA L4
+l4-XL-window                       PASS  382 samples, 0 error lines, 381.3s (want >= 60, 0, >= 60)
+l4-XL-util                         ----  plateau=100.0 mean=97.7 hbm_peak_mib=3706 n=382 active=373
+sp-Cellulose-coarse-grid           ----  CPU EPtot at the pinned grid -705443.0116, at 0.75x the grid -705434.7399: 1.173e-05 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-Cellulose-control-cut8          PASS  CPU EPtot at cut 9 A -705443.0116, at cut 8 A -700062.8898: 7.627e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-Cellulose-o5-cpu                ----  order 5 on pmemd.MPI: SUM -705443.3875 (compare sander's committed single point term by term)
+sp-Cellulose-spfp-vs-cpu           PASS  grid pinned: SPFP -705441.8893 vs pmemd.MPI -705443.0116 kcal/mol: 1.591e-06 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-Cellulose-dpfp-vs-cpu           PASS  grid pinned: DPFP -705443.0116 vs pmemd.MPI -705443.0116 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 1.591e-06 away
+sp-Cellulose-default-grids         ----  o4 at each binary's own grid: SPFP 1.712e-06, DPFP 1.226e-07 from pmemd.MPI (reported: a grid difference is a method difference)
+sp-STMV-coarse-grid                ----  CPU EPtot at the pinned grid -3330158.3067, at 0.75x the grid -3330141.5106: 5.044e-06 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-STMV-control-cut8               PASS  CPU EPtot at cut 9 A -3330158.3067, at cut 8 A -3318422.9939: 3.524e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-STMV-o5-cpu                     ----  order 5 on pmemd.MPI: SUM -3330158.6643 (compare sander's committed single point term by term)
+sp-STMV-spfp-vs-cpu                PASS  grid pinned: SPFP -3330155.8278 vs pmemd.MPI -3330158.3067 kcal/mol: 7.444e-07 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-STMV-dpfp-vs-cpu                PASS  grid pinned: DPFP -3330158.3067 vs pmemd.MPI -3330158.3067 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 7.444e-07 away
+sp-STMV-default-grids              ----  o4 at each binary's own grid: SPFP 8.502e-07, DPFP 1.052e-07 from pmemd.MPI (reported: a grid difference is a method difference)
+--- single points (kcal/mol; SUM = sum of the printed terms) ---
+Cellulose o4 mpi rc=0 nfft=NFFT1_=_270_NFFT2_=_125_NFFT3_=_125 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1661007.4822;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705443.0134
+Cellulose o4 spfp rc=0 nfft=NFFT1_=_256_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3766;VDWAALS=93492.0194;EEL=-1661006.3021;HBOND=0.0000;1-4 VDW=21934.3142;1-4 EEL=742081.9657;RESTRAINT=0.0000;SUM=-705441.8058
+Cellulose o4 dpfp rc=0 nfft=NFFT1_=_256_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1661007.3957;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705442.9269
+Cellulose o4g mpi rc=0 nfft=NFFT1_=_288_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1661007.4804;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705443.0116
+Cellulose o4g spfp rc=0 nfft=NFFT1_=_288_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3766;VDWAALS=93492.0194;EEL=-1661006.3856;HBOND=0.0000;1-4 VDW=21934.3142;1-4 EEL=742081.9657;RESTRAINT=0.0000;SUM=-705441.8893
+Cellulose o4g dpfp rc=0 nfft=NFFT1_=_288_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1661007.4804;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705443.0116
+Cellulose o5 mpi rc=0 nfft=NFFT1_=_270_NFFT2_=_125_NFFT3_=_125 order=5 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1661007.8563;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705443.3875
+Cellulose ctl mpi rc=0 nfft=NFFT1_=_216_NFFT2_=_96_NFFT3_=_96 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=93491.9784;EEL=-1660999.2087;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-705434.7399
+Cellulose ctl2 mpi rc=0 nfft=NFFT1_=_288_NFFT2_=_128_NFFT3_=_128 order=4 BOND=20161.1310;ANGLE=54279.6894;DIHED=23615.3742;VDWAALS=98891.8422;EEL=-1661027.2224;HBOND=0.0000;1-4 VDW=21934.3180;1-4 EEL=742081.9778;RESTRAINT=0.0000;SUM=-700062.8898
+STMV o4 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_225_NFFT3_=_225 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185005.8419;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330157.5731
+STMV o4 spfp rc=0 nfft=NFFT1_=_224_NFFT2_=_224_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2644;VDWAALS=346032.3752;EEL=-4185002.8214;HBOND=0.0000;1-4 VDW=39842.2797;1-4 EEL=215315.0457;RESTRAINT=0.0000;SUM=-3330154.7419
+STMV o4 dpfp rc=0 nfft=NFFT1_=_224_NFFT2_=_224_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185005.4917;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330157.2229
+STMV o4g mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.5755;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.3067
+STMV o4g spfp rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2644;VDWAALS=346032.3752;EEL=-4185003.9073;HBOND=0.0000;1-4 VDW=39842.2797;1-4 EEL=215315.0457;RESTRAINT=0.0000;SUM=-3330155.8278
+STMV o4g dpfp rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.5755;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.3067
+STMV o5 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_225_NFFT3_=_225 order=5 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.9331;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.6643
+STMV ctl mpi rc=0 nfft=NFFT1_=_180_NFFT2_=_180_NFFT3_=_180 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4184989.7794;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330141.5106
+STMV ctl2 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=357741.5701;EEL=-4184980.2666;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3318422.9939

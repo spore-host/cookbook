@@ -1,0 +1,1 @@
+canary-XL size=XL nstlim=1000 N=1 ns_day=1.38 wall_s=254.1 avg_cores=15.97 rc=0 T=312.52 

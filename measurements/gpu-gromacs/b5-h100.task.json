@@ -1,0 +1,146 @@
+{
+  "task_id": "gpu-b5-h100",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B5 (#125): the H100 (p5.4xlarge, 16 vCPU), one landing in us-west-2 (on-demand or Spot): Amber Cellulose + STMV\n# (SPFP) and STMV in DPFP, LAMMPS rhodo (KOKKOS, double), OpenMM STMV, GROMACS benchRIB, and the PyTorch identities and\n# memory ladder, at the other cards' sizes and steps; then tach#50's check on the real FP64 work (Amber DPFP, LAMMPS).\n# tach v0.1.3 wraps every GPU container at --profile hpc (tach_host.sh), except LAMMPS and PyTorch, whose windows it\n# brackets per configuration (b4_host.sh's markers; LAMMPS at hpc, PyTorch at triage), so two tach never sample at once\n# A host command (no spec.container), so each pinned image runs under docker run --privileged --gpus all\n# (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\nbddd53981a8c6217df6ca17aec9f6b394d0fd133878625c20f7768f670c099ed  /tmp/tach_host.sh\\n021a5f0b07369d02ba1cc0b598eeb2b35bf960d22ec3cec969609c0b19f6b742  /tmp/b2_gmx.sh\\n225f2050ba3f53364a7f5680c82b6c65e1f509612c82584d8bcf06495a050cdc  /tmp/b2_amber.sh\\n6fe6f4a5270ba0bc288c63f00dc51b8e8e7b736b5608c051b9d346841112f785  /tmp/b2_omm.sh\\nc49e33a5ee8af4e3d53d034100daf07606d873ccd84d5afca67be656be847f70  /tmp/b2_omm.py\\n864b0d7c07294001ae23fb3e24a450c08ee14f782949548cbbd0017bc581c887  /tmp/b4_host.sh\\n0dda521105bc92de0d92872c7b2251660d07f607487cf87277ed870d27bde633  /tmp/b4_torch.sh\\nba9064f85a67d6556fc38b5b6e7af3e5d1e37eb5308419ac9ca672cb7bbec970  /tmp/b4_torch.py\\n8951ded5b8d7c44b4d300de980c7c8842700ba7589eede032f7072dffadfbf67  /tmp/b4_ladder.py\\n16dc10665153211b1955f63e047b0ffc26641ba5259fdfd9d2f62b00171ae7a0  /tmp/b4_lmp.sh\\n5f568456e1ed2c9d3c840619b1965538e1915c9dbe5e2b0e1e28b6310474de25  /tmp/b4_lmp_check.py\\n82882a901865be6d4e8e91899459f41f38bb5e9d09325d1813bff336ec22ff51  /tmp/b5_tach50.py\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n106d91c3d862b37fef6dfe31614d5c98d2990312ac05fa3f4499ebefbafccdf4  /tmp/tach_linux_amd64\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\n. /tmp/b4_host.sh\n. /tmp/tach_host.sh   # after b4_host.sh: its tach_setup, TACH and run_in are the ones used; b4's tach_watch_* use them too\nhost_setup\nnvidia-smi -L 2>&1 | grep -q '^GPU 0' || { hlog \"no GPU on the host: $(nvidia-smi -L 2>&1 | head -2 | tr '\\n' ' ')\"; echo 'status: FAIL reason: no GPU visible on the host after host_setup (nvidia-smi -L)' > /tmp/out/smoke-check.txt; host_end; exit 1; }\ntach_setup b5-h100 6.88   # the on-demand rate; a Spot landing's billed rate is the record's, not tach's\nmkdir -p \"$TM\" && chmod 1777 \"$TM\"; TACH_USE=$TACH_OK; TACH_C=$TACH_OK\npull \"$MM_IMG\" \"$CUDA_RT_IMG\"\nmkdir -p /tmp/amber-tree && echo '521cc71afe555a0b0771a0f4d76eb88c787fa131644016e8eda1deafa0efc5c4  /tmp/pmemd26-b2.tar.gz' | sha256sum -c --quiet && tar xzf /tmp/pmemd26-b2.tar.gz -C /tmp/amber-tree; hlog \"amber tree pin+extract rc=$?\"\n# 1. Amber SPFP, the card series; 2. Amber DPFP on STMV, for tach's fp64_active\nrun_in amber-h100 \"$CUDA_RT_IMG\" 1 0:0 '. /tmp/b2_amber.sh' -v /tmp/amber-tree:/amber -e A_TAG=\"h100\" -e A_MODE=\"gpu\" -e A_RUNS=\"L:50000 XL:20000\" -e A_SP=\"1\" -e A_SP_SYSTEMS=\"STMV\" -e A_NP=\"auto\"\nrun_in amber-dpfp-h100 \"$CUDA_RT_IMG\" 1 0:0 '. /tmp/b2_amber.sh' -v /tmp/amber-tree:/amber -e A_TAG=\"dpfp-h100\" -e A_MODE=\"gpu\" -e A_RUNS=\"XL:10000\" -e A_PREC=\"DPFP\" -e A_NP=\"auto\"\n# 3. LAMMPS, KOKKOS in double: B4's deck and steps, one tach per window\nTACH_OK=0; tach_watch_start lmp-h100 hpc\nrun_in lmp-h100 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b4_lmp.sh' -v /tmp/xenv-lmp-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-lmp.lock:/tmp/xenv.lock:ro -e L_TAG=\"h100\" -e L_MODE=\"gpu\" -e L_STEPS=\"7000\" -e L_SEC=\"300\"\ntach_watch_stop lmp-h100; TACH_OK=$TACH_C\n# 4. OpenMM STMV; 5. GROMACS benchRIB (16 threads: the box's vCPUs)\nrun_in omm-h100 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_omm.sh' -v /tmp/xenv-cc-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-cc.lock:/tmp/xenv.lock:ro -e O_TAG=\"h100\" -e O_MODE=\"gpu\" -e O_RUNS=\"XL:20000\" -e O_SP=\"1\" -e O_SP_SYSTEMS=\"STMV\" -e O_SP_PLATFORMS=\"cuda_mixed cuda_double cpu cuda_mixed_tol5e-3\" -e O_THREADS=\"16\"\nrun_in gmx-h100 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_gmx.sh' -v /tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-md.lock:/tmp/xenv.lock:ro -e G_TAG=\"h100\" -e G_MODE=\"gpu\" -e G_NT=\"16\" -e G_RUNS=\"L:8000\" -e G_TIMEOUT=\"5400\" -e G_UPDATE_L=\"cpu\"\n# 6. PyTorch: B4's identities and memory ladder, one tach per window\nTACH_OK=0; tach_watch_start torch-h100 triage\nrun_in torch-h100 \"$MM_IMG\" 1 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b4_torch.sh' -v /tmp/xenv-torch-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-torch.lock:/tmp/xenv.lock:ro -e T_TAG=\"h100\" -e T_MODE=\"gpu\" -e T_B0=\"8\" -e T_BMAX=\"512\" -e T_SEC=\"65\"\ntach_watch_stop torch-h100; TACH_OK=$TACH_C\n# tach#50's expectations, read from tach's own summaries (reported; a miss is a tach finding, not a science one)\nmkdir -p /tmp/out/tach50 && python3 -I /tmp/b5_tach50.py /tmp/out > /tmp/out/tach50/smoke-check.txt 2>&1\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt\ngrep -h '^status:' /tmp/out/tach50/smoke-check.txt  # reported, not part of the pass line\n# pass only on each leg's own status: PASS (B3, #125); a missing smoke check fails, a glob that matches nothing must not pass\nfor leg in amber-h100 amber-dpfp-h100 lmp-h100 omm-h100 gmx-h100 torch-h100; do grep -qx 'status: PASS' /tmp/out/$leg/smoke-check.txt || { echo \"leg $leg: no status: PASS\"; exit 1; }; done\n"
+  ],
+  "resources": {
+    "instance_type": "p5.4xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 200,
+    "gpus": 1
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/tach_host.sh",
+      "destination": "/tmp/tach_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_gmx.sh",
+      "destination": "/tmp/b2_gmx.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_amber.sh",
+      "destination": "/tmp/b2_amber.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_omm.sh",
+      "destination": "/tmp/b2_omm.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_omm.py",
+      "destination": "/tmp/b2_omm.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_host.sh",
+      "destination": "/tmp/b4_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_torch.sh",
+      "destination": "/tmp/b4_torch.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_torch.py",
+      "destination": "/tmp/b4_torch.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_ladder.py",
+      "destination": "/tmp/b4_ladder.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_lmp.sh",
+      "destination": "/tmp/b4_lmp.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b4_lmp_check.py",
+      "destination": "/tmp/b4_lmp_check.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b5_tach50.py",
+      "destination": "/tmp/b5_tach50.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/pkgs/",
+      "destination": "/tmp/xenv-md-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock",
+      "destination": "/tmp/xenv-md.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/",
+      "destination": "/tmp/xenv-cc-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/comp-chem-1243f25ebfec.linux-64.lock",
+      "destination": "/tmp/xenv-cc.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch/pkgs/",
+      "destination": "/tmp/xenv-torch-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock",
+      "destination": "/tmp/xenv-torch.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-lammps/pkgs/",
+      "destination": "/tmp/xenv-lmp-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-lammps/md-f7ed8789d24e-cuda129-lammps.linux-64.lock",
+      "destination": "/tmp/xenv-lmp.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gromacs/benchRIB.tpr",
+      "destination": "/tmp/benchRIB.tpr"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/pmemd26-b2.tar.gz",
+      "destination": "/tmp/pmemd26-b2.tar.gz"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/amber-debs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+      "destination": "/tmp/Amber20_Benchmark_Suite.tar.gz"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/lammps/data.rhodo",
+      "destination": "/tmp/data.rhodo"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/tach/0.1.3/tach_linux_amd64",
+      "destination": "/tmp/tach_linux_amd64"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-watch/b5-h100/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "4h",
+    "on_complete": "terminate",
+    "cost_limit": 9.5
+  },
+  "placement": {
+    "ami": "ami-08fbb02d44c187ac9"
+  }
+}

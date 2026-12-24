@@ -1,0 +1,37 @@
+{
+ "system": "STMV",
+ "steps": 20000,
+ "platform": "CUDA",
+ "properties": {
+  "DeviceIndex": "0",
+  "DeviceName": "NVIDIA L40S",
+  "UseBlockingSync": "false",
+  "Precision": "mixed",
+  "UseCpuPme": "false",
+  "CudaCompiler": "",
+  "TempDirectory": "/tmp",
+  "CudaHostCompiler": "",
+  "DisablePmeStream": "false",
+  "DeterministicForces": "false"
+ },
+ "n_atoms": 1067095,
+ "n_constraints": 978008,
+ "setup_s": 31.672106482999993,
+ "wall_s": 100.86060456799999,
+ "ns_per_day": 68.53022574676267,
+ "etot_start_kj": -10957904.877309328,
+ "etot_end_kj": -10953562.543152528,
+ "drift_rel": 0.00039627412406105,
+ "temperature_end_k": 310.2900724961341,
+ "finite": true,
+ "openmm_version": "8.6.1.dev-b399af4",
+ "integrator": "VerletIntegrator",
+ "zero_periodicity_torsions": {
+  "n": 0,
+  "n_negative": 0,
+  "n_zero": 0,
+  "n_zero_nonzero_k": 0,
+  "periodicities": [],
+  "max_abs_k_kj": 0.0
+ }
+}

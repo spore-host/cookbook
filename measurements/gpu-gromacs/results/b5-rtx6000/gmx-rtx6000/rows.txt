@@ -1,0 +1,1 @@
+rtx6000-L size=L steps=8000 N=1 ntomp=8 ns_day=24.256 wall_s=170.6 avg_cores=5.46 rc=0 plateau=34.5 mean=20.9 hbm_peak_mib=1433 n=171 active=122

@@ -1,0 +1,1 @@
+c8a16-XL size=XL nstlim=4000 N=1 ns_day=3.27 wall_s=428.1 avg_cores=63.87 rc=0 T=311.82 

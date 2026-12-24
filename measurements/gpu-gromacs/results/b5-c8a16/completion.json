@@ -1,0 +1,12 @@
+{
+  "task_id": "gpu-b5-c8a16",
+  "run_id": "17f86206-e23c-41b5-9b02-8fa46824ae6a",
+  "exit_code": 0,
+  "state": "completed",
+  "started_at": "2026-12-24T00:17:31Z",
+  "ended_at": "2026-12-24T00:31:53Z",
+  "cost_estimate": 0.825758,
+  "instance_type": "c8a.16xlarge", "purchase": "on_demand",
+  "logs": ["s3://spawn-results-942542972736-us-west-2/tasks/gpu-b5-c8a16/command.log"],
+  "retry_class": ""
+}

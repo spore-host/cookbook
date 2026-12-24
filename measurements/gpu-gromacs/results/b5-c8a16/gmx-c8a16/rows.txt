@@ -1,0 +1,1 @@
+c8a16-L size=L steps=8000 N=1 ntomp=4 ns_day=10.228 wall_s=304.7 avg_cores=57.61 rc=0 

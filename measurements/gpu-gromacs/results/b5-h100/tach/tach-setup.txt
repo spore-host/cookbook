@@ -1,0 +1,13 @@
+tach_setup start 2026-12-24T01:58:51Z leg=b5-h100 price_per_hour=6.88
+tach 0.1.3 (commit 5948678, built 2026-12-23T02:13:02Z)
+sudo systemctl --now enable nvidia-dcgm rc=0; is-active: active
+$ dcgmi --version  rc=0
+$ dcgmi discovery -l  rc=0
+$ dcgmi profile -l -i 0  rc=0
+$ dcgmi dmon -e 1002,1003,1004,1005,1006,1007,1013,1014,250,252,155,156 -d 1000 -c 5  rc=0
+$ dcgmi dmon -e 1002,155,156,203,252 -c 3  rc=0
+dcgmi profile -l lists profiling metrics (1002 sm_active): 1
+tach --profile hpc -- sleep 30 rc=0
+canary: dcp=True sample_coverage=1 samples=[31] unsupported_fields=None gaps=None findings=['starved', 'fp64_unused', 'memory_headroom'] energy=counter
+ok
+tach_setup end 2026-12-24T01:59:31Z TACH_OK=1 (ok)

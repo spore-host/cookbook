@@ -1,0 +1,19 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.3 ── hpc profile, 835.9s, exit 0, g6.2xlarge
+GPU 0 (837 samples)
+  sm_active      mean 0.782746   p50 0.957      p95 0.98       max 0.981
+  sm_occupancy   mean 0.554436   p50 0.663      p95 0.708      max 0.708
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.340332   p50 0.358      p95 0.479      max 0.48
+  fp32_active    mean 0.0935795  p50 0.112      p95 0.122      max 0.122
+  power_w        mean 65.792     p50 71.549     p95 72.5416    max 73.35
+  sm_clock_mhz   mean 1348.39    p50 1200       p95 2040       max 2040
+  fb_used_mib    mean 2239.56    p50 1514       p95 3706       max 4300
+  fb_total_mib   mean 23034      p50 23034      p95 23034      max 23034
+  gpu_util_pct   mean 81.0036    p50 99         p95 100        max 100
+  gpu_temp_c     mean 78.4755    p50 81         p95 83         max 84
+energy: 55114.8 J (counter)
+verdict (heuristic): oversized memory
+  - Peak memory 4.2 GiB of 22.5 GiB (19%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/amber-l4.csv.summary.json

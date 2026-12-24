@@ -1,0 +1,1 @@
+canary-L size=L steps=400 N=1 ntomp=4 ns_day=3.457 wall_s=76.5 avg_cores=9.78 rc=0 

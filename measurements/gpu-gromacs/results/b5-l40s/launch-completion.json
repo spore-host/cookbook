@@ -1,0 +1,4 @@
+{"leg": "b5-l40s", "path": "lagotto watch -> spawn launch --command", "state": "failed", "reason": "the spec's command exited 1; its own smoke checks say why",
+ "command_rc": 1, "stage_in_rc": 0, "stage_out_rc": 0,
+ "spec_sha256": "605c547d20831de3b22c4ee48483bdefa7f870de3e9006804be091e5fb52e819", "instance_id": "i-0a50c6aeaefc092a2", "instance_type": "g6e.2xlarge", "az": "us-west-2c", "ami": "ami-08fbb02d44c187ac9",
+ "runner_started_at": "2026-12-24T01:01:46Z", "ended_at": "2026-12-24T01:18:48Z", "boot_to_runner_s": "68"}

@@ -1,0 +1,15 @@
+x86 env twin: 280 packages installed offline in 51s
+status: PASS
+task: B2 GROMACS 2026.3 CUDA lock, canary (cpu), runs [L:400] mps S [] x , M [] x , split 0, ranks 4 x ntomp 4
+memory_peak_bytes: 15523213312 (container-wide)
+--- rows ---
+canary-L size=L steps=400 N=1 ntomp=4 ns_day=3.457 wall_s=76.5 avg_cores=9.78 rc=0 
+--- checks ---
+tprs_pinned                        PASS  benchRIB.tpr d8ad9ec4... (unzipped from mpinat's benchRIB.zip 39acb014...); 
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+benchRIB_tpr                       ----  natoms = 2136412;  dt = 0.004;  nsteps = 10000;  nstcalcenergy = 100;  coulombtype = PME; ; ; tpr written by VERSION 4.6.2-dev-20130529-36d170c
+canary-L-completed                 PASS  rc 0 steps 401 want 401  ns/day 3.457  wall 76.5s avg_cores 9.78
+canary-L-atoms                     PASS  out 2136412 want 2136412
+canary-L-temperature-band          PASS  mean T 3.03730e+02 K want 280..330 (a path band)

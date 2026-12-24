@@ -1,0 +1,15 @@
+tach: DCGM does not profile this GPU (for example a vGPU guest, or a GPU without profiling support): no SM, pipe or DRAM activity.
+tach: Recording device-level metrics only: utilization, memory, power, clocks, energy.
+
+── tach 0.1.3 ── hpc profile, 30.0s, exit 0, g6f.2xlarge
+GPU 0 (31 samples)
+  power_w        n/a (31 blank)
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 0          p50 0          p95 0          max 0
+  fb_total_mib   mean 6144       p50 6144       p95 6144       max 6144
+  gpu_util_pct   mean 0          p50 0          p95 0          max 0
+  gpu_temp_c     n/a (31 blank)
+verdict (heuristic): oversized memory; device-level only
+  - Device-level metrics only: DCGM does not profile this GPU (vGPU guests and some GPUs), so SM, pipe and DRAM activity and the bottleneck findings are unavailable.
+  - Peak memory 0.0 GiB of 6.0 GiB (0%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/canary-sleep30.csv.summary.json

@@ -1,0 +1,1 @@
+rtx6000-XL size=XL steps=20000 N=1 ns_day=112.944 step_wall_s=61.2 wall_s=89.0 avg_cores=1.01 rc=0 T=310.45 plateau=100.0 mean=63.7 hbm_peak_mib=1287 n=89 active=61

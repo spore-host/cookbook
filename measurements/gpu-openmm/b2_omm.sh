@@ -5,6 +5,8 @@
 # ~70 s), O_ARGON / O_TESTINSTALL / O_SP (1 to run), O_SP_SYSTEMS, O_THREADS (CPU platform threads).
 # S is the Amber20 suite's JAC; M is ApoA1 from OpenMM's own benchmark inputs (B2 follow-up, #125 decision 3:
 # OpenMM refuses the suite's FactorIX, whose B2 rows stay as diagnostics).
+# B5 (#125) adds XL, the suite's STMV (1,067,095 atoms; no negative or zero periodicities in its prmtop), the
+# same bytes Amber runs, and O_SP_PLATFORMS (the single points' platforms; default every one b2_omm.py knows).
 D=/tmp/out/omm-$O_TAG; mkdir -p "$D"; cd "$D" || exit 1
 . /tmp/b2_in_lib.sh
 : > "$D/checks.txt"; : > "$D/rows.txt"
@@ -17,9 +19,10 @@ chk same_build $(grep -q '^openmm-8.6.1-py313h85d92b1_0.json$' "$D/build.txt"; e
 W=/var/tmp/suite; mkdir -p "$W"; cd "$W"
 echo "7fee3a02f85f0eb1d07b6eb8902516947f29774ac870dbe17a7cb134d916f401  /tmp/Amber20_Benchmark_Suite.tar.gz" | sha256sum -c --quiet
 chk suite_pinned $? "Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)"
-tar xzf /tmp/Amber20_Benchmark_Suite.tar.gz PME/Topologies/JAC.prmtop PME/Coordinates/JAC.inpcrd PME/Topologies/FactorIX.prmtop PME/Coordinates/FactorIX.inpcrd
+tar xzf /tmp/Amber20_Benchmark_Suite.tar.gz PME/Topologies/JAC.prmtop PME/Coordinates/JAC.inpcrd PME/Topologies/FactorIX.prmtop PME/Coordinates/FactorIX.inpcrd \
+  PME/Topologies/STMV.prmtop PME/Coordinates/STMV.inpcrd
 cd "$D"
-declare -A SYS=([S]=JAC [M]=ApoA1) ATOMS=([S]=23558 [M]=92224)
+declare -A SYS=([S]=JAC [M]=ApoA1 [XL]=STMV) ATOMS=([S]=23558 [M]=92224 [XL]=1067095)
 if [[ " $O_RUNS ${O_SP_SYSTEMS:-} " == *" M:"* ]] || [[ " ${O_SP_SYSTEMS:-} " == *" ApoA1 "* ]]; then
   echo "900cdb7a2d9a90f4cbd1de43e9562566cb281a92e8696ce5a87f95a4bb2cb88e  /tmp/apoa1.pdb" | sha256sum -c --quiet
   chk apoa1_pinned $? "apoa1.pdb 900cdb7a... (openmm/openmm 8.6.1 examples/benchmarks, git blob 3c286590...)"

@@ -1,0 +1,1 @@
+g6f-L size=L steps=8000 N=1 ntomp=8 ns_day=3.052 wall_s=970.5 avg_cores=2.62 rc=0 plateau=0.0 mean=21.6 hbm_peak_mib=1061 n=961 active=885
