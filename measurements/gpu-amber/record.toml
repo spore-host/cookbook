@@ -186,6 +186,11 @@ cause = "the build's RPATH is absolute, so the relocated pmemd26 tree cannot fin
 fix = "export LD_LIBRARY_PATH=$W/pmemd26/lib before running (amber_firm.sh)"
 
 [[upstream]]
+ref = "scttfrdmn/tach#90"
+role = "cited"
+note = "on 1:64-FP64 parts fp64_active is a fraction of a full-rate pipe (tops out at 1/64), so fp64_unused is unreliable there; the RTX PRO 6000's SPFP readings 0.0004 (B2) and 0.00182 (B5) are FP64 units ~3% and ~12% busy"
+
+[[upstream]]
 ref = "spawn#601"
 role = "blocker"
 note = "spawn task run cannot provision a GPU AMI; every row is spawn launch on the DLAMI"

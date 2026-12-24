@@ -292,7 +292,8 @@ Every check held on both. The grid-pinned single points were SPFP 1.020e-06 (JAC
   samples while the run advances steadily (mean 19.8% and 21.2%), so no plateau is derived for it.
 - **tach.** On the RTX PRO 6000, tach read `sm_active` 0.328 over the JAC run and 0.534 over
   FactorIX ([`slices.txt`](results/b2f-rtx6000/tach/slices.txt)). It reported fp64_unused and
-  memory_headroom over the container. On the vGPU it could read only device-level fields.
+  memory_headroom over the container (`fp64_active` 0.0004, FP64 units ~3% busy on this 1:64 card, where
+  tach#90 makes `fp64_unused` unreliable). On the vGPU it could read only device-level fields.
 
 ### The CPU leg: pmemd.MPI from the same tree — [`b2-c8a.task.json`](b2-c8a.task.json), `results/b2-c8a/`
 
@@ -362,8 +363,9 @@ binary) and `A_SP_SYSTEMS`; the single points pin a grid both builds accept (Cel
   0.652 / 0.690 and DRAM 0.348 / 0.466; on the L40S 0.817 / 0.869. The L4 container reads `oversized memory`
   (B2's quarter-L4 container, device-only, read `oversized memory; device-level only`). The RTX PRO 6000's slices
   are 0.708 / 0.823, and its container reads `fp64_unmeasured` as the L40S's does, although this card does count
-  FP64 (`fp64_active` 0.002): SPFP is not FP64 work, and tach's rule for `fp64_unmeasured` is about busy SMs that no
-  counted pipe explains. On the H100, SPFP's
+  FP64: `fp64_active` 0.00182, which on a 1:64 part is a fraction of a full-rate pipe (tach#90), so its FP64 units
+  are ~12% busy. SPFP is not FP64-bound, and tach's rule for `fp64_unmeasured` is about busy SMs that no counted
+  pipe explains. On the H100, SPFP's
   slices are 0.733 / 0.827 `sm_active`, 429 / 490 W, and DPFP's 0.877 at 517.8 W; the DPFP container's verdict
   is `FP64-bound hardware choice; oversized memory`.
   The L40S container reads `FP64 need unknown on this GPU; oversized memory` (`fp64_unmeasured`): busy SMs,

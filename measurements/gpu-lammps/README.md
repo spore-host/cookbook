@@ -230,4 +230,12 @@ the step-0 energies against the CPU styles, upstream's reference, the recipe dec
   fail ([`b5-tach-fp64-lammps`](record.toml), [`tach50/smoke-check.txt`](../gpu-pytorch/results/b5-h100/tach50/smoke-check.txt)).
   The real FP64 case, Amber DPFP, read `fp64_required` from `fp64_active` 0.434 on the same box
   ([gpu-amber](../gpu-amber/README.md)).
+- **Read across cards, the FP64 counter measures FP64 work (tach#89, tach#90).** On a 1:64 part `fp64_active` is a
+  fraction of a full-rate pipe, not of the card's own FP64 units: tach's saturating FP64 kernel reads 1/64 on an RTX
+  5090, the RTX PRO 6000's GB202 silicon. So B4's RTX PRO 6000 reading, 0.00595, puts its FP64 units ~38% busy:
+  a partial limit, not a saturating one, as the L4 → L40S step (1.97×, against ~3× in FP64 peak) also suggests. The
+  deck fixes the FP64 work per ns, so the cards must agree on it: the RTX PRO 6000's reading implies ≈0.7 TFLOP/s at
+  9.458 ns/day, and the H100's 0.029 implies ≈0.8 at that rate if it is a fraction of the H100's own ≈34 TFLOP/s
+  pipe, ≈1.5 if its counter tops out at 0.5. This favours own-pipe on the H100 but does not measure it: it rests
+  on datasheet clocks and equal FP64 instruction counts on sm_90 and sm_120.
 

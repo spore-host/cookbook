@@ -727,6 +727,16 @@ ref = "scttfrdmn/tach#50"
 role = "cited"
 note = "tach's FP64 findings (fp64_required from fp64_active plus FP64 on tensor cores; fp64_unmeasured when FP64 cannot be observed). B5's H100 is the real-workload check: Amber DPFP read fp64_required from fp64_active 0.434; LAMMPS KOKKOS double read fp64_unmeasured on a GPU that counts FP64 (fp64_active 0.029), whose text and low_occupancy suppression are wrong there (tach v0.1.3 summary.go:273, :312, :325). The synthetic matmul trio was not run: the tach maintainer ran it on an H100 with DCGM 4.8.0"
 
+[[upstream]]
+ref = "scttfrdmn/tach#89"
+role = "cited"
+note = "judge FP64 need by absolute rate. The four-card LAMMPS KOKKOS double ladder (L4 3.790, L40S 7.466, RTX PRO 6000 9.458, H100 11.909 ns/day, one deck) is the cross-card data: H100 1.60x the L40S against ~24x its FP64 peak, so not FP64-bound; at fixed FP64 work per ns the RTX PRO 6000 (fp64_active 0.00595 x64) and the H100 (0.029 on its own pipe) agree at ~0.7-0.8 TFLOP/s, favouring own-pipe normalisation on the H100 (datasheet clocks, equal instruction counts assumed)"
+
+[[upstream]]
+ref = "scttfrdmn/tach#90"
+role = "cited"
+note = "on 1:64-FP64 parts fp64_active is a fraction of a full-rate pipe and tops out at 1/64 (measured by tach on an RTX 5090, GB202); B4's RTX PRO 6000 reading 0.00595 is therefore FP64 units ~38% busy"
+
 [[run]]
 id = "b5-h100-timed"
 in = ["b4-card"]
