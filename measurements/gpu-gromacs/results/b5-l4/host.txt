@@ -1,0 +1,81 @@
+host_start 2026-12-24T00:18:37Z
+imds_ami-id ami-08fbb02d44c187ac9
+imds_instance-type g6.2xlarge
+imds_placement/availability-zone us-west-2d
+imds_instance-id i-098db551d7b339bb4
+ami_pin ami-08fbb02d44c187ac9 (GPU tasks)
+kernel 6.12.120-145.219.amzn2023.x86_64  cgroup cgroup2fs  host_uid 1000:1000 (ec2-user)
+cpu AMD EPYC 7R13 Processor  nproc 8  mem_kib 31622052
+name, driver_version, memory.total [MiB], compute_cap, pci.bus_id
+NVIDIA L4, 620.70.10, 23034 MiB, 8.9, 00000000:31:00.0
+NVIDIA Container Toolkit CLI version 1.20.3
+Docker version 25.0.14, build 0bab007
+time="2026-12-24T00:18:42Z" level=info msg="Loading config from /etc/docker/daemon.json"
+time="2026-12-24T00:18:42Z" level=info msg="Wrote updated config to /etc/docker/daemon.json"
+time="2026-12-24T00:18:42Z" level=info msg="It is recommended that docker daemon be restarted."
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Runtimes: nvidia runc io.containerd.runc.v2
+ Default Runtime: runc
+  cgroupns
+2026-12-24T00:18:53Z host_setup done
+2026-12-24T00:19:32Z tach_setup TACH_OK=1 (ok)
+2026-12-24T00:19:35Z pull ok 3s docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
+2026-12-24T00:19:35Z run_in gmx-l4 start (docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72, gpu=1, user=1000:1000, tach=on)
+2026-12-24T00:27:20Z tach gmx-l4 rc=0 summary=present
+2026-12-24T00:27:20Z run_in gmx-l4 end rc=0 wall=465s
+2026-12-24T00:27:32Z amber tree pin+extract rc=0
+2026-12-24T00:27:53Z pull ok 21s docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+2026-12-24T00:27:53Z run_in amber-l4 start (docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e, gpu=1, user=0:0, tach=on)
+2026-12-24T00:41:51Z tach amber-l4 rc=0 summary=present
+2026-12-24T00:41:51Z run_in amber-l4 end rc=0 wall=838s
+2026-12-24T00:41:52Z pull ok 1s docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
+2026-12-24T00:41:52Z run_in omm-l4 start (docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72, gpu=1, user=1000:1000, tach=on)
+2026-12-24T00:51:11Z tach omm-l4 rc=1 summary=present
+2026-12-24T00:51:11Z run_in omm-l4 end rc=1 wall=559s
+host_end 2026-12-24T00:51:11Z
+--- host journal: systemd reloads and nvidia events since boot (tail) ---
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[4300]: AVC avc:  denied  { read open } for  pid=4300 comm="nvidia_imex_def" path="/usr/bin/sudo" dev="nvme0n1p1" ino=1455745 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:sudo_exec_t:s0 tclass=file permissive=1
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[4300]: AVC avc:  denied  { execute_no_trans } for  pid=4300 comm="nvidia_imex_def" path="/usr/bin/sudo" dev="nvme0n1p1" ino=1455745 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:sudo_exec_t:s0 tclass=file permissive=1
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal sudo[4300]:     root : PWD=/ ; USER=root ; COMMAND=/usr/bin/mknod /dev/nvidia-caps-imex-channels/channel0 c 243 0
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: nvidia_default_imex_channel.service: Deactivated successfully.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia_default_imex_channel comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: Started nvidia-persistenced.service - NVIDIA Persistence Daemon.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia-persistenced comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: nvidia-imex.service: Control process exited, code=exited, status=1/FAILURE
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: nvidia-imex.service: Failed with result 'exit-code'.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: Failed to start nvidia-imex.service - NVIDIA IMEX service.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia-imex comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal sudo[4320]:     root : PWD=/ ; USER=root ; COMMAND=/usr/bin/nvidia-persistenced
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[4320]: USER_CMD pid=4320 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='cwd="/" cmd="nvidia-persistenced" exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia-persistenced[4328]: Failed to lock PID file: Resource temporarily unavailable
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia-persistenced[4328]: Shutdown (4328)
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4327]: nvidia-persistenced failed to initialize. Check syslog for more details.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4279]: GPU 0: NVIDIA L4 (UUID: GPU-3f52eea8-bfad-d8a6-b6f9-745f54fe6413)
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4333]: GPU clocks set to "(gpuClkMin 2040, gpuClkMax 2040)" for GPU 00000000:31:00.0
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4333]: All done.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4335]: Memory clocks set to "(memClkMin 6251, memClkMax 6251)" for GPU 00000000:31:00.0
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal nvidia_gpu_settings.sh[4335]: All done.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: Finished nvidia_gpu_settings_service.service - nvidia_gpu_settings_service AWS Helper Service.
+2026-12-24T00:17:59+0000 ip-172-31-82-107.us-west-2.compute.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nvidia_gpu_settings_service comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-24T00:18:10+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-24T00:18:10+0000 ip-172-31-82-107.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-24T00:18:16+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:41+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:42+0000 gpu-b5-l4 sudo[17285]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/nvidia-ctk runtime configure --runtime=docker
+2026-12-24T00:18:53+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:54+0000 gpu-b5-l4 sudo[28779]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/systemctl --now enable nvidia-dcgm
+2026-12-24T00:18:54+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:56+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:56+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:56+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:18:59+0000 gpu-b5-l4 systemd[1]: Reloading.
+2026-12-24T00:19:35+0000 gpu-b5-l4 sudo[54463]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker run --rm --privileged --gpus all -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility --user 1000:1000 --shm-size=8g -e OMPI_MCA_plm_rsh_agent=false -e HOME=/tmp -e TMPDIR=/tmp -e LC_ALL=C -e B2_NAME=gmx-l4 -v /tmp:/tmp -v /tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-md.lock:/tmp/xenv.lock:ro -e G_TAG=l4 -e G_MODE=gpu -e G_NT=8 -e G_RUNS=L:8000 -e G_TIMEOUT=5400 docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72 bash -c '. /tmp/xenv-install.sh; . /tmp/b2_gmx.sh'
+2026-12-24T00:27:33+0000 gpu-b5-l4 sudo[56230]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker pull docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+2026-12-24T00:27:33+0000 gpu-b5-l4 dockerd[17394]: time="2026-12-24T00:27:33.253322549Z" level=warning msg="reference for unknown type: " digest="sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e" remote="docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e" spanID=d7a853255347db5e traceID=70992491f144c3ae0c9d05c319046526
+2026-12-24T00:27:54+0000 gpu-b5-l4 sudo[56379]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker run --rm --privileged --gpus all -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility --user 0:0 --shm-size=8g -e OMPI_MCA_plm_rsh_agent=false -e HOME=/tmp -e TMPDIR=/tmp -e LC_ALL=C -e B2_NAME=amber-l4 -v /tmp:/tmp -v /tmp/amber-tree:/amber -e A_TAG=l4 -e A_MODE=gpu -e 'A_RUNS=L:50000 XL:20000' -e A_SP=1 -e 'A_SP_SYSTEMS=Cellulose STMV' -e A_NP=auto docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e bash -c '. /tmp/b2_amber.sh'
+2026-12-24T00:41:52+0000 gpu-b5-l4 sudo[61235]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker run --rm --privileged --gpus all -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility --user 1000:1000 --shm-size=8g -e OMPI_MCA_plm_rsh_agent=false -e HOME=/tmp -e TMPDIR=/tmp -e LC_ALL=C -e B2_NAME=omm-l4 -v /tmp:/tmp -v /tmp/xenv-cc-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-cc.lock:/tmp/xenv.lock:ro -e O_TAG=l4 -e O_MODE=gpu -e O_RUNS=XL:20000 -e O_SP=1 -e O_SP_SYSTEMS=STMV -e 'O_SP_PLATFORMS=cuda_mixed cuda_double cpu cuda_mixed_tol5e-3' -e O_THREADS=8 docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72 bash -c '. /tmp/xenv-install.sh; . /tmp/b2_omm.sh'
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  120G   54G   67G  45% /
+tmpfs            16G  6.3G  8.9G  42% /tmp

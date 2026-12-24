@@ -167,10 +167,11 @@ def sp(S, out):
     """The step-0 potential energy at the restart geometry, the same System on every platform."""
     r = {"system": S}
     names = [mm.Platform.getPlatform(i).getName() for i in range(mm.Platform.getNumPlatforms())]
+    want = os.environ.get("O_SP_PLATFORMS", "").split()   # B5: STMV skips the single-threaded Reference platform
     for tag, pname, prec, tol in (("cuda_mixed", "CUDA", "mixed", None), ("cuda_double", "CUDA", "double", None),
                                   ("cpu", "CPU", None, None), ("reference", "Reference", None, None),
                                   ("cuda_mixed_tol5e-3", "CUDA", "mixed", 5e-3), ("cpu_tol5e-3", "CPU", None, 5e-3)):
-        if pname not in names:
+        if pname not in names or (want and tag not in want):
             continue
         try:
             _, crd, system = build(S, tol)

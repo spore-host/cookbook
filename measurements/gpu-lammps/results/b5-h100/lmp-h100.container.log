@@ -1,0 +1,48 @@
+x86 env twin: 252 packages installed offline in 11s
+status: PASS
+task: B4 LAMMPS 2025.07.22 cuda129 lock, h100 (gpu), CPU ranks 16, timed steps 7000
+gpu: NVIDIA H100 80GB HBM3  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.9  hbm_total_mib: 81559
+memory_peak_bytes: 11638231040 (container-wide)
+--- invocations ---
+s0-base-kk-cold rc=0 wall_s=39.7
+s0-base-kk rc=0 wall_s=6.3
+s0-128k-kk rc=0 wall_s=9.3
+s0-128k-cpu rc=0 wall_s=4.1
+s0-128k-cpu-pppm1e-5 rc=0 wall_s=4.2
+s0-128k-cpu-table0 rc=0 wall_s=4.2
+s0-128k-kk-table0 rc=0 wall_s=9.2
+recipe rc=0 wall_s=23.7
+timed rc=0 wall_s=110.8
+--- rows ---
+recipe mode=gpu ranks=1 steps=1000 atoms=128000 ns_day=11.859 wall_s=23.7 avg_cores=0.95 neighbor_builds=114 rc=0 plateau=79.0 mean=60.9 hbm_peak_mib=1629 n=24 active=20
+timed mode=gpu ranks=1 steps=7000 atoms=128000 ns_day=11.909 wall_s=110.8 avg_cores=0.99 neighbor_builds=815 rc=0 plateau=79.0 mean=75.2 hbm_peak_mib=1631 n=111 active=106
+--- checks ---
+data_pinned                        PASS  data.rhodo 9b14e259... (the lammps recipe's pin)
+same_build                         PASS  lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json want lammps-2025.07.22-cuda129_py314_h1d14a1a_mpi_openmpi_6.json
+cudart_in_env                      ----  cuda-cudart-12.9.79-h5888daf_0.json (added to the lock by --add cuda-cudart; not a lammps dependency)
+binary_loads                       PASS  lmp -h rc 0: Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 
+kokkos_build                       ----  KOKKOS package API: CUDA Serial;KOKKOS package precision: double;Kokkos library version: 4.6.2;
+cuda_libs_linked                   ----  libcuda.so.1 libcudart.so.12  0 not found
+cuda_runtime                       ----  cudaRuntimeGetVersion 12090 cuDriverGetVersion 13050  -> 12.9
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA H100 80GB HBM3  81559 MiB
+kokkos_canary                      PASS  KOKKOS run 0 on the GPU completed, cold wall 39.7s; Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 5.0 on device with compute capability 9.0 , this will likely reduce potential performance. WARNING: Using default KISS FFT with Kokkos GPU
+jit_cold_vs_warm                   ----  run 0 of the 32,000-atom system with KOKKOS, whole lmp process: cold 39.7 s, warm 6.3 s
+offload                            PASS   will use up to 1 GPU(s) per node;KOKKOS mode with Kokkos version 4.6.2 is enabled;; 2 /kk lines
+base-vs-upstream-reference         PASS  s0-base-kk: max |term - reference| 2.89e-05 (bound 1e-4); grid 25 32 32 (want 25 32 32); g_ewald 0.24883488 (want 0.24883488)
+base-vs-cpu-twin                   PASS  s0-base-kk vs lammps-real's CPU twin (AMD, 10 decimals): worst 6.531e-13 in PotEng (bound 1e-8); KinEng:1.70e-15 PotEng:6.53e-13 E_bond:8.96e-15 E_angle:0.00e+00 E_dihed:2.97e-15 E_impro:9.93e-14 E_vdwl:2.17e-15 E_coul:5.55e-14 E_long:1.55e-13 Press:1.12e-13 Volume:0.00e+00
+control-pppm1e-5-vs-1e-4           PASS  the CPU styles at PPPM 1e-5 vs 1e-4, 128,000 atoms: worst 2.240e-01 in E_coul (must exceed 1e-8); KinEng:0.00e+00 PotEng:5.44e-05 E_bond:0.00e+00 E_angle:0.00e+00 E_dihed:0.00e+00 E_impro:0.00e+00 E_vdwl:0.00e+00 E_coul:2.24e-01 E_long:1.71e-01 Press:2.47e-02 Volume:0.00e+00
+observed-table0-vs-table12         ----  CPU styles, pair_modify table 0 vs the default table 12: worst 2.287e-05 in Press; KinEng:0.00e+00 PotEng:2.57e-08 E_bond:0.00e+00 E_angle:0.00e+00 E_dihed:0.00e+00 E_impro:0.00e+00 E_vdwl:0.00e+00 E_coul:5.82e-09 E_long:0.00e+00 Press:2.29e-05 Volume:0.00e+00
+step0-gpu-vs-cpu-same-binary       PASS  KOKKOS on the GPU vs the CPU styles, 128,000 atoms, every term: worst 2.690e-12 in PotEng (bound 1e-8); KinEng:2.54e-15 PotEng:2.69e-12 E_bond:7.17e-16 E_angle:3.33e-16 E_dihed:0.00e+00 E_impro:5.72e-15 E_vdwl:1.07e-13 E_coul:1.49e-14 E_long:4.56e-13 Press:2.54e-13 Volume:0.00e+00
+observed-gpu-vs-cpu-table0         ----  both at pair_modify table 0: worst 2.713e-12 in PotEng; KinEng:2.54e-15 PotEng:2.71e-12 E_bond:7.17e-16 E_angle:3.33e-16 E_dihed:0.00e+00 E_impro:5.86e-15 E_vdwl:1.08e-13 E_coul:2.01e-14 E_long:4.56e-13 Press:1.82e-13 Volume:0.00e+00
+observed-s0-128k-kk                ----  KinEng=85779.32513659015 PotEng=-187204.81124331872 E_bond=10151.97604234609 E_angle=43685.49683430681 E_dihed=20847.145998205662 E_impro=854.0463417819212 E_vdwl=-9231.453661820826 E_coul=827053.5849218704 E_long=-1080565.6077200088 Press=-149.03566255564076 Volume=1231980.134
+observed-s0-128k-cpu               ----  KinEng=85779.32513659037 PotEng=-187204.81124382233 E_bond=10151.976042346098 E_angle=43685.496834306796 E_dihed=20847.145998205662 E_impro=854.0463417819163 E_vdwl=-9231.453661819834 E_coul=827053.584921858 E_long=-1080565.607720501 Press=-149.03566255560284 Volume=1231980.134
+recipe-completed                   PASS  rc 0, 23.7s, ns/day 11.859
+recipe-atoms                       PASS  128000 want 128000 (32,000 replicated 2x2x1)
+recipe-steps                       PASS  1000 want 1000
+recipe-ranks                       PASS  with 1 MPI tasks, want 1 (LAMMPS' own count)
+recipe-temperature-band            PASS  final T 300.4331 K want 280..330 (a path band)
+timed-deck                         PASS  lines changed from the recipe's deck: 1 (want 1, run 1000 -> run 7000)
+timed-completed                    PASS  rc 0 steps 7000 want 7000, atoms 128000, ranks 1; ns/day 11.909; wall 110.8s avg_cores 0.99
+timed-temperature-band             PASS  final T 300.9535 K (a path band)
+timed-window                       PASS  111 samples, 0 error lines, 110.8s (want >= 60, 0, >= 60)
+timed-util                         ----  plateau=79.0 mean=75.2 hbm_peak_mib=1631 n=111 active=106

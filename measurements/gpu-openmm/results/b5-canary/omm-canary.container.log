@@ -1,0 +1,16 @@
+x86 env twin: 228 packages installed offline in 4s
+status: PASS
+task: B2 OpenMM 8.6.1 comp-chem twin, canary (CPU), runs [XL:20] mps S [] argon 0 testInstallation 0 sp 0
+memory_peak_bytes: 11509420032 (container-wide)
+--- rows ---
+canary-XL size=XL steps=20 N=1 ns_day=0.980 step_wall_s=7.1 wall_s=33.0 avg_cores=5.93 rc=0 T=315.01 
+--- checks ---
+same_build                         PASS  cuda-nvrtc-13.4.92-hd2095e1_1.json cuda-version-13.4-hfacf21a_3.json libcufft-12.4.0.43-hd2095e1_1.json openmm-8.6.1-py313h85d92b1_0.json 
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+no_gpu_on_box                      PASS  ls: cannot access '/dev/nvidia*': No such file or directory 
+canary-XL-completed                PASS  rc 0  20 steps  ns/day 0.980 (stepping 7.1s; process 33.0s)  avg_cores 5.93  energies finite True
+canary-XL-platform                 PASS  context platform CPU want CPU Threads 16
+canary-XL-atoms                    PASS  1067095 want 1067095
+canary-XL-temperature-band         PASS  T at the last step 315.01 K want 280..330 (a path band)
+canary-XL-nve-drift                ----  5.636e-05 rel over 20 steps (reported: the suite's own README says this protocol has bad energy conservation)
+canary-XL-zero-periodicity         ----  {'n': 0, 'n_negative': 0, 'n_zero': 0, 'n_zero_nonzero_k': 0, 'periodicities': [], 'max_abs_k_kj': 0.0} (torsions with periodicity <= 0; those with k == 0 set to 1, energy-neutral)

@@ -245,7 +245,7 @@ note = "74,935,770 B, staged on AWS in October by openmm-mdanalysis-real; B2's r
 
 [[run]]
 id = "b2-l4-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -295,7 +295,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2-l40s-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -320,7 +320,7 @@ gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10",
 
 [[run]]
 id = "b2-l4-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -370,7 +370,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2-l40s-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -923,7 +923,7 @@ note = "0.199x the L4 on g6.2xlarge, 2.44x its $/ns. nvidia-smi utilization.gpu 
 # --- cross-region watch groups (#125, 2026-12-22): the RTX PRO 6000 (g7e.2xlarge), us-east-2c, through gpu-gromacs/b2f-rtx6000.task.json ---
 [[run]]
 id = "b2x-rtx6000-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -950,7 +950,7 @@ note = "us-east-2c, i-038acf232e42c3839. 1.78x the L4 on g6.2xlarge, 1.94x its $
 
 [[run]]
 id = "b2x-rtx6000-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
 build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
@@ -974,3 +974,447 @@ throughput = 845.29
 results = "results/b2f-rtx6000/amber-rtx6000/smoke-check.txt"
 gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b2f-rtx6000/amber-rtx6000/util-rtx6000-M.csv", dcgm_summary = "results/b2f-rtx6000/tach/amber-rtx6000.annotated.summary.json" }
 note = "2.99x the L4, 1.15x its $/ns: the fastest FactorIX of the five cards. Single points at the pinned grid: SPFP 1.403e-06 from pmemd.MPI, DPFP 0.000e+00, as on every card. tach slice: sm_active 0.534, sm_occupancy 0.201, dram_active 0.030, 285.6 W, 29,048 J/ns. staging crossed regions (bucket in us-west-2; 4.04 GB in 40 s), so no staging throughput is read from this row; tool timings are unaffected"
+
+# === B5 (#125) begin: large and XL sizes ===
+# UTC dates. Prices are the on-demand rates spawn printed (results/b5-billed-windows.txt in gpu-gromacs). $/ns, plateau, HBM
+# peak and the tach readings are derived, never authored. The size series join B2's S and M rows of the same card.
+[[series]]
+id = "b5-card-l"
+axis = "gpu_model"
+held = ["image", "size"]
+equal_work = "b5-amber-same-work"
+attribution = "same-binary"
+note = "B5: the suite's Cellulose (408,609 atoms) by its own NVE mdin.GPU, 50,000 steps (4 fs), pmemd.cuda_SPFP"
+
+[[series]]
+id = "b5-card-xl"
+axis = "gpu_model"
+held = ["image", "size"]
+equal_work = "b5-amber-same-work"
+attribution = "same-binary"
+note = "B5: STMV (1,067,095 atoms), 20,000 steps, pmemd.cuda_SPFP"
+
+[[series]]
+id = "b5-size-l4"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance"]
+equal_work = "none: four systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L4: 891.53, 282.54, 57.06, 18.49 ns/day at JAC, FactorIX, Cellulose, STMV, at plateaus of 92%, -, 99%, 100%"
+
+[[series]]
+id = "b5-size-l40s"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance"]
+equal_work = "none: four systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L40S: 1163.28, 604.41, 188.71, 71.13 ns/day; per ns 1.76x, 1.07x, 0.69x and 0.60x the L4's: the bigger card becomes the cheaper Amber ns between 91k and 409k atoms"
+
+[[series]]
+id = "b5-size-rtx6000"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance"]
+equal_work = "none: four systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one RTX PRO 6000 (B2 in us-east-2, B5 in us-west-2): 1582.51, 845.29, 277.29, 115.48 ns/day; per ns 1.94x, 1.15x, 0.71x and 0.55x the L4's: the cheapest STMV ns measured"
+
+[[series]]
+id = "b5-accelerator-xl"
+axis = "accelerator"
+held = []
+equal_work = "none: STMV at 20,000 steps on the GPUs and 4,000 on the CPU leg (sized from the canary); each row's completion is its own check"
+attribution = "same-version-other-build"
+attribution_note = "pmemd.cuda_SPFP and pmemd.MPI (64 ranks) from the one B2 build tree, in the same pinned runtime image; the CPU code path is double precision"
+note = "STMV: 3.27 ns/day on 64 AMD vCPUs, 18.49 on the L4, 71.13 on the L40S"
+
+[[check]]
+id = "b5-amber-same-work"
+claim = "Cellulose runs 50,000 steps and STMV 20,000 on every card"
+kind = "sentinel"
+bound = "last NSTEP 50000 (Cellulose) and 20000 (STMV) on every card row"
+observed = "50000 and 20000 on the L4, the L40S, the RTX PRO 6000 and the H100"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-amber-io-guard"
+claim = "one restart and no trajectory on every timed run (the ntwr guard)"
+kind = "sentinel"
+bound = "restart files 1, trajectory written 0"
+observed = "every L and XL row, GPU and CPU: 1 and 0"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-amber-offload"
+claim = "mdout: CUDA Capable Devices Detected: 1"
+kind = "offload"
+bound = "the mdout GPU block names one device"
+observed = "every GPU row PASS, the card's name in CUDA Device Name"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-amber-window"
+claim = "each GPU run's window >= 60 samples and >= 60 s, 0 NVML errors"
+kind = "band"
+bound = ">= 60, >= 60 s, 0"
+observed = "L4 307 / 306.2 s and 382 / 381.3 s; L40S 95 / 95.0 s and 105 / 104.5 s; RTX PRO 6000 70 / 69.8 s and 66 / 65.7 s; H100 81 / 80.3 s and 82 / 81.4 s, DPFP 96 / 96.0 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-amber-temperature"
+claim = "mean TEMP(K) 280..330"
+kind = "band"
+bound = "280 < T < 330 (a path band)"
+observed = "Cellulose 318.63 (L4), 318.44 (L40S), 318.55 (RTX PRO 6000), 318.58 (H100); STMV 310.71, 310.65, 310.70, 310.70, 311.18 (H100 DPFP), 311.82 (CPU)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-amber-cpu-ranks"
+claim = "the CPU leg ran 64 MPI ranks"
+kind = "rank-count"
+bound = "mdout: Running AMBER/MPI version on 64 MPI task"
+observed = "Running AMBER/MPI version on 64 MPI task"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-sp-spfp-vs-cpu"
+claim = "SPFP vs CPU < 1e-5 at L and XL"
+kind = "band"
+bound = "|dE|/|E| < 1e-5, pmemd.cuda_SPFP vs pmemd.MPI from the same tree, same box, grid pinned (Cellulose 288x128x128, STMV 240x240x240)"
+observed = "Cellulose 1.591e-06 (L4); STMV 7.444e-07 (L4, L40S, RTX PRO 6000, H100: SPFP's EPtot -3330155.8278 on every card)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-sp-dpfp-vs-cpu"
+claim = "DPFP vs CPU < 1e-8 at L and XL"
+kind = "band"
+bound = "|dE|/|E| < 1e-8, grid pinned"
+observed = "Cellulose 0 (L4); STMV 0 (L4, L40S, RTX PRO 6000, H100); at each binary's own grid (Cellulose 270x125x125 CPU, 256x128x128 GPU; STMV 240x225x225 and 224x224x240) DPFP is 1.226e-07 and 1.052e-07 away, a grid-choice method difference, reported"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-sp-control-cut8"
+claim = "the registered control (cut 8 A) moves the CPU EPtot past the SPFP bound"
+kind = "band"
+bound = "> 1e-5"
+observed = "Cellulose 7.627e-03, STMV 3.524e-03 (on every GPU host); the coarse-grid control is reported: 1.173e-05 (Cellulose), 5.044e-06 (STMV)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-tach-fp64-amber-dpfp"
+claim = "tach reads Amber DPFP on the H100 as fp64_required, from fp64_active (tach#50)"
+kind = "reported"
+bound = "findings contain fp64_required and neither fp64_unused nor fp64_unmeasured (results/b5-h100/tach50/smoke-check.txt)"
+observed = "fp64_required and memory_headroom; busy-sample fp64_active 0.434, tensor_active 0, hmma 0, imma 0"
+outcome = "reported"
+across_chips = "n/a"
+
+[[upstream]]
+ref = "scttfrdmn/tach#50"
+role = "cited"
+note = "tach's FP64 findings (fp64_required from fp64_active plus FP64 on tensor cores; fp64_unmeasured when FP64 cannot be observed). B5's H100 is the real-workload check: Amber DPFP read fp64_required from fp64_active 0.434; LAMMPS KOKKOS double read fp64_unmeasured on a GPU that counts FP64 (fp64_active 0.029), whose text and low_occupancy suppression are wrong there (tach v0.1.3 summary.go:273, :312, :325). The synthetic matmul trio was not run: the tach maintainer ran it on an H100 with DCGM 4.8.0"
+
+[[run]]
+id = "b5-canary-xl"
+purpose = "diagnostic"
+instance = "c8a.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+variant = "B5 canary task gpu-b5-canary: the first x86 run of benchRIB and of STMV in pmemd.MPI and OpenMM, short"
+size = { atoms = 1067095, steps = 1000 }
+workers = 16
+ranks = 16
+threads_per_rank = 1
+wall_s = 254.1
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 15.97
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 1.38
+results = "results/b5-canary/amber-canary/smoke-check.txt"
+note = "STMV's first x86 pmemd.MPI run, 1,000 steps at 16 ranks: NSTEP 1000, 16 MPI tasks, one restart, mean TEMP 312.52 K. It sized the 64-rank leg; a canary, not a rate to compare"
+
+[[run]]
+id = "b5-c8a16-xl"
+in = ["b5-accelerator-xl"]
+instance = "c8a.16xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 1067095, steps = 4000 }
+workers = 64
+ranks = 64
+threads_per_rank = 1
+wall_s = 428.1
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 63.87
+usd_hr = 3.4486
+price_source = "spawn"
+throughput = 3.27
+results = "results/b5-c8a16/amber-c8a16/smoke-check.txt"
+note = "pmemd.MPI, 64 ranks (Running AMBER/MPI version on 64 MPI task), 4,000 steps of STMV. The L4 is 5.65x faster and 19.9x cheaper per ns ($1.27 against $25.31); the L40S 21.75x faster and 33.5x cheaper"
+
+[[run]]
+id = "b5-l4-l"
+in = ["b5-card-l", "b5-size-l4"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 408609, steps = 50000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 306.2
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 57.06
+results = "results/b5-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b5-l4/amber-l4/util-l4-L.csv", dcgm_summary = "results/b5-l4/tach/amber-l4.annotated.summary.json" }
+note = "Cellulose, 50,000 steps (200 ps), a 99% plateau, 1,514 MiB. tach slice: sm_active 0.942, sm_occupancy 0.652, dram_active 0.348, fp32_active 0.119, 71.5 W. Over the container (836 s, both sizes and the single points) verdict oversized memory (memory_headroom only)"
+
+[[run]]
+id = "b5-l4-xl"
+in = ["b5-card-xl", "b5-size-l4", "b5-accelerator-xl"]
+instance = "g6.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 381.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 18.49
+results = "results/b5-l4/amber-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L4", util_series = "results/b5-l4/amber-l4/util-l4-XL.csv", dcgm_summary = "results/b5-l4/tach/amber-l4.annotated.summary.json" }
+note = "STMV, 20,000 steps (80 ps), a 100% plateau, 3,706 MiB. tach slice: sm_active 0.957, sm_occupancy 0.690, dram_active 0.466, fp32_active 0.109, 70.9 W. 5.65x the 64-vCPU c8a.16xlarge and 19.9x cheaper per ns"
+
+[[run]]
+id = "b5-l40s-l"
+in = ["b5-card-l", "b5-size-l40s"]
+instance = "g6e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-l40s.task.json through hosted lagotto watch w-8a7ce897 (us-west-2)"
+size = { atoms = 408609, steps = 50000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 95.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 188.71
+results = "results/b5-l40s/amber-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S", util_series = "results/b5-l40s/amber-l40s/util-l40s-L.csv", dcgm_summary = "results/b5-l40s/tach/amber-l40s.annotated.summary.json" }
+note = "3.31x the L4 at 0.69x its $/ns: the first Amber size where the bigger card is the cheaper ns (FactorIX was 1.07x, JAC 1.76x). A 98% plateau, 1,791 MiB. tach slice: sm_active 0.817, sm_occupancy 0.541, fp32_active 0.094, 272.6 W; over the container verdict FP64 need unknown on this GPU; oversized memory (fp64_unmeasured, memory_headroom)"
+
+[[run]]
+id = "b5-l40s-xl"
+in = ["b5-card-xl", "b5-size-l40s", "b5-accelerator-xl"]
+instance = "g6e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-l40s.task.json through hosted lagotto watch w-8a7ce897 (us-west-2)"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 104.5
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 71.13
+results = "results/b5-l40s/amber-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA L40S", util_series = "results/b5-l40s/amber-l40s/util-l40s-XL.csv", dcgm_summary = "results/b5-l40s/tach/amber-l40s.annotated.summary.json" }
+note = "3.85x the L4 at 0.60x its $/ns. A 99% plateau, 3,983 MiB. tach slice: sm_active 0.869, sm_occupancy 0.612, fp32_active 0.092, 294.8 W. Single points as on the L4: SPFP 7.444e-07, DPFP 0"
+
+[[run]]
+id = "b5-h100-l"
+in = ["b5-card-l"]
+instance = "p5.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2), cross-region approved 2026-12-24"
+size = { atoms = 408609, steps = 50000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 80.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 0.93
+usd_hr = 4.8312
+price_source = "pricing-api"
+price_basis = "spot"
+throughput = 242.81
+results = "results/b5-h100/amber-h100/smoke-check.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA H100 80GB HBM3", util_series = "results/b5-h100/amber-h100/util-h100-L.csv", dcgm_summary = "results/b5-h100/tach/amber-h100.annotated.summary.json" }
+note = "4.26x the L4 and 1.29x the L40S; per ns $0.4775 on Spot, $0.6800 at the on-demand rate, against the L40S's $0.2852 and the L4's $0.4112. A 96% plateau, 1,901 MiB. tach slice: sm_active 0.733, sm_occupancy 0.377, fp32_active 0.133, 429.4 W; over the SPFP container verdict oversized memory (fp64_unused, memory_headroom). staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-xl"
+in = ["b5-card-xl"]
+instance = "p5.4xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2), cross-region approved 2026-12-24"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 81.4
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 4.8312
+price_source = "pricing-api"
+price_basis = "spot"
+throughput = 93.5
+results = "results/b5-h100/amber-h100/smoke-check.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA H100 80GB HBM3", util_series = "results/b5-h100/amber-h100/util-h100-XL.csv", dcgm_summary = "results/b5-h100/tach/amber-h100.annotated.summary.json" }
+note = "the fastest STMV, 5.06x the L4 and 1.31x the L40S; per ns $1.2401 on Spot (about the L4's $1.2689), $1.7660 at the on-demand rate, against the L40S's $0.7565. A 98% plateau, 4,093 MiB. Single points as on the other cards: SPFP 7.444e-07 and DPFP 0 from pmemd.MPI. tach slice: sm_active 0.827, sm_occupancy 0.460, fp32_active 0.140, 490.4 W. staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-rtx6000-l"
+in = ["b5-card-l", "b5-size-rtx6000"]
+instance = "g7e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-rtx6000.task.json through watch group cookbook-125-b5-rtx6000 (member w-57c1ba0e, us-west-2)"
+size = { atoms = 408609, steps = 50000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 69.8
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 277.29
+results = "results/b5-rtx6000/amber-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b5-rtx6000/amber-rtx6000/util-rtx6000-L.csv", dcgm_summary = "results/b5-rtx6000/tach/amber-rtx6000.annotated.summary.json" }
+note = "the fastest Cellulose, 4.86x the L4 and 1.47x the L40S; per ns $0.2911, 1.02x the L40S's $0.2852 (the cheapest Cellulose ns) and 0.71x the L4's. A 95% plateau, 1,943 MiB. tach slice: sm_active 0.708, sm_occupancy 0.336, fp32_active 0.083, 376.1 W; over the container verdict FP64 need unknown on this GPU; oversized memory (fp64_unmeasured, memory_headroom)"
+
+[[run]]
+id = "b5-rtx6000-xl"
+in = ["b5-card-xl", "b5-size-rtx6000", "b5-accelerator-xl"]
+instance = "g7e.2xlarge"
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-rtx6000.task.json through watch group cookbook-125-b5-rtx6000 (member w-57c1ba0e, us-west-2)"
+size = { atoms = 1067095, steps = 20000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 65.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 115.48
+results = "results/b5-rtx6000/amber-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.8", runtime = "docker-privileged", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b5-rtx6000/amber-rtx6000/util-rtx6000-XL.csv", dcgm_summary = "results/b5-rtx6000/tach/amber-rtx6000.annotated.summary.json" }
+note = "the fastest STMV and the cheapest STMV ns: 115.48 ns/day, 6.25x the L4, 1.62x the L40S and 1.24x the H100, at $0.6990 per ns (0.92x the L40S's, 0.55x the L4's). A 97% plateau, 4,135 MiB. Single points as on every card: SPFP 7.444e-07, DPFP 0. tach slice: sm_active 0.823, sm_occupancy 0.428, fp32_active 0.093, 444.4 W"
+
+[[run]]
+id = "b5-h100-xl-dpfp"
+purpose = "control"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2); pmemd.cuda_DPFP, the double-precision binary, for tach's FP64 reading (tach#50)"
+size = { atoms = 1067095, steps = 10000 }
+workers = 1
+ranks = 1
+threads_per_rank = 1
+wall_s = 96.0
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 1.0
+image = "docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e"
+build = "Amber 26 pmemd26, Scott's licensed source rebuilt by b2-amber-build (MPI + CUDA 12.8, tree sha256 521cc71a...), run in nvidia/cuda 12.8.1-runtime-ubuntu24.04; private bucket, not redistributable"
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 39.06
+results = "results/b5-h100/amber-dpfp-h100/smoke-check.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.8", offload = ["all"], offload_evidence = "mdout: CUDA Capable Devices Detected: 1; CUDA Device Name: NVIDIA H100 80GB HBM3", util_series = "results/b5-h100/amber-dpfp-h100/util-dpfp-h100-XL.csv", dcgm_summary = "results/b5-h100/tach/amber-dpfp-h100.annotated.summary.json" }
+note = "STMV in DPFP at 10,000 steps: 39.06 ns/day, 0.418x the H100's SPFP rate (93.50), so double precision costs this card 2.4x. tach v0.1.3 (hpc) over the container: verdict FP64-bound hardware choice; oversized memory (fp64_required, memory_headroom), busy-sample fp64_active 0.434 with tensor_active 0, fp32_active 0.008, sm_active 0.953: the FP64 pipe, not the tensor cores, as tach#50 expects for real FP64 work. A 99% plateau, 4,531 MiB. staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+# === B5 (#125) end ===

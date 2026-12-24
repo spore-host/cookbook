@@ -1,5 +1,7 @@
-# #125 capacity-blocked GPU legs: run each GPU container under tach (scttfrdmn/tach v0.1.2, the release
-# binary by sha256, attested by its own release workflow), which records DCGM GPU usage for right-sizing.
+# #125 capacity-blocked GPU legs: run each GPU container under tach (scttfrdmn/tach, the release binary by
+# sha256, attested by its own release workflow), which records DCGM GPU usage for right-sizing. v0.1.2 through
+# 2026-12-22 (3f620de4..., the copy staged at inputs/gpu-watch/); v0.1.3 from B5 on (106d91c3..., staged at
+# inputs/gpu-b5/). B5 also adds TACH_PROFILE (the profile of a container-level run, hpc).
 # Sourced after b2_host.sh (and b3_host.sh). It defines tach_setup and tach_or_plain and redefines run_in
 # with b2_host.sh's docker run unchanged, so a GPU container (gpu=1) runs as `tach -- docker run ...`.
 # The 1 Hz nvidia-smi series inside each container is unchanged and stays the record's util_series; tach
@@ -12,7 +14,7 @@
 #   - tach exits 1 before it starts its command when dcgmi cannot read the GPUs. The wrapped command
 #     writes a marker first, so a container that tach never started is run again without tach.
 TACH_SRC=/tmp/tach_linux_amd64   # a spec input
-TACH_SHA=3f620de46693ab4ea64033f3000416fdc441cb18c92822e98a8773c31b047f7a
+TACH_SHA=106d91c3d862b37fef6dfe31614d5c98d2990312ac05fa3f4499ebefbafccdf4   # v0.1.3
 TACH=/tmp/tach-bin/tach
 TOUT=$OUT/tach
 TACH_OK=0 TACH_WHY="tach_setup did not run" TACH_LEG="" TACH_PRICE=0
@@ -91,7 +93,7 @@ PY
 tach_or_plain() {
   local name=$1 rc; shift
   rm -f "$TOUT/$name.started"
-  "$TACH" --profile hpc --label "$TACH_LEG/$name" --price-per-hour "$TACH_PRICE" --csv "$TOUT/$name.csv" -- \
+  "$TACH" --profile "${TACH_PROFILE:-hpc}" --label "$TACH_LEG/$name" --price-per-hour "$TACH_PRICE" --csv "$TOUT/$name.csv" -- \
     bash -c ': > "$1"; log=$2; shift 2; exec "$@" > "$log" 2>&1' tach-run "$TOUT/$name.started" "$OUT/$name.container.log" "$@" \
     > "$TOUT/$name.tach.log" 2>&1
   rc=$?

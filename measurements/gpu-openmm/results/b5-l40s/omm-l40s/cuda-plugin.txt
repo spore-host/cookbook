@@ -1,0 +1,4 @@
+-rwxrwxr-x. 2 1000 1000 3266024 Sep 11 21:21 /var/tmp/env/lib/plugins/libOpenMMCUDA.so
+	libcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x00007f9f5bc00000)
+	libcufft.so.12 => /var/tmp/env/lib/plugins/../libcufft.so.12 (0x00007f9f4d200000)
+	libnvrtc.so.13 => /var/tmp/env/lib/plugins/../libnvrtc.so.13 (0x00007f9f455e0000)

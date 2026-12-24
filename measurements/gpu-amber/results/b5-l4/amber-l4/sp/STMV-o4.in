@@ -1,0 +1,7 @@
+single point, Amber20 suite production settings
+ &cntrl
+  imin=1, maxcyc=1, ncyc=0, ntx=1, ntb=1, cut=9.0, ntc=1, ntf=2, ntpr=1, igb=0,
+ /
+ &ewald
+  order=4, vdwmeth=0, 
+ /

@@ -1,0 +1,1 @@
+l40s-L size=L steps=8000 N=1 ntomp=8 ns_day=13.307 wall_s=273.6 avg_cores=6.13 rc=0 plateau=41.0 mean=28.6 hbm_peak_mib=1343 n=274 active=220

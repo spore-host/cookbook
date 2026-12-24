@@ -1,0 +1,138 @@
+host_start 2026-12-24T00:17:39Z
+imds_ami-id ami-013b861a9a786347f
+imds_instance-type c8a.16xlarge
+imds_placement/availability-zone us-west-2d
+imds_instance-id i-03fa4c9c29da0a84f
+ami_pin ami-08fbb02d44c187ac9 (GPU tasks)
+kernel 6.18.65-135.196.amzn2023.x86_64  cgroup cgroup2fs  host_uid 1000:1000 (ec2-user)
+cpu AMD EPYC 9R45  nproc 64  mem_kib 129446640
+/tmp/b2_host.sh: line 31: nvidia-ctk: command not found
+/tmp/b2_host.sh: line 32: docker: command not found
+Amazon Linux 2023 repository                     85 MB/s |  96 MB     00:01    
+Amazon Linux 2023 Kernel Livepatch repository   1.2 MB/s | 122 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                  Arch     Version                  Repository     Size
+================================================================================
+Installing:
+ docker                   x86_64   25.0.18-1.amzn2023.0.4   amazonlinux    49 M
+Installing dependencies:
+ container-selinux        noarch   4:2.245.0-1.amzn2023     amazonlinux    58 k
+ containerd               x86_64   2.3.7-1.amzn2023.0.5     amazonlinux    24 M
+ iptables-libs            x86_64   1.8.8-3.amzn2023.0.2     amazonlinux   401 k
+ iptables-nft             x86_64   1.8.8-3.amzn2023.0.2     amazonlinux   183 k
+ libcgroup                x86_64   3.0-1.amzn2023.0.1       amazonlinux    75 k
+ libnetfilter_conntrack   x86_64   1.0.8-2.amzn2023.0.2     amazonlinux    58 k
+ libnfnetlink             x86_64   1.0.1-19.amzn2023.0.2    amazonlinux    30 k
+ libnftnl                 x86_64   1.2.2-2.amzn2023.0.2     amazonlinux    84 k
+ pigz                     x86_64   2.5-1.amzn2023.0.4       amazonlinux    83 k
+ runc                     x86_64   1.4.4-1.amzn2023.0.1     amazonlinux   3.4 M
+
+Transaction Summary
+================================================================================
+Install  11 Packages
+
+Total download size: 77 M
+Installed size: 289 M
+Downloading Packages:
+(1/11): container-selinux-2.245.0-1.amzn2023.no 2.2 MB/s |  58 kB     00:00    
+(2/11): iptables-libs-1.8.8-3.amzn2023.0.2.x86_  16 MB/s | 401 kB     00:00    
+(3/11): iptables-nft-1.8.8-3.amzn2023.0.2.x86_6 5.8 MB/s | 183 kB     00:00    
+(4/11): libcgroup-3.0-1.amzn2023.0.1.x86_64.rpm 2.3 MB/s |  75 kB     00:00    
+(5/11): libnetfilter_conntrack-1.0.8-2.amzn2023 2.2 MB/s |  58 kB     00:00    
+(6/11): libnfnetlink-1.0.1-19.amzn2023.0.2.x86_ 1.2 MB/s |  30 kB     00:00    
+(7/11): libnftnl-1.2.2-2.amzn2023.0.2.x86_64.rp 3.4 MB/s |  84 kB     00:00    
+(8/11): pigz-2.5-1.amzn2023.0.4.x86_64.rpm      3.1 MB/s |  83 kB     00:00    
+(9/11): runc-1.4.4-1.amzn2023.0.1.x86_64.rpm     73 MB/s | 3.4 MB     00:00    
+(10/11): containerd-2.3.7-1.amzn2023.0.5.x86_64  78 MB/s |  24 MB     00:00    
+(11/11): docker-25.0.18-1.amzn2023.0.4.x86_64.r  81 MB/s |  49 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                           120 MB/s |  77 MB     00:00     
+Running transaction check
+Waiting for process with pid 9755 to finish.
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : runc-1.4.4-1.amzn2023.0.1.x86_64                      1/11 
+  Installing       : containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Running scriptlet: containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Installing       : pigz-2.5-1.amzn2023.0.4.x86_64                        3/11 
+  Installing       : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                  4/11 
+  Installing       : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64             5/11 
+  Installing       : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64    6/11 
+  Installing       : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64             7/11 
+  Installing       : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              8/11 
+  Running scriptlet: iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              8/11 
+  Installing       : libcgroup-3.0-1.amzn2023.0.1.x86_64                   9/11 
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Installing       : container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        10/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Installing       : docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch        11/11 
+  Running scriptlet: docker-25.0.18-1.amzn2023.0.4.x86_64                 11/11 
+  Verifying        : container-selinux-4:2.245.0-1.amzn2023.noarch         1/11 
+  Verifying        : containerd-2.3.7-1.amzn2023.0.5.x86_64                2/11 
+  Verifying        : docker-25.0.18-1.amzn2023.0.4.x86_64                  3/11 
+  Verifying        : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64             4/11 
+  Verifying        : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64              5/11 
+  Verifying        : libcgroup-3.0-1.amzn2023.0.1.x86_64                   6/11 
+  Verifying        : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64    7/11 
+  Verifying        : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64             8/11 
+  Verifying        : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                  9/11 
+  Verifying        : pigz-2.5-1.amzn2023.0.4.x86_64                       10/11 
+  Verifying        : runc-1.4.4-1.amzn2023.0.1.x86_64                     11/11 
+
+Installed:
+  container-selinux-4:2.245.0-1.amzn2023.noarch                                 
+  containerd-2.3.7-1.amzn2023.0.5.x86_64                                        
+  docker-25.0.18-1.amzn2023.0.4.x86_64                                          
+  iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                     
+  iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                      
+  libcgroup-3.0-1.amzn2023.0.1.x86_64                                           
+  libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                            
+  libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                     
+  libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                          
+  pigz-2.5-1.amzn2023.0.4.x86_64                                                
+  runc-1.4.4-1.amzn2023.0.1.x86_64                                              
+
+Complete!
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+  cgroupns
+2026-12-24T00:18:17Z host_setup done
+2026-12-24T00:18:19Z pull ok 2s docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72
+2026-12-24T00:18:19Z run_in gmx-c8a16 start (docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72, gpu=0, user=1000:1000)
+2026-12-24T00:23:37Z run_in gmx-c8a16 end rc=0 wall=318s
+2026-12-24T00:23:47Z amber tree pin+extract rc=0
+2026-12-24T00:24:03Z pull ok 16s docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+2026-12-24T00:24:03Z run_in amber-c8a16 start (docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e, gpu=0, user=0:0)
+2026-12-24T00:31:53Z run_in amber-c8a16 end rc=0 wall=470s
+host_end 2026-12-24T00:31:53Z
+--- host journal: systemd reloads and nvidia events since boot (tail) ---
+2026-12-24T00:17:21+0000 localhost systemd[1]: Reloading.
+2026-12-24T00:17:27+0000 ip-172-31-80-55.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-24T00:17:27+0000 ip-172-31-80-55.us-west-2.compute.internal systemd[1]: Reloading.
+2026-12-24T00:17:32+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:17:53+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:17:55+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:17:55+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:17:55+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:17:57+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:18:13+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:18:15+0000 gpu-b5-c8a16 systemd[1]: Reloading.
+2026-12-24T00:23:47+0000 gpu-b5-c8a16 sudo[37694]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker pull docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e
+2026-12-24T00:23:47+0000 gpu-b5-c8a16 dockerd[35062]: time="2026-12-24T00:23:47.539815346Z" level=warning msg="reference for unknown type: " digest="sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e" remote="docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e" spanID=5438f0371330e995 traceID=81d57b471daa98c329515cbc57b904d8
+2026-12-24T00:24:03+0000 gpu-b5-c8a16 sudo[37766]: ec2-user : PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/docker run --rm --user 0:0 --shm-size=8g -e OMPI_MCA_plm_rsh_agent=false -e HOME=/tmp -e TMPDIR=/tmp -e LC_ALL=C -e B2_NAME=amber-c8a16 -v /tmp:/tmp -v /tmp/amber-tree:/amber -e A_TAG=c8a16 -e A_MODE=cpu -e A_RUNS=XL:4000 -e A_NP=64 docker.io/nvidia/cuda@sha256:828c4d878adcaa4265d80c95d8ec877149b49bb2419a4cf3bb6aa889bbb7ca2e bash -c '. /tmp/b2_amber.sh'
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   60G  5.7G   55G  10% /
+tmpfs            62G  5.7G   57G  10% /tmp

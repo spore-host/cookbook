@@ -1048,7 +1048,7 @@ note = "81,743 atoms; B2's M size, run at 400,000 steps (-nsteps) on every card"
 
 [[run]]
 id = "b2-l4-s"
-in = ["b2-card-s", "b2w-host-s"]
+in = ["b2-card-s", "b2w-host-s", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -1098,7 +1098,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2-l40s-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -1123,7 +1123,7 @@ gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10",
 
 [[run]]
 id = "b2-l4-m"
-in = ["b2-card-m", "b2w-host-m"]
+in = ["b2-card-m", "b2w-host-m", "b5-size-l4"]
 instance = "g6.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -1175,7 +1175,7 @@ gpu = { model = "NVIDIA RTX PRO 4500 Blackwell Server Edition", count = 1, mem_m
 
 [[run]]
 id = "b2-l40s-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-l40s"]
 instance = "g6e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2692,7 +2692,7 @@ note = "landed on the group's first poll (us-east-2a, 20:38:13Z; i-0cbe93af71bfd
 
 [[run]]
 id = "b2x-g6f-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-g6f"]
 instance = "g6f.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2720,7 +2720,7 @@ note = "us-east-2a, landed 2026-12-22T20:50:43Z after us-west-2 and us-east-1 re
 
 [[run]]
 id = "b2x-g6f-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-g6f"]
 instance = "g6f.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2776,7 +2776,7 @@ across_chips = "n/a"
 
 [[run]]
 id = "b2x-rtx6000-s"
-in = ["b2-card-s"]
+in = ["b2-card-s", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2803,7 +2803,7 @@ note = "us-east-2c, landed 2026-12-22T22:38:42Z on the group's 25th poll, after 
 
 [[run]]
 id = "b2x-rtx6000-m"
-in = ["b2-card-m"]
+in = ["b2-card-m", "b5-size-rtx6000"]
 instance = "g7e.2xlarge"
 image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
 build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
@@ -2944,3 +2944,308 @@ note = "MPS rung N = 8, 160,000 steps per job. +1.4% over N = 4 while sm_active 
 ref = "lagotto#392"
 role = "workaround"
 note = "an --until-landed job that finishes within one poll is recorded landing_failed and launched again. watch_run.sh holds every exit to 480 s of uptime; the cross-region groups (--group refuses --until-landed, so --ttl 48h) keep the hold, since a group also releases its slot when a launch dies before the next poll"
+
+# === B5 (#125) begin: large and XL sizes ===
+# UTC dates. Prices are the on-demand rates spawn printed (results/b5-billed-windows.txt in gpu-gromacs). $/ns, plateau, HBM
+# peak and the tach readings are derived, never authored. The size series join B2's S and M rows of the same card.
+[[series]]
+id = "b5-card-l"
+axis = "gpu_model"
+held = ["image", "size"]
+equal_work = "b5-gmx-same-work"
+attribution = "same-binary"
+note = "B5: benchRIB (2,136,412 atoms, 4 fs) at 8,000 steps on every card, nonbonded and PME on the GPU and the update on the CPU (refused on the GPU). 8 threads on the .2xlarge hosts"
+
+[[series]]
+id = "b5-size-l4"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance", "workers", "layout"]
+equal_work = "none: three systems (21,087, 81,743 and 2,136,412 atoms) at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L4 on g6.2xlarge: 771.426, 161.495, 8.852 ns/day at S, M (benchMEM) and L (benchRIB); $/ns 0.0304, 0.1453, 2.6505"
+
+[[series]]
+id = "b5-size-l40s"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one L40S on g6e.2xlarge: 1417.639, 181.019, 13.307 ns/day; per ns 1.25x, 2.05x and 1.53x the L4's: no size here at which the L40S is the cheaper GROMACS ns"
+
+[[series]]
+id = "b5-size-g6f"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "the quarter-L4 (L4-6Q vGPU): 179.375, 39.538, 3.052 ns/day; per ns 2.09x, 1.98x and 1.41x the L4's: the gap narrows with size, and benchRIB fits its 6 GiB"
+
+[[series]]
+id = "b5-size-rtx6000"
+axis = "size"
+size_key = "atoms"
+held = ["image", "instance", "workers", "layout"]
+equal_work = "none: three systems at their own step counts; each row's completion is its own check"
+attribution = "same-binary"
+note = "one RTX PRO 6000 (B2 in us-east-2, B5 in us-west-2): 2159.242, 255.644, 24.256 ns/day; per ns 1.23x, 2.17x and 1.26x the L4's: the fastest benchRIB, and still not the cheapest GROMACS ns at any size"
+
+[[series]]
+id = "b5-accelerator-l"
+axis = "accelerator"
+held = ["size"]
+equal_work = "b5-gmx-same-work"
+attribution = "same-binary"
+attribution_note = "one lock, envs-x86_64/md-f7ed8789d24e-cuda129-gromacs: the same gmx_mpi on every member, CPU-only on c8a.16xlarge (16 ranks x 4 threads, -nb cpu -pme cpu -update cpu)"
+note = "benchRIB, 8,000 steps: 10.228 ns/day on 64 AMD vCPUs against 8.852 on the L4 and 13.307 on the L40S; the CPU box is faster than the L4 and 3.05x its $/ns"
+
+[[check]]
+id = "b5-gmx-same-work"
+claim = "every benchRIB row ran the card series' 8,000 steps on 2,136,412 atoms"
+kind = "sentinel"
+bound = "mdrun: Statistics over 8001 steps; confout.gro 2136412 atoms"
+observed = "every L row: 8001 and 2136412 (smoke checks)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-benchrib-pin"
+claim = "benchRIB.tpr is the tpr inside mpinat's benchRIB.zip, read by this binary"
+kind = "pin"
+bound = "tpr sha256 d8ad9ec4395dea274637f5111ff1996d39c128a356347c1fcdf2553e88ec4f21, unzipped from benchRIB.zip 39acb014a79ed9a9ff2ad6294a2c09f9b85ea6986dfc204a3639814503eeb60a (a fresh download of https://www.mpinat.mpg.de/benchRIB, 2026-12-23); gmx dump reads natoms"
+observed = "tprs_pinned PASS on every leg; gmx dump: natoms = 2136412, dt = 0.004, nsteps = 10000, written by VERSION 4.6.2-dev-20130529-36d170c. The September copy (inputs/gromacs/benchRIB.tpr in the old bucket) has the zip's sha256 39acb014..., so it was the zip under a .tpr name (gromacs-scaling)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-gmx-offload"
+claim = "md.log: one GPU selected, nonbonded and PME on the GPU"
+kind = "offload"
+bound = "'1 GPU selected' and 'PME tasks will do all aspects on the GPU'; the GPU update refused for this topology, so it is on the CPU"
+observed = "every GPU row PASS (2 'on the GPU' lines, update on the cpu); the L4's refusal: Virtual sites are not supported; Non-connecting constraints are not supported; The number of coupled constraints is higher than supported in the GPU LINCS code; Triangle constraints are not supported"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-gmx-window"
+claim = "each GPU run's sampling window holds >= 60 samples and >= 60 s, 0 NVML errors"
+kind = "band"
+bound = ">= 60, >= 60 s, 0"
+observed = "L4 393 / 392.6 s, L40S 274 / 273.6 s, g6f 961 / 970.5 s, RTX PRO 6000 171 / 170.6 s, H100 255 / 254.3 s"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-gmx-temperature"
+claim = "mean T 280..330 K"
+kind = "band"
+bound = "280 < T < 330 (a path band)"
+observed = "300.27 (c8a16), 300.26 (L4), 300.26 (L40S), 300.25 (g6f) K; the RTX PRO 6000's and the H100's in their smoke checks"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-gmx-cpu-ranks"
+claim = "the CPU leg ran 16 MPI ranks x 4 OpenMP threads"
+kind = "rank-count"
+bound = "md.log: Using 16 MPI processes; Using 4 OpenMP threads per MPI process"
+observed = "Using 16 MPI processes; Using 4 OpenMP threads per MPI process (results/b5-c8a16/gmx-c8a16/c8a16-L.md.log)"
+outcome = "pass"
+across_chips = "n/a"
+
+[[check]]
+id = "b5-memory-wall"
+claim = "the quarter-L4 benchRIB rung tests the memory wall: an out-of-memory is the result, recorded and not retried"
+kind = "reported"
+bound = "pre-registered: a device out-of-memory is the card's wall for this size"
+observed = "no wall: benchRIB completed on the L4-6Q's 6,144 MiB at a peak of 1,061 MiB (the L4's was 1,064)"
+outcome = "reported"
+across_chips = "n/a"
+
+[[run]]
+id = "b5-canary-l"
+purpose = "diagnostic"
+instance = "c8a.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+variant = "B5 canary task gpu-b5-canary: the first x86 run of benchRIB and of STMV in pmemd.MPI and OpenMM, short"
+size = { atoms = 2136412, steps = 400 }
+workers = 16
+ranks = 4
+threads_per_rank = 4
+wall_s = 76.5
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 9.78
+usd_hr = 0.8622
+price_source = "spawn"
+throughput = 3.457
+results = "results/b5-canary/gmx-canary/smoke-check.txt"
+note = "benchRIB's first x86 run, 400 steps at 4 ranks x 4 threads, CPU-only with the CUDA lock's own binary: the tpr reads (natoms 2136412, dt 0.004, nsteps 10000, written by GROMACS 4.6.2), 401 steps, 2,136,412 atoms out, mean T 303.7 K. It sized the 64-vCPU leg; a canary, not a rate to compare"
+
+[[run]]
+id = "b5-c8a16-l"
+in = ["b5-accelerator-l"]
+instance = "c8a.16xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+size = { atoms = 2136412, steps = 8000 }
+workers = 64
+ranks = 16
+threads_per_rank = 4
+wall_s = 304.7
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 57.61
+usd_hr = 3.4486
+price_source = "spawn"
+throughput = 10.228
+results = "results/b5-c8a16/gmx-c8a16/smoke-check.txt"
+note = "the CUDA lock's own gmx_mpi with -nb cpu -pme cpu -update cpu, 16 ranks x 4 threads (md.log: Using 16 MPI processes, 4 OpenMP threads per MPI process; 0 separate PME ranks). 10.228 ns/day is faster than the L4 (8.852) and slower than the L40S (13.307); per ns it costs 3.05x the L4 ($8.09 against $2.65). 2.96x the canary's 16-vCPU rate on 4x the cores"
+
+[[run]]
+id = "b5-l4-l"
+in = ["b5-card-l", "b5-size-l4", "b5-accelerator-l"]
+instance = "g6.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "task"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "0.179.0"
+variant = "-update cpu: mdrun refused the GPU update for benchRIB (virtual sites; non-connecting, coupled and triangle constraints), so b2_gmx.sh re-ran it with the update on the CPU"
+size = { atoms = 2136412, steps = 8000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 392.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 4.76
+usd_hr = 0.9776
+price_source = "spawn"
+throughput = 8.852
+results = "results/b5-l4/gmx-l4/smoke-check.txt"
+gpu = { model = "NVIDIA L4", count = 1, mem_mib = 23034, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b5-l4/gmx-l4/util-l4-L.csv", dcgm_summary = "results/b5-l4/tach/gmx-l4.annotated.summary.json" }
+note = "benchRIB, 8,000 steps (32 ps). mdrun refused -update gpu (virtual sites and constraint topology), so the update ran on the CPU and nonbonded and PME on the GPU; the window (392.6 s) holds the refused start too, the rate is mdrun's own. A 61% plateau, 1,064 MiB of 23,034. tach slice of the run's window (tach_slice.py, results/b5-l4/tach/slices.txt): sm_active 0.376, sm_occupancy 0.288, fp32_active 0.100, dram_active 0.189, 58.9 W. Over the container (463 s) verdict oversized memory (memory_headroom only)"
+
+[[run]]
+id = "b5-l40s-l"
+in = ["b5-card-l", "b5-size-l40s", "b5-accelerator-l"]
+instance = "g6e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-l40s.task.json through hosted lagotto watch w-8a7ce897 (us-west-2); -update cpu from the start (the L4 found the GPU update refused)"
+size = { atoms = 2136412, steps = 8000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 273.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 6.13
+usd_hr = 2.2421
+price_source = "spawn"
+throughput = 13.307
+results = "results/b5-l40s/gmx-l40s/smoke-check.txt"
+gpu = { model = "NVIDIA L40S", count = 1, mem_mib = 46068, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b5-l40s/gmx-l40s/util-l40s-L.csv", dcgm_summary = "results/b5-l40s/tach/gmx-l40s.annotated.summary.json" }
+note = "us-west-2c, landed on the watch's first poll (2026-12-24T01:00:23Z). 1.50x the L4 and 1.53x its $/ns: GROMACS is the code where the L4 stays cheaper at every size. A 41% plateau. tach slice: sm_active 0.166, sm_occupancy 0.125, fp32_active 0.047, 119.5 W; over the container verdict underutilized; oversized memory (starved, memory_headroom)"
+
+[[run]]
+id = "b5-g6f-l"
+in = ["b5-card-l", "b5-size-g6f"]
+instance = "g6f.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-g6f.task.json through watch group cookbook-125-b5-g6f (member w-ec56561a, us-east-2); waits for the GRID driver swap; -update cpu from the start"
+size = { atoms = 2136412, steps = 8000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 970.5
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 2.62
+usd_hr = 0.475
+price_source = "spawn"
+throughput = 3.052
+results = "results/b5-g6f/gmx-g6f/smoke-check.txt"
+gpu = { model = "NVIDIA L4-6Q", count = 1, mem_mib = 6144, driver = "580.196.11", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", dcgm_summary = "results/b5-g6f/tach/gmx-g6f.annotated.summary.json" }
+note = "the memory-wall rung, and there is no wall: benchRIB fits the quarter-L4 at 1,061 of 6,144 MiB (the L4 used 1,064). us-east-2a, landed on the group's first poll (2026-12-24T00:55:07Z). 0.345x the L4's speed at 0.49x its price, so 1.41x its $/ns, against 2.09x (S) and 1.98x (M); still 0.46x the 64-vCPU CPU leg's $/ns. utilization.gpu is not a busy fraction on this vGPU (plateau rule gives 0, mean 21.6%), so no util_series. tach v0.1.3 device-only (dcp false): verdict oversized memory; device-level only, energy_method none. staging crossed regions (bucket in us-west-2), so no staging throughput is read from this row"
+
+[[run]]
+id = "b5-h100-l"
+in = ["b5-card-l"]
+instance = "p5.4xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2), cross-region approved 2026-12-24; -update cpu from the start; 16 threads (the p5.4xlarge's 16 vCPU)"
+size = { atoms = 2136412, steps = 8000 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 254.3
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 10.78
+usd_hr = 4.8312
+price_source = "pricing-api"
+price_basis = "spot"
+throughput = 14.635
+results = "results/b5-h100/gmx-h100/smoke-check.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b5-h100/gmx-h100/util-h100-L.csv", dcgm_summary = "results/b5-h100/tach/gmx-h100.annotated.summary.json" }
+note = "us-east-2b, Spot at $4.8312/hr (EC2 spot price history for us-east-2b, unchanged from 2026-12-23T22:00Z through the run; spawn tagged the on-demand $6.88 as the ceiling); landed 2026-12-24T01:56:14Z, 3 min after the group gained its east members, after 1 h of us-west-2 refusals. 1.65x the L4 and 1.10x the L40S; per ns $7.92 on Spot, $11.28 at the on-demand rate, against the L4's $2.65. A 50% plateau, 1,439 MiB of 81,559. tach slice: sm_active 0.172, sm_occupancy 0.102, fp32_active 0.058, 194.8 W; over the container verdict underutilized; oversized memory (starved, fp64_unused, memory_headroom). staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-rtx6000-l"
+in = ["b5-card-l", "b5-size-rtx6000", "b5-accelerator-l"]
+instance = "g7e.2xlarge"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge gromacs 2026.3 mpi_openmpi_cuda_h56f47eb_0 (CUDA 12.9), envs-x86_64/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock installed offline"
+launch = "launch"
+ami = "ami-08fbb02d44c187ac9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215)"
+region = "us-west-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller; spored 0.161.0"
+variant = "b5-rtx6000.task.json through watch group cookbook-125-b5-rtx6000 (member w-57c1ba0e, us-west-2); -update cpu from the start"
+size = { atoms = 2136412, steps = 8000 }
+workers = 8
+ranks = 1
+threads_per_rank = 8
+wall_s = 170.6
+wall_basis = "date +%s.%N around the tool (all N packed jobs for an MPS rung); throughput is the tool's own ns/day"
+avg_cores = 5.46
+usd_hr = 3.3631
+price_source = "spawn"
+throughput = 24.256
+results = "results/b5-rtx6000/gmx-rtx6000/smoke-check.txt"
+gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["nonbonded", "pme"], offload_evidence = "1 GPU selected for this run.; PP:0,PME:0; PP tasks will do non-perturbed short-ranged interactions on the GPU; PME tasks will do all aspects on the GPU", util_series = "results/b5-rtx6000/gmx-rtx6000/util-rtx6000-L.csv", dcgm_summary = "results/b5-rtx6000/tach/gmx-rtx6000.annotated.summary.json" }
+note = "us-west-2d, landed 2026-12-24T02:28:59Z, 1 h 35 min after arming; the group's east members were cancelled. The fastest benchRIB measured: 24.256 ns/day, 2.74x the L4, 1.82x the L40S and 1.66x the H100, at 1.26x the L4's $/ns ($3.33 against $2.65). A 34.5% plateau, 1,433 MiB. tach slice: sm_active 0.151, sm_occupancy 0.084, fp32_active 0.045, 161.3 W; over the container verdict underutilized; oversized memory (starved, fp64_unused, memory_headroom)"
+# === B5 (#125) end ===

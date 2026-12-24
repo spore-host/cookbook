@@ -1,0 +1,19 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.3 ── hpc profile, 270.6s, exit 1, g6e.2xlarge
+GPU 0 (272 samples)
+  sm_active      mean 0.328515   p50 0          p95 0.9299     max 0.937
+  sm_occupancy   mean 0.169687   p50 0          p95 0.47835    max 0.493
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.120978   p50 0          p95 0.34345    max 0.353
+  fp32_active    mean 0.0549706  p50 0          p95 0.15645    max 0.158
+  power_w        mean 160.206    p50 79.3395    p95 310.147    max 318.419
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 679.452    p50 434        p95 1162       max 1705
+  fb_total_mib   mean 46068      p50 46068      p95 46068      max 46068
+  gpu_util_pct   mean 35.4044    p50 0          p95 100        max 100
+  gpu_temp_c     mean 42.8162    p50 40         p95 59         max 60
+energy: 43470.6 J (counter)
+verdict (heuristic): oversized memory
+  - Peak memory 1.7 GiB of 45.0 GiB (4%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/omm-l40s.csv.summary.json

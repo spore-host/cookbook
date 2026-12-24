@@ -1,0 +1,3 @@
+util-h100-L.csv window 80.0 s, 80 tach samples: sm_active 0.733 sm_occupancy 0.377 dram 0.102 fp32 0.133 tensor 0.007 power 429.4 W fb_peak 1900 MiB; energy 34086 J (power integral); per ns 170428 J, $0.5369 (window x $4.8312/hr)
+util-h100-XL.csv window 81.0 s, 81 tach samples: sm_active 0.827 sm_occupancy 0.460 dram 0.179 fp32 0.140 tensor 0.008 power 490.4 W fb_peak 4092 MiB; energy 39411 J (power integral); per ns 492634 J, $1.3592 (window x $4.8312/hr)
+util-dpfp-h100-XL.csv window 95.0 s, 95 tach samples: sm_active 0.877 sm_occupancy 0.424 dram 0.116 fp32 0.007 tensor 0.000 power 517.8 W fb_peak 4530 MiB; energy 48879 J (power integral); per ns 1221971 J, $3.1880 (window x $4.8312/hr)

@@ -1,0 +1,6 @@
+b8 batch=8 status=ok tokens_per_s=346920.4 mtok_per_hr=1248.913 steps=2753 loss_first5=6.8009 loss_last=0.002 wall_s=69.1 avg_cores=1.00 alloc_mib=4299 reserved_mib=4806 plateau=99.0 mean=91.7 hbm_peak_mib=5497 n=70 active=65
+b16 batch=16 status=ok tokens_per_s=404542.8 mtok_per_hr=1456.354 steps=1605 loss_first5=6.7002 loss_last=0.0067 wall_s=69.1 avg_cores=1.00 alloc_mib=7003 reserved_mib=7664 plateau=99.0 mean=92.1 hbm_peak_mib=8355 n=70 active=65
+b32 batch=32 status=ok tokens_per_s=443298.1 mtok_per_hr=1595.873 steps=880 loss_first5=6.597 loss_last=0.0 wall_s=69.4 avg_cores=1.00 alloc_mib=12448 reserved_mib=13074 plateau=100.0 mean=92.7 hbm_peak_mib=13765 n=70 active=65
+b64 batch=64 status=ok tokens_per_s=463107.3 mtok_per_hr=1667.186 steps=460 loss_first5=6.5703 loss_last=0.0 wall_s=69.4 avg_cores=1.00 alloc_mib=23287 reserved_mib=24140 plateau=100.0 mean=92.9 hbm_peak_mib=24831 n=70 active=65
+b128 batch=128 status=ok tokens_per_s=487457.6 mtok_per_hr=1754.847 steps=242 loss_first5=6.5385 loss_last=0.0002 wall_s=70.0 avg_cores=1.00 alloc_mib=45179 reserved_mib=46842 plateau=100.0 mean=94.3 hbm_peak_mib=47533 n=70 active=66
+b256 batch=256 status=oom rc=3 wall_s=3.9 plateau=nan mean=0.0 hbm_peak_mib=2541 n=4 active=4

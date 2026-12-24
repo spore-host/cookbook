@@ -1,0 +1,26 @@
+# DERIVED by stage-watch.sh from b5-rtx6000.lagotto.yaml for us-east-1: region, ami, name and the leg rewritten; nothing else.
+# #125 B5 leg, armed as a hosted `lagotto watch --action spawn` (lagotto spawn-config schema).
+# large/XL on the RTX PRO 6000: the L40S leg's three codes; est ~22 min, $1.23 (cross-region group: us-east-1/2 derived by stage-watch.sh)
+# The poller launches this config (spawn launch --command); watch_run.sh then runs b5-rtx6000.task.json, the
+# repo's task-run spec, unchanged: its inputs, command and output prefix. Both are checked against pins.
+# The cost cap is ~2x the estimate; the TTL is only a hang backstop (cost_limit is the spend guard).
+name: cookbook-b5-rtx6000-us-east-1
+instance_type: g7e.2xlarge
+region: us-east-1
+ami: ami-0357de377c971b7e8
+volume_size: 120
+iam_role: cookbook-gpu-watch-instance
+ttl: 3h
+cost_limit: 2.50
+on_complete: terminate
+pre_stop: "[ -f /tmp/watch_run.sh ] && bash /tmp/watch_run.sh prestop b5-rtx6000.us-east-1"
+pre_stop_timeout: 5m
+tags:
+  project: cookbook
+  issue: "125"
+  leg: b5-rtx6000.us-east-1
+command: |
+  set +e
+  aws s3 cp --only-show-errors --region us-west-2 s3://cookbook-942542972736-us-west-2/inputs/gpu-watch/watch_run.sh /tmp/watch_run.sh
+  echo 'b71d62ab11e00891dd8589249cd894793b19c745496740953cdfb129e318664d  /tmp/watch_run.sh' | sha256sum -c --quiet || { echo 'watch_run.sh missing or not its pin'; sleep 450; exit 3; }
+  bash /tmp/watch_run.sh run b5-rtx6000.us-east-1 3f2ace6cae07662e28de4afacae6214d2bf292c9baaf1ea9c0d1b81a4919114d

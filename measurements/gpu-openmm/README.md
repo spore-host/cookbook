@@ -8,6 +8,10 @@
 > on 16 Zen 5 cores. **On ApoA1 the bigger cards win**: the L40S at 630.622 ns/day and $0.0853, and the RTX PRO
 > 6000 (landed in us-east-2 by a cross-region watch) at 976.947 and $0.0826, the cheapest ApoA1 nanosecond.
 > The quarter-L4 (`g6f`) could not run OpenMM: its GRID driver is older than the env's NVRTC.
+>
+> **B5 (2026-12-24): on STMV (1.07M atoms) the RTX PRO 6000 runs 112.944 ns/day at $0.7147, the cheapest ns, and the
+> L4 costs 1.83× that.** The single point holds at 1e-5. Its tolerance control no longer moves a million-atom energy
+> enough (2.426e-07), so that check is a recorded fail.
 
 ## December 2026, B2 (#125) — `results/b2-*`
 
@@ -302,3 +306,41 @@ The assertions are registered here, so they stand before any run. C2 must show:
 - The driver (`nvidia-smi`, a version number) and the CUDA pieces are recorded with separate
   labels. Those pieces are `nvrtcVersion` from the env's `libnvrtc` and `cuDriverGetVersion` from
   the host's `libcuda`.
+
+## B5 (#125, 2026-12-24): STMV, a million atoms — `results/b5-*`
+
+The suite's STMV (1,067,095 atoms, the bytes Amber runs), by the JAC protocol (4 fs, HBonds, 0.9 nm, PME,
+NVE from the suite's restart), 20,000 steps at CUDA mixed precision. OpenMM reads this prmtop with nothing to
+repair: no torsion has a periodicity ≤ 0 (the canary, on the CPU platform, then every card).
+[`b2_omm.sh`](b2_omm.sh) gains the size and `O_SP_PLATFORMS`; STMV's single points skip the single-threaded
+Reference platform. One spec per card carries all three MD codes
+([gpu-gromacs](../gpu-gromacs/README.md#b5-125-2026-12-24-benchrib-the-large-size-on-five-cards-and-a-64-vcpu-cpu-leg)).
+
+| card | instance | STMV ns/day | plateau | $/ns | HBM | vs the L4: speed, $/ns |
+|---|---|---|---|---|---|---|
+| L4 | `g6.2xlarge`, $0.9776/hr | 17.896 | 100% | 1.3110 | 918 MiB | — |
+| L40S | `g6e.2xlarge`, $2.2421/hr | 68.53 | 100% | 0.7852 | 1,163 MiB | 3.83×, 0.60× |
+| RTX PRO 6000 | `g7e.2xlarge`, $3.3631/hr | **112.944** | 100% | **0.7147** | 1,287 MiB | 6.31×, **0.55×** |
+| H100 | `p5.4xlarge`, Spot $4.8312/hr ($6.88 on demand) | 70.048 | 100% | 1.6553 (2.3572) | 1,257 MiB | 3.91×, 1.26× (1.80×) |
+
+- **The bigger cards' advantage grows with size:** the L40S runs 1.49×, 2.47× and 3.83× the L4 at JAC, ApoA1 and
+  STMV, so 1.54×, 0.93× and 0.60× its $/ns; the RTX PRO 6000 2.01×, 3.83× and 6.31×, so 1.71×, 0.90× and **0.55×**.
+  For OpenMM the crossover to the bigger card is between 24k and 92k atoms, and at a million atoms the RTX PRO 6000
+  is the cheapest ns (0.91× the L40S's).
+- **The H100 buys 2% over the L40S, and is 0.62× the RTX PRO 6000, for 2.1× the L40S's $/ns on Spot.** STMV runs 70.048 ns/day against the L40S's 68.53;
+  per ns that is $1.66 on Spot and $2.36 on demand, against $0.79. tach reads its container `oversized memory`
+  (`fp64_unused`), SMs 65% active over the run.
+- **The single point holds:** CUDA mixed is 9.820e-07 from the CPU platform on the same binary, against 1e-5,
+  on the L4, L40S and H100, and 1.020e-06 on the RTX PRO 6000, whose host's CPU platform gives a slightly different
+  reference. CUDA double is −14039345.288 kJ/mol, mixed −14039336.703, CPU −14039350.489.
+- **The registered control fails at this size, and the fail is kept.** Loosening `ewaldErrorTolerance` from
+  5e-4 to 5e-3 moves STMV's Epot by only 2.426e-07, against the 1e-5 it must exceed (it moved JAC 1.876e-04 and
+  ApoA1 3.955e-04). At a million atoms that change no longer shows that the bound could see a method change,
+  so `sp-STMV-control-tol` is FAIL on all four cards and the legs' status is FAIL on it alone; every timed-run check
+  passed. Amber's cut-8 Å control (decision 2) is the kind that still moves a large system.
+- **tach v0.1.3** (`--profile hpc`), sliced to the run: L4 `sm_active` 0.868, `sm_occupancy` 0.476, DRAM 0.433;
+  L40S 0.664 / 0.343 / 0.245; RTX PRO 6000 0.593 / 0.220 / 0.130; H100 0.649 / 0.272 / 0.123. The L4, L40S and H100
+  containers read `oversized memory`; the RTX PRO 6000's reads `underutilized; oversized memory` (`starved`): its timed run
+  is 88 s of a 199 s container, the rest env install, System builds and single points, so the card was idle in 68%
+  of the container's samples.
+

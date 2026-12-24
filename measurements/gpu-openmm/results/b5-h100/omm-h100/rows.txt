@@ -1,0 +1,1 @@
+h100-XL size=XL steps=20000 N=1 ns_day=70.048 step_wall_s=98.7 wall_s=132.6 avg_cores=1.01 rc=0 T=310.31 plateau=100.0 mean=70.8 hbm_peak_mib=1257 n=133 active=98

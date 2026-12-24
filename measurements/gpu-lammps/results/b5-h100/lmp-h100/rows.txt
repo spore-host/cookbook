@@ -1,0 +1,2 @@
+recipe mode=gpu ranks=1 steps=1000 atoms=128000 ns_day=11.859 wall_s=23.7 avg_cores=0.95 neighbor_builds=114 rc=0 plateau=79.0 mean=60.9 hbm_peak_mib=1629 n=24 active=20
+timed mode=gpu ranks=1 steps=7000 atoms=128000 ns_day=11.909 wall_s=110.8 avg_cores=0.99 neighbor_builds=815 rc=0 plateau=79.0 mean=75.2 hbm_peak_mib=1631 n=111 active=106

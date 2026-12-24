@@ -1,0 +1,23 @@
+
+── tach 0.1.3 ── hpc profile, 30.0s, exit 0, p5.4xlarge
+GPU 0 (31 samples)
+  sm_active      mean 0          p50 0          p95 0          max 0
+  sm_occupancy   mean 0          p50 0          p95 0          max 0
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0          p50 0          p95 0          max 0
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 123.56     p50 123.548    p95 123.678    max 123.717
+  sm_clock_mhz   mean 1830       p50 1830       p95 1830       max 1830
+  fb_used_mib    mean 0          p50 0          p95 0          max 0
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 0          p50 0          p95 0          max 0
+  gpu_temp_c     mean 32.4194    p50 32         p95 33         max 33
+energy: 3717.3 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.00: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware.
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+  - Peak memory 0.0 GiB of 79.6 GiB (0%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/canary-sleep30.csv.summary.json

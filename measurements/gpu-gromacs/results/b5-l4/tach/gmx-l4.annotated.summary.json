@@ -1,0 +1,303 @@
+{
+  "tach_version": "0.1.3",
+  "label": "b5-l4/gmx-l4",
+  "profile": "hpc",
+  "command": [
+    "bash",
+    "-c",
+    ": \u003e \"$1\"; log=$2; shift 2; exec \"$@\" \u003e \"$log\" 2\u003e\u00261",
+    "tach-run",
+    "/tmp/out/tach/gmx-l4.started",
+    "/tmp/out/gmx-l4.container.log",
+    "sudo",
+    "docker",
+    "run",
+    "--rm",
+    "--privileged",
+    "--gpus",
+    "all",
+    "-e",
+    "NVIDIA_VISIBLE_DEVICES=all",
+    "-e",
+    "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+    "--user",
+    "1000:1000",
+    "--shm-size=8g",
+    "-e",
+    "OMPI_MCA_plm_rsh_agent=false",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "TMPDIR=/tmp",
+    "-e",
+    "LC_ALL=C",
+    "-e",
+    "B2_NAME=gmx-l4",
+    "-v",
+    "/tmp:/tmp",
+    "-v",
+    "/tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro",
+    "-v",
+    "/tmp/xenv-md.lock:/tmp/xenv.lock:ro",
+    "-e",
+    "G_TAG=l4",
+    "-e",
+    "G_MODE=gpu",
+    "-e",
+    "G_NT=8",
+    "-e",
+    "G_RUNS=L:8000",
+    "-e",
+    "G_TIMEOUT=5400",
+    "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72",
+    "bash",
+    "-c",
+    ". /tmp/xenv-install.sh; . /tmp/b2_gmx.sh"
+  ],
+  "exit_code": 0,
+  "start": "2026-12-24T00:19:35Z",
+  "wall_seconds": 462.77828731,
+  "interval_ms": 1000,
+  "dcp": true,
+  "instance_type": "g6.2xlarge",
+  "hostname": "gpu-b5-l4",
+  "csv": "/tmp/out/tach/gmx-l4.csv",
+  "entities": [
+    {
+      "type": "GPU",
+      "id": "0",
+      "samples": 463,
+      "fields": {
+        "dram_active": {
+          "n": 463,
+          "missing": 0,
+          "mean": 0.1592181425485962,
+          "p50": 0.217,
+          "p95": 0.26389999999999997,
+          "min": 0,
+          "max": 0.319
+        },
+        "fb_total_mib": {
+          "n": 463,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 463,
+          "missing": 0,
+          "mean": 698.1274298056155,
+          "p50": 996,
+          "p95": 996,
+          "min": 0,
+          "max": 1064
+        },
+        "fp32_active": {
+          "n": 463,
+          "missing": 0,
+          "mean": 0.08447516198704123,
+          "p50": 0.113,
+          "p95": 0.144,
+          "min": 0,
+          "max": 0.226
+        },
+        "gpu_temp_c": {
+          "n": 463,
+          "missing": 0,
+          "mean": 61.51403887688985,
+          "p50": 64,
+          "p95": 75,
+          "min": 46,
+          "max": 77
+        },
+        "gpu_util_pct": {
+          "n": 463,
+          "missing": 0,
+          "mean": 39.75377969762419,
+          "p50": 60,
+          "p95": 67,
+          "min": 0,
+          "max": 74
+        },
+        "power_w": {
+          "n": 463,
+          "missing": 0,
+          "mean": 55.16427645788335,
+          "p50": 62.533,
+          "p95": 70.03070000000001,
+          "min": 28.984,
+          "max": 74.391
+        },
+        "sm_active": {
+          "n": 463,
+          "missing": 0,
+          "mean": 0.31735637149028056,
+          "p50": 0.429,
+          "p95": 0.524,
+          "min": 0,
+          "max": 0.601
+        },
+        "sm_clock_mhz": {
+          "n": 463,
+          "missing": 0,
+          "mean": 1767.6997840172787,
+          "p50": 1755,
+          "p95": 2040,
+          "min": 1260,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 463,
+          "missing": 0,
+          "mean": 0.24308423326133907,
+          "p50": 0.329,
+          "p95": 0.398,
+          "min": 0,
+          "max": 0.454
+        },
+        "tensor_active": {
+          "n": 463,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "busy_fraction": 0.67170626349892,
+      "busy_fields": {
+        "dram_active": {
+          "n": 311,
+          "missing": 0,
+          "mean": 0.23691318327974292,
+          "p50": 0.251,
+          "p95": 0.3,
+          "min": 0.029,
+          "max": 0.319
+        },
+        "fb_total_mib": {
+          "n": 311,
+          "missing": 0,
+          "mean": 23034,
+          "p50": 23034,
+          "p95": 23034,
+          "min": 23034,
+          "max": 23034
+        },
+        "fb_used_mib": {
+          "n": 311,
+          "missing": 0,
+          "mean": 992.5980707395498,
+          "p50": 996,
+          "p95": 1000,
+          "min": 944,
+          "max": 1064
+        },
+        "fp32_active": {
+          "n": 311,
+          "missing": 0,
+          "mean": 0.12570418006430897,
+          "p50": 0.131,
+          "p95": 0.154,
+          "min": 0.02,
+          "max": 0.226
+        },
+        "gpu_temp_c": {
+          "n": 311,
+          "missing": 0,
+          "mean": 67.67845659163987,
+          "p50": 69,
+          "p95": 75,
+          "min": 51,
+          "max": 77
+        },
+        "gpu_util_pct": {
+          "n": 311,
+          "missing": 0,
+          "mean": 58.954983922829584,
+          "p50": 62,
+          "p95": 68,
+          "min": 0,
+          "max": 74
+        },
+        "power_w": {
+          "n": 311,
+          "missing": 0,
+          "mean": 64.71195498392284,
+          "p50": 65.28,
+          "p95": 71.0115,
+          "min": 36.393,
+          "max": 74.391
+        },
+        "sm_active": {
+          "n": 311,
+          "missing": 0,
+          "mean": 0.472279742765273,
+          "p50": 0.5,
+          "p95": 0.5325,
+          "min": 0.064,
+          "max": 0.601
+        },
+        "sm_clock_mhz": {
+          "n": 311,
+          "missing": 0,
+          "mean": 1635.6752411575562,
+          "p50": 1665,
+          "p95": 1972.5,
+          "min": 1260,
+          "max": 2040
+        },
+        "sm_occupancy": {
+          "n": 311,
+          "missing": 0,
+          "mean": 0.36175562700964625,
+          "p50": 0.38,
+          "p95": 0.429,
+          "min": 0.048,
+          "max": 0.454
+        },
+        "tensor_active": {
+          "n": 311,
+          "missing": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "energy_joules": 25690.736,
+  "energy_method": "counter",
+  "energy_note": "whole-GPU energy counter delta; includes any other work on these GPUs",
+  "samples_expected": 462,
+  "sample_coverage": 1,
+  "unsupported_fields": [
+    "fp64_active",
+    "tensor_imma_active",
+    "tensor_hmma_active"
+  ],
+  "work": 0.032,
+  "unit": "ns",
+  "price_per_hour": 0.9776,
+  "per_unit": {
+    "seconds": 14461.8214784375,
+    "joules": 802835.5,
+    "dollars": 3.9271879659223616
+  },
+  "findings": [
+    {
+      "code": "memory_headroom",
+      "text": "Peak memory 1.0 GiB of 22.5 GiB (5%): a smaller GPU or a MIG slice would fit."
+    }
+  ],
+  "verdict": "oversized memory",
+  "notes": [
+    "unsupported on this GPU, not recorded: fp64_active, tensor_imma_active, tensor_hmma_active"
+  ]
+}

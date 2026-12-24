@@ -1,0 +1,12 @@
+                 :-) GROMACS - gmx dump, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-canary
+Command line:
+  gmx_mpi dump -s /tmp/benchRIB.tpr
+
+Reading file /tmp/benchRIB.tpr, VERSION 4.6.2-dev-20130529-36d170c (single precision)
+Reading file /tmp/benchRIB.tpr, VERSION 4.6.2-dev-20130529-36d170c (single precision)
+Note: file tpx version 83, software tpx version 138
+[fa2de08e85f1:00985] prterun: SIGPIPE detected - aborting

@@ -1,0 +1,21 @@
+
+── tach 0.1.3 ── triage profile, 69.8s, exit 0, p5.4xlarge
+GPU 0 (71 samples)
+  sm_active      mean 0.835606   p50 0.907      p95 0.908      max 0.908
+  sm_occupancy   mean 0.39331    p50 0.427      p95 0.428      max 0.428
+  tensor_active  mean 0.301197   p50 0.327      p95 0.329      max 0.329
+  dram_active    mean 0.456394   p50 0.494      p95 0.497      max 0.542
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.0516197  p50 0.056      p95 0.056      max 0.057
+  tensor_hmma_active mean 0.301197   p50 0.327      p95 0.329      max 0.329
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 650.317    p50 691.674    p95 697.87     max 701.111
+  sm_clock_mhz   mean 1714.44    p50 1725       p95 1830       max 1830
+  fb_used_mib    mean 23090.6    p50 24830      p95 24830      max 24830
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 91.8732    p50 100        p95 100        max 100
+  gpu_temp_c     mean 65.507     p50 66         p95 68         max 69
+energy: 45996.2 J (counter)
+verdict (heuristic): busy (SM active 0.84); no bottleneck flagged
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+summary: /tmp/out/tach/torch-h100-b64.csv.summary.json

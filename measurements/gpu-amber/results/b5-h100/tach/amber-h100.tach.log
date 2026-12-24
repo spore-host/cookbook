@@ -1,0 +1,22 @@
+
+── tach 0.1.3 ── hpc profile, 289.6s, exit 0, p5.4xlarge
+GPU 0 (291 samples)
+  sm_active      mean 0.438734   p50 0.465      p95 0.928      max 0.929
+  sm_occupancy   mean 0.235472   p50 0.239      p95 0.516      max 0.517
+  tensor_active  mean 0.00425517 p50 0.0045     p95 0.009      max 0.009
+  dram_active    mean 0.0792828  p50 0.0655     p95 0.201      max 0.201
+  fp64_active    mean 0.00302759 p50 0.0045     p95 0.006      max 0.006
+  fp32_active    mean 0.0768103  p50 0.0845     p95 0.157      max 0.157
+  tensor_hmma_active mean 0.00425517 p50 0.0045     p95 0.009      max 0.009
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 314.163    p50 229.207    p95 535.839    max 543.807
+  sm_clock_mhz   mean 1830       p50 1830       p95 1830       max 1830
+  fb_used_mib    mean 1612.26    p50 1900       p95 4092       max 4092
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 47.9794    p50 14         p95 98         max 98
+  gpu_temp_c     mean 44.5876    p50 45         p95 57.5       max 59
+energy: 91263.2 J (counter)
+verdict (heuristic): oversized memory
+  - FP64 active 0.006: the code does not need an FP64-class GPU.
+  - Peak memory 4.0 GiB of 79.6 GiB (5%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/amber-h100.csv.summary.json

@@ -1,0 +1,20 @@
+tach: DCGM on this GPU does not support fp64_active, tensor_imma_active, tensor_hmma_active; not recorded, and findings that need it are skipped.
+
+── tach 0.1.3 ── hpc profile, 303.5s, exit 0, g6e.2xlarge
+GPU 0 (304 samples)
+  sm_active      mean 0.148911   p50 0.196      p95 0.24655    max 0.35
+  sm_occupancy   mean 0.112115   p50 0.149      p95 0.182      max 0.246
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.042273   p50 0.057      p95 0.075      max 0.095
+  fp32_active    mean 0.0421908  p50 0.053      p95 0.07985    max 0.139
+  power_w        mean 115.192    p50 126.746    p95 147.738    max 199.558
+  sm_clock_mhz   mean 2040       p50 2040       p95 2040       max 2040
+  fb_used_mib    mean 971.444    p50 1274       p95 1286.5     max 1342
+  fb_total_mib   mean 46068      p50 46068      p95 46068      max 46068
+  gpu_util_pct   mean 26.25      p50 38         p95 47         max 51
+  gpu_temp_c     mean 34.8783    p50 36         p95 38         max 39
+energy: 34948.6 J (counter)
+verdict (heuristic): underutilized; oversized memory
+  - SM active averaged 0.15: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 31% of samples; the other findings describe the rest.
+  - Peak memory 1.3 GiB of 45.0 GiB (3%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/gmx-l40s.csv.summary.json

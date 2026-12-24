@@ -1,0 +1,22 @@
+
+ NSTEP =    44000   TIME(PS) =     196.020  TEMP(K) =   319.06  PRESS =     0.0
+ Etot   =   -393875.0967  EKtot   =    274168.0000  EPtot      =   -668043.0967
+ BOND   =     22493.5386  ANGLE   =     57631.7727  DIHED      =     23526.7025
+ 1-4 NB =     22294.3147  1-4 EEL =    743783.5199  VDWAALS    =     85240.9953
+ EELEC  =  -1623013.9403  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ ------------------------------------------------------------------------------
+| Current Timing Info
+| -------------------
+| Total steps:     50000 | Completed:     44000 ( 88.0%) | Remaining:      6000
+|
+| Average timings for last   43000 steps:
+|     Elapsed(s) =      61.16 Per Step(ms) =       1.42
+|         ns/day =     242.98   seconds/ns =     355.59
+|
+| Average timings for all steps:
+|     Elapsed(s) =      62.57 Per Step(ms) =       1.42
+|         ns/day =     243.02   seconds/ns =     355.53
+|
+|
+| Estimated time remaining:       8.5 seconds.
+ ------------------------------------------------------------------------------

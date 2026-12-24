@@ -1,0 +1,2 @@
+h100-L size=L nstlim=50000 N=1 ns_day=242.81 wall_s=80.3 avg_cores=0.93 rc=0 T=318.58 bin=SPFP plateau=96.0 mean=84.6 hbm_peak_mib=1901 n=81 active=72
+h100-XL size=XL nstlim=20000 N=1 ns_day=93.50 wall_s=81.4 avg_cores=1.00 rc=0 T=310.70 bin=SPFP plateau=98.0 mean=88.0 hbm_peak_mib=4093 n=82 active=74

@@ -1,0 +1,59 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+status: PASS
+task: B2 Amber 26 pmemd (cuda_SPFP), h100, runs [L:50000 XL:20000] mps S [] sp 1 [STMV] cold 0
+gpu: NVIDIA H100 80GB HBM3  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime: 12.8 (the pinned runtime image; build CUDA 12.8)  hbm_total_mib: 81559
+memory_peak_bytes: 10141249536 (container-wide)
+--- rows ---
+h100-L size=L nstlim=50000 N=1 ns_day=242.81 wall_s=80.3 avg_cores=0.93 rc=0 T=318.58 bin=SPFP plateau=96.0 mean=84.6 hbm_peak_mib=1901 n=81 active=72
+h100-XL size=XL nstlim=20000 N=1 ns_day=93.50 wall_s=81.4 avg_cores=1.00 rc=0 T=310.70 bin=SPFP plateau=98.0 mean=88.0 hbm_peak_mib=4093 n=82 active=74
+--- checks ---
+debs_offline_install               PASS  dpkg -i x3 of the staged .debs rc 0; python3 /usr/bin/python3 mpirun /usr/bin/mpirun
+ldd_preflight                      PASS  missing libraries: [] (libcuda.so.1 is the driver's; on the GPU box the toolkit mounts it)
+suite_pinned                       PASS  Amber20_Benchmark_Suite.tar.gz 7fee3a02... (openmm-mdanalysis-real's pin)
+atoms-JAC                          PASS  prmtop NATOM 23558 want 23558 (suite README)
+atoms-FactorIX                     PASS  prmtop NATOM 90906 want 90906 (suite README)
+atoms-Cellulose                    PASS  prmtop NATOM 408609 want 408609 (suite README)
+atoms-STMV                         PASS  prmtop NATOM 1067095 want 1067095 (suite README)
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA H100 80GB HBM3  81559 MiB
+h100-L-completed                   PASS  rc 0 last NSTEP 50000 want 50000  ns/day 242.81  wall 80.3s avg_cores 0.93
+h100-L-io-guard                    PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+h100-L-temperature-band            PASS  mean TEMP(K) 318.58 want 280..330 (a path band)
+h100-L-offload                     PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA H100 80GB HBM3
+h100-L-window                      PASS  81 samples, 0 error lines, 80.3s (want >= 60, 0, >= 60)
+h100-L-util                        ----  plateau=96.0 mean=84.6 hbm_peak_mib=1901 n=81 active=72
+h100-XL-completed                  PASS  rc 0 last NSTEP 20000 want 20000  ns/day 93.50  wall 81.4s avg_cores 1.00
+h100-XL-io-guard                   PASS  restart files 1 want 1; trajectory written 0 want 0 (ntwx=0)
+h100-XL-temperature-band           PASS  mean TEMP(K) 310.70 want 280..330 (a path band)
+h100-XL-offload                    PASS  | CUDA Capable Devices Detected: 1 / | CUDA Device Name: NVIDIA H100 80GB HBM3
+h100-XL-window                     PASS  82 samples, 0 error lines, 81.4s (want >= 60, 0, >= 60)
+h100-XL-util                       ----  plateau=98.0 mean=88.0 hbm_peak_mib=4093 n=82 active=74
+sp-STMV-coarse-grid                ----  CPU EPtot at the pinned grid -3330158.3067, at 0.75x the grid -3330141.5106: 5.044e-06 (reported: B2's pre-registered control, which fell short of 1e-5)
+sp-STMV-control-cut8               PASS  CPU EPtot at cut 9 A -3330158.3067, at cut 8 A -3318422.9939: 3.524e-03 must exceed 1e-5 (the registered control, #125 decision 2)
+sp-STMV-o5-cpu                     ----  order 5 on pmemd.MPI: SUM -3330158.6643 (compare sander's committed single point term by term)
+sp-STMV-spfp-vs-cpu                PASS  grid pinned: SPFP -3330155.8278 vs pmemd.MPI -3330158.3067 kcal/mol: 7.444e-07 want < 1e-5 (single-precision forces, fixed-point accumulation)
+sp-STMV-dpfp-vs-cpu                PASS  grid pinned: DPFP -3330158.3067 vs pmemd.MPI -3330158.3067 kcal/mol: 0.000e+00 want < 1e-8 (double); control: SPFP is 7.444e-07 away
+sp-STMV-default-grids              ----  o4 at each binary's own grid: SPFP 8.502e-07, DPFP 1.052e-07 from pmemd.MPI (reported: a grid difference is a method difference)
+--- single points (kcal/mol; SUM = sum of the printed terms) ---
+STMV o4 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_225_NFFT3_=_225 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185005.8419;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330157.5731
+STMV o4 spfp rc=0 nfft=NFFT1_=_224_NFFT2_=_224_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2644;VDWAALS=346032.3752;EEL=-4185002.8214;HBOND=0.0000;1-4 VDW=39842.2797;1-4 EEL=215315.0457;RESTRAINT=0.0000;SUM=-3330154.7419
+STMV o4 dpfp rc=0 nfft=NFFT1_=_224_NFFT2_=_224_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185005.4917;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330157.2229
+STMV o4g mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.5755;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.3067
+STMV o4g spfp rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2644;VDWAALS=346032.3752;EEL=-4185003.9073;HBOND=0.0000;1-4 VDW=39842.2797;1-4 EEL=215315.0457;RESTRAINT=0.0000;SUM=-3330155.8278
+STMV o4g dpfp rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.5755;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.3067
+STMV o5 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_225_NFFT3_=_225 order=5 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4185006.9331;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330158.6643
+STMV ctl mpi rc=0 nfft=NFFT1_=_180_NFFT2_=_180_NFFT3_=_180 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=346032.5662;EEL=-4184989.7794;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3330141.5106
+STMV ctl2 mpi rc=0 nfft=NFFT1_=_240_NFFT2_=_240_NFFT3_=_240 order=4 BOND=39438.8847;ANGLE=93835.2298;DIHED=120384.2433;VDWAALS=357741.5701;EEL=-4184980.2666;HBOND=0.0000;1-4 VDW=39842.2855;1-4 EEL=215315.0593;RESTRAINT=0.0000;SUM=-3318422.9939

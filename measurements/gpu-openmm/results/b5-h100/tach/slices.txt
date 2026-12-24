@@ -1,0 +1,1 @@
+util-h100-XL.csv window 132.0 s, 132 tach samples: sm_active 0.649 sm_occupancy 0.272 dram 0.123 fp32 0.134 tensor 0.002 power 385.6 W fb_peak 1256 MiB; energy 50678 J (power integral); per ns 633472 J, $2.2149 (window x $4.8312/hr)

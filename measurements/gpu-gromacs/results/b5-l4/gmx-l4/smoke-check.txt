@@ -1,0 +1,19 @@
+status: PASS
+task: B2 GROMACS 2026.3 CUDA lock, l4 (gpu), runs [L:8000] mps S [] x , M [] x , split 0, ranks 1 x ntomp 8
+gpu: NVIDIA L4  driver: 620.70.10  driver_cuda_ceiling: 13.5  cuda_runtime_used: 12.90  hbm_total_mib: 23034
+memory_peak_bytes: 14152982528 (container-wide)
+--- rows ---
+l4-L size=L steps=8000 N=1 ntomp=8 ns_day=8.852 wall_s=392.6 avg_cores=4.76 rc=0 plateau=61.0 mean=46.5 hbm_peak_mib=1064 n=393 active=318
+--- checks ---
+tprs_pinned                        PASS  benchRIB.tpr d8ad9ec4... (unzipped from mpinat's benchRIB.zip 39acb014...); 
+driver_captured                    PASS  driver 620.70.10  driver_cuda_ceiling 13.5 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4  23034 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+benchRIB_tpr                       ----  natoms = 2136412;  dt = 0.004;  nsteps = 10000;  nstcalcenergy = 100;  coulombtype = PME; ; ; tpr written by VERSION 4.6.2-dev-20130529-36d170c
+l4-L-update-fallback               ----  ; rerun with -update cpu
+l4-L-completed                     PASS  rc 0 steps 8001 want 8001  ns/day 8.852  wall 392.6s avg_cores 4.76
+l4-L-atoms                         PASS  out 2136412 want 2136412
+l4-L-temperature-band              PASS  mean T 3.00262e+02 K want 280..330 (a path band)
+l4-L-offload                       PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+l4-L-window                        PASS  393 samples, 0 error lines, 392.6s (want >= 60, 0, >= 60)
+l4-L-util                          ----  plateau=61.0 mean=46.5 hbm_peak_mib=1064 n=393 active=318

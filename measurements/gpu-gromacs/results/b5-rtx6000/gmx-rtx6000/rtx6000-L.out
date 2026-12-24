@@ -1,0 +1,50 @@
+                :-) GROMACS - gmx mdrun, 2026.3-conda_forge (-:
+
+Executable:   /var/tmp/env/bin.AVX2_256/gmx_mpi
+Data prefix:  /var/tmp/env
+Working dir:  /tmp/out/gmx-rtx6000
+Command line:
+  gmx_mpi mdrun -s /tmp/benchRIB.tpr -deffnm rtx6000-L -nsteps 8000 -ntomp 8 -nb gpu -pme gpu -update cpu -resethway
+
+Compiled SIMD is AVX2_256, but CPU also supports AVX_512 (see log).
+The current CPU can measure timings more accurately than the code in
+gmx mdrun was configured to use. This might affect your simulation
+speed as accurate timings are needed for load-balancing.
+Please consider rebuilding gmx mdrun with the GMX_USE_RDTSCP=ON CMake option.
+Reading file /tmp/benchRIB.tpr, VERSION 4.6.2-dev-20130529-36d170c (single precision)
+Note: file tpx version 83, software tpx version 138
+
+Overriding nsteps with value passed on the command line: 8000 steps, 32 ps
+Changing nstlist from 25 to 80, rlist from 1 to 1.125
+
+
+Update groups can not be used for this system because an incompatible virtual site type is used
+
+GPU-aware MPI was not detected, will not use direct GPU communication. Check the GROMACS install guide for recommendations for GPU-aware support. If you are certain about GPU-aware support in your MPI library, you can force its use by setting the GMX_FORCE_GPU_AWARE_MPI environment variable.
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do non-perturbed short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the CPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI process
+Using 8 OpenMP threads 
+
+starting mdrun 'Protein'
+8000 steps,     32.0 ps.
+
+step 4000: resetting all time and cycle counters
+
+Writing final coordinates.
+
+NOTE: 11 % of the run time was spent in pair search,
+      you might want to increase nstlist (this has no effect on accuracy)
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      455.878       57.005      799.7
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:       24.256        0.989       14.248          149.947 
+
+GROMACS reminds you: "Strength is just an accident arising from the weakness of others" (Joseph Conrad)
+

@@ -1024,3 +1024,203 @@ results = "results/b4-rtx6000/torch-rtx6000/smoke-check.txt"
 host = "results/b4-rtx6000/host.txt"
 gpu = { model = "NVIDIA RTX PRO 6000 Blackwell Server Edition", count = 1, mem_mib = 97887, driver = "620.70.10", cuda = "12.9", runtime = "docker-privileged", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory with 95,925 MiB allocated on the NVIDIA RTX PRO 6000 Blackwell Server Edition", util_series = "results/b4-rtx6000/torch-rtx6000/util-b512.csv", dcgm_summary = "results/b4-rtx6000/tach/torch-rtx6000-b512.csv.summary.json" }
 note = "the wall: out of memory at batch 512 in its first steps (Tried to allocate 3.00 GiB; 1.66 GiB free of 95.03 GiB), recorded and not retried. tach: starved over its 3.6 s, fb_used peak 95609 MiB"
+
+# === B5 (#125) begin: large and XL sizes ===
+# UTC dates. The H100 ran on Spot in us-east-2b at $4.8312/hr (EC2 spot price history; price_basis spot); its $/ns at the
+# on-demand $6.88 is in the README. Derived values as elsewhere in this record.
+[[series]]
+id = "b5-batch-h100"
+axis = "size"
+size_key = "batch"
+held = ["image", "instance"]
+equal_work = "none: each rung is a different batch size, timed for >= 65 s; every rung trains the same model (b4-same-model)"
+attribution = "same-binary"
+verdict = { shape = "wall", at = 128, through = 256, on = "throughput" }
+note = "the H100 (p5.4xlarge, Spot, us-east-2b): 1248.913, 1456.354, 1595.873, 1667.186, 1754.847 Mtok/hr at batch 8 to 128 (rising 41%); batch 256 out of memory"
+
+[[check]]
+id = "b5-h100-svd"
+claim = "svd: ||USV'-A||/||A||, ||U'U-I|| on the H100"
+kind = "identity"
+bound = "< 1e-13 (the recipe's bound)"
+observed = "1.010e-13 and 1.068e-13 with the default driver, as on the other three cards; reported: gesvd 3.947e-15, gesvda 2.052e-15, gesvdj 1.010e-13 (the default's path). Solve 2.058e-16, logistic 3.545e-09 from statsmodels and 5.551e-17 from the CPU optimum, the same seed bit-identical: those hold"
+outcome = "fail"
+across_chips = "n/a"
+
+[[upstream]]
+ref = "scttfrdmn/tach#50"
+role = "cited"
+note = "tach's FP64 findings (fp64_required from fp64_active plus FP64 on tensor cores; fp64_unmeasured when FP64 cannot be observed). B5's H100 is the real-workload check: Amber DPFP read fp64_required from fp64_active 0.434; LAMMPS KOKKOS double read fp64_unmeasured on a GPU that counts FP64 (fp64_active 0.029), whose text and low_occupancy suppression are wrong there (tach v0.1.3 summary.go:273, :312, :325). The synthetic matmul trio was not run: the tach maintainer ran it on an H100 with DCGM 4.8.0"
+
+[[run]]
+id = "b5-h100-b8"
+in = ["b5-batch-h100", "b4-card-b8"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { parameters = 86628864, batch = 8 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 69.1
+avg_cores = 1.0
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 1248.913
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA H100 80GB HBM3, torch.cuda.max_memory_allocated 4299 MiB; torch.profiler listed sm90_xmma_gemm_f64f64 kernels (results/b5-h100/torch-h100/kernels.txt)", util_series = "results/b5-h100/torch-h100/util-b8.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b8.annotated.summary.json" }
+note = "batch 8: 1.41x the RTX PRO 6000's batch 8 (888.812). tach v0.1.3 (triage, this window); staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-b16"
+in = ["b5-batch-h100"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { parameters = 86628864, batch = 16 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 69.1
+avg_cores = 1.0
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 1456.354
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA H100 80GB HBM3, torch.cuda.max_memory_allocated 7003 MiB; torch.profiler listed sm90_xmma_gemm_f64f64 kernels (results/b5-h100/torch-h100/kernels.txt)", util_series = "results/b5-h100/torch-h100/util-b16.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b16.annotated.summary.json" }
+note = "tach v0.1.3 (triage, this window); staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-b32"
+in = ["b5-batch-h100"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { parameters = 86628864, batch = 32 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 69.4
+avg_cores = 1.0
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 1595.873
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA H100 80GB HBM3, torch.cuda.max_memory_allocated 12448 MiB; torch.profiler listed sm90_xmma_gemm_f64f64 kernels (results/b5-h100/torch-h100/kernels.txt)", util_series = "results/b5-h100/torch-h100/util-b32.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b32.annotated.summary.json" }
+note = "tach v0.1.3 (triage, this window); staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-b64"
+in = ["b5-batch-h100"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { parameters = 86628864, batch = 64 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 69.4
+avg_cores = 1.0
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 1667.186
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA H100 80GB HBM3, torch.cuda.max_memory_allocated 23287 MiB; torch.profiler listed sm90_xmma_gemm_f64f64 kernels (results/b5-h100/torch-h100/kernels.txt)", util_series = "results/b5-h100/torch-h100/util-b64.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b64.annotated.summary.json" }
+note = "tach v0.1.3 (triage, this window); staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-b128"
+in = ["b5-batch-h100"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+size = { parameters = 86628864, batch = 128 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+wall_s = 70.0
+avg_cores = 1.0
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+throughput = 1754.847
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: device_name NVIDIA H100 80GB HBM3, torch.cuda.max_memory_allocated 45179 MiB; torch.profiler listed sm90_xmma_gemm_f64f64 kernels (results/b5-h100/torch-h100/kernels.txt)", util_series = "results/b5-h100/torch-h100/util-b128.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b128.annotated.summary.json" }
+note = "the best rung: 1754.847 Mtok/hr, 1.55x the RTX PRO 6000's best (1131.066 at batch 256); per Mtok $0.00275 on Spot (the cheapest token measured, below the RTX PRO 6000's $0.00297) and $0.00392 at the on-demand rate (dearer than it). tach v0.1.3 (triage, this window); staging crossed regions (bucket in us-west-2; 9.6 GB of inputs, ~$0.19 of inter-region transfer), so no staging throughput is read from this row; tool timings are unaffected"
+
+[[run]]
+id = "b5-h100-b256"
+in = ["b5-batch-h100"]
+purpose = "primary"
+instance = "p5.4xlarge"
+launch = "launch"
+ami = "ami-050e00dacdde7bbc9 (Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023) 20261215, us-east-2)"
+region = "us-east-2"
+date = "2026-12-24"
+date_source = "run"
+spawn_version = "lagotto 0.78.0 hosted poller (us-west-2's, launching into us-east-2); spored 0.161.0"
+image = "docker.io/mambaorg/micromamba@sha256:9a2239d03b9464c761ac87c13f45b37ec0f774db7d1b152a5f9add146bee2e72"
+build = "conda-forge pytorch 2.14.1 cuda129_generic_py314_h176d184_200 (libtorch cuda129_generic_hca2a637_200, cuDNN 9.10.2), envs-x86_64/single-cell-957f8c9c38e0-cuda129-pytorch.linux-64.lock installed offline"
+variant = "b5-h100.task.json through watch group cookbook-125-b5-h100 (Spot member w-14a51eba, us-east-2)"
+run_outcome = "failed"
+size = { parameters = 86628864, batch = 256 }
+workers = 16
+ranks = 1
+threads_per_rank = 16
+usd_hr = 4.8312
+price_basis = "spot"
+price_source = "pricing-api"
+results = "results/b5-h100/torch-h100/smoke-check.txt"
+host = "results/b5-h100/host.txt"
+gpu = { model = "NVIDIA H100 80GB HBM3", count = 1, mem_mib = 81559, driver = "620.70.10", runtime = "docker-privileged", cuda = "12.9", offload = ["all"], offload_evidence = "b4_ladder.py's JSON: CUDA out of memory on the NVIDIA H100 80GB HBM3", util_series = "results/b5-h100/torch-h100/util-b256.csv", dcgm_summary = "results/b5-h100/tach/torch-h100-b256.csv.summary.json" }
+note = "the wall: out of memory at batch 256 in its first steps (batch 128 peaked at 47,533 MiB of 81,559), recorded and not retried. The RTX PRO 6000's 96 GB held batch 256 (92,627 MiB). tach: starved over its 3.9 s"
+# === B5 (#125) end ===

@@ -8,6 +8,10 @@
 > (placed by a hosted lagotto watch) runs 7.466 ns/day, 1.74× the CPU build, and still costs more per ns
 > ($7.207 against $4.82). The RTX PRO 6000 (a cross-region watch, us-east-2) runs 9.458 ns/day at $8.534:
 > faster again, and dearer per ns than the L40S.
+>
+> **B5 (2026-12-24): the H100 runs 11.909 ns/day, the fastest card, at $9.74 per ns on Spot. The CPU build stays the
+> cheapest.** tach counts its FP64 pipe at 0.029: KOKKOS double is not FP64-bound. Its finding, `fp64_unmeasured`,
+> is wrong on a card that counts FP64.
 
 ## December 2026, B4 (#125)
 
@@ -169,7 +173,7 @@ fields unsupported), one canary per card ([`b4_watch.sh`](../gpu-pytorch/b4_watc
 | L40S recipe deck, 1000 steps | the same | 0.774 | 0.490 | 0.173 | 0.026 | 0 / unsupported / 0 | 1,456 MiB | 1, none | 3,929.137 J | $9.184 |
 
 The SMs are busy (0.80 on the L4, 0.62 on the L40S) with no FP32 or tensor activity and almost no DRAM traffic. That is a
-double-precision code on an FP64-poor card. Neither Ada card can count FP64 work, so tach says `fp64_unmeasured` rather than `fp64_required`. It does not say `fp64_unused`, which would be a tach bug on this double-precision code. tach's per-ns figure
+double-precision code on an FP64-poor card. Neither Ada card can count FP64 work, so tach says `fp64_unmeasured` rather than `fp64_required`. (B5's H100, which does count it, puts the FP64 pipe at 0.029 under 0.55 SM activity, so most of that busy time is not FP64 arithmetic: [below](#b5-125-2026-12-24-the-h100-and-tachs-fp64-reading).) It does not say `fp64_unused`, which would be a tach bug on this double-precision code. tach's per-ns figure
 ($8.597) times the whole tool window. The table's $8.379 uses LAMMPS' own loop time. The diagnostic's
 four short windows read `starved`, as JIT-then-stop runs should. a2 died before its first window. The 1000-step
 window was not annotated with its work: the script wrote it under the wrong name, which was fixed for
@@ -196,3 +200,34 @@ deck's symlink. Later runs remove the link.
 
 The windows are in [`billed-windows.txt`](results/billed-windows.txt) and the refusals in
 [`no-capacity.txt`](results/no-capacity.txt).
+
+## B5 (#125, 2026-12-24): the H100, and tach's FP64 reading
+
+B4's deck and steps on the H100 (`p5.4xlarge`, 16 vCPU), carried by the B5 H100 leg
+([`b5-h100.task.json`](../gpu-gromacs/b5-h100.task.json)), unchanged [`b4_lmp.sh`](b4_lmp.sh). A cross-region watch
+group landed it on Spot in us-east-2b ([gpu-gromacs](../gpu-gromacs/README.md#b5-125-2026-12-24-benchrib-the-large-size-on-five-cards-and-a-64-vcpu-cpu-leg)),
+so staging read the us-west-2 bucket cross-region. Every B4 check passed (`status: PASS`): the KOKKOS canary,
+the step-0 energies against the CPU styles, upstream's reference, the recipe deck and the timed run.
+
+| card | instance | ns/day (7,000 steps) | plateau | HBM peak | $/hr | $/ns |
+|---|---|---|---|---|---|---|
+| H100 | `p5.4xlarge`, Spot, us-east-2b | **11.909** | 79% | 1,631 MiB (2% of 81,559) | 4.8312 Spot (6.88 on demand) | 9.736 (13.865 on demand) |
+
+- **The fastest card, and still not the cheapest LAMMPS ns.** 3.14× the L4 and 1.60× the L40S, but $9.74 per ns
+  on Spot and $13.87 on demand, against the L40S's $7.207 and the c8a CPU twin's $4.817, which stays the cheapest.
+  The loop is Pair 47.49%, Kspace 35.93%, Neigh 4.70% on one host core.
+- **tach (v0.1.3, `--profile hpc`) over the timed window reads `FP64 need unknown on this GPU; oversized memory`**
+  (`fp64_unmeasured`, `memory_headroom`): busy-sample `sm_active` 0.554, `sm_occupancy` 0.145, `fp64_active` 0.029,
+  `fp32_active` 0, `tensor_active` 0, DRAM 0.013. tach#50 expected `fp64_required` from `fp64_active` here. **It did
+  not fire, and that is the measurement:** the FP64 pipe is counted on the H100 and KOKKOS double keeps it 3% busy,
+  under the 0.05 threshold.
+- **The finding it gave instead is a tach bug, by tach#50's own rule.** `fp64_unmeasured` should mean FP64 cannot
+  be observed on this GPU, and its text says so ("this GPU's counters do not show FP64 work"). On an H100 that is
+  false. In tach v0.1.3, `summary.go:273` sets the condition from busy SMs and idle pipes without asking whether
+  `fp64_active` is supported. The same flag also suppresses `low_occupancy` (`summary.go:312`), whose condition
+  this window meets (`sm_active` ≥ 0.50, occupancy < 0.25, no pipe ≥ 0.40). So the reading that fits the counters,
+  a low-occupancy kernel mix with the FP64 pipe lightly used, is the one tach did not print. This is a recorded
+  fail ([`b5-tach-fp64-lammps`](record.toml), [`tach50/smoke-check.txt`](../gpu-pytorch/results/b5-h100/tach50/smoke-check.txt)).
+  The real FP64 case, Amber DPFP, read `fp64_required` from `fp64_active` 0.434 on the same box
+  ([gpu-amber](../gpu-amber/README.md)).
+

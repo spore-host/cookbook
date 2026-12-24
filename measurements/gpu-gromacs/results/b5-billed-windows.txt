@@ -1,0 +1,16 @@
+# B5 (#125) billed windows. Direct task-run legs: ec2 = describe-instances LaunchTime -> the terminate time in its
+# StateTransitionReason (us-west-2); usd = window x the on-demand $/hr spawn printed at launch, compute only.
+task_id	code	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd	outcome
+gpu-b5-canary	gmx+amber+omm (CPU)	c8a.4xlarge	i-01cc448519222e12f	us-west-2c	0.8622	2026-12-24T00:06:51Z	2026-12-24T00:17:19Z	628	0.1504	pass (3 of 3 legs)
+gpu-b5-c8a16	gmx+amber (CPU)	c8a.16xlarge	i-03fa4c9c29da0a84f	us-west-2d	3.4486	2026-12-24T00:17:16Z	2026-12-24T00:32:45Z	929	0.8899	pass (2 of 2 legs)
+gpu-b5-l4	gmx+amber+omm	g6.2xlarge	i-098db551d7b339bb4	us-west-2d	0.9776	2026-12-24T00:16:56Z	2026-12-24T00:52:26Z	2130	0.5784	gmx PASS, amber PASS, omm FAIL: sp-STMV-control-tol (the timed run passed)
+# direct legs total $1.6187 of the $21.30 B5 ceiling
+# --- hosted lagotto watches (armed 2026-12-24T00:53Z; members' configs and arm log in watch-b5/). ec2 window = describe-instances
+# LaunchTime -> the terminate time in its StateTransitionReason, read in the instance's own region; usd = window x the rate spawn
+# tagged at launch, compute only. An east landing also staged its inputs across regions (~$0.02/GB inter-region transfer).
+# leg	watch	instance	instance_id	az	usd_hr	ec2_launch	ec2_terminate	ec2_window_s	ec2_window_usd	outcome
+b5-g6f.us-east-2	w-ec56561a	g6f.2xlarge	i-0d4209603e029a857	us-east-2a	0.475000	2026-12-24T00:55:07Z	2026-12-24T01:16:43Z	1296	0.1710	pass (benchRIB fits; 2.73 GB staged cross-region, ~$0.055)
+b5-l40s	w-8a7ce897	g6e.2xlarge	i-0a50c6aeaefc092a2	us-west-2c	2.242080	2026-12-24T01:00:23Z	2026-12-24T01:20:06Z	1183	0.7368	gmx PASS, amber PASS, omm FAIL: sp-STMV-control-tol (the timed run passed)
+b5-h100.us-east-2	w-14a51eba	p5.4xlarge (Spot)	i-05b08286d8609200c	us-east-2b	4.831200	2026-12-24T01:56:14Z	2026-12-24T02:28:02Z	1908	2.5605	Spot at $4.8312 (EC2 spot price history, us-east-2b, unchanged 2026-12-23T22:00Z through the run; 3.6464 at the on-demand $6.88); amber, amber-dpfp, lmp, gmx PASS; omm FAIL sp-STMV-control-tol; torch FAIL svd; 9.6 GB staged cross-region, ~$0.19
+b5-rtx6000	w-57c1ba0e	g7e.2xlarge	i-033da2c2313b06eb1	us-west-2d	3.363120	2026-12-24T02:28:59Z	2026-12-24T02:43:19Z	860	0.8034	gmx PASS, amber PASS, omm FAIL: sp-STMV-control-tol (the timed run passed)
+# B5 total over every launched task: $5.8904 compute ($1.6187 direct + $4.2717 watch legs) of the $21.30 ceiling, plus ~$0.25 inter-region transfer

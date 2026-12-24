@@ -11,6 +11,10 @@
 > **The RTX PRO 6000 (landed in us-east-2 by a cross-region watch) is the cheapest token: 1131.066 Mtok/hr at
 > batch 256, $0.00297 per million, and the only ladder that keeps climbing past batch 8.** Its SVD misses too
 > (1.444e-13).
+>
+> **B5 (2026-12-24): the H100 trains 1754.847 Mtok/hr at batch 128, 1.55× the RTX PRO 6000. On Spot ($4.8312/hr) that
+> is the cheapest token, $0.00275; on demand it is $0.00392, dearer than the RTX PRO 6000.** Batch 256 runs out of
+> its 80 GB. The SVD misses as on every card.
 
 ## December 2026, B4 (#125)
 
@@ -241,3 +245,36 @@ L4 placements and ten card placements. The windows are in [`billed-windows.txt`]
 The first L4 task ran the earlier `b4_torch.py` and `b4_torch.sh` (`26bff175…`, `08070f33…`, in git at
 `4d20ea20`). They stopped at the first failure; the ladder script was the same. Bucket check: 56 objects for
 the L4 task, 33 for the identities rerun and 13 for the CPU leg (`bucket-listing.txt` in each).
+
+## B5 (#125, 2026-12-24): the H100 — `results/b5-h100/`
+
+B4's identities and memory ladder, unchanged ([`b4_torch.sh`](b4_torch.sh), [`b4_ladder.py`](b4_ladder.py)), on the
+H100 (`p5.4xlarge`, 16 vCPU), carried by the B5 H100 leg ([`b5-h100.task.json`](../gpu-gromacs/b5-h100.task.json)). A
+cross-region watch group landed it on Spot in us-east-2b at $4.8312/hr
+([gpu-gromacs](../gpu-gromacs/README.md#b5-125-2026-12-24-benchrib-the-large-size-on-five-cards-and-a-64-vcpu-cpu-leg)).
+tach v0.1.3 brackets each window at `--profile triage` ([`b4_host.sh`](b4_host.sh)); the windows' summaries are
+re-annotated at the Spot rate (`*.annotated.summary.json`). tach#50's synthetic matmul trio is not run here: the
+tach maintainer ran it on an H100 with DCGM 4.8.0.
+
+| batch | tokens/s | Mtok/hr | plateau | HBM peak (nvidia-smi) | torch max allocated | $/Mtok Spot (on demand) | tach verdict |
+|---|---|---|---|---|---|---|---|
+| 8 | 346,920.4 | 1248.913 | 99.0% | 5,497 MiB | 4,299 MiB | 0.00387 (0.00551) | `oversized memory` |
+| 16 | 404,542.8 | 1456.354 | 99.0% | 8,355 MiB | 7,003 MiB | 0.00332 (0.00472) | `oversized memory` |
+| 32 | 443,298.1 | 1595.873 | 100.0% | 13,765 MiB | 12,448 MiB | 0.00303 (0.00431) | `oversized memory` |
+| 64 | 463,107.3 | 1667.186 | 100.0% | 24,831 MiB | 23,287 MiB | 0.00290 (0.00413) | `busy (SM active 0.84); no bottleneck flagged` |
+| 128 | **487,457.6** | **1754.847** | 100.0% | 47,533 MiB | 45,179 MiB | **0.00275** (0.00392) | `busy (SM active 0.90); no bottleneck flagged` |
+| 256 | **out of memory**: `Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 79.19 GiB of which 485.25 MiB is free` | | | | | — | `underutilized` (`starved`, 3.9 s) |
+
+- **On Spot the H100 is the cheapest token measured; on demand it is not.** Its best rung, 1754.847 Mtok/hr at batch
+  128, is 1.55× the RTX PRO 6000's best (1131.066 at batch 256). At the Spot rate that is $0.00275 per Mtok, below
+  the RTX PRO 6000's $0.00297. At the on-demand $6.88 it is $0.00392, 1.32× the RTX PRO 6000's.
+- **Memory binds one rung earlier than on the RTX PRO 6000.** Batch 128 peaks at 47.5 GB of 80; batch 256 needs
+  more than the H100 has, and the RTX PRO 6000's 96 GB held it (92.6 GB). The ladder climbs 41% from batch 8 to
+  128; tach's busy-sample `tensor_active` rises from 0.212 to 0.353 and `sm_active` from 0.721 to 0.968.
+- **The identities: every check holds but the SVD's digits,** as on the other three cards: 1.010e-13 and
+  1.068e-13 against 1e-13 with the default driver (gesvdj; `gesvd` 3.947e-15, `gesvda` 2.052e-15). Solve is
+  2.058e-16, the logistic optimum 3.545e-09 from statsmodels and 5.551e-17 from the same binary's CPU optimum, and
+  the same seed is bit-identical. The leg's status is `FAIL: identities` on the SVD alone
+  ([`b5-h100-svd`](record.toml)). The identities window reads `underutilized; oversized memory`: FP64 checks on
+  small matrices leave the card idle.
+

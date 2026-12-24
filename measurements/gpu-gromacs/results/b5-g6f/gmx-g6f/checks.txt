@@ -1,0 +1,11 @@
+tprs_pinned                        PASS  benchRIB.tpr d8ad9ec4... (unzipped from mpinat's benchRIB.zip 39acb014...); 
+driver_captured                    PASS  driver 580.196.11  driver_cuda_ceiling 13.0 (nvidia-smi 'CUDA UMD Version')  NVIDIA L4-6Q  6144 MiB
+same_build                         PASS  gromacs-2026.3-mpi_openmpi_cuda_h56f47eb_0.json
+cuda_runtime                       ----  CUDA runtime 12.90 (gmx -version); SIMD AVX2_256
+benchRIB_tpr                       ----  natoms = 2136412;  dt = 0.004;  nsteps = 10000;  nstcalcenergy = 100;  coulombtype = PME; ; ; tpr written by VERSION 4.6.2-dev-20130529-36d170c
+g6f-L-completed                    PASS  rc 0 steps 8001 want 8001  ns/day 3.052  wall 970.5s avg_cores 2.62
+g6f-L-atoms                        PASS  out 2136412 want 2136412
+g6f-L-temperature-band             PASS  mean T 3.00246e+02 K want 280..330 (a path band)
+g6f-L-offload                      PASS  2 'on the GPU' lines; PME tasks will do all aspects on the GPU; update on the cpu
+g6f-L-window                       PASS  961 samples, 0 error lines, 970.5s (want >= 60, 0, >= 60)
+g6f-L-util                         ----  plateau=0.0 mean=21.6 hbm_peak_mib=1061 n=961 active=885

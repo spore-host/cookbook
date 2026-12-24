@@ -1,0 +1,86 @@
+{
+  "task_id": "gpu-b5-canary",
+  "command": [
+    "bash",
+    "-c",
+    "set +e\n# B5 (#125): the canary for the large sizes, CPU only: benchRIB's tpr read and 400 steps at 4 ranks x 4 threads (its\n# first x86 run), STMV in pmemd.MPI (1,000 steps, 16 ranks) and in OpenMM (20 steps, CPU platform), on the cheapest box\n# A host command (no spec.container), so each pinned image runs under docker run --privileged --gpus all\n# (b2_host.sh; spawn#1758). Scripts are checked against their pins before anything runs.\nmkdir -p /tmp/out && chmod 1777 /tmp/out\ntrap '[ -s /tmp/out/host.txt ] || echo \"status: FAIL reason: exited before host setup (see command.log)\" > /tmp/out/smoke-check.txt' EXIT\nprintf '99529ac0386cca056239bdbb9ab67d955c13e19cacc0b0a921899848fd7edc74  /tmp/b2_host.sh\\n749f008df0241d95cd9b93b11e28886dcc90cbc6932e6aeb6f87de5727ad80bc  /tmp/b2_in_lib.sh\\n021a5f0b07369d02ba1cc0b598eeb2b35bf960d22ec3cec969609c0b19f6b742  /tmp/b2_gmx.sh\\n225f2050ba3f53364a7f5680c82b6c65e1f509612c82584d8bcf06495a050cdc  /tmp/b2_amber.sh\\n6fe6f4a5270ba0bc288c63f00dc51b8e8e7b736b5608c051b9d346841112f785  /tmp/b2_omm.sh\\nc49e33a5ee8af4e3d53d034100daf07606d873ccd84d5afca67be656be847f70  /tmp/b2_omm.py\\n15809915b856771016bda6e4819ab9a337b93ed84c9b2a3ae68cdf6743b83025  /tmp/xenv-install.sh\\n' | sha256sum -c --quiet || { echo 'FAIL: a script does not match its pin' | tee /tmp/out/smoke-check.txt; exit 1; }\n. /tmp/b2_host.sh\nhost_setup\npull \"$MM_IMG\"\nrun_in gmx-canary \"$MM_IMG\" 0 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_gmx.sh' -v /tmp/xenv-md-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-md.lock:/tmp/xenv.lock:ro -e G_TAG=\"canary\" -e G_MODE=\"cpu\" -e G_NT=\"4\" -e G_RUNS=\"L:400\" -e G_NP=\"4\" -e G_TIMEOUT=\"1500\"\nmkdir -p /tmp/amber-tree && echo '521cc71afe555a0b0771a0f4d76eb88c787fa131644016e8eda1deafa0efc5c4  /tmp/pmemd26-b2.tar.gz' | sha256sum -c --quiet && tar xzf /tmp/pmemd26-b2.tar.gz -C /tmp/amber-tree; hlog \"amber tree pin+extract rc=$?\"\npull \"$CUDA_RT_IMG\"\nrun_in amber-canary \"$CUDA_RT_IMG\" 0 0:0 '. /tmp/b2_amber.sh' -v /tmp/amber-tree:/amber -e A_TAG=\"canary\" -e A_MODE=\"cpu\" -e A_RUNS=\"XL:1000\" -e A_NP=\"16\"\npull \"$MM_IMG\"\nrun_in omm-canary \"$MM_IMG\" 0 \"$H_UID\" '. /tmp/xenv-install.sh; . /tmp/b2_omm.sh' -v /tmp/xenv-cc-pkgs:/tmp/xenv-pkgs:ro -v /tmp/xenv-cc.lock:/tmp/xenv.lock:ro -e O_TAG=\"canary\" -e O_MODE=\"cpu\" -e O_RUNS=\"XL:20\" -e O_THREADS=\"16\"\nhost_end\ngrep -h '^status:' /tmp/out/*/smoke-check.txt\n# pass only on each leg's own status: PASS (B3, #125); a missing smoke check fails, a glob that matches nothing must not pass\nfor leg in gmx-canary amber-canary omm-canary; do grep -qx 'status: PASS' /tmp/out/$leg/smoke-check.txt || { echo \"leg $leg: no status: PASS\"; exit 1; }; done\n"
+  ],
+  "resources": {
+    "instance_type": "c8a.4xlarge",
+    "architecture": "x86_64",
+    "disk_gib": 60
+  },
+  "inputs": [
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_host.sh",
+      "destination": "/tmp/b2_host.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_in_lib.sh",
+      "destination": "/tmp/b2_in_lib.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_gmx.sh",
+      "destination": "/tmp/b2_gmx.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_amber.sh",
+      "destination": "/tmp/b2_amber.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_omm.sh",
+      "destination": "/tmp/b2_omm.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-b5/b2_omm.py",
+      "destination": "/tmp/b2_omm.py"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/xenv_install.sh",
+      "destination": "/tmp/xenv-install.sh"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/pkgs/",
+      "destination": "/tmp/xenv-md-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/md-f7ed8789d24e-cuda129-gromacs/md-f7ed8789d24e-cuda129-gromacs.linux-64.lock",
+      "destination": "/tmp/xenv-md.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/pkgs/",
+      "destination": "/tmp/xenv-cc-pkgs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/env-x86_64/comp-chem-1243f25ebfec/comp-chem-1243f25ebfec.linux-64.lock",
+      "destination": "/tmp/xenv-cc.lock"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gromacs/benchRIB.tpr",
+      "destination": "/tmp/benchRIB.tpr"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/amber/b2/pmemd26-b2.tar.gz",
+      "destination": "/tmp/pmemd26-b2.tar.gz"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/gpu-amber/debs/",
+      "destination": "/tmp/amber-debs/"
+    },
+    {
+      "source": "s3://${COOKBOOK_BUCKET}/inputs/openmm-mdanalysis-real/amber20/Amber20_Benchmark_Suite.tar.gz",
+      "destination": "/tmp/Amber20_Benchmark_Suite.tar.gz"
+    }
+  ],
+  "outputs": [
+    {
+      "source": "/tmp/out/",
+      "destination": "s3://${COOKBOOK_BUCKET}/runs-x86_64/gpu-b5/canary/"
+    }
+  ],
+  "lifecycle": {
+    "ttl": "90m",
+    "on_complete": "terminate",
+    "cost_limit": 0.4
+  }
+}

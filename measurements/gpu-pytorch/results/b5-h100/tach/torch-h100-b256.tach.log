@@ -1,0 +1,22 @@
+
+── tach 0.1.3 ── triage profile, 3.9s, exit 0, p5.4xlarge
+GPU 0 (5 samples)
+  sm_active      mean 0.026      p50 0          p95 0.0896     max 0.106
+  sm_occupancy   mean 0.0116     p50 0          p95 0.0404     max 0.048
+  tensor_active  mean 0.0104     p50 0          p95 0.0356     max 0.042
+  dram_active    mean 0.0198     p50 0          p95 0.0558     max 0.06
+  fp64_active    mean 0          p50 0          p95 0          max 0
+  fp32_active    mean 0.0024     p50 0          p95 0.0084     max 0.01
+  tensor_hmma_active mean 0.0104     p50 0          p95 0.0356     max 0.042
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 168.318    p50 152.931    p95 220.267    max 236.77
+  sm_clock_mhz   mean 1824       p50 1830       p95 1830       max 1830
+  fb_used_mib    mean 16303.4    p50 3          p95 64666.4    max 80606
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 4.8        p50 0          p95 18         max 22
+  gpu_temp_c     mean 56.6       p50 56         p95 60.2       max 61
+energy: 657.6 J (counter)
+verdict (heuristic): underutilized
+  - SM active averaged 0.03: the GPU was idle most of the run. Check data loading, host-side loops and host-device copies before changing hardware. It was idle in 80% of samples; the other findings describe the rest.
+  - FP64 active 0.000: the code does not need an FP64-class GPU.
+summary: /tmp/out/tach/torch-h100-b256.csv.summary.json

@@ -1,0 +1,11 @@
+watch: [2026-12-24T01:01:46.054Z] runner start leg=b5-l40s uptime_s=68 user=ec2-user shell_opts=hB
+watch: [2026-12-24T01:01:46.798Z] spec ok gpu-b5-l40s
+watch: [2026-12-24T01:01:46.819Z] box ok: g6e.2xlarge ami-08fbb02d44c187ac9
+watch: [2026-12-24T01:01:46.822Z] stage-in start
+watch: [2026-12-24T01:02:12.027Z] stage-in done rc=0 bytes=4145681926
+watch: [2026-12-24T01:02:12.031Z] command start
+watch: [2026-12-24T01:18:44.397Z] command exit rc=1
+watch: [2026-12-24T01:18:44.456Z] stage-out start
+watch: [2026-12-24T01:18:45.431Z] stage-out /tmp/out/ -> s3://cookbook-942542972736-us-west-2/runs-x86_64/gpu-watch/b5-l40s/ rc=0
+watch: [2026-12-24T01:18:45.435Z] stage-out done rc=0
+watch: [2026-12-24T01:18:48.954Z] runner end command_rc=1 stage_out_rc=0

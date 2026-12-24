@@ -1,0 +1,21 @@
+{
+ "batch": 256,
+ "d_model": 768,
+ "dev": "cuda",
+ "device_name": "NVIDIA H100 80GB HBM3",
+ "dtype": "bf16 autocast, fp32 master weights",
+ "error": "CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 79.19 GiB of which 485.25 MiB is free. Including non-PyTorch memory, this process has 78.71 GiB memory in use. Of the allocated memory 77.96 GiB is allocated by PyTorch, and 114.62 MiB is reserved by PyTorch but unalloca",
+ "heads": 12,
+ "layers": 12,
+ "max_memory_allocated_mib": 79833,
+ "max_memory_reserved_mib": 79948,
+ "mem_total_mib": 81092,
+ "parameters": 86628864,
+ "sec_target": 65.0,
+ "seq": 1024,
+ "status": "oom",
+ "threads": 16,
+ "torch": "2.14.1",
+ "torch_cuda": "12.9",
+ "vocab": 1024
+}

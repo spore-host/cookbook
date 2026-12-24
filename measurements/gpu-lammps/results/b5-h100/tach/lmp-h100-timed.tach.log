@@ -1,0 +1,22 @@
+
+── tach 0.1.3 ── hpc profile, 110.8s, exit 0, p5.4xlarge
+GPU 0 (112 samples)
+  sm_active      mean 0.505518   p50 0.553      p95 0.57       max 0.574
+  sm_occupancy   mean 0.132187   p50 0.145      p95 0.149      max 0.15
+  tensor_active  mean 0          p50 0          p95 0          max 0
+  dram_active    mean 0.0120089  p50 0.013      p95 0.014      max 0.015
+  fp64_active    mean 0.0265625  p50 0.029      p95 0.03       max 0.03
+  fp32_active    mean 0          p50 0          p95 0          max 0
+  tensor_hmma_active mean 0          p50 0          p95 0          max 0
+  tensor_imma_active mean 0          p50 0          p95 0          max 0
+  power_w        mean 236.098    p50 246.606    p95 251.487    max 253.012
+  sm_clock_mhz   mean 1830       p50 1830       p95 1830       max 1830
+  fb_used_mib    mean 1539.68    p50 1626       p95 1630       max 1630
+  fb_total_mib   mean 81559      p50 81559      p95 81559      max 81559
+  gpu_util_pct   mean 74.7143    p50 79         p95 81         max 83
+  gpu_temp_c     mean 39.5804    p50 40         p95 41         max 41
+energy: 26280.4 J (counter)
+verdict (heuristic): FP64 need unknown on this GPU; oversized memory
+  - SMs active 0.55 but no measured pipe accounts for it (all below 0.10): this GPU's counters do not show FP64 work, so FP64 need cannot be judged here. Check the code's precision before choosing hardware.
+  - Peak memory 1.6 GiB of 79.6 GiB (2%): a smaller GPU or a MIG slice would fit.
+summary: /tmp/out/tach/lmp-h100-timed.csv.summary.json
